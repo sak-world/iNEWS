@@ -929,6 +929,40 @@
     .timing-cards .timing-card dd{margin:0;
       font-size:clamp(13px,3.7vw,14.5px);letter-spacing:-.02em}
   }
+
+  /* ===== timing alignment fix, 29 Dec 2026 (Elite) =====
+     Diamond logic: a range ◆ shows ONLY between two ranges that
+     share the same line — syncRangeSeps() hides it when the next
+     range wraps, so no trailing diamond ever ends a line. The
+     divider ◆ is pinned to the exact centre of the card (its
+     grid area spans the full row, so left:50% is the card
+     centre, not the label column). Both cards share one balanced
+     width, label column and time column in the same proportion
+     top and bottom, AM/PM font colours unchanged. On phone the
+     நல்ல நேரம் row flows as text across the full card width —
+     label + first range on line one (first range starting where
+     every other row's time starts), remaining ranges packing
+     underneath from the left edge — so no empty space sits under
+     the label and two ranges share line two with a ◆ between. */
+  .mast-timings{max-width:680px}
+  #astroBody>.timing-cards{max-width:680px;
+    margin-left:auto;margin-right:auto}
+  .mast-timings .flank-pill+.flank-pill::before,
+  .timing-cards .timing-card+.timing-card::before{
+    grid-column:1/-1;grid-row:1;left:50%;right:auto;
+    transform:translate(-50%,-54%)}
+  @media(max-width:640px){
+    .mast-timings .flank-pill.good,
+    .timing-cards .timing-card.good{display:block}
+    .mast-timings .flank-pill.good .ic{display:inline-block;
+      vertical-align:-3px;margin:0 7px 0 0}
+    .mast-timings .flank-pill.good b{display:inline-block;
+      min-width:101px;margin-right:10px}
+    .mast-timings .flank-pill.good .pill-times{display:inline}
+    .timing-cards .timing-card.good dt{display:inline-flex;
+      min-width:124px;margin-right:10px;vertical-align:baseline}
+    .timing-cards .timing-card.good dd{display:inline;margin:0}
+  }
 </style>
 </head>
 <body>
@@ -1414,6 +1448,28 @@
         (last ? "" : '<span class="range-sep" aria-hidden="true">◆</span>') + "</span>";
     }).join("");
   }
+  /* Diamond logic (Elite, 29 Dec 2026): a ◆ separator shows ONLY
+     between two ranges sharing the same line. When the next range
+     wraps to its own line the diamond is removed from view — no
+     trailing ◆ at a line end, top card and bottom card alike.
+     visibility (not display) keeps the measured wrap stable, so
+     hiding a diamond can never pull the next range up and flip
+     the decision back. Re-run after every render, on resize, and
+     once web fonts land (they can re-wrap the ranges). */
+  function syncRangeSeps() {
+    var containers = document.querySelectorAll(
+      ".mast-timings .pill-times, .timing-cards .timing-card dd");
+    containers.forEach(function (box) {
+      var units = box.querySelectorAll(".time-unit");
+      for (var i = 0; i < units.length - 1; i++) {
+        var sep = units[i].querySelector(".range-sep");
+        if (sep) {
+          sep.style.visibility =
+            units[i].offsetTop === units[i + 1].offsetTop ? "visible" : "hidden";
+        }
+      }
+    });
+  }
   function renderMasthead() {
     var t = todayAtPlace();
     var tm = computeTimings(t.y, t.m, t.day, t.place);
@@ -1425,6 +1481,7 @@
     setMasthead("mastRahu", tm.rahuText);
     setMasthead("mastYama", tm.yamaText);
     setMasthead("mastKuli", tm.kuliText);
+    syncRangeSeps();
   }
 
   /* ---------- render: BOTTOM astro box (date-picker date) ---------- */
@@ -1604,6 +1661,7 @@
       '<div class="cal-sec"><h3>' + icon("orbit") + '<span>இன்றைய ராசி</span></h3>' +
       '<table class="rasi-table"><tbody>' + rasiHtml + "</tbody></table>" +
       '<p class="graha-line">' + icon("orbit") + ' <b>கிரக நிலை:</b> ' + grahaLine + "</p></div>";
+    syncRangeSeps();
   }
 
   /* ---------- controls: « date » only (bottom box) ---------- */
@@ -1655,6 +1713,12 @@
   renderMasthead();  /* top: today, Chennai fallback, so nothing is empty */
   render();          /* bottom: today (default picker), Chennai fallback */
   requestLocation(); /* then switch top + bottom together if allowed */
+  /* Ranges can re-wrap when the viewport changes or fonts arrive:
+     re-apply the same-line diamond rule each time. */
+  window.addEventListener("resize", syncRangeSeps);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(syncRangeSeps);
+  }
 
   /* Keep the top blocks on today (they roll over at midnight) and
      the bottom "now" marker fresh when viewing today. */
