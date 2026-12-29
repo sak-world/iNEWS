@@ -174,7 +174,25 @@ h1.masthead{margin:2px 0 0;line-height:1}
 
 
 
-footer{margin-top:30px;border-top:3px double var(--ink);padding-top:12px;color:var(--muted);font-size:.85rem;line-height:1.6;text-align:center}
+/* Footer same as main edition: edition/date line, blue pill
+   link (here back to the main edition), star-flanked end line. */
+footer{margin-top:30px;border-top:3px double var(--ink);padding-top:12px;
+  color:var(--muted);font-size:.85rem;line-height:1.6;text-align:center}
+footer p{margin:0}
+footer .ic{width:16px;height:16px;display:inline-block;vertical-align:-3px;
+  fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;
+  color:var(--red)}
+footer .end{font-family:"Playfair Display",serif;color:var(--ink);
+  letter-spacing:.2em;text-transform:uppercase;font-size:.8rem;white-space:nowrap}
+footer .end .ic{width:14px;height:14px;vertical-align:-2px}
+.footer-main{margin:12px 0 6px}
+.footer-main a{display:inline-flex;align-items:center;gap:7px;
+  font-family:"Noto Sans Tamil","Segoe UI",system-ui,sans-serif;
+  font-weight:800;font-size:16px;color:#0b6bcb;text-decoration:none;
+  border:1.5px solid #bcd6ef;border-radius:999px;padding:8px 18px;
+  min-height:42px;background:#fff}
+.footer-main a:hover,.footer-main a:focus-visible{background:#eef4fb}
+.footer-main .ic{color:#0b6bcb}
 
 /* Direction picker sheet — same square boxes and serif
    headings as the body; centred column on wide screens.
@@ -266,8 +284,9 @@ footer{margin-top:30px;border-top:3px double var(--ink);padding-top:12px;color:v
   <section id="cards" aria-live="polite"></section>
 
   <footer>
-    iNEWS மாவட்டப் பதிப்பு — 75 செய்திகள் · 5 திசைகள் · திசைக்கு 15 செய்திகள்<br>
-    தினசரி பதிப்பு: tn-ta/district/ · காப்பகம்: archive/tn-ta/district/ தேதி வாரியாக
+    <p><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="14" height="14" rx="1.5"/><path d="M17.5 9.5h1a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-1M7 9h7M7 12.5h7M7 16h4.5"/></svg> <strong>iNEWS</strong> · மாவட்டப் பதிப்பு · செவ்வாய், 29 டிசம்பர் 2026 (மார்கழி 14, பராபவ ஆண்டு)</p>
+    <p class="footer-main"><a href="../"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.5S5 15.6 5 9.8A7 7 0 0 1 19 9.8C19 15.6 12 21.5 12 21.5Z"/><circle cx="12" cy="9.8" r="2.6"/></svg>தமிழ்நாடு செய்திகள் →</a></p>
+    <p class="end"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8L3.5 9.6l5.9-.8Z"/></svg> இதழ் நிறைவு <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8L3.5 9.6l5.9-.8Z"/></svg></p>
   </footer>
 </main>
 
