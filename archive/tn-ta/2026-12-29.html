@@ -176,7 +176,6 @@
   .astro-head h2{font-size:20px;font-weight:800;margin:0;letter-spacing:-.01em}
   .method-badge{background:#eef4fb;color:#0b5fa5;border:1px solid #c9def2;border-radius:999px;
     font-size:17px;font-weight:700;padding:4px 11px;white-space:nowrap}
-  .astro-place{color:#5b6470;font-size:17px;margin:6px 0 0;font-weight:500}
   .cal-nav{display:flex;gap:8px;margin-top:14px;align-items:stretch}
   .cal-nav button{flex:0 0 52px;width:52px;min-width:52px;display:flex;align-items:center;justify-content:center;
     padding:0;min-height:48px;overflow:hidden;
@@ -190,14 +189,6 @@
     min-width:0;width:100%;max-width:100%;text-align:center;padding:0}
   .cal-date-input input:focus{outline:none}
   .cal-date-input:focus-within{border-color:#0b6bcb;box-shadow:0 0 0 3px rgba(11,107,203,.18)}
-  .astro .today-btn{font:inherit;font-weight:700;color:#0b6bcb;background:#fff;border:1px solid #bcd6ef;
-    border-radius:9px;padding:9px 16px;min-height:44px;cursor:pointer}
-  .place-row{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-top:12px;font-size:16px}
-  .place-row .place-label{font-weight:700;font-size:16px}
-  .place-toggle{display:flex;flex-wrap:wrap;gap:6px;max-width:100%;min-width:0}
-  .place-toggle button{font:inherit;font-weight:600;font-size:16px;line-height:1.35;padding:6px 11px;min-height:38px;
-    background:#f7f9fb;color:#14181d;border:1px solid #d8dee5;border-radius:999px;cursor:pointer;white-space:nowrap;max-width:100%}
-  .place-toggle button[aria-pressed="true"]{background:#0b6bcb;border-color:#0b6bcb;color:#fff}
   .custom-fields{display:none;flex-wrap:wrap;gap:10px 14px;margin-top:10px;font-size:17px}
   .custom-fields.open{display:flex}
   .custom-fields label{display:flex;flex-direction:column;gap:4px;font-weight:600}
@@ -352,7 +343,7 @@
   .sheet{width:100%}
   img,svg,table,figure{max-width:100%}
   .standfirst{max-width:min(44rem,100%)}
-  .topline,.edition-line,.astro-head,.place-row,.cal-nav,.cat-head{width:100%;max-width:100%}
+  .topline,.edition-line,.astro-head,.cal-nav,.cat-head{width:100%;max-width:100%}
   .topline>*,.edition-line>*,.astro-head>*{min-width:0;overflow-wrap:break-word}
   h1.masthead,.tamil-sub,.lead h2,article.story h3,.cat-head h2{overflow-wrap:break-word}
   .data-strip,.five,.lead-banner,.astro,.watch{width:100%;max-width:100%}
@@ -373,7 +364,6 @@
   /* astro box: every inner box spans the same container width */
   #astroBody,#astroBody>*{max-width:100%;min-width:0}
   .method-badge{white-space:normal;text-align:center}
-  .place-toggle{flex:1 1 auto}
   .custom-fields{max-width:100%}
   .custom-fields label{flex:1 1 140px;min-width:0}
   .custom-fields input{width:100%;max-width:100%}
@@ -424,17 +414,6 @@
   .astro-head h2 .ic{color:#0b6bcb;width:23px;height:23px}
   .method-badge{display:inline-flex;align-items:center;gap:6px}
   .method-badge .ic{width:16px;height:16px}
-  .astro .today-btn{display:inline-flex;align-items:center;gap:7px}
-  .astro .today-btn .ic{width:17px;height:17px}
-  .astro-place{display:flex;align-items:flex-start;gap:7px;flex-wrap:nowrap}
-  .astro-place>span{flex:1 1 0;min-width:0}
-  .astro-place .ic{margin-top:3px}
-  .astro-place .ic{color:#cf142b;width:17px;height:17px}
-  .place-row .place-label{display:inline-flex;align-items:center;gap:6px}
-  .place-label .ic{color:#0b6bcb;width:18px;height:18px}
-  .place-toggle button{display:inline-flex;align-items:center;gap:6px}
-  .place-toggle .ic{width:16px;height:16px}
-  #geoNote .ic{color:#cf142b;width:17px;height:17px}
   .cal-month{display:flex;align-items:center;justify-content:center;gap:6px}
   .cal-month .ic{width:16px;height:16px;color:#0b6bcb}
   .cal-date>div+div .cal-month .ic{color:#cf142b}
@@ -611,9 +590,6 @@
   .kattam-card h4{padding-bottom:9px;border-bottom:1px solid #e2e6ea;margin-bottom:12px}
   .h4-in{display:inline-flex;align-items:center;gap:8px}
   .upcoming-card>h3{justify-content:flex-start}
-  /* short one-line location note */
-  #geoNote{font-size:14.5px;line-height:1.45;margin-top:10px}
-  #geoStatus{font-weight:700;color:#14181d}
   @media(max-width:640px){
     .masthead-row{gap:8px}
     .mast-centre .inews-logo{width:min(112px,30vw)}
@@ -627,7 +603,6 @@
     .mast-centre .tagline::before,.mast-centre .tagline::after{width:7px;margin:0 4px}
     .tagline{font-size:11.5px;letter-spacing:.24em}
     .tagline::before,.tagline::after{width:22px;margin:0 8px}
-    #geoNote{font-size:12px}
   }
 
   /* ===== top line + masthead bottom rule, 29 Dec 2026 (Elite) ===== */
@@ -713,7 +688,9 @@
       font-size:clamp(11px,3.7vw,14px);line-height:1.45}
     .mast-flank .flank-pill .ic{width:14px;height:14px;margin-top:3px}
     .mast-flank .flank-pill b{white-space:nowrap;overflow-wrap:normal}
-    .mast-flank .flank-pill .pill-times{white-space:nowrap;overflow-wrap:normal;
+    /* reader-location ranges can cross a period (காலை … - மதியம் …),
+       so let a range wrap at its spaces rather than spill or break a word */
+    .mast-flank .flank-pill .pill-times{white-space:normal;overflow-wrap:normal;
       font-size:clamp(9px,3.25vw,12.5px)}
   }
 </style>
@@ -728,8 +705,8 @@
   </div>
   <div class="masthead-row">
     <div class="mast-flank" aria-label="நல்ல நேரம், ராகு காலம்">
-      <p class="flank-pill good"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span><b>நல்ல நேரம்</b><span class="pill-times">காலை 7.55–12.10<br>மதியம் 1.36–3.01<br>மாலை 4.26–5.51</span></span></p>
-      <p class="flank-pill rahu"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg><span><b>ராகு காலம்</b><span class="pill-times">மாலை 3.01–4.27</span></span></p>
+      <p class="flank-pill good"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span><b>நல்ல நேரம்</b><span class="pill-times" id="mastGood">காலை 7.55 - 12.10<br>மதியம் 1.36 - 3.01<br>மாலை 4.26 - 5.51</span></span></p>
+      <p class="flank-pill rahu"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg><span><b>ராகு காலம்</b><span class="pill-times" id="mastRahu">மாலை 3.01 - 4.27</span></span></p>
     </div>
     <div class="mast-centre">
   <h1 class="masthead" aria-label="iNEWS — Quick roundup"><svg class="inews-logo" viewBox="0 0 276 92" role="img" aria-label="iNEWS" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="8" width="62" height="62" rx="10" fill="#cf142b"/><circle cx="37" cy="28" r="7" fill="#ffffff"/><rect x="31" y="42" width="12" height="20" rx="3" fill="#ffffff"/><text x="82" y="62" font-family="'Playfair Display',Georgia,serif" font-size="58" font-weight="900" letter-spacing="2" fill="#14181d">NEWS</text><rect x="6" y="82" width="264" height="3" fill="#14181d"/><rect x="6" y="82" width="62" height="3" fill="#cf142b"/></svg></h1>
@@ -737,8 +714,8 @@
   <p class="mast-dates-mobile"><span><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg>29 Dec 2026 Tuesday · மார்கழி 14 பராபவ ஆண்டு</span></p>
     </div>
     <div class="mast-flank" aria-label="எமகண்டம், குளிகை">
-      <p class="flank-pill yama"><svg class="ic" aria-hidden="true"><use href="#i-hourglass"/></svg><span><b>எமகண்டம்</b><span class="pill-times">காலை 9.20–10.46</span></span></p>
-      <p class="flank-pill kuli"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg><span><b>குளிகை</b><span class="pill-times">மதியம் 12.11–1.36</span></span></p>
+      <p class="flank-pill yama"><svg class="ic" aria-hidden="true"><use href="#i-hourglass"/></svg><span><b>எமகண்டம்</b><span class="pill-times" id="mastYama">காலை 9.20 - 10.46</span></span></p>
+      <p class="flank-pill kuli"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg><span><b>குளிகை</b><span class="pill-times" id="mastKuli">மதியம் 12.11 - 1.36</span></span></p>
     </div>
   </div>
 
@@ -787,25 +764,13 @@
   <section class="astro" id="astro" lang="ta" aria-label="தினசரி காலண்டர் ஜோதிடம் பஞ்சாங்கம்">
     <div class="astro-head">
       <h2><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg>தினசரி காலண்டர்</h2>
-      <button type="button" class="today-btn" id="astroToday"><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg>இன்று</button>
     </div>
-    <p class="astro-place" id="astroPlaceLine"></p>
 
     <div class="cal-nav">
       <button type="button" id="astroPrev" aria-label="முந்தைய" title="முந்தைய"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6 7 14l7 8"/><path d="M22 6l-7 8 7 8"/></svg></button>
       <label class="cal-date-input"><input type="date" id="astroDate" aria-label="தேதி தேர்வு"></label>
       <button type="button" id="astroNext" aria-label="அடுத்த" title="அடுத்த"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l7 8-7 8"/><path d="M14 6l7 8-7 8"/></svg></button>
     </div>
-
-    <div class="place-row">
-      <span class="place-label"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>இடம்</span>
-      <span class="place-toggle" role="group" aria-label="இடம் தேர்வு">
-        <button type="button" id="placeChennai" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="#i-temple"/></svg>சென்னை</button>
-        <button type="button" id="placeReader" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>உங்கள் இடம்</button>
-      </span>
-    </div>
-
-    <p class="astro-note" id="geoNote"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg> உங்கள் இட நேரங்கள் · Browser-only location <span id="geoStatus" role="status"></span></p>
 
     <div id="astroBody"></div>
 
@@ -1018,7 +983,7 @@
     { name: "மதுரை", lat: 9.9252, lon: 78.1198 },
     { name: "லண்டன்", lat: 51.5074, lon: -0.1278 }
   ];
-  var state = { mode: "chennai", readerLat: null, readerLon: null, userOverrode: false };
+  var state = { mode: "chennai", readerLat: null, readerLon: null };
 
   function lastSunday(y, m) {
     var d = new Date(Date.UTC(y, m, 0));
@@ -1048,8 +1013,7 @@
       PRESETS.forEach(function (p) {
         if (haversineKm(state.readerLat, state.readerLon, p.lat, p.lon) < 60) near = p.name;
       });
-      var label = "உங்கள் இடம்" + (near ? " · " + near + " அருகில்" : "") +
-        " (" + state.readerLat.toFixed(2) + ", " + state.readerLon.toFixed(2) + ")";
+      var label = near ? near + " அருகில்" : "உங்கள் இடம்";
       return { lat: state.readerLat, lon: state.readerLon, offset: off, label: label,
                tz: "UTC" + (off >= 0 ? "+" : "") + off };
     }
@@ -1233,21 +1197,32 @@
       return GRAHA[g] + " — " + RASI[grahaRasi[g]];
     }).join(" · ");
 
-    document.getElementById("astroPlaceLine").innerHTML =
-      icon("pin") + "<span>" + esc(place.label) + " · " + esc(place.tz) +
-      (nowLocalH !== null ? " · இப்போது " + fmtTa(nowLocalH) : "") + "</span>";
-
     var tcal = tamilCalendar(y, m, day, place.offset, sunriseMs, pos.Sun);
     function timeRangeHtml(text) {
       return '<span class="time-range">' + text + "</span>";
     }
-    var nallaNeram = goodRanges.map(function (rg) {
-      return timeRangeHtml(fmtRangeTa(rg[0], rg[1]));
-    }).join('<span class="range-sep"> · </span>');
-    function segRangeTa(segNo) {
+    /* One source of truth for the four timings: the masthead blocks at
+       the top and the timing cards below are both written from these
+       same strings, for the same place and date, in this one render. */
+    function segRangeText(segNo) {
       var a = riseH + (segNo - 1) * seg;
-      return timeRangeHtml(fmtRangeTa(a, a + seg));
+      return fmtRangeTa(a, a + seg);
     }
+    var goodTexts = isNila
+      ? ["காலை 7.55 - 12.10", "மதியம் 1.36 - 3.01", "மாலை 4.26 - 5.51"]
+      : goodRanges.map(function (rg) { return fmtRangeTa(rg[0], rg[1]); });
+    var rahuText = isNila ? "மாலை 3.01 - 4.27" : segRangeText(RAHU_SEG[weekday]);
+    var yamaText = isNila ? "காலை 9.20 - 10.46" : segRangeText(YAMA_SEG[weekday]);
+    var kuliText = isNila ? "மதியம் 12.11 - 1.36" : segRangeText(KULI_SEG[weekday]);
+    var nallaNeram = goodTexts.map(timeRangeHtml).join('<span class="range-sep"> · </span>');
+    function setMasthead(id, html) {
+      var el = document.getElementById(id);
+      if (el) el.innerHTML = html;
+    }
+    setMasthead("mastGood", goodTexts.join("<br>"));
+    setMasthead("mastRahu", rahuText);
+    setMasthead("mastYama", yamaText);
+    setMasthead("mastKuli", kuliText);
     function timingCard(label, value, cls, icn) {
       return '<div class="timing-card ' + cls + '"><dt>' + icon(icn) + label + "</dt><dd>" + value + "</dd></div>";
     }
@@ -1268,10 +1243,10 @@
       '<div class="cal-sub">' + tcal.yearName + " வருடம்</div></div></div>";
 
     var timingHtml = '<dl class="timing-cards">' +
-      timingCard("நல்ல நேரம்", isNila ? timeRangeHtml("காலை 7.55 - 12.10") + '<span class="range-sep"> · </span>' + timeRangeHtml("மதியம் 1.36 - 3.01") + '<span class="range-sep"> · </span>' + timeRangeHtml("மாலை 4.26 - 5.51") : nallaNeram, "good", "check") +
-      timingCard("ராகு காலம்", isNila ? timeRangeHtml("மாலை 3.01 - 4.27") : segRangeTa(RAHU_SEG[weekday]), "rahu", "alert") +
-      timingCard("எமகண்டம்", isNila ? timeRangeHtml("காலை 9.20 - 10.46") : segRangeTa(YAMA_SEG[weekday]), "yama", "hourglass") +
-      timingCard("குளிகை", isNila ? timeRangeHtml("மதியம் 12.11 - 1.36") : segRangeTa(KULI_SEG[weekday]), "kuli", "moon") +
+      timingCard("நல்ல நேரம்", nallaNeram, "good", "check") +
+      timingCard("ராகு காலம்", timeRangeHtml(rahuText), "rahu", "alert") +
+      timingCard("எமகண்டம்", timeRangeHtml(yamaText), "yama", "hourglass") +
+      timingCard("குளிகை", timeRangeHtml(kuliText), "kuli", "moon") +
       "</dl>";
     var rowsHtml =
       '<div class="panchangam" id="panchangam"><h3>' + icon("compass") + '<span>பஞ்சாங்கம்</span></h3><dl class="pan-rows">' +
@@ -1346,43 +1321,10 @@
       '<p class="graha-line">' + icon("orbit") + ' <b>கிரக நிலை:</b> ' + grahaLine + "</p></div>";
   }
 
-  /* ---------- controls ---------- */
+  /* ---------- controls: « date » only ---------- */
   var dateInput = document.getElementById("astroDate");
-  function todayInChennai() {
-    try {
-      var parts = new Intl.DateTimeFormat("en-CA", {
-        timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit"
-      }).formatToParts(new Date());
-      var o = {};
-      parts.forEach(function (p) { o[p.type] = p.value; });
-      return o.year + "-" + o.month + "-" + o.day;
-    } catch (e) {
-      var d = new Date();
-      return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
-    }
-  }
-  dateInput.value = "2026-12-29"; /* edition date; Chennai default */
-
-  var buttons = {
-    chennai: document.getElementById("placeChennai"),
-    reader: document.getElementById("placeReader")
-  };
-  function setMode(mode, manual) {
-    state.mode = mode;
-    if (manual) state.userOverrode = true;
-    Object.keys(buttons).forEach(function (k) {
-      buttons[k].setAttribute("aria-pressed", k === mode ? "true" : "false");
-    });
-    if (manual && mode !== "reader") document.getElementById("geoStatus").textContent = "";
-    render();
-  }
-  buttons.chennai.addEventListener("click", function () { setMode("chennai", true); });
-  buttons.reader.addEventListener("click", function () { requestLocation(true); });
+  dateInput.value = "2026-12-29"; /* edition date; Chennai fallback */
   dateInput.addEventListener("change", render);
-  document.getElementById("astroToday").addEventListener("click", function () {
-    dateInput.value = todayInChennai();
-    render();
-  });
   function shiftDate(days) {
     var p = dateInput.value.split("-").map(Number);
     var d = new Date(Date.UTC(p[0], p[1] - 1, p[2] + days));
@@ -1392,28 +1334,24 @@
   document.getElementById("astroPrev").addEventListener("click", function () { shiftDate(-1); });
   document.getElementById("astroNext").addEventListener("click", function () { shiftDate(1); });
 
-  /* ---------- reader location (browser only; never sent or stored) ---------- */
-  function requestLocation(manual) {
-    var status = document.getElementById("geoStatus");
-    if (manual) status.textContent = "· Allow Location…";
-    if (!navigator.geolocation) {
-      if (manual) status.textContent = "· சென்னை நேரங்கள்";
-      return;
-    }
+  /* ---------- reader location, silently (never sent or stored) ----------
+     No place controls on the page: if the reader allows location, the
+     masthead blocks and the astro box both switch to that place in the
+     same render; if not, both stay on Chennai. */
+  function requestLocation() {
+    if (!navigator.geolocation) return;
     navigator.geolocation.getCurrentPosition(function (pos) {
-      if (!manual && state.userOverrode) return; /* manual choice wins */
       state.readerLat = pos.coords.latitude;
       state.readerLon = pos.coords.longitude;
-      status.textContent = manual ? "· உங்கள் இடம் ✓" : "";
-      setMode("reader", manual);
+      state.mode = "reader";
+      render();
     }, function () {
-      if (manual) setMode("chennai", true);
-      status.textContent = manual ? "· சென்னை நேரங்கள்" : "";
-    }, { timeout: 10000, maximumAge: manual ? 0 : 600000 });
+      /* denied or unavailable: Chennai fallback, already rendered */
+    }, { timeout: 10000, maximumAge: 600000 });
   }
 
-  render();            /* Chennai (IST) immediately, so the box is never empty */
-  requestLocation(false); /* then switch to the reader's place if allowed */
+  render();          /* Chennai (IST) immediately, so nothing is empty */
+  requestLocation(); /* then switch top + astro together if allowed */
 
   /* Keep the "now" marker fresh when viewing today. */
   setInterval(function () {
