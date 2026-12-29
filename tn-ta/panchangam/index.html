@@ -13,8 +13,8 @@
 *{box-sizing:border-box}
 :root{--ink:#14181d;--muted:#5b6470;--red:#cf142b;--blue:#0b6bcb;--hair:#d9d4c7;--line:#e2e6ea;--gold:#b8860b}
 html{-webkit-text-size-adjust:100%;background:#fff;scroll-behavior:smooth}
-body{margin:0;background:#fff;color:var(--ink);font-family:"Noto Sans Tamil","Segoe UI",system-ui,sans-serif;font-size:17px;line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
-.sheet{max-width:1020px;margin:0 auto;padding:18px clamp(14px,4vw,36px) 40px}
+body{margin:0;background:#fff;color:var(--ink);font-family:"Noto Sans Tamil","Segoe UI",system-ui,sans-serif;font-size:15.5px;line-height:1.45;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.sheet{max-width:1020px;margin:0 auto;padding:18px clamp(14px,4vw,36px) 24px}
 .ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto;vertical-align:-4px}
 /* Medium-style scrolling: progress + mini header + back to top */
 #progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--red);z-index:70}
@@ -64,34 +64,34 @@ body{margin:0;background:#fff;color:var(--ink);font-family:"Noto Sans Tamil","Se
 }
 @media(min-width:641px) and (max-width:960px){.topline{font-size:15px}.mast-dates-mobile{font-size:15px}}
 /* date picker « » */
-.cal-nav{display:flex;gap:8px;margin-top:4px;align-items:stretch}
-.cal-nav button{flex:0 0 54px;min-height:52px;display:flex;align-items:center;justify-content:center;background:#f7f9fb;border:1px solid #d8dee5;border-radius:12px;color:var(--ink);cursor:pointer}
+.cal-nav{display:flex;gap:6px;margin-top:2px;align-items:stretch}
+.cal-nav button{flex:0 0 46px;min-height:44px;display:flex;align-items:center;justify-content:center;background:#f7f9fb;border:1px solid #d8dee5;border-radius:10px;color:var(--ink);cursor:pointer}
 .cal-nav button:active{background:#eaf1f8}
-.cal-date-input{flex:1 1 auto;min-width:0;display:flex;align-items:center;justify-content:center;border:1px solid #d8dee5;border-radius:12px;background:#fff;padding:8px;min-height:52px}
-.cal-date-input input{font:inherit;font-size:17px;font-weight:800;border:none;background:transparent;color:var(--ink);min-width:0;width:100%;text-align:center;padding:0}
+.cal-date-input{flex:1 1 auto;min-width:0;display:flex;align-items:center;justify-content:center;border:1px solid #d8dee5;border-radius:10px;background:#fff;padding:6px;min-height:44px}
+.cal-date-input input{font:inherit;font-size:15.5px;font-weight:800;border:none;background:transparent;color:var(--ink);min-width:0;width:100%;text-align:center;padding:0}
 .cal-date-input input:focus{outline:none}
 .cal-date-input:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px rgba(11,107,203,.18)}
-#todayBtn{flex:0 0 auto;padding:0 18px;font:inherit;font-weight:800;font-size:16px;background:var(--red);border-color:var(--red);color:#fff;border-radius:999px}
+#todayBtn{flex:0 0 auto;padding:0 15px;font:inherit;font-weight:800;font-size:15px;background:var(--red);border-color:var(--red);color:#fff;border-radius:999px}
 #todayBtn:active{background:#a80f22}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 2px}
-.chips a{display:inline-flex;align-items:center;min-height:40px;padding:7px 16px;border:1.5px solid #bcd6ef;border-radius:999px;color:var(--blue);font-weight:800;font-size:15.5px;text-decoration:none;background:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+.chips a{display:inline-flex;align-items:center;min-height:34px;padding:4px 12px;border:1.5px solid #bcd6ef;border-radius:999px;color:var(--blue);font-weight:800;font-size:14px;text-decoration:none;background:#fff}
 .chips a:hover,.chips a:focus-visible{background:#eef4fb}
 /* split date header */
-.cal-date{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:14px;overflow:hidden;text-align:center;margin-top:16px}
-.cal-date>div{padding:14px 8px 12px;min-width:0}
+.cal-date{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:10px;overflow:hidden;text-align:center;margin-top:10px}
+.cal-date>div{padding:8px 8px 7px;min-width:0}
 .cal-date>div+div{border-left:1px solid var(--line);background:#fffaf0}
-.cal-month{font-weight:800;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap}
-.cal-bignum{font-family:"Playfair Display",Georgia,serif;font-weight:900;font-size:clamp(44px,13vw,64px);line-height:1.1}
+.cal-month{font-size:14px;font-weight:800;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap}
+.cal-bignum{font-family:"Playfair Display",Georgia,serif;font-weight:900;font-size:clamp(34px,10vw,44px);line-height:1.05}
 .cal-bignum.red{color:var(--red)}
-.cal-sub{font-weight:700;color:var(--muted)}
+.cal-sub{font-size:14px;font-weight:700;color:var(--muted)}
 /* sections */
-.cal-sec{margin-top:26px;scroll-margin-top:64px}
-.cal-sec>h3,.pan-head{display:flex;align-items:center;gap:9px;font-family:"Noto Serif Tamil",serif;font-size:21px;font-weight:800;margin:0 0 12px}
-.cal-sec>h3 .ic,.pan-head .ic{color:var(--blue);width:23px;height:23px}
+.cal-sec{margin-top:16px;scroll-margin-top:56px}
+.cal-sec>h3,.pan-head{display:flex;align-items:center;gap:9px;font-family:"Noto Serif Tamil",serif;font-size:18px;font-weight:800;margin:0 0 8px}
+.cal-sec>h3 .ic,.pan-head .ic{color:var(--blue);width:19px;height:19px}
 .cal-sec>h3::after,.pan-head::after{content:"";flex:1;border-top:3px double var(--ink)}
 /* 1-card timings */
-.timing-cards{margin:18px 0 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 2px 14px rgba(20,30,45,.07)}
-.timing-card{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;padding:13px 16px}
+.timing-cards{margin:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 2px 14px rgba(20,30,45,.07)}
+.timing-card{display:flex;align-items:center;justify-content:space-between;gap:4px 14px;flex-wrap:wrap;padding:8px 12px}
 .timing-card+.timing-card{border-top:1px solid var(--line)}
 .timing-card dt{font-weight:800;display:flex;align-items:center;gap:9px;white-space:nowrap}
 .timing-card dd{margin:0;font-weight:800;text-align:right;min-width:0}
@@ -103,62 +103,62 @@ body{margin:0;background:#fff;color:var(--ink);font-family:"Noto Sans Tamil","Se
 .time-unit{white-space:nowrap}
 .range-sep{color:var(--gold);font-size:.7em;margin:0 7px;vertical-align:2px}
 /* panchangam rows */
-.pan-rows{margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.pan-row{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;padding:11px 16px;background:#fff}
+.pan-rows{margin:0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.pan-row{display:flex;align-items:center;justify-content:space-between;gap:4px 14px;flex-wrap:wrap;padding:7px 12px;background:#fff}
 .pan-row:nth-child(even){background:#f7f9fb}
 .pan-row+.pan-row{border-top:1px solid var(--line)}
 .pan-row dt{font-weight:700;color:#3c434c;display:flex;align-items:center;gap:9px;white-space:nowrap}
-.pan-row dt .ic{color:var(--blue)}
+.pan-row dt .ic{color:var(--blue)}.timing-card dt .ic,.pan-row dt .ic{width:18px;height:18px}
 .pan-row dd{margin:0;font-weight:800;text-align:right;min-width:0;overflow-wrap:break-word}
 .pan-row.special dd{color:var(--red)}
 .pan-row.chandra dd{color:#b42318}
 .until{color:var(--muted);font-weight:600;white-space:nowrap}
-.cal-foot{color:var(--muted);font-size:15px;margin:10px 2px 0}
+.cal-foot{color:var(--muted);font-size:13px;margin:6px 2px 0}
 /* சிறப்பு */
-.cal-special{display:flex;gap:14px;align-items:center;margin-top:26px;background:#fffaf0;border:1px solid #ead9ae;border-radius:14px;padding:14px 16px;scroll-margin-top:64px}
-.cal-special .moon-thumb{flex:0 0 auto;line-height:0}
+.cal-special{display:flex;gap:10px;align-items:center;margin-top:14px;background:#fffaf0;border:1px solid #ead9ae;border-radius:10px;padding:10px 12px;scroll-margin-top:56px}
+.cal-special .moon-thumb{flex:0 0 auto;line-height:0}.cal-special .moon-thumb svg{width:44px;height:44px}
 .special-label{color:var(--red);display:inline-flex;align-items:center;gap:6px}
 /* Gowri */
-.gowri-strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.gowri-strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;grid-auto-rows:1fr}
 @media(min-width:640px){.gowri-strip{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.gowri-chip{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;min-width:0;position:relative}
-.gowri-chip b{font-size:17px}
+.gowri-chip{border:1px solid var(--line);border-radius:10px;padding:7px 10px;display:flex;flex-direction:column;gap:1px;min-width:0;position:relative}
+.gowri-chip b{font-size:15px}
 .gowri-chip.good{background:#e9f7ee;border-color:#bfe6cc}
 .gowri-chip.bad{background:#fdecec;border-color:#f3c6c2}
 .gowri-chip.now{outline:2.5px solid var(--blue);outline-offset:-1px}
-.gowri-time{font-size:14.5px;color:#3c434c;font-weight:600;overflow-wrap:break-word}
-.now-tag{align-self:flex-start;background:var(--blue);color:#fff;font-size:12.5px;font-weight:800;border-radius:999px;padding:1px 9px;margin-top:3px}
+.gowri-time{font-size:13px;color:#3c434c;font-weight:600;overflow-wrap:break-word}
+.now-tag{align-self:flex-start;background:var(--blue);color:#fff;font-size:11.5px;font-weight:800;border-radius:999px;padding:0 8px;margin-top:2px}
 /* ராசி பலன் */
-.rasi-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.rasi-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;grid-auto-rows:1fr}
 @media(min-width:700px){.rasi-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.rasi-card{border:1px solid var(--line);border-radius:12px;padding:11px 13px;min-width:0;background:#fff}
-.rasi-card h4{margin:0 0 3px;font-size:17.5px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.rasi-glyph{color:var(--gold);font-size:19px}
-.rasi-card .word{font-family:"Noto Serif Tamil",serif;font-weight:800;font-size:19px;color:var(--blue)}
-.rasi-card .line{color:#3c434c;font-size:14.5px;line-height:1.5;margin:3px 0 0}
-.rasi-score{display:block;color:var(--gold);letter-spacing:2px;font-size:13px;margin-top:4px}
+.rasi-card{border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-width:0;background:#fff}
+.rasi-card h4{margin:0 0 1px;font-size:15.5px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rasi-glyph{color:var(--gold);font-size:16px}
+.rasi-card .word{font-family:"Noto Serif Tamil",serif;font-weight:800;font-size:16.5px;color:var(--blue)}
+.rasi-card .line{color:#3c434c;font-size:13px;line-height:1.4;margin:2px 0 0}
+.rasi-score{display:block;color:var(--gold);letter-spacing:2px;font-size:12px;margin-top:3px}
 .rasi-card.chandra{background:#fdecec;border-color:#f3c6c2}
-.chandra-tag{background:#b42318;color:#fff;font-size:12px;font-weight:800;border-radius:999px;padding:1px 9px}
-.graha-line{color:#3c434c;margin:14px 2px 0;overflow-wrap:break-word}
+.chandra-tag{background:#b42318;color:#fff;font-size:11px;font-weight:800;border-radius:999px;padding:0 8px}
+.graha-line{color:#3c434c;font-size:14px;margin:8px 2px 0;overflow-wrap:break-word}
 .graha-line .ic{color:var(--blue)}
 /* upcoming + kattam */
 .kattam-row{display:grid;grid-template-columns:1fr;gap:0}
-@media(min-width:700px){.kattam-row{grid-template-columns:1fr 1fr;gap:22px}}
-.cal-list{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.cal-list li{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:11px 16px;background:#fff;font-weight:700}
+@media(min-width:700px){.kattam-row{grid-template-columns:1fr 1fr;gap:16px}}
+.cal-list{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.cal-list li{display:flex;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;padding:7px 12px;background:#fff;font-weight:700}
 .cal-list li:nth-child(even){background:#f7f9fb}
 .cal-list li+li{border-top:1px solid var(--line)}
 .cal-list .when{color:var(--blue);white-space:nowrap}
 .kattam{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1.5px solid #9aa5b1;border-radius:8px;overflow:hidden;text-align:center}
-.kattam .cell{padding:12px 4px;font-weight:800;font-size:15.5px;border:.5px solid #c8d0d9;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow-wrap:anywhere}
+.kattam .cell{padding:7px 3px;font-weight:800;font-size:14px;border:.5px solid #c8d0d9;min-height:38px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow-wrap:anywhere}
 .kattam .cell.chandra{background:#fdecec;color:#b42318}
-.kattam .centre{grid-column:2/4;grid-row:2/4;display:flex;align-items:center;justify-content:center;font-family:"Noto Serif Tamil",serif;font-weight:800;color:var(--muted);background:#fffaf0;border:.5px solid #c8d0d9}
+.kattam .centre{grid-column:2/4;grid-row:2/4;display:flex;align-items:center;justify-content:center;font-family:"Noto Serif Tamil",serif;font-size:14px;font-weight:800;color:var(--muted);background:#fffaf0;border:.5px solid #c8d0d9}
 .moon-dot{color:var(--gold);font-size:17px;line-height:1}
-.cap{color:var(--muted);font-size:14.5px;text-align:center;margin:9px 0 0}
-footer{margin-top:36px;border-top:3px double var(--ink);padding-top:14px;color:var(--muted);font-size:15px;text-align:center;line-height:1.65}
+.cap{color:var(--muted);font-size:13px;text-align:center;margin:6px 0 0}
+footer{margin-top:20px;border-top:3px double var(--ink);padding-top:10px;color:var(--muted);font-size:13.5px;text-align:center;line-height:1.5}footer p{margin:0 0 6px}
 footer .end{font-family:"Playfair Display",Georgia,serif;color:var(--ink);letter-spacing:.2em;text-transform:uppercase;font-size:.8rem}
-@media(max-width:560px){.cal-nav{gap:6px}.cal-nav button{flex-basis:44px}#todayBtn{padding:0 13px;font-size:15px}.cal-date-input{padding:6px 4px}.cal-date-input input{font-size:15px}}
-@media(max-width:420px){.timing-card,.pan-row{padding:12px 13px}.timing-card dd,.pan-row dd{text-align:left}}
+@media(max-width:560px){.cal-sec{margin-top:14px}.cal-nav{gap:5px}.cal-nav button{flex-basis:42px;min-height:42px}.cal-date-input{min-height:42px;padding:5px 3px}.cal-date-input input{font-size:14.5px}#todayBtn{padding:0 12px;font-size:14.5px}.chips a{min-height:32px;padding:3px 11px}}
+@media(max-width:420px){.timing-card,.pan-row{padding:7px 10px;font-size:14.5px}.timing-card dt,.pan-row dt{gap:7px}.timing-card dt .ic,.pan-row dt .ic{width:17px;height:17px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#mini{transition:none}}
 </style>
 </head>
