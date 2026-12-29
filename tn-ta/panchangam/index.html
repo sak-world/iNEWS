@@ -73,9 +73,14 @@ body{margin:0;background:#fff;color:var(--ink);font-family:"Noto Sans Tamil","Se
 .cal-date-input:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px rgba(11,107,203,.18)}
 #todayBtn{flex:0 0 auto;padding:0 15px;font:inherit;font-weight:800;font-size:15px;background:var(--red);border-color:var(--red);color:#fff;border-radius:999px}
 #todayBtn:active{background:#a80f22}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
-.chips a{display:inline-flex;align-items:center;min-height:34px;padding:4px 12px;border:1.5px solid #bcd6ef;border-radius:999px;color:var(--blue);font-weight:800;font-size:14px;text-decoration:none;background:#fff}
-.chips a:hover,.chips a:focus-visible{background:#eef4fb}
+.change-loc{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:4px 12px;border:1.5px solid #bcd6ef;border-radius:999px;background:#fff;color:var(--blue);font:inherit;font-size:.92rem;font-weight:800;white-space:nowrap;cursor:pointer}
+.change-loc:hover,.change-loc:focus-visible{background:#eef4fb}
+.change-loc:disabled{opacity:.65;cursor:wait}
+.change-loc .ic{width:16px;height:16px;color:var(--blue)}
+.jump{display:flex;align-items:center;gap:10px;margin:8px 0 0}
+.jump label{font-weight:800;color:var(--muted);white-space:nowrap}
+.jump select{flex:1 1 auto;min-width:0;min-height:40px;padding:6px 10px;border:1.5px solid #bcd6ef;border-radius:10px;background:#fff;color:var(--blue);font:inherit;font-weight:800;cursor:pointer}
+.jump select:focus-visible{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(11,107,203,.18)}
 /* split date header */
 .cal-date{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:10px;overflow:hidden;text-align:center;margin-top:10px}
 .cal-date>div{padding:8px 8px 7px;min-width:0}
@@ -157,7 +162,7 @@ body{margin:0;background:#fff;color:var(--ink);font-family:"Noto Sans Tamil","Se
 .cap{color:var(--muted);font-size:13px;text-align:center;margin:6px 0 0}
 footer{margin-top:20px;border-top:3px double var(--ink);padding-top:10px;color:var(--muted);font-size:13.5px;text-align:center;line-height:1.5}footer p{margin:0 0 6px}
 footer .end{font-family:"Playfair Display",Georgia,serif;color:var(--ink);letter-spacing:.2em;text-transform:uppercase;font-size:.8rem}
-@media(max-width:560px){.cal-sec{margin-top:14px}.cal-nav{gap:5px}.cal-nav button{flex-basis:42px;min-height:42px}.cal-date-input{min-height:42px;padding:5px 3px}.cal-date-input input{font-size:14.5px}#todayBtn{padding:0 12px;font-size:14.5px}.chips a{min-height:32px;padding:3px 11px}}
+@media(max-width:560px){.cal-sec{margin-top:14px}.cal-nav{gap:5px}.cal-nav button{flex-basis:42px;min-height:42px}.cal-date-input{min-height:42px;padding:5px 3px}.cal-date-input input{font-size:14.5px}#todayBtn{padding:0 12px;font-size:14.5px}.jump select{min-height:38px}.change-loc{min-height:32px;padding:3px 10px;font-size:13px}}
 @media(max-width:420px){.timing-card,.pan-row{padding:7px 10px;font-size:14.5px}.timing-card dt,.pan-row dt{gap:7px}.timing-card dt .ic,.pan-row dt .ic{width:17px;height:17px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#mini{transition:none}}
 </style>
@@ -196,7 +201,7 @@ footer .end{font-family:"Playfair Display",Georgia,serif;color:var(--ink);letter
   <div class="topline">
     <span class="top-left"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span id="topPlace"><span class="nw">சென்னை ·</span> <span class="nw">தமிழ்நாடு</span></span></span>
     <span class="top-centre"><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg><span id="topDate">29 Dec 2026, Tuesday | 29 டிச. 2026, செவ்வாய் | மார்கழி 14 பராபவ ஆண்டு</span></span>
-    <span class="top-right"><svg class="ic" aria-hidden="true"><use href="#i-news"/></svg><span><b><span class="nw">60</span> <span class="nw">செய்திகள்</span></b></span></span>
+    <span class="top-right"><button type="button" class="change-loc" id="changeLoc"><svg class="ic" aria-hidden="true"><use href="#i-compass"/></svg><span id="changeLocText">Change location</span></button></span>
   </div>
   <div class="masthead-row">
     <div class="mast-centre">
@@ -213,15 +218,25 @@ footer .end{font-family:"Playfair Display",Georgia,serif;color:var(--ink);letter
     <button type="button" id="todayBtn">இன்று</button>
   </div>
 
-  <nav class="chips" aria-label="பகுதிகள்">
-    <a href="#neram">நேரம்</a><a href="#panchangam">பஞ்சாங்கம்</a><a href="#sirappu">சிறப்பு</a><a href="#gowri">கௌரி</a><a href="#rasi">ராசி பலன்</a><a href="#upcoming">Upcoming Events</a>
-  </nav>
+  <div class="jump">
+    <label for="sectionJump">Jump to</label>
+    <select id="sectionJump" aria-label="Jump to section">
+      <option value="" selected>Select section</option>
+      <option value="neram">நேரம்</option>
+      <option value="panchangam">பஞ்சாங்கம்</option>
+      <option value="sirappu">சிறப்பு</option>
+      <option value="gowri">கௌரி பஞ்சாங்கம்</option>
+      <option value="rasi">ராசி பலன்</option>
+      <option value="upcoming">Upcoming Events</option>
+      <option value="kattam">ராசி கட்டம்</option>
+    </select>
+  </div>
 
   <main id="astroBody" aria-live="polite"></main>
 
   <footer>
-    <p><strong>iNEWS Panchangam</strong> · NILA திருக்கணிதக் கணக்கீடு — எந்த தேதிக்கும், உங்கள் இட நேரத்தில்.<br>
-    இடம் உங்கள் சாதனத்திலேயே பயன்படுத்தப்படும்; எங்கும் அனுப்பப்படவோ சேமிக்கப்படவோ மாட்டாது.</p>
+    <p><strong>iNEWS Panchangam</strong> · NILA திருக்கணிதக் கணக்கீடு — எந்த தேதிக்கும், தமிழ்நாடு நேரத்தில்.<br>
+    Change location தட்டினால் உள்ளூர் நேரத்திற்கு மாறும்; இடம் சாதனத்திலேயே பயன்படுத்தப்படும், எங்கும் அனுப்பப்படவோ சேமிக்கப்படவோ மாட்டாது.</p>
     <p class="end">iNEWS · Panchangam</p>
   </footer>
 </div>
@@ -234,8 +249,10 @@ footer .end{font-family:"Playfair Display",Georgia,serif;color:var(--ink);letter
    low-precision Sun/Moon/planet longitudes (Schlyter-style orbital
    elements + major perturbation terms), Lahiri ayanamsa, NOAA
    sunrise/sunset. Any date works (time travel, no backup needed).
-   Chennai default; reader geolocation silently localises timings
-   (never sent or stored). All clock times AM/PM, both range ends. */
+   Tamil Nadu (Chennai) default — no location request on load.
+   Tapping "Change location" triggers the permission request and
+   localises timings (never sent or stored).
+   All clock times AM/PM, both range ends. */
 (function () {
   "use strict";
   var D = Math.PI / 180;
@@ -422,9 +439,16 @@ footer .end{font-family:"Playfair Display",Georgia,serif;color:var(--ink);letter
 
   /* ---------- place / date state ---------- */
   var PRESETS = [
-    { name: "சென்னை", lat: 13.0827, lon: 80.2707 },
-    { name: "மதுரை", lat: 9.9252, lon: 78.1198 },
-    { name: "லண்டன்", lat: 51.5074, lon: -0.1278 }
+    { name: "சென்னை", region: "தமிழ்நாடு", lat: 13.0827, lon: 80.2707 },
+    { name: "மதுரை", region: "தமிழ்நாடு", lat: 9.9252, lon: 78.1198 },
+    { name: "கோயம்புத்தூர்", region: "தமிழ்நாடு", lat: 11.0168, lon: 76.9558 },
+    { name: "திருச்சி", region: "தமிழ்நாடு", lat: 10.7905, lon: 78.7047 },
+    { name: "சேலம்", region: "தமிழ்நாடு", lat: 11.6643, lon: 78.1460 },
+    { name: "திருநெல்வேலி", region: "தமிழ்நாடு", lat: 8.7139, lon: 77.7567 },
+    { name: "தஞ்சாவூர்", region: "தமிழ்நாடு", lat: 10.7870, lon: 79.1378 },
+    { name: "வேலூர்", region: "தமிழ்நாடு", lat: 12.9165, lon: 79.1325 },
+    { name: "லண்டன்", lat: 51.5074, lon: -0.1278 },
+    { name: "நியூகேஸில்", lat: 54.9783, lon: -1.6178 }
   ];
   var state = { mode: "chennai", readerLat: null, readerLon: null };
 
@@ -447,20 +471,21 @@ footer .end{font-family:"Playfair Display",Georgia,serif;color:var(--ink);letter
     return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
   }
   function resolvePlace(y, m, day) {
-    if (state.mode === "chennai") {
-      return { lat: 13.0827, lon: 80.2707, offset: 5.5, label: "சென்னை", tz: "இந்திய நேரம் IST (UTC+5:30)" };
-    }
     if (state.mode === "reader" && state.readerLat !== null) {
       var off = readerOffset(y, m, day);
-      var near = null;
+      var near = null, nearKm = 60;
       PRESETS.forEach(function (p) {
-        if (haversineKm(state.readerLat, state.readerLon, p.lat, p.lon) < 60) near = p.name;
+        var km = haversineKm(state.readerLat, state.readerLon, p.lat, p.lon);
+        if (km < nearKm) { nearKm = km; near = p; }
       });
-      var label = near ? near + " அருகில்" : "உங்கள் இடம்";
-      return { lat: state.readerLat, lon: state.readerLon, offset: off, label: label,
+      return { lat: state.readerLat, lon: state.readerLon, offset: off,
+               label: near ? near.name : "தற்போதைய இடம்",
+               region: near ? (near.region || "") : "",
                tz: "UTC" + (off >= 0 ? "+" : "") + off };
     }
-    return { lat: 13.0827, lon: 80.2707, offset: 5.5, label: "சென்னை", tz: "இந்திய நேரம் IST (UTC+5:30)" };
+    /* Default: Tamil Nadu (Chennai), until Change location is tapped. */
+    return { lat: 13.0827, lon: 80.2707, offset: 5.5, label: "சென்னை",
+             region: "தமிழ்நாடு", tz: "இந்திய நேரம் IST (UTC+5:30)" };
   }
 
   /* ---------- formatting ---------- */
@@ -723,8 +748,8 @@ footer .end{font-family:"Playfair Display",Georgia,serif;color:var(--ink);letter
       " " + y + ", " + WEEKDAY_MED[weekday] + " | " + tamilDate;
     document.getElementById("mastDate").textContent =
       enDate + " " + EN_WEEKDAY[weekday] + " · " + tamilDate;
-    document.getElementById("topPlace").innerHTML = place.label === "சென்னை"
-      ? '<span class="nw">சென்னை ·</span> <span class="nw">தமிழ்நாடு</span>'
+    document.getElementById("topPlace").innerHTML = place.region
+      ? '<span class="nw">' + esc(place.label) + ' ·</span> <span class="nw">' + esc(place.region) + "</span>"
       : esc(place.label);
     var tm = computeTimings(y, m, day, place);
     function timingCard(label, value, cls, icn) {
@@ -824,7 +849,7 @@ footer .end{font-family:"Playfair Display",Georgia,serif;color:var(--ink);letter
       '<section class="cal-sec" id="upcoming" data-sec="Upcoming Events"><h3>' + icon("lamp") +
       '<span lang="en">Upcoming Events</span></h3>' +
       '<ul class="cal-list">' + upcoming.join("") + "</ul></section>" +
-      '<section class="cal-sec" data-sec="ராசி கட்டம்"><h3>' + icon("grid") +
+      '<section class="cal-sec" id="kattam" data-sec="ராசி கட்டம்"><h3>' + icon("grid") +
       "<span>ராசி கட்டம்</span></h3>" + kattam +
       '<p class="cap">சிவப்பு: சந்திராஷ்டமம் (' + RASI[chandraRasi] + ")<br>☽ சந்திரன் இருக்கும் ராசி (" + RASI[moonRasi] + ")</p></section></div>";
     syncRangeSeps();
@@ -854,30 +879,45 @@ footer .end{font-family:"Playfair Display",Georgia,serif;color:var(--ink);letter
     render();
   });
 
-  /* ---------- reader location, silently (never sent or stored) ----------
-     Chennai default. If the reader allows location, timings switch
-     to that place; if not, Chennai stays. No place controls. */
-  function requestLocation() {
-    if (!navigator.geolocation) return;
-    function ask() {
-      navigator.geolocation.getCurrentPosition(function (pos) {
-        state.readerLat = pos.coords.latitude;
-        state.readerLon = pos.coords.longitude;
-        state.mode = "reader";
-        if (!pickerTouched) dateInput.value = todayAtPlace().dateVal;
-        render();
-      }, function () { /* denied: Chennai fallback stays */ },
-      { timeout: 10000, maximumAge: 600000 });
+  /* ---------- Change location (never sent or stored) ----------
+     Tamil Nadu (Chennai) by default, with no permission request on
+     load. Tapping Change location triggers the browser permission
+     request; if allowed, timings switch to that place, and if
+     denied, Tamil Nadu stays. */
+  var changeLocBtn = document.getElementById("changeLoc");
+  var changeLocText = document.getElementById("changeLocText");
+  var changeLocTimer = null;
+  function setChangeLocText(text, revertMs) {
+    changeLocText.textContent = text;
+    if (changeLocTimer) clearTimeout(changeLocTimer);
+    if (revertMs) {
+      changeLocTimer = setTimeout(function () {
+        changeLocText.textContent = "Change location";
+      }, revertMs);
     }
-    if (navigator.permissions && navigator.permissions.query) {
-      navigator.permissions.query({ name: "geolocation" }).then(function (st) {
-        if (st.state !== "denied") ask();
-      }).catch(function () { ask(); });
-    } else { ask(); }
   }
+  changeLocBtn.addEventListener("click", function () {
+    if (!navigator.geolocation) {
+      setChangeLocText("Location unavailable", 3000);
+      return;
+    }
+    changeLocBtn.disabled = true;
+    setChangeLocText("Locating\u2026");
+    navigator.geolocation.getCurrentPosition(function (pos) {
+      state.readerLat = pos.coords.latitude;
+      state.readerLon = pos.coords.longitude;
+      state.mode = "reader";
+      if (!pickerTouched) dateInput.value = todayAtPlace().dateVal;
+      render();
+      changeLocBtn.disabled = false;
+      setChangeLocText("Location updated", 3000);
+    }, function () { /* denied: Tamil Nadu default stays */
+      changeLocBtn.disabled = false;
+      setChangeLocText("Location blocked", 3000);
+    }, { timeout: 10000, maximumAge: 600000 });
+  });
 
-  render();           /* today, Chennai fallback */
-  requestLocation();  /* then localise silently if allowed */
+  render();           /* today, Tamil Nadu (Chennai) default */
   window.addEventListener("resize", syncRangeSeps);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncRangeSeps);
   setInterval(function () {
@@ -898,12 +938,24 @@ footer .end{font-family:"Playfair Display",Georgia,serif;color:var(--ink);letter
     progress.style.width = (max > 0 ? Math.min(100, st / max * 100) : 0) + "%";
     mini.classList.toggle("show", st > 320);
     toTop.classList.toggle("show", st > 700);
-    var secs = document.querySelectorAll("[data-sec]"), label = "பஞ்சாங்கம்";
+    var secs = document.querySelectorAll("[data-sec]"), label = "பஞ்சாங்கம்", currentId = "";
     for (var i = 0; i < secs.length; i++) {
-      if (secs[i].getBoundingClientRect().top <= 90) label = secs[i].getAttribute("data-sec");
+      if (secs[i].getBoundingClientRect().top <= 90) {
+        label = secs[i].getAttribute("data-sec");
+        if (secs[i].id) currentId = secs[i].id;
+      }
     }
     miniSec.textContent = label;
+    var jump = document.getElementById("sectionJump");
+    if (jump && document.activeElement !== jump) jump.value = currentId;
   }
+  var sectionJump = document.getElementById("sectionJump");
+  sectionJump.addEventListener("change", function () {
+    var target = sectionJump.value && document.getElementById(sectionJump.value);
+    if (target) {
+      target.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+    }
+  });
   window.addEventListener("scroll", onScroll, { passive: true });
   toTop.addEventListener("click", function () {
     window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
