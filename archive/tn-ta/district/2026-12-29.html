@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="ta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>iNEWS District — மாவட்ட செய்திகள்</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Catamaran:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#d71920; --ink:#14181d; --muted:#5c665f; --line:#ddd8c8;
+  --blue:#0b6fd6; --green:#0c7a3e; --paper:#ffffff; --wash:#f6f6f3;
+  --amber:#b7791f;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Catamaran","Noto Sans Tamil",system-ui,sans-serif;
+  padding-bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 84px);
+  overflow-x:hidden}
+button{font:inherit;cursor:pointer;min-height:44px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+
+/* Medium-style reading progress */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--red);z-index:60}
+
+/* Floating mini-header (appears after masthead, scrollspy label) */
+#mini{position:fixed;top:0;left:0;right:0;max-width:100vw;overflow:hidden;z-index:55;background:rgba(255,255,255,.96);
+  border-bottom:1px solid var(--line);transform:translateY(-110%);transition:transform .25s ease}
+#mini.show{transform:translateY(0)}
+#mini .in{max-width:760px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:10px;min-width:0}
+.mini-logo{display:flex;align-items:center;gap:6px;font-family:"Playfair Display",serif;font-weight:900;font-size:19px;letter-spacing:.02em;white-space:nowrap}
+.mini-logo .sq{background:var(--red);color:#fff;border-radius:5px;width:24px;height:24px;display:grid;place-items:center;font-family:Catamaran,sans-serif;font-weight:900;font-size:17px;line-height:1}
+#miniSection{margin-left:auto;color:var(--red);font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+
+/* Top location bar — same as main edition */
+.topbar{display:flex;align-items:center;gap:8px;padding:14px 0 10px;border-bottom:1px solid var(--line);font-size:16px;color:#4c554d;min-width:0}
+.topbar .loc{display:flex;align-items:center;gap:6px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .loc b{color:var(--ink);font-weight:700}
+.topbar .count{margin-left:auto;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.topbar svg{flex:none}
+
+/* Masthead */
+.mast{text-align:center;padding:20px 0 4px}
+.logo{display:flex;align-items:center;justify-content:center;gap:12px}
+.logo .sq{background:var(--red);color:#fff;border-radius:14px;width:74px;height:74px;display:grid;place-items:center;font-weight:900;font-size:56px;line-height:1;padding-bottom:8px}
+.logo .word{font-family:"Playfair Display",serif;font-weight:900;font-size:clamp(52px,15vw,84px);letter-spacing:.01em;line-height:1}
+.rule{height:5px;margin:16px 4px 0;background:linear-gradient(to right,var(--red) 0 30%,var(--ink) 30% 100%)}
+.edition{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:14px;color:#55606b;font-weight:800;font-size:16px}
+.edition::before,.edition::after{content:"";height:3px;width:44px;background:var(--red)}
+.dateline{text-align:center;color:#5a5a4e;font-size:clamp(14px,4vw,16px);margin:10px 0 0;display:flex;justify-content:center;gap:4px 8px;align-items:center;flex-wrap:wrap}.dateline .grp{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}.dateline svg{flex:none}
+
+/* District selector row — like main edition section header */
+.selrow{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px 12px;margin:26px 0 0;border-bottom:2px solid #e3e6e8;padding-bottom:0;min-width:0}
+.selrow h1.long{font-size:clamp(19px,5.2vw,32px)}
+.selrow h1{margin:0;font-size:clamp(23px,6.4vw,40px);font-weight:900;line-height:1.15;padding-bottom:8px;border-bottom:5px solid var(--blue);margin-bottom:-2px;white-space:nowrap}
+#openSel{margin-left:auto;flex:none;white-space:nowrap;background:#f0f0ef;border:0;border-radius:4px;padding:10px 14px;
+  font-size:17px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:8px;margin-bottom:8px}
+#openSel .chev{font-size:14px;color:#555}
+@media (max-width:430px){
+  #openSel{font-size:14.5px;padding:8px 10px}
+  .selrow{gap:6px 8px}
+}
+
+.sample-note{margin:16px 0 0;background:#fff8e6;border:1px solid #ecd9a0;border-radius:10px;
+  padding:10px 14px;font-size:15px;line-height:1.5;color:#6b5510}
+.sample-note b{color:#8a6d00}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.chip{border:1.5px solid #cfd4d8;background:#fff;border-radius:999px;padding:6px 13px;font-weight:700;font-size:15px;min-height:40px;white-space:nowrap}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* District hero strip */
+.hero{margin:18px 0 0;border-radius:14px;color:#fff;padding:18px 18px 16px;position:relative;overflow:hidden}
+.hero .dots{position:absolute;inset:0;opacity:.16;background-image:radial-gradient(#fff 1.6px,transparent 1.7px);background-size:22px 22px}
+.hero .rel{position:relative}
+.hero .k{font-size:13.5px;font-weight:800;opacity:.9}
+.hero h2{margin:2px 0 2px;font-size:30px;font-weight:900;line-height:1.2}
+.hero p{margin:0;font-size:15.5px;opacity:.95}
+
+/* Cards */
+#cards{display:grid;gap:18px;margin:18px 0 0}
+@media (min-width:680px){#cards{grid-template-columns:1fr 1fr}#cards .card.lead{grid-column:1/-1}}
+.card{border:1px solid #e2e4e0;border-radius:14px;padding:16px 16px 14px;background:#fff;
+  animation:cardIn .45s ease both}
+@keyframes cardIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.card.lead{border-top:6px solid var(--red);padding-top:14px}
+.card .meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.num{background:var(--ink);color:#fff;font-weight:900;font-size:15px;min-width:26px;height:26px;border-radius:4px;display:grid;place-items:center;padding:0 5px}
+.cat{font-weight:800;font-size:14px;padding:2px 10px;border-radius:999px;background:#eef4fb;color:var(--blue)}
+.tag-sample{margin-left:auto;font-size:12.5px;font-weight:800;color:#8a6d00;background:#fff3cf;border:1px dashed #d9b94a;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.card h3{margin:10px 0 6px;font-size:22px;line-height:1.35;font-weight:900}
+.card.lead h3{font-size:26px}
+.card p{margin:0;font-size:16.5px;line-height:1.65;color:#2b3138}
+.card ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.card li{font-size:15.5px;line-height:1.55;padding-left:18px;position:relative;color:#333a41}
+.card li::before{content:"";position:absolute;left:2px;top:.52em;width:7px;height:7px;border-radius:50%;background:var(--red)}
+.card.lead li::before{background:var(--green)}
+.card .foot{margin-top:12px;padding-top:10px;border-top:1px solid #eceee9;display:flex;gap:8px;flex-wrap:wrap;
+  font-size:14px;color:var(--muted);font-weight:600}
+.card .foot .time{color:var(--red);font-weight:800}
+
+.empty{border:1.5px dashed #cfd4d8;border-radius:14px;padding:26px 18px;text-align:center;margin-top:18px}
+.empty h3{margin:0 0 6px;font-size:21px;font-weight:900}
+.empty p{margin:0 auto;max-width:44ch;font-size:16px;line-height:1.6;color:#444c54}
+.empty .chips{justify-content:center;margin-top:14px}
+
+footer{margin:34px 0 0;border-top:1px solid var(--line);padding-top:14px;color:var(--muted);font-size:14px;line-height:1.6;text-align:center}
+
+/* District picker sheet */
+#sheetWrap{position:fixed;inset:0;z-index:70;display:none}
+#sheetWrap.open{display:block}
+#backdrop{position:absolute;inset:0;background:rgba(15,18,22,.45)}
+#sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:18px 18px 0 0;
+  max-height:82dvh;display:flex;flex-direction:column;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+#sheet .head{display:flex;align-items:center;gap:10px;padding:16px 18px 8px}
+#sheet .head h2{margin:0;font-size:20px;font-weight:900;white-space:nowrap}
+#sheet .head span{color:var(--muted);font-size:13.5px;font-weight:700;white-space:nowrap}
+#closeSel{margin-left:auto;border:0;background:#f0f0ef;border-radius:50%;width:40px;height:40px;font-size:17px;flex:none}
+#sheet .hint{padding:0 18px 10px;color:var(--muted);font-size:14px}
+#districtList{overflow-y:auto;padding:0 12px 16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px}
+@media (min-width:680px){#districtList{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)}}
+.dist{border:0;background:#fff;text-align:left;border-radius:10px;padding:10px 10px;font-size:14.5px;font-weight:700;
+  display:flex;align-items:center;gap:4px;min-height:48px;color:var(--ink);min-width:0}
+.dist .dn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.dist small{margin-left:auto;font-size:11px;font-weight:800;color:#8a6d00;background:#fff3cf;border-radius:999px;padding:1px 5px;white-space:nowrap}
+.dist.on{background:#eef4fb;color:var(--blue)}
+.dist:active{background:#f0f0ef}
+
+/* Floating up / next */
+#floatNav{position:fixed;right:14px;z-index:55;display:flex;flex-direction:column;gap:8px;
+  bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 16px)}
+#floatNav button{width:46px;height:46px;border-radius:50%;border:1px solid #d8dcd6;background:#fff;
+  font-size:19px;box-shadow:0 4px 14px rgba(0,0,0,.14);display:grid;place-items:center;padding:0}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<header id="mini" aria-hidden="true">
+  <div class="in">
+    <span class="mini-logo"><span class="sq">i</span>NEWS</span>
+    <span id="miniSection">சென்னை</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- Top bar: location changes with selector -->
+  <div class="topbar">
+    <span class="loc">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#b3121a" stroke-width="2"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+      <span><b id="locName">சென்னை</b> · தமிழ்நாடு</span>
+    </span>
+    <span class="count">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#b3121a" stroke-width="2"><rect x="3" y="5" width="15" height="14" rx="2"/><path d="M18 9h2a1 1 0 0 1 1 1v7a2 2 0 0 1-2 2M7 9h7M7 13h7M7 17h4"/></svg>
+      <span id="countLabel">4 செய்திகள்</span>
+    </span>
+  </div>
+
+  <!-- Masthead -->
+  <div class="mast" id="mast">
+    <div class="logo"><span class="sq">i</span><span class="word">NEWS</span></div>
+    <div class="rule"></div>
+    <div class="edition">மாவட்டப் பதிப்பு</div>
+    <p class="dateline">
+      <span class="grp"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#b3121a" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>29 Dec 2026 Tuesday</span></span>
+      <span class="grp">மார்கழி 14 பராபவ ஆண்டு</span>
+    </p>
+  </div>
+
+  <!-- Selector row -->
+  <div class="selrow" id="selrow">
+    <h1 id="districtTitle">சென்னை</h1>
+    <button id="openSel" aria-haspopup="dialog">மாவட்ட செய்திகள் <span class="chev">⌄</span></button>
+  </div>
+
+  <p class="sample-note"><b>மாதிரிப் பக்கம்:</b> இது வடிவமைப்பு மாதிரி மட்டுமே. சென்னை, மதுரை, கோயம்புத்தூர், திருச்சி, சேலம், திருநெல்வேலி — இந்த 6 மாவட்டங்களுக்கு மாதிரி அட்டைகள் உள்ளன. மற்ற 32 மாவட்டங்கள் தேர்வில் உள்ளன; தினசரி பதிப்பில் அவற்றுக்கும் செய்திகள் வரும்.</p>
+
+  <nav class="chips" id="chips" aria-label="மாதிரி மாவட்டங்கள்"></nav>
+
+  <section class="hero" id="hero">
+    <div class="dots"></div>
+    <div class="rel">
+      <div class="k">மாவட்டம் · DISTRICT</div>
+      <h2 id="heroName">சென்னை</h2>
+      <p id="heroLine">மெரினா கடற்கரை · தலைநகரம்</p>
+    </div>
+  </section>
+
+  <section id="cards" aria-live="polite"></section>
+  <section id="emptyBox"></section>
+
+  <footer>
+    iNEWS மாவட்டப் பதிப்பு — மாதிரி வடிவமைப்பு<br>
+    தினசரி பதிப்பு: tn-ta/district/ · காப்பகம்: archive/tn-ta/district/ தேதி வாரியாக
+  </footer>
+</main>
+
+<!-- District picker -->
+<div id="sheetWrap" role="dialog" aria-modal="true" aria-label="மாவட்டம் தேர்வு">
+  <div id="backdrop"></div>
+  <div id="sheet">
+    <div class="head">
+      <h2>மாவட்ட செய்திகள்</h2><span>38 மாவட்டங்கள்</span>
+      <button id="closeSel" aria-label="மூடு">✕</button>
+    </div>
+    <div class="hint">மாதிரி அட்டைகள் உள்ள 6 மாவட்டங்களில் “மாதிரி” குறி இருக்கும்.</div>
+    <div id="districtList"></div>
+  </div>
+</div>
+
+<div id="floatNav">
+  <button id="toTop" aria-label="மேலே செல்">⌃</button>
+  <button id="toNext" aria-label="அடுத்த செய்தி">⌄</button>
+</div>
+
+<script>
+var DISTRICTS = [
+ ["ariyalur","அரியலூர்"],["chengalpattu","செங்கல்பட்டு"],["chennai","சென்னை"],
+ ["coimbatore","கோயம்புத்தூர்"],["cuddalore","கடலூர்"],["dharmapuri","தருமபுரி"],
+ ["dindigul","திண்டுக்கல்"],["erode","ஈரோடு"],["kallakurichi","கள்ளக்குறிச்சி"],
+ ["kanchipuram","காஞ்சிபுரம்"],["kanyakumari","கன்னியாகுமரி"],["karur","கரூர்"],
+ ["krishnagiri","கிருஷ்ணகிரி"],["madurai","மதுரை"],["mayiladuthurai","மயிலாடுத்துறை"],
+ ["nagapattinam","நாகப்பட்டினம்"],["namakkal","நாமக்கல்"],["nilgiris","நீலகிரி"],
+ ["perambalur","பெரம்பலூர்"],["pudukkottai","புதுக்கோட்டை"],["ramanathapuram","இராமநாதபுரம்"],
+ ["ranipet","இராணிப்பேட்டை"],["salem","சேலம்"],["sivaganga","சிவகங்கை"],
+ ["tenkasi","தென்காசி"],["thanjavur","தஞ்சாவூர்"],["theni","தேனி"],
+ ["thoothukudi","தூத்துக்குடி"],["trichy","திருச்சிராப்பள்ளி"],["tirunelveli","திருநெல்வேலி"],
+ ["tirupathur","திருப்பத்தூர்"],["tiruppur","திருப்பூர்"],["tiruvallur","திருவள்ளூர்"],
+ ["tiruvannamalai","திருவண்ணாமலை"],["tiruvarur","திருவாரூர்"],["vellore","வேலூர்"],
+ ["viluppuram","விழுப்புரம்"],["virudhunagar","விருதுநகர்"]
+];
+var NAME = {}; DISTRICTS.forEach(function(d){ NAME[d[0]] = d[1]; });
+
+/* Sample cards only — clearly labelled மாதிரி on every card. */
+var SAMPLE = {
+ chennai:{ color:"#0b4f8a", line:"மெரினா கடற்கரை · தலைநகரம்", cards:[
+  {cat:"போக்குவரத்து", time:"6.30 AM", place:"சென்னை", head:"மாதிரி: மெட்ரோ ரயில் சேவை நேரம் நீட்டிப்பு — பயணிகளுக்கு அறிவிப்பு",
+   body:"இது மாதிரி அட்டை. தினசரி பதிப்பில் இங்கு சென்னையின் முக்கிய போக்குவரத்து செய்தி, நேரம் மற்றும் பாதிக்கப்படும் வழித்தடங்களுடன் வரும்.",
+   pts:["முதல் ரயில், கடைசி ரயில் நேரங்கள் தனியாகக் குறிப்பிடப்படும்","மாற்று பேருந்து வழித்தடங்கள் புள்ளிகளாக வரும்"]},
+  {cat:"மாநகராட்சி", time:"8.15 AM", place:"அண்ணா நகர்", head:"மாதிரி: குடிநீர் விநியோகம் — பகுதி வாரியாக நேர அட்டவணை",
+   body:"இது மாதிரி அட்டை. எந்தப் பகுதிக்கு எந்த நேரத்தில் குடிநீர் வரும் என்பது இங்கு தெளிவாகப் பட்டியலிடப்படும்.",
+   pts:["காலை / மாலை நேரங்கள் AM · PM வடிவில்","புகார் எண் அட்டையின் கீழே வரும்"]},
+  {cat:"வானிலை", time:"11.00 AM", place:"சென்னை", head:"மாதிரி: கடலோர பகுதிகளில் மழை வாய்ப்பு — வானிலை மையம் தகவல்",
+   body:"இது மாதிரி அட்டை. மழை அளவு, காற்றின் வேகம், மீனவர்களுக்கான எச்சரிக்கை ஆகியவை இங்கு வரும்.",
+   pts:["அடுத்த 24 மணி நேர முன்னறிவிப்பு","பள்ளி விடுமுறை அறிவிப்பு இருந்தால் முதலில் வரும்"]},
+  {cat:"விளையாட்டு", time:"7.45 PM", place:"சேப்பாக்கம்", head:"மாதிரி: சேப்பாக்கம் மைதானத்தில் போட்டி — டிக்கெட் விவரம்",
+   body:"இது மாதிரி அட்டை. போட்டி நேரம், டிக்கெட் விலை, மைதானத்தை அடையும் வழிகள் இங்கு வரும்.",
+   pts:["போட்டி தொடங்கும் நேரம் PM வடிவில்","மெட்ரோ · பேருந்து வழிகாட்டி"]}
+ ]},
+ madurai:{ color:"#8a1f3d", line:"மீனாட்சி அம்மன் கோயில் · தூங்கா நகரம்", cards:[
+  {cat:"கோயில்", time:"5.45 AM", place:"மதுரை", head:"மாதிரி: மீனாட்சி கோயிலில் சிறப்பு தரிசன நேரம் மாற்றம்",
+   body:"இது மாதிரி அட்டை. தரிசன நேரம், கட்டணம், கூட்ட நிலவரம் ஆகியவை இங்கு வரும்.",
+   pts:["காலை தரிசனம் AM நேரத்துடன்","விழா நாட்களில் தனி அறிவிப்பு"]},
+  {cat:"வணிகம்", time:"9.20 AM", place:"மதுரை", head:"மாதிரி: மல்லிகைப் பூ விலை — இன்றைய சந்தை நிலவரம்",
+   body:"இது மாதிரி அட்டை. பூ, காய்கறி விலைகள் சந்தை வாரியாக இங்கு வரும்.",
+   pts:["நேற்றைய விலையுடன் ஒப்பீடு","விவசாயிகளுக்கான குறிப்பு"]},
+  {cat:"போக்குவரத்து", time:"1.10 PM", place:"மாட்டுத்தாவணி", head:"மாதிரி: பேருந்து நிலையத்தில் கூடுதல் சிறப்பு பேருந்துகள்",
+   body:"இது மாதிரி அட்டை. விடுமுறை நாட்களில் இயக்கப்படும் கூடுதல் பேருந்துகளின் விவரம் இங்கு வரும்.",
+   pts:["புறப்படும் நேரங்கள் பட்டியலாக","முன்பதிவு விவரம்"]},
+  {cat:"கல்வி", time:"4.30 PM", place:"மதுரை", head:"மாதிரி: பல்கலைக்கழக தேர்வு அட்டவணை வெளியீடு",
+   body:"இது மாதிரி அட்டை. தேர்வு தேதிகள், மையங்கள், மாணவர் அறிவிப்புகள் இங்கு வரும்.",
+   pts:["தேதி வாரியாக அட்டவணை","இணையதள இணைப்பு"]}
+ ]},
+ coimbatore:{ color:"#0c6b4f", line:"மருதமலை · மேற்குத் தொடர்ச்சி மலை அடிவாரம்", cards:[
+  {cat:"தொழில்", time:"7.00 AM", place:"கோயம்புத்தூர்", head:"மாதிரி: சிறு தொழில் நிறுவனங்களுக்கு புதிய திட்டம் அறிமுகம்",
+   body:"இது மாதிரி அட்டை. திட்ட விவரம், விண்ணப்பிக்கும் முறை, கடைசி தேதி ஆகியவை இங்கு வரும்.",
+   pts:["யார் விண்ணப்பிக்கலாம் என்ற விவரம்","அலுவலக முகவரி · நேரம்"]},
+  {cat:"வானிலை", time:"10.40 AM", place:"கோயம்புத்தூர்", head:"மாதிரி: மலைப் பகுதிகளில் குளிர் அதிகரிப்பு — வெப்பநிலை பதிவு",
+   body:"இது மாதிரி அட்டை. வெப்பநிலை, மழை, பயண எச்சரிக்கை ஆகியவை இங்கு வரும்.",
+   pts:["அதிகபட்ச / குறைந்தபட்ச வெப்பநிலை","மலைப் பாதை நிலவரம்"]},
+  {cat:"சுகாதாரம்", time:"12.30 PM", place:"கோயம்புத்தூர்", head:"மாதிரி: அரசு மருத்துவமனையில் இலவச மருத்துவ முகாம்",
+   body:"இது மாதிரி அட்டை. முகாம் நாள், நேரம், பதிவு செய்யும் முறை இங்கு வரும்.",
+   pts:["காலை 9.00 AM முதல் மதியம் வரை என்ற வடிவில்","எடுத்து வர வேண்டிய ஆவணங்கள்"]},
+  {cat:"விளையாட்டு", time:"6.15 PM", place:"கோயம்புத்தூர்", head:"மாதிரி: மாவட்ட அளவிலான கால்பந்து போட்டி தொடக்கம்",
+   body:"இது மாதிரி அட்டை. அணிகள், போட்டி அட்டவணை, மைதான விவரம் இங்கு வரும்.",
+   pts:["போட்டி நேரங்கள் PM வடிவில்","பார்வையாளர் நுழைவு விவரம்"]}
+ ]},
+ trichy:{ color:"#7a4a12", line:"மலைக்கோட்டை · காவிரிக் கரை", cards:[
+  {cat:"போக்குவரத்து", time:"6.50 AM", place:"திருச்சி", head:"மாதிரி: காவிரி பாலம் பராமரிப்பு — மாற்று வழி அறிவிப்பு",
+   body:"இது மாதிரி அட்டை. எந்த நேரத்தில் பாலம் மூடப்படும், மாற்று வழி எது என்பது இங்கு வரும்.",
+   pts:["மூடப்படும் நேரம் AM · PM வடிவில்","மாற்று வழித்தட வரைபடக் குறிப்பு"]},
+  {cat:"விவசாயம்", time:"9.05 AM", place:"திருச்சி", head:"மாதிரி: காவிரி நீர் திறப்பு — விவசாயிகளுக்கு அறிவிப்பு",
+   body:"இது மாதிரி அட்டை. நீர் அளவு, பாசனப் பகுதிகள், அட்டவணை ஆகியவை இங்கு வரும்.",
+   pts:["கன அடி அளவு தெளிவாக","கிராமம் வாரியாக நாட்கள்"]},
+  {cat:"கல்வி", time:"2.00 PM", place:"திருச்சி", head:"மாதிரி: அரசு பள்ளிகளில் புதிய வகுப்பறைகள் திறப்பு",
+   body:"இது மாதிரி அட்டை. எத்தனை பள்ளிகள், எந்தப் பகுதிகள் என்ற விவரம் இங்கு வரும்.",
+   pts:["பள்ளிகளின் பட்டியல்","மாணவர் எண்ணிக்கை விவரம்"]},
+  {cat:"சுற்றுலா", time:"5.30 PM", place:"ஸ்ரீரங்கம்", head:"மாதிரி: ஸ்ரீரங்கம் கோயில் விழா — பக்தர்களுக்கு ஏற்பாடுகள்",
+   body:"இது மாதிரி அட்டை. விழா நாட்கள், தரிசன நேரம், போக்குவரத்து ஏற்பாடு இங்கு வரும்.",
+   pts:["சிறப்பு பேருந்துகள் விவரம்","தங்கும் வசதி குறிப்பு"]}
+ ]},
+ salem:{ color:"#5b3a8a", line:"ஏற்காடு · மாம்பழ நகரம்", cards:[
+  {cat:"விவசாயம்", time:"7.25 AM", place:"சேலம்", head:"மாதிரி: மாம்பழ சீசன் தொடக்கம் — சந்தையில் வரத்து அதிகரிப்பு",
+   body:"இது மாதிரி அட்டை. வகை வாரியாக விலை, வரத்து அளவு ஆகியவை இங்கு வரும்.",
+   pts:["கிலோ விலை வகை வாரியாக","விவசாயி நேரடி விற்பனை இடங்கள்"]},
+  {cat:"போக்குவரத்து", time:"10.10 AM", place:"ஏற்காடு சாலை", head:"மாதிரி: ஏற்காடு மலைச் சாலையில் போக்குவரத்து மாற்றம்",
+   body:"இது மாதிரி அட்டை. வார இறுதி நாட்களில் ஒருவழிப் பாதை நேரங்கள் இங்கு வரும்.",
+   pts:["ஏறும் / இறங்கும் நேரங்கள் தனித்தனியாக","கனரக வாகனத் தடை நேரம்"]},
+  {cat:"வணிகம்", time:"1.45 PM", place:"சேலம்", head:"மாதிரி: ஜவுளி சந்தையில் விற்பனை — வியாபாரிகள் தகவல்",
+   body:"இது மாதிரி அட்டை. சந்தை நிலவரம், விலை மாற்றம் ஆகியவை இங்கு வரும்.",
+   pts:["முக்கிய ரகங்களின் விலை","ஏற்றுமதி நிலவரம்"]},
+  {cat:"மாநகராட்சி", time:"6.00 PM", place:"சேலம்", head:"மாதிரி: ஏரி புனரமைப்பு பணிகள் — மக்கள் கருத்து கேட்பு",
+   body:"இது மாதிரி அட்டை. கூட்டம் நடக்கும் இடம், நேரம், கருத்து தெரிவிக்கும் முறை இங்கு வரும்.",
+   pts:["கூட்ட நேரம் PM வடிவில்","ஆன்லைனில் கருத்து அனுப்பும் வழி"]}
+ ]},
+ tirunelveli:{ color:"#0f5e6b", line:"தாமிரபரணி நதி · அல்வா நகரம்", cards:[
+  {cat:"விவசாயம்", time:"6.15 AM", place:"திருநெல்வேலி", head:"மாதிரி: தாமிரபரணி நீர்மட்டம் — அணைகளின் இன்றைய நிலவரம்",
+   body:"இது மாதிரி அட்டை. அணை வாரியாக நீர்மட்டம், வரத்து, திறப்பு ஆகியவை இங்கு வரும்.",
+   pts:["அடி அளவில் நீர்மட்டம்","பாசன அறிவிப்பு இருந்தால் முதலில்"]},
+  {cat:"கோயில்", time:"8.40 AM", place:"திருநெல்வேலி", head:"மாதிரி: நெல்லையப்பர் கோயிலில் திருவிழா ஏற்பாடுகள் தொடக்கம்",
+   body:"இது மாதிரி அட்டை. விழா அட்டவணை, தேரோட்ட நாள், பக்தர் வசதிகள் இங்கு வரும்.",
+   pts:["நாள் வாரியாக நிகழ்ச்சிகள்","சிறப்பு தரிசன நேரம்"]},
+  {cat:"கல்வி", time:"11.30 AM", place:"திருநெல்வேலி", head:"மாதிரி: மாணவர்களுக்கு இலவச போட்டித் தேர்வு பயிற்சி",
+   body:"இது மாதிரி அட்டை. பதிவு முறை, வகுப்பு நேரம், இடம் ஆகியவை இங்கு வரும்.",
+   pts:["வகுப்பு நேரங்கள் AM · PM வடிவில்","தேவையான ஆவணங்கள்"]},
+  {cat:"வானிலை", time:"4.50 PM", place:"திருநெல்வேலி", head:"மாதிரி: மேற்குத் தொடர்ச்சி மலைப் பகுதியில் மழை பதிவு",
+   body:"இது மாதிரி அட்டை. மழை அளவு பகுதி வாரியாகவும், அடுத்த நாள் முன்னறிவிப்பும் இங்கு வரும்.",
+   pts:["மி.மீ. அளவில் மழைப் பதிவு","நதிக்கரை எச்சரிக்கை இருந்தால் தனியாக"]}
+ ]}
+};
+var SAMPLE_IDS = Object.keys(SAMPLE);
+var current = "chennai";
+
+var $ = function(id){ return document.getElementById(id); };
+
+function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+
+function renderChips(){
+  $("chips").innerHTML = SAMPLE_IDS.map(function(id){
+    return '<button class="chip'+(id===current?" on":"")+'" data-id="'+id+'">'+esc(NAME[id])+'</button>';
+  }).join("");
+  Array.prototype.forEach.call($("chips").children,function(b){
+    b.onclick=function(){ selectDistrict(b.getAttribute("data-id"),true); };
+  });
+}
+
+function renderDistrictList(){
+  $("districtList").innerHTML = DISTRICTS.map(function(d){
+    var tag = SAMPLE[d[0]] ? "<small>மாதிரி</small>" : "";
+    return '<button class="dist'+(d[0]===current?" on":"")+'" data-id="'+d[0]+'"><span class="dn">'+esc(d[1])+'</span>'+tag+"</button>";
+  }).join("");
+  Array.prototype.forEach.call($("districtList").children,function(b){
+    b.onclick=function(){ closeSheet(); selectDistrict(b.getAttribute("data-id"),true); };
+  });
+}
+
+function selectDistrict(id, scroll){
+  current = id;
+  var name = NAME[id], data = SAMPLE[id];
+  $("locName").textContent = name;
+  $("districtTitle").textContent = name;
+  $("districtTitle").className = name.length>9 ? "long" : "";
+  $("heroName").textContent = name;
+  $("miniSection").textContent = name;
+  if(data){
+    $("hero").style.background = data.color;
+    $("heroLine").textContent = data.line;
+    $("countLabel").textContent = data.cards.length + " செய்திகள்";
+    $("emptyBox").innerHTML = "";
+    $("cards").innerHTML = data.cards.map(function(c,i){
+      return '<article class="card'+(i===0?" lead":"")+'" style="animation-delay:'+(i*80)+'ms" data-cat="'+esc(c.cat)+'">'
+        + '<div class="meta"><span class="num">'+(i+1)+'</span><span class="cat">'+esc(c.cat)+'</span>'
+        + '<span class="tag-sample">மாதிரி · SAMPLE</span></div>'
+        + "<h3>"+esc(c.head)+"</h3><p>"+esc(c.body)+"</p>"
+        + "<ul>"+c.pts.map(function(p){return "<li>"+esc(p)+"</li>";}).join("")+"</ul>"
+        + '<div class="foot"><span class="time">'+esc(c.time)+'</span><span>·</span><span>'+esc(c.place)+'</span><span>·</span><span>29 Dec 2026</span></div>'
+        + "</article>";
+    }).join("");
+  } else {
+    $("hero").style.background = "#3c4650";
+    $("heroLine").textContent = "தமிழ்நாடு · 38 மாவட்டங்களில் ஒன்று";
+    $("countLabel").textContent = "0 செய்திகள்";
+    $("cards").innerHTML = "";
+    $("emptyBox").innerHTML =
+      '<div class="empty"><h3>'+esc(name)+' — மாதிரி அட்டைகள் இன்னும் இல்லை</h3>'
+      + "<p>இந்த மாதிரிப் பக்கத்தில் 6 மாவட்டங்களுக்கு மட்டுமே அட்டைகள் உள்ளன. "
+      + "தினசரி பதிப்பில் "+esc(name)+" உட்பட 38 மாவட்டங்களுக்கும் செய்திகள் வரும். "
+      + "கீழே உள்ள மாவட்டங்களில் ஒன்றைத் தேர்வு செய்து மாதிரியைப் பார்க்கவும்.</p>"
+      + '<div class="chips" id="emptyChips"></div></div>';
+    $("emptyChips").innerHTML = SAMPLE_IDS.map(function(sid){
+      return '<button class="chip" data-id="'+sid+'">'+esc(NAME[sid])+"</button>";
+    }).join("");
+    Array.prototype.forEach.call($("emptyChips").children,function(b){
+      b.onclick=function(){ selectDistrict(b.getAttribute("data-id"),true); };
+    });
+  }
+  renderChips();
+  observeCards();
+  if(scroll){
+    var y = $("selrow").getBoundingClientRect().top + window.scrollY - 8;
+    window.scrollTo({top:y, behavior:"smooth"});
+  }
+}
+
+/* Reveal on scroll */
+var io = ("IntersectionObserver" in window) ? new IntersectionObserver(function(entries){
+  entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
+},{threshold:.12}) : null;
+function observeCards(){}
+
+/* Picker sheet */
+function openSheet(){ renderDistrictList(); $("sheetWrap").classList.add("open"); document.body.style.overflow="hidden"; }
+function closeSheet(){ $("sheetWrap").classList.remove("open"); document.body.style.overflow=""; }
+$("openSel").onclick = openSheet;
+$("closeSel").onclick = closeSheet;
+$("backdrop").onclick = closeSheet;
+document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeSheet(); });
+
+/* Medium-style: progress + mini-header scrollspy */
+function onScroll(){
+  var h = document.documentElement;
+  var max = h.scrollHeight - window.innerHeight;
+  $("progress").style.width = (max>0 ? (window.scrollY/max*100) : 0) + "%";
+  var mastBottom = $("mast").getBoundingClientRect().bottom;
+  $("mini").classList.toggle("show", mastBottom < 0);
+  /* scrollspy: category of the card nearest the top of the viewport */
+  var label = NAME[current], best = null, bestTop = -Infinity;
+  Array.prototype.forEach.call(document.querySelectorAll(".card"),function(c){
+    var t = c.getBoundingClientRect().top;
+    if(t <= 120 && t > bestTop){ bestTop = t; best = c; }
+  });
+  if(best) label = NAME[current] + " · " + best.getAttribute("data-cat");
+  $("miniSection").textContent = label;
+}
+window.addEventListener("scroll",onScroll,{passive:true});
+window.addEventListener("resize",onScroll);
+
+/* Floating nav */
+$("toTop").onclick=function(){ window.scrollTo({top:0,behavior:"smooth"}); };
+$("toNext").onclick=function(){
+  var cards = document.querySelectorAll(".card"), target = null;
+  for(var i=0;i<cards.length;i++){
+    if(cards[i].getBoundingClientRect().top > 90){ target = cards[i]; break; }
+  }
+  if(target) window.scrollTo({top:target.getBoundingClientRect().top + window.scrollY - 64, behavior:"smooth"});
+  else window.scrollTo({top:document.body.scrollHeight, behavior:"smooth"});
+};
+
+selectDistrict("chennai",false);
+onScroll();
+</script>
+</body>
+</html>
