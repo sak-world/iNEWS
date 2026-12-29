@@ -1995,29 +1995,64 @@
   var dateEl = document.getElementById("msDate");
   if (dateSrc && dateEl) dateEl.textContent = dateSrc.textContent.trim();
 
-  /* sections for the mini-header label */
+  /* Sections for the mini-header label. The Top 5 box and the
+     lead story are tracked separately: both live in .front-grid,
+     and tracking the grid as "Top 5 News" kept that label up
+     through the whole of Story 1 on a phone, where the two stack.
+     The lead's label is its own category, from its kicker
+     ("அரசியல் · செய்தி 1" -> "அரசியல்"), so each edition labels
+     itself. Positions are read live on every update rather than
+     cached, so font/image loads and the dynamically built astro
+     block can never leave the tracker working from stale offsets. */
   var sectionEl = document.getElementById("msSection");
   var sections = [];
   function addSection(el, label) {
-    if (el && label) sections.push({ el: el, label: label, top: 0 });
+    if (el && label) sections.push({ el: el, label: label });
   }
-  addSection(document.querySelector(".front-grid"), "Top 5 News");
+  addSection(document.querySelector(".five"), "Top 5 News");
+  var lead = document.querySelector("article.lead");
+  var kicker = lead ? lead.querySelector(".kicker") : null;
+  var leadLabel = kicker ?
+    kicker.textContent.trim().split("·")[0].trim() : "";
+  addSection(lead, leadLabel || "முக்கிய செய்தி");
   var cats = document.querySelectorAll("section.cat");
   for (var i = 0; i < cats.length; i++) {
     var h = cats[i].querySelector(".cat-head h2");
     addSection(cats[i], h ? h.textContent.trim() : "");
   }
-  addSection(document.querySelector(".watch"), "இன்று கவனிக்க");
+  var watch = document.querySelector(".watch");
+  addSection(watch,
+    (watch && watch.getAttribute("aria-label")) || "இன்று கவனிக்க");
   addSection(document.getElementById("astro"), "ஜோதிடம்");
 
   var mast = document.querySelector(".mast-centre");
-  var mastBottom = 0;
-  function measure() {
-    var y = window.pageYOffset;
-    mastBottom = mast ? mast.getBoundingClientRect().bottom + y : 320;
+
+  /* Reading line just below the 46px mini-header. The section
+     whose box contains this line is the one being read, so the
+     label flips the moment a section top reaches the header —
+     identically scrolling down or back up. 64px also sits just
+     past the 60px scroll-margin, so next-story / jump landings
+     count as inside the section they landed on. On desktop the
+     Top 5 box and lead story sit side by side and both contain
+     the line, so both names show; stacked on a phone only one
+     ever does. In the gap between sections the last section
+     passed keeps the label until the next one arrives. */
+  var PROBE = 64;
+  function currentLabel() {
+    var containing = [], passed = null;
     for (var j = 0; j < sections.length; j++) {
-      sections[j].top = sections[j].el.getBoundingClientRect().top + y;
+      var r = sections[j].el.getBoundingClientRect();
+      if (r.top <= PROBE) {
+        passed = sections[j];
+        if (r.bottom > PROBE &&
+            containing.indexOf(sections[j].label) === -1) {
+          containing.push(sections[j].label);
+        }
+      }
     }
+    if (containing.length) return containing.join(" · ");
+    if (passed) return passed.label;
+    return sections.length ? sections[0].label : "";
   }
 
   var ticking = false;
@@ -2027,12 +2062,11 @@
     var max = document.documentElement.scrollHeight - window.innerHeight;
     var p = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
     bar.style.transform = "scaleX(" + p + ")";
+    var mastBottom = mast ?
+      mast.getBoundingClientRect().bottom + y : 320;
     mini.classList.toggle("ms-show", y >= mastBottom);
     if (topBtn) topBtn.disabled = y <= 320;
-    var label = sections.length ? sections[0].label : "";
-    for (var j = 0; j < sections.length; j++) {
-      if (y + 140 >= sections[j].top) label = sections[j].label;
-    }
+    var label = currentLabel();
     if (sectionEl && sectionEl.textContent !== label) {
       sectionEl.textContent = label;
     }
@@ -2047,12 +2081,14 @@
     if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
   }
   window.addEventListener("scroll", schedule, { passive: true });
-  window.addEventListener("resize", function () { measure(); schedule(); });
+  window.addEventListener("resize", schedule);
+  window.addEventListener("orientationchange", schedule);
+  window.addEventListener("load", schedule);
   if ("ResizeObserver" in window) {
-    new ResizeObserver(function () { measure(); schedule(); })
-      .observe(document.body);
+    /* layout shifts without a scroll (fonts, astro block)
+       still refresh the label from live positions */
+    new ResizeObserver(schedule).observe(document.body);
   }
-  measure();
   update();
 
   function toTop() { window.scrollTo({ top: 0, behavior: behaviour }); }
