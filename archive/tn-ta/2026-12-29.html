@@ -940,6 +940,22 @@
     .pan-banner-arrow svg,.pan-banner-arrow .chev-a,
     .pan-banner-arrow .chev-b{animation:none}
   }
+
+  /* ===== archive date picker (Elite, 29 Dec 2026) =====
+     The top calendar icon (and its date) is a button opening a
+     native date picker: 29 Dec 2026 to today. Visually identical
+     to the plain date line it replaces. */
+  .cal-btn{display:inline-flex;align-items:center;gap:6px;min-width:0;
+    margin:0;padding:4px 2px;border:0;background:none;cursor:pointer;
+    font:inherit;color:inherit;letter-spacing:inherit;text-align:center;
+    -webkit-tap-highlight-color:transparent}
+  .cal-btn .ic{flex:0 0 auto}
+  .mast-dates-mobile .cal-btn .ic{margin-right:0}
+  .cal-btn:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+  /* the date input itself stays out of sight; the button opens
+     its picker via showPicker() */
+  .cal-input{position:fixed;top:8px;left:50%;width:24px;height:24px;
+    margin:0;padding:0;border:0;opacity:0;pointer-events:none}
 </style>
 </head>
 <body>
@@ -962,14 +978,14 @@
 <div class="sheet">
   <div class="topline">
     <span class="top-left"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span><span class="nw">சென்னை ·</span> <span class="nw">தமிழ்நாடு</span></span></span>
-    <span class="top-centre"><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg><span>29 Dec 2026, Tuesday | 29 டிச. 2026, செவ்வாய் | மார்கழி 14 பராபவ ஆண்டு</span></span>
+    <span class="top-centre"><button type="button" class="cal-btn" aria-label="பழைய இதழ் தேர்வு செய் — Choose an archive edition" title="பழைய இதழ் · Archive"><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg><span>29 Dec 2026, Tuesday | 29 டிச. 2026, செவ்வாய் | மார்கழி 14 பராபவ ஆண்டு</span></button></span>
     <span class="top-right"><svg class="ic" aria-hidden="true"><use href="#i-news"/></svg><span><b><span class="nw">60</span> <span class="nw">செய்திகள்</span></b></span></span>
   </div>
   <div class="masthead-row">
     <div class="mast-centre">
   <h1 class="masthead" aria-label="iNEWS — Quick roundup"><svg class="inews-logo" viewBox="0 0 276 92" role="img" aria-label="iNEWS" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="8" width="62" height="62" rx="10" fill="#cf142b"/><circle cx="37" cy="28" r="7" fill="#ffffff"/><rect x="31" y="42" width="12" height="20" rx="3" fill="#ffffff"/><text x="82" y="62" font-family="'Playfair Display',Georgia,serif" font-size="58" font-weight="900" letter-spacing="2" fill="#14181d">NEWS</text><rect x="6" y="82" width="264" height="3" fill="#14181d"/><rect x="6" y="82" width="62" height="3" fill="#cf142b"/></svg></h1>
   <p class="tagline">Quick roundup</p>
-  <p class="mast-dates-mobile"><span><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg>29 Dec 2026 Tuesday · மார்கழி 14 பராபவ ஆண்டு</span></p>
+  <p class="mast-dates-mobile"><span><button type="button" class="cal-btn" aria-label="பழைய இதழ் தேர்வு செய் — Choose an archive edition" title="பழைய இதழ் · Archive"><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg><span>29 Dec 2026 Tuesday · மார்கழி 14 பராபவ ஆண்டு</span></button></span></p>
     </div>
     <a class="pan-banner" href="../../tn-ta/panchangam/" aria-label="பஞ்சாங்கம் — நேரங்கள் · ஜோதிடம் · விசேஷ நாட்கள் பார்க்க">
       <span class="pan-banner-text"><span class="pan-banner-title">பஞ்சாங்கம்</span><span class="pan-banner-sub">நேரங்கள் · ஜோதிடம் · விசேஷ நாட்கள்</span></span>
@@ -1204,6 +1220,83 @@
         io.observe(el);
       }
     });
+  }
+})();
+</script>
+<script>
+(function () {
+  /* Archive date picker (Elite, 29 Dec 2026): tapping the top
+     calendar icon (desktop top line, mobile date line) opens a
+     native date picker from the first archived edition,
+     29 Dec 2026, to today (IST, the edition's timezone).
+     A past date loads that archive edition; today loads live. */
+  var btns = document.querySelectorAll(".cal-btn");
+  if (!btns.length) return;
+
+  function todayIST() {
+    /* en-CA gives YYYY-MM-DD; IST keeps "today" aligned with
+       the edition date for readers in any timezone */
+    try {
+      return new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Asia/Kolkata",
+        year: "numeric", month: "2-digit", day: "2-digit"
+      }).format(new Date());
+    } catch (e) {
+      var d = new Date();
+      function p(n) { return (n < 10 ? "0" : "") + n; }
+      return d.getFullYear() + "-" + p(d.getMonth() + 1) +
+             "-" + p(d.getDate());
+    }
+  }
+
+  /* Created lazily on first tap, so no invisible control sits
+     in the page; the labelled calendar button is the entry
+     point, hence aria-hidden / tabindex -1 on the input. */
+  var MIN = "2026-12-29";
+  var input = null;
+  function ensureInput() {
+    if (input) return input;
+    input = document.createElement("input");
+    input.type = "date";
+    input.className = "cal-input";
+    input.min = MIN;
+    input.setAttribute("aria-hidden", "true");
+    input.tabIndex = -1;
+    input.addEventListener("change", function () { go(input.value); });
+    document.body.appendChild(input);
+    return input;
+  }
+
+  /* Paths are relative so this works unchanged in the live
+     edition (tn-ta/) and in a dated archive copy
+     (archive/tn-ta/YYYY-MM-DD.html), where the same picker
+     then jumps between archive dates or back to live. */
+  var inArchive = /\/archive\/tn-ta\//.test(location.pathname);
+  function go(date) {
+    if (!date || date < MIN) return;
+    var today = todayIST();
+    if (date >= today) {
+      location.href = inArchive ? "../../tn-ta/" : "./";
+    } else {
+      location.href = (inArchive ? "./" : "../archive/tn-ta/") +
+                      date + ".html";
+    }
+  }
+
+  function open() {
+    ensureInput();
+    /* refresh max in case the page sat open past midnight IST;
+       clear the value so re-picking the same date still fires */
+    input.max = todayIST();
+    input.value = "";
+    if (input.showPicker) {
+      try { input.showPicker(); return; } catch (e) { /* fall through */ }
+    }
+    input.focus();
+    input.click();
+  }
+  for (var i = 0; i < btns.length; i++) {
+    btns[i].addEventListener("click", open);
   }
 })();
 </script>
