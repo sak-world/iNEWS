@@ -160,8 +160,16 @@ body{margin:0;background:#fff;color:var(--ink);font-family:"Noto Sans Tamil","Se
 .kattam .centre{grid-column:2/4;grid-row:2/4;display:flex;align-items:center;justify-content:center;font-family:"Noto Serif Tamil",serif;font-size:14px;font-weight:800;color:var(--muted);background:#fffaf0;border:.5px solid #c8d0d9}
 .moon-dot{color:var(--gold);font-size:17px;line-height:1}
 .cap{color:var(--muted);font-size:13px;text-align:center;margin:6px 0 0}
-footer{margin-top:20px;border-top:3px double var(--ink);padding-top:10px;color:var(--muted);font-size:13.5px;text-align:center;line-height:1.5}footer p{margin:0 0 6px}
-footer .end{font-family:"Playfair Display",Georgia,serif;color:var(--ink);letter-spacing:.2em;text-transform:uppercase;font-size:.8rem}
+/* footer — exactly as main + district editions */
+footer{margin-top:30px;border-top:3px double var(--ink);padding-top:12px;color:var(--muted);font-size:.85rem;line-height:1.6;text-align:center}
+footer p{margin:0}
+footer .ic{width:16px;height:16px;color:var(--red)}
+footer .end{font-family:"Playfair Display",Georgia,serif;color:var(--ink);letter-spacing:.2em;text-transform:uppercase;font-size:.8rem;white-space:nowrap}
+footer .end .ic{width:14px;height:14px;vertical-align:-2px}
+.footer-nav{margin:12px 0 6px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.footer-nav a{display:inline-flex;align-items:center;gap:7px;font-family:"Noto Sans Tamil","Segoe UI",system-ui,sans-serif;font-weight:800;font-size:16px;color:#0b6bcb;text-decoration:none;border:1.5px solid #bcd6ef;border-radius:999px;padding:8px 18px;min-height:42px;background:#fff}
+.footer-nav a:hover,.footer-nav a:focus-visible{background:#eef4fb}
+.footer-nav .ic{color:#0b6bcb}
 @media(max-width:560px){.cal-sec{margin-top:14px}.cal-nav{gap:5px}.cal-nav button{flex-basis:42px;min-height:42px}.cal-date-input{min-height:42px;padding:5px 3px}.cal-date-input input{font-size:14.5px}#todayBtn{padding:0 12px;font-size:14.5px}.jump select{min-height:38px}.change-loc{min-height:32px;padding:3px 10px;font-size:13px}}
 @media(max-width:420px){.timing-card,.pan-row{padding:7px 10px;font-size:14.5px}.timing-card dt,.pan-row dt{gap:7px}.timing-card dt .ic,.pan-row dt .ic{width:17px;height:17px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#mini{transition:none}}
@@ -188,6 +196,7 @@ footer .end{font-family:"Playfair Display",Georgia,serif;color:var(--ink);letter
 <symbol id="i-lamp" viewBox="0 0 24 24"><path d="M4 15h16c-.8 3-3.8 5-8 5s-7.2-2-8-5Z"/><path d="M12 11.5c1.2-1.8 1.2-3.8 0-5.8-1.2 2-1.2 4 0 5.8ZM8 21.5h8"/></symbol>
 <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></symbol>
 <symbol id="i-orbit" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(-20 12 12)"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8L3.5 9.6l5.9-.8Z"/></symbol>
 </defs></svg>
 
 <div id="progress" aria-hidden="true"></div>
@@ -235,9 +244,10 @@ footer .end{font-family:"Playfair Display",Georgia,serif;color:var(--ink);letter
   <main id="astroBody" aria-live="polite"></main>
 
   <footer>
-    <p><strong>iNEWS Panchangam</strong> · NILA திருக்கணிதக் கணக்கீடு — எந்த தேதிக்கும், தமிழ்நாடு நேரத்தில்.<br>
-    Change location தட்டினால் உள்ளூர் நேரத்திற்கு மாறும்; இடம் சாதனத்திலேயே பயன்படுத்தப்படும், எங்கும் அனுப்பப்படவோ சேமிக்கப்படவோ மாட்டாது.</p>
-    <p class="end">iNEWS · Panchangam</p>
+    <p><svg class="ic" aria-hidden="true"><use href="#i-news"/></svg> <strong>iNEWS</strong> · பஞ்சாங்கம் · <span id="footerDate">செவ்வாய், 29 டிசம்பர் 2026 (மார்கழி 14, பராபவ ஆண்டு)</span></p>
+    <p>NILA திருக்கணிதக் கணக்கீடு — எந்த தேதிக்கும், தமிழ்நாடு நேரத்தில். Change location தட்டினால் உள்ளூர் நேரத்திற்கு மாறும்; இடம் சாதனத்திலேயே பயன்படுத்தப்படும், எங்கும் அனுப்பப்படவோ சேமிக்கப்படவோ மாட்டாது.</p>
+    <p class="footer-nav"><a href="../"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>தமிழ்நாடு செய்திகள் →</a><a href="../district/"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>மாவட்ட செய்திகள் →</a></p>
+    <p class="end"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg> இதழ் நிறைவு <svg class="ic" aria-hidden="true"><use href="#i-star"/></svg></p>
   </footer>
 </div>
 
@@ -748,6 +758,10 @@ footer .end{font-family:"Playfair Display",Georgia,serif;color:var(--ink);letter
       " " + y + ", " + WEEKDAY_MED[weekday] + " | " + tamilDate;
     document.getElementById("mastDate").textContent =
       enDate + " " + EN_WEEKDAY[weekday] + " · " + tamilDate;
+    /* footer date line, as main/district: weekday, date (Tamil date, year) */
+    document.getElementById("footerDate").textContent =
+      WEEKDAY_MED[weekday] + ", " + day + " " + MONTH[m - 1] + " " + y +
+      " (" + tcal.month + " " + tcal.day + ", " + tcal.yearName + " ஆண்டு)";
     document.getElementById("topPlace").innerHTML = place.region
       ? '<span class="nw">' + esc(place.label) + ' ·</span> <span class="nw">' + esc(place.region) + "</span>"
       : esc(place.label);
