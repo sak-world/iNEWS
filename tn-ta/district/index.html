@@ -8,7 +8,7 @@
 <title>iNEWS District — மாவட்ட செய்திகள்</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Catamaran:wght@400;500;600;700;800;900&family=Noto+Serif+Tamil:wght@700;800&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Catamaran:wght@400;500;600;700;800;900&family=Noto+Sans+Tamil:wght@400;700&family=Noto+Serif+Tamil:wght@700;800&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
   --red:#d71920; --ink:#14181d; --muted:#5c665f; --line:#ddd8c8;
@@ -70,41 +70,54 @@ button{font:inherit;cursor:pointer;min-height:44px}
 @media(prefers-reduced-motion:reduce){.ms-mini{transition:none}.ms-reveal.ms-in{animation:none}}
 @media print{.ms-progress,.ms-mini,.ms-fab{display:none!important}}
 
-/* ===== Compact top banner / masthead, same as main edition ===== */
+/* ===== Header exactly as main iNEWS TN, 29 Dec 2026 =====
+   topline location/date/count, big iNEWS logo, QUICK ROUNDUP,
+   date line. Not the compact variant. */
 .topline{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;
-  gap:6px 14px;font-size:.92rem;font-weight:400;color:var(--muted);line-height:1.4;
-  border-bottom:1px solid var(--line);padding:12px 0 8px;min-width:0}
+  gap:6px 14px;font-family:"Noto Sans Tamil",system-ui,sans-serif;
+  font-size:.92rem;font-weight:400;letter-spacing:0;text-transform:none;
+  color:#5d5546;line-height:1.4;
+  border-bottom:1px solid #c9bda0;padding:18px 0 8px;min-width:0}
 .topline>span{display:inline-flex;align-items:center;gap:6px;min-width:0}
 .topline .top-left{justify-self:start;white-space:nowrap}
 .topline .top-centre{justify-self:center;text-align:center;justify-content:center}
 .topline .top-centre>span{min-width:0;overflow-wrap:break-word}
 .topline .top-right{justify-self:end;white-space:nowrap}
 .topline .nw{white-space:nowrap}
-.topline svg{color:var(--red);width:16px;height:16px;flex:0 0 auto}
-.masthead-row{display:block;border-bottom:1px solid var(--line);
-  padding-bottom:10px;margin:12px 0 12px;min-width:0}
+.topline b{color:inherit;font-weight:400}
+.topline svg{color:#a31621;width:16px;height:16px;flex:0 0 auto}
+.masthead-row{display:block;border-bottom:1px solid #c9bda0;
+  padding-bottom:10px;margin:14px 0 12px;min-width:0}
 .mast-centre{min-width:0;text-align:center;margin-bottom:10px}
 h1.masthead{margin:2px 0 0;line-height:1}
 .inews-logo{display:block;margin:0 auto;width:min(280px,34vw);height:auto}
-.tagline{text-align:center;font-size:14px;font-weight:800;color:#5b6470;margin:4px 0 0}
+.tagline{text-align:center;font-family:"Noto Sans Tamil",system-ui,sans-serif;
+  font-size:13px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;
+  color:#5b6470;margin:4px 0 0;padding-left:.3em}
 .tagline::before,.tagline::after{content:"";display:inline-block;vertical-align:middle;
   width:34px;border-top:2px solid #cf142b;margin:0 12px}
 .mast-dates-mobile{display:none}
 @media(max-width:960px){
   .topline{display:flex;justify-content:space-between;align-items:center;gap:10px;
-    font-size:clamp(12px,3.6vw,14px);padding-bottom:8px}
+    font-size:clamp(12px,3.6vw,14px);line-height:1.4;padding-bottom:8px}
   .topline .top-centre{display:none}
   .topline .top-left,.topline .top-right{white-space:nowrap;max-width:none}
   .topline .top-right{text-align:right}
   .topline>span{align-items:center;gap:5px}
-  .topline svg{width:15px;height:15px}
-  .mast-dates-mobile{display:block;margin:6px 0 0;text-align:center;
-    font-size:clamp(10.5px,3.3vw,13.5px);font-weight:400;line-height:1.45;color:var(--muted)}
-  .mast-dates-mobile>span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .mast-dates-mobile svg{color:var(--red);width:1.1em;height:1.1em;vertical-align:-2px;margin-right:6px}
+  .topline svg{width:15px;height:15px;margin-top:0}
+  .mast-centre{margin-bottom:8px}
+  .inews-logo{width:min(270px,76vw)}
+  .tagline{font-size:12px;letter-spacing:.28em;padding-left:.28em;margin:6px 0 8px}
+  .tagline::before,.tagline::after{width:28px;margin:0 10px}
+  .mast-dates-mobile{display:block;margin:0 0 6px;text-align:center;
+    font-family:"Noto Sans Tamil",system-ui,sans-serif;
+    font-size:clamp(10.5px,3.3vw,13.5px);font-weight:400;line-height:1.45;color:#5d5546}
+  .mast-dates-mobile>span{display:block;white-space:nowrap}
+  .mast-dates-mobile svg{color:#a31621;width:1.1em;height:1.1em;vertical-align:-2px;margin-right:6px}
 }
 @media(min-width:641px) and (max-width:960px){
   .topline{font-size:15px}
+  .inews-logo{width:min(320px,60vw)}
   .mast-dates-mobile{font-size:15px}
 }
 
@@ -186,8 +199,8 @@ footer{margin:34px 0 0;border-top:1px solid var(--line);padding-top:14px;color:v
 </div>
 
 <main class="wrap">
-  <!-- Compact top banner, same as main edition: topline,
-       centred logo, edition tagline, date line on phone -->
+  <!-- Header exactly as main iNEWS TN: topline location/date/count,
+       big iNEWS logo, QUICK ROUNDUP, date line -->
   <div class="topline">
     <span class="top-left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21.5S5 15.6 5 9.8A7 7 0 0 1 19 9.8C19 15.6 12 21.5 12 21.5Z"/><circle cx="12" cy="9.8" r="2.6"/></svg><span><span class="nw"><b id="locName">வடக்கு</b> ·</span> <span class="nw">தமிழ்நாடு</span></span></span>
     <span class="top-centre"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>29 Dec 2026, Tuesday | 29 டிச. 2026, செவ்வாய் | மார்கழி 14 பராபவ ஆண்டு</span></span>
@@ -195,8 +208,8 @@ footer{margin:34px 0 0;border-top:1px solid var(--line);padding-top:14px;color:v
   </div>
   <div class="masthead-row">
     <div class="mast-centre" id="mast">
-      <h1 class="masthead" aria-label="iNEWS — மாவட்டப் பதிப்பு"><svg class="inews-logo" viewBox="0 0 276 92" role="img" aria-label="iNEWS" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="8" width="62" height="62" rx="10" fill="#cf142b"/><circle cx="37" cy="28" r="7" fill="#ffffff"/><rect x="31" y="42" width="12" height="20" rx="3" fill="#ffffff"/><text x="82" y="62" font-family="'Playfair Display',Georgia,serif" font-size="58" font-weight="900" letter-spacing="2" fill="#14181d">NEWS</text><rect x="6" y="82" width="264" height="3" fill="#14181d"/><rect x="6" y="82" width="62" height="3" fill="#cf142b"/></svg></h1>
-      <p class="tagline">மாவட்டப் பதிப்பு</p>
+      <h1 class="masthead" aria-label="iNEWS — Quick roundup"><svg class="inews-logo" viewBox="0 0 276 92" role="img" aria-label="iNEWS" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="8" width="62" height="62" rx="10" fill="#cf142b"/><circle cx="37" cy="28" r="7" fill="#ffffff"/><rect x="31" y="42" width="12" height="20" rx="3" fill="#ffffff"/><text x="82" y="62" font-family="'Playfair Display',Georgia,serif" font-size="58" font-weight="900" letter-spacing="2" fill="#14181d">NEWS</text><rect x="6" y="82" width="264" height="3" fill="#14181d"/><rect x="6" y="82" width="62" height="3" fill="#cf142b"/></svg></h1>
+      <p class="tagline">Quick roundup</p>
       <p class="mast-dates-mobile"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>29 Dec 2026 Tuesday · மார்கழி 14 பராபவ ஆண்டு</span></p>
     </div>
   </div>
