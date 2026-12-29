@@ -768,6 +768,93 @@
     .gowri-chip b{font-size:15px}
     .gowri-time{font-size:13.5px}
   }
+
+  /* ===== compact 1-card timings, 29 Dec 2026 (Elite) =====
+     TOP: all four masthead timings (நல்ல நேரம் / ராகு காலம் /
+     எமகண்டம் / குளிகை) merge into ONE card under the centred logo
+     on every device — four columns on desktop (நல்ல நேரம் wider for
+     its ranges), four stacked rows on phone/tablet. BOTTOM: the
+     four tinted astro cards become the same compact 1-card row
+     layout. Everywhere: no tinted background, font colours kept
+     (green / red / amber / purple), label and AM/PM ranges
+     together, ranges wrapping whole so நல்ல நேரம் packs into two
+     lines on a phone. Top stays today-fixed at the reader's
+     place, bottom stays date-picker driven at the same place —
+     ids and timing logic unchanged, this is layout only. */
+  .masthead-row{display:block;padding-bottom:10px;margin-bottom:12px}
+  .mast-centre{margin-bottom:10px}
+  .mast-centre .inews-logo{width:min(280px,34vw)}
+  .mast-centre .tagline{margin:4px 0 0}
+  .mast-timings{display:grid;width:100%;max-width:1020px;margin:0 auto;
+    grid-template-columns:minmax(0,2.25fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);
+    background:transparent;border:1px solid #d9d4c7;border-radius:14px;
+    overflow:hidden;font-family:"Noto Sans Tamil","Segoe UI",system-ui,sans-serif}
+  .mast-timings .flank-pill,
+  .mast-timings .flank-pill.good,.mast-timings .flank-pill.rahu,
+  .mast-timings .flank-pill.yama,.mast-timings .flank-pill.kuli{
+    align-items:flex-start;gap:6px;padding:8px 14px;min-width:0;
+    border:none;border-radius:0;background:transparent;
+    font-size:14.5px;line-height:1.45}
+  .mast-timings .flank-pill+.flank-pill{border-left:1px solid #f0ece1}
+  .mast-timings .flank-pill .ic{width:16px;height:16px;margin-top:3px}
+  .mast-timings .flank-pill>span{display:flex;flex-wrap:wrap;
+    align-items:baseline;gap:1px 10px;flex:1 1 auto;min-width:0}
+  .mast-timings .flank-pill b{white-space:nowrap}
+  .mast-timings .flank-pill .pill-times{display:inline;
+    font-size:13.5px;white-space:normal}
+  .mast-timings .time-range{display:inline-block}
+  /* bottom astro timings: one card, four compact rows */
+  .timing-cards{gap:0;margin-top:10px;background:transparent;
+    border:1px solid #d9d4c7;border-radius:14px;overflow:hidden;
+    padding:3px 0}
+  .timing-cards .timing-card{background:transparent;border:none;
+    border-radius:0;padding:6px 16px;gap:4px 14px;
+    align-items:baseline;justify-content:flex-start;
+    font-size:16px;line-height:1.45}
+  .timing-cards .timing-card+.timing-card{border-top:1px solid #f0ece1}
+  .timing-cards .timing-card dt{flex:0 0 150px;gap:8px}
+  .timing-cards .timing-card dt .ic{width:19px;height:19px;padding:0;
+    background:transparent;border-radius:0}
+  .timing-cards .timing-card dd{flex:1 1 auto;text-align:left;
+    padding-left:0}
+  .timing-cards .timing-card .time-range{display:inline-block;
+    white-space:nowrap}
+  .timing-cards .timing-card .range-sep{display:inline}
+  @media(max-width:960px){
+    /* one card, four stacked rows under the logo */
+    .mast-centre{margin-bottom:8px}
+    .mast-centre .inews-logo{width:min(270px,76vw)}
+    .mast-centre .tagline{margin:6px 0 8px}
+    .mast-timings{display:block;max-width:600px}
+    .mast-timings .flank-pill,
+    .mast-timings .flank-pill.good,.mast-timings .flank-pill.rahu,
+    .mast-timings .flank-pill.yama,.mast-timings .flank-pill.kuli{
+      padding:5px 12px;
+      font-size:clamp(13px,3.7vw,15px);line-height:1.42}
+    .mast-timings .flank-pill+.flank-pill{border-left:none}
+    .mast-timings .flank-pill:first-child{padding-top:9px}
+    .mast-timings .flank-pill:last-child{padding-bottom:9px}
+    .mast-timings .flank-pill .ic{width:15px;height:15px;margin-top:3px}
+    /* label and ranges flow as one line of text: நல்ல நேரம் label +
+       first range on line one, remaining ranges pack on line two */
+    .mast-timings .flank-pill>span{display:block}
+    .mast-timings .flank-pill b{margin-right:10px}
+    .mast-timings .flank-pill .pill-times{display:inline;
+      font-size:clamp(12.5px,3.5vw,14px)}
+  }
+  @media(max-width:640px){
+    /* label and times flow as one line of text, ranges wrapping
+       whole underneath — same packing as the top card */
+    .timing-cards .timing-card{display:block;padding:5px 12px;
+      font-size:15.5px;line-height:1.45}
+    .timing-cards .timing-card:first-child{padding-top:8px}
+    .timing-cards .timing-card:last-child{padding-bottom:8px}
+    .timing-cards .timing-card dt{display:inline-flex;vertical-align:baseline}
+    .timing-cards .timing-card dt .ic{width:17px;height:17px;
+      align-self:center}
+    .timing-cards .timing-card dd{display:inline;margin-left:10px;
+      font-size:clamp(13.5px,3.9vw,15px)}
+  }
 </style>
 </head>
 <body>
@@ -779,16 +866,14 @@
     <span class="top-right"><svg class="ic" aria-hidden="true"><use href="#i-news"/></svg><span><b><span class="nw">60</span> <span class="nw">செய்திகள்</span></b></span></span>
   </div>
   <div class="masthead-row">
-    <div class="mast-flank" aria-label="நல்ல நேரம், ராகு காலம்">
-      <p class="flank-pill good"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span><b>நல்ல நேரம்</b><span class="pill-times" id="mastGood"><span class="time-range">7.55 AM → 12.10 PM</span><span class="range-sep"> · </span><span class="time-range">1.36 PM → 3.01 PM</span><br class="range-break"><span class="time-range">4.26 PM → 5.51 PM</span></span></span></p>
-      <p class="flank-pill rahu"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg><span><b>ராகு காலம்</b><span class="pill-times" id="mastRahu">3.01 PM → 4.27 PM</span></span></p>
-    </div>
     <div class="mast-centre">
   <h1 class="masthead" aria-label="iNEWS — Quick roundup"><svg class="inews-logo" viewBox="0 0 276 92" role="img" aria-label="iNEWS" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="8" width="62" height="62" rx="10" fill="#cf142b"/><circle cx="37" cy="28" r="7" fill="#ffffff"/><rect x="31" y="42" width="12" height="20" rx="3" fill="#ffffff"/><text x="82" y="62" font-family="'Playfair Display',Georgia,serif" font-size="58" font-weight="900" letter-spacing="2" fill="#14181d">NEWS</text><rect x="6" y="82" width="264" height="3" fill="#14181d"/><rect x="6" y="82" width="62" height="3" fill="#cf142b"/></svg></h1>
   <p class="tagline">Quick roundup</p>
   <p class="mast-dates-mobile"><span><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg>29 Dec 2026 Tuesday · மார்கழி 14 பராபவ ஆண்டு</span></p>
     </div>
-    <div class="mast-flank" aria-label="எமகண்டம், குளிகை">
+    <div class="mast-timings" aria-label="நல்ல நேரம், ராகு காலம், எமகண்டம், குளிகை">
+      <p class="flank-pill good"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span><b>நல்ல நேரம்</b><span class="pill-times" id="mastGood"><span class="time-range">7.55 AM → 12.10 PM</span><span class="range-sep"> · </span><span class="time-range">1.36 PM → 3.01 PM</span><span class="range-sep"> · </span><span class="time-range">4.26 PM → 5.51 PM</span></span></span></p>
+      <p class="flank-pill rahu"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg><span><b>ராகு காலம்</b><span class="pill-times" id="mastRahu">3.01 PM → 4.27 PM</span></span></p>
       <p class="flank-pill yama"><svg class="ic" aria-hidden="true"><use href="#i-hourglass"/></svg><span><b>எமகண்டம்</b><span class="pill-times" id="mastYama">9.20 AM → 10.46 AM</span></span></p>
       <p class="flank-pill kuli"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg><span><b>குளிகை</b><span class="pill-times" id="mastKuli">12.11 PM → 1.36 PM</span></span></p>
     </div>
@@ -1246,18 +1331,13 @@
      the minute tick (so they roll to the new day at midnight) —
      never from the date picker. */
   /* நல்ல நேரம் ranges: whole ranges joined by " · ", never split
-     mid-range. Masthead breaks after the second range (two ranges
-     on line one, the rest on line two; the stacked phone/tablet
-     blocks are full width, so the same two lines fit there). The
-     bottom card
-     wraps naturally: one line on desktop, max two on phone. */
-  function goodRangesHtml(texts, breakAfterTwo) {
+     mid-range, wrapping naturally after the label in the compact
+     1-card layout — two lines on a phone, one on desktop. */
+  function goodRangesHtml(texts) {
     return texts.map(function (t, i) {
       var last = i === texts.length - 1;
-      var brk = breakAfterTwo && i === 1 && texts.length > 2;
       return '<span class="time-range">' + t + "</span>" +
-        (brk ? '<br class="range-break">' :
-         last ? "" : '<span class="range-sep"> · </span>');
+        (last ? "" : '<span class="range-sep"> · </span>');
     }).join("");
   }
   function renderMasthead() {
@@ -1267,7 +1347,7 @@
       var el = document.getElementById(id);
       if (el) el.innerHTML = html;
     }
-    setMasthead("mastGood", goodRangesHtml(tm.goodTexts, true));
+    setMasthead("mastGood", goodRangesHtml(tm.goodTexts));
     setMasthead("mastRahu", tm.rahuText);
     setMasthead("mastYama", tm.yamaText);
     setMasthead("mastKuli", tm.kuliText);
@@ -1353,7 +1433,7 @@
     var rahuText = bottomTimings.rahuText;
     var yamaText = bottomTimings.yamaText;
     var kuliText = bottomTimings.kuliText;
-    var nallaNeram = goodRangesHtml(bottomTimings.goodTexts, false);
+    var nallaNeram = goodRangesHtml(bottomTimings.goodTexts);
     function timingCard(label, value, cls, icn) {
       return '<div class="timing-card ' + cls + '"><dt>' + icon(icn) + label + "</dt><dd>" + value + "</dd></div>";
     }
