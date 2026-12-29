@@ -855,6 +855,80 @@
     .timing-cards .timing-card dd{display:inline;margin-left:10px;
       font-size:clamp(13.5px,3.9vw,15px)}
   }
+
+  /* ===== diamond separator timings, 29 Dec 2026 (Elite approved mockup) =====
+     TOP and BOTTOM are the same 1-card layout: uniform rows,
+     label left (icon + name in a fixed column), AM/PM times in
+     the right column, so every row lines up and எமகண்டம் no
+     longer wraps unevenly. No background colour; font colours
+     kept (green / red / amber / purple). A small gold ◆ sits
+     centred on each row divider, and the same small gold ◆
+     separates the நல்ல நேரம் ranges (attached to the range
+     before it, so it never leads a wrapped line). Top stays
+     today-fixed, bottom stays date-picker driven. */
+  .time-unit{display:inline-block;white-space:nowrap}
+  .range-sep{color:#c49a12;font-size:.5em;vertical-align:.22em;
+    margin:0 .5em;white-space:nowrap}
+  /* top card: four stacked rows on every device */
+  .mast-timings{display:block;max-width:820px}
+  .mast-timings .flank-pill,
+  .mast-timings .flank-pill.good,.mast-timings .flank-pill.rahu,
+  .mast-timings .flank-pill.yama,.mast-timings .flank-pill.kuli{
+    display:grid;grid-template-columns:26px 132px minmax(0,1fr);
+    align-items:baseline;column-gap:8px;position:relative;
+    padding:9px 16px;background:transparent}
+  .mast-timings .flank-pill>span{display:contents}
+  .mast-timings .flank-pill .ic{width:18px;height:18px;margin:3px 0 0;align-self:start}
+  .mast-timings .flank-pill b{font-size:16px;white-space:nowrap;margin:0}
+  .mast-timings .flank-pill .pill-times{font-size:15.5px;text-align:left}
+  .mast-timings .flank-pill+.flank-pill{border-left:none;
+    border-top:1px solid #e7e0cf}
+  .mast-timings .flank-pill+.flank-pill::before,
+  .timing-cards .timing-card+.timing-card::before{
+    content:"◆";position:absolute;top:0;left:50%;z-index:1;
+    transform:translate(-50%,-54%);color:#c49a12;background:#fff;
+    padding:0 7px;font-size:9px;line-height:1}
+  /* bottom card: identical rows */
+  .timing-cards{padding:2px 0}
+  .timing-cards .timing-card{display:grid;position:relative;
+    grid-template-columns:166px minmax(0,1fr);
+    align-items:baseline;column-gap:8px;padding:9px 16px;
+    background:transparent;font-size:16px;line-height:1.45}
+  .timing-cards .timing-card+.timing-card{border-top:1px solid #e7e0cf}
+  .timing-cards .timing-card dt{flex:none;white-space:nowrap}
+  .timing-cards .timing-card dd{text-align:left;font-size:15.5px;margin:0}
+  @media(max-width:960px){
+    .mast-timings{max-width:600px}
+    .mast-timings .flank-pill,
+    .mast-timings .flank-pill.good,.mast-timings .flank-pill.rahu,
+    .mast-timings .flank-pill.yama,.mast-timings .flank-pill.kuli{
+      padding:8px 14px}
+    .mast-timings .flank-pill:first-child{padding-top:10px}
+    .mast-timings .flank-pill:last-child{padding-bottom:10px}
+  }
+  @media(max-width:640px){
+    /* fixed label column, times right: single-range rows stay on
+       one line (எமகண்டம் included); நல்ல நேரம் ranges wrap
+       whole in the time column, diamond between them */
+    .mast-timings .flank-pill,
+    .mast-timings .flank-pill.good,.mast-timings .flank-pill.rahu,
+    .mast-timings .flank-pill.yama,.mast-timings .flank-pill.kuli{
+      grid-template-columns:20px 102px minmax(0,1fr);
+      column-gap:6px;padding:8px 12px;line-height:1.5}
+    .mast-timings .flank-pill .ic{width:16px;height:16px}
+    .mast-timings .flank-pill b{font-size:15px}
+    .mast-timings .flank-pill .pill-times{
+      font-size:clamp(13px,3.7vw,14.5px);letter-spacing:-.02em}
+    .timing-cards .timing-card{display:grid;
+      grid-template-columns:128px minmax(0,1fr);
+      column-gap:6px;padding:8px 12px;font-size:15px;line-height:1.5}
+    .timing-cards .timing-card:first-child{padding-top:10px}
+    .timing-cards .timing-card:last-child{padding-bottom:10px}
+    .timing-cards .timing-card dt{display:flex;align-items:center;gap:7px}
+    .timing-cards .timing-card dt .ic{width:16px;height:16px}
+    .timing-cards .timing-card dd{margin:0;
+      font-size:clamp(13px,3.7vw,14.5px);letter-spacing:-.02em}
+  }
 </style>
 </head>
 <body>
@@ -872,7 +946,7 @@
   <p class="mast-dates-mobile"><span><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg>29 Dec 2026 Tuesday · மார்கழி 14 பராபவ ஆண்டு</span></p>
     </div>
     <div class="mast-timings" aria-label="நல்ல நேரம், ராகு காலம், எமகண்டம், குளிகை">
-      <p class="flank-pill good"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span><b>நல்ல நேரம்</b><span class="pill-times" id="mastGood"><span class="time-range">7.55 AM → 12.10 PM</span><span class="range-sep"> · </span><span class="time-range">1.36 PM → 3.01 PM</span><span class="range-sep"> · </span><span class="time-range">4.26 PM → 5.51 PM</span></span></span></p>
+      <p class="flank-pill good"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span><b>நல்ல நேரம்</b><span class="pill-times" id="mastGood"><span class="time-unit"><span class="time-range">7.55 AM → 12.10 PM</span><span class="range-sep" aria-hidden="true">◆</span></span><span class="time-unit"><span class="time-range">1.36 PM → 3.01 PM</span><span class="range-sep" aria-hidden="true">◆</span></span><span class="time-unit"><span class="time-range">4.26 PM → 5.51 PM</span></span></span></span></p>
       <p class="flank-pill rahu"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg><span><b>ராகு காலம்</b><span class="pill-times" id="mastRahu">3.01 PM → 4.27 PM</span></span></p>
       <p class="flank-pill yama"><svg class="ic" aria-hidden="true"><use href="#i-hourglass"/></svg><span><b>எமகண்டம்</b><span class="pill-times" id="mastYama">9.20 AM → 10.46 AM</span></span></p>
       <p class="flank-pill kuli"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg><span><b>குளிகை</b><span class="pill-times" id="mastKuli">12.11 PM → 1.36 PM</span></span></p>
@@ -1330,14 +1404,14 @@
   /* TOP blocks only. Called on load, when location arrives, and on
      the minute tick (so they roll to the new day at midnight) —
      never from the date picker. */
-  /* நல்ல நேரம் ranges: whole ranges joined by " · ", never split
+  /* நல்ல நேரம் ranges: whole ranges joined by a small gold ◆, never split
      mid-range, wrapping naturally after the label in the compact
      1-card layout — two lines on a phone, one on desktop. */
   function goodRangesHtml(texts) {
     return texts.map(function (t, i) {
       var last = i === texts.length - 1;
-      return '<span class="time-range">' + t + "</span>" +
-        (last ? "" : '<span class="range-sep"> · </span>');
+      return '<span class="time-unit"><span class="time-range">' + t + "</span>" +
+        (last ? "" : '<span class="range-sep" aria-hidden="true">◆</span>') + "</span>";
     }).join("");
   }
   function renderMasthead() {
