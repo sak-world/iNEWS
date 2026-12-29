@@ -680,11 +680,12 @@
     .topline .ic{width:15px;height:15px;margin-top:0}
     .masthead-row{grid-template-columns:repeat(2,minmax(0,1fr));
       align-items:stretch;gap:8px;margin-top:12px;padding-bottom:14px}
-    /* each flank is now one block holding its two timings; the two
-       1fr columns and stretch alignment keep both blocks the same
-       width and height */
+    /* exactly two blocks total: block 1 நல்ல நேரம் + ராகு காலம்,
+       block 2 எமகண்டம் + குளிகை. No background colour at all —
+       transparent, thin border only. The two 1fr columns and stretch
+       alignment keep both blocks the same width and height. */
     .mast-flank{display:flex;flex-direction:column;gap:0;max-width:none;
-      background:#fff;border:1.5px solid #d9d4c7;border-radius:14px;
+      background:transparent;border:1px solid #d9d4c7;border-radius:14px;
       overflow:hidden}
     .mast-centre{grid-column:1/-1;order:-1}
     .mast-centre .inews-logo{width:min(270px,76vw)}
@@ -698,18 +699,22 @@
     .mast-dates-mobile>span{display:block;white-space:nowrap}
     .mast-dates-mobile .ic{color:var(--red);width:1.1em;height:1.1em;
       vertical-align:-2px;margin-right:6px}
-    /* timings sit as plain rows inside the block — no pill fill or
-       outline, only the coloured icon and time text carry over;
-       flex:1 shares the block height evenly between the two rows */
-    .mast-flank .flank-pill{flex:1 1 0;align-items:center;gap:5px;
-      padding:9px clamp(7px,2.5vw,11px);
+    /* both timings sit as plain rows inside their single block — no
+       pill fill, no outline, no divider between them (that divider
+       made it read as four blocks). Only the font colours carry
+       over: green / red / amber / purple icons and times.
+       flex:1 shares the block height evenly between the two rows. */
+    .mast-flank .flank-pill,
+    .mast-flank .flank-pill.good,.mast-flank .flank-pill.rahu,
+    .mast-flank .flank-pill.yama,.mast-flank .flank-pill.kuli{
+      flex:1 1 0;align-items:flex-start;gap:5px;
+      padding:9px clamp(6px,2.5vw,11px);
       border:none;border-radius:0;background:transparent;
-      font-size:clamp(11.5px,3.7vw,14px);line-height:1.45}
-    .mast-flank .flank-pill + .flank-pill{border-top:1px solid #e7dfcf}
-    .mast-flank .flank-pill .ic{width:14px;height:14px;margin-top:0}
+      font-size:clamp(11px,3.7vw,14px);line-height:1.45}
+    .mast-flank .flank-pill .ic{width:14px;height:14px;margin-top:3px}
     .mast-flank .flank-pill b{white-space:nowrap;overflow-wrap:normal}
     .mast-flank .flank-pill .pill-times{white-space:nowrap;overflow-wrap:normal;
-      font-size:clamp(10px,3.25vw,12.5px)}
+      font-size:clamp(9px,3.25vw,12.5px)}
   }
 </style>
 </head>
