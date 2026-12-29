@@ -8,7 +8,7 @@
 <title>iNEWS District — மாவட்ட செய்திகள்</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Catamaran:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Catamaran:wght@400;500;600;700;800;900&family=Noto+Serif+Tamil:wght@700;800&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
   --red:#d71920; --ink:#14181d; --muted:#5c665f; --line:#ddd8c8;
@@ -25,37 +25,91 @@ body{margin:0;background:var(--paper);color:var(--ink);
 button{font:inherit;cursor:pointer;min-height:44px}
 .wrap{max-width:760px;margin:0 auto;padding:0 16px}
 
-/* Medium-style reading progress */
-#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--red);z-index:60}
+/* ===== Medium-style scrolling, same as main edition =====
+   1) reading progress bar, 2) floating mini-header once the
+   masthead scrolls away, 3) card reveal fade-in, 4) floating
+   back-to-top / next-story buttons. */
+.ms-progress{position:fixed;top:0;left:0;width:100%;height:3px;z-index:60;pointer-events:none}
+.ms-progress i{display:block;height:100%;background:#cf142b;transform:scaleX(0);transform-origin:0 50%}
+.ms-mini{position:fixed;top:0;left:0;right:0;z-index:59;background:rgba(255,255,255,.96);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);transform:translateY(-110%);visibility:hidden;
+  transition:transform .32s ease,visibility 0s .32s}
+.ms-mini.ms-show{transform:none;visibility:visible;transition:transform .32s ease}
+.ms-mini-in{max-width:760px;margin:0 auto;height:46px;padding:0 16px;
+  display:flex;align-items:center;gap:14px;min-width:0}
+.ms-logo{flex:0 0 auto;display:flex;align-items:center;gap:7px;border:0;background:none;
+  padding:4px 2px;cursor:pointer;min-height:0}
+.ms-logo .ms-i{width:24px;height:24px;border-radius:5px;background:#cf142b;color:#fff;
+  display:grid;place-items:center;font-family:"Playfair Display",Georgia,serif;
+  font-weight:900;font-size:16px;line-height:1}
+.ms-logo b{font-family:"Playfair Display",Georgia,serif;font-weight:900;
+  letter-spacing:.06em;font-size:17px;color:#14181d}
+.ms-date{color:var(--muted);font-size:13.5px;white-space:nowrap;overflow:hidden;
+  text-overflow:ellipsis;min-width:0}
+.ms-section{margin-left:auto;max-width:42%;white-space:nowrap;overflow:hidden;
+  text-overflow:ellipsis;text-align:right;font-family:"Noto Serif Tamil",serif;
+  font-weight:700;font-size:14.5px;color:var(--red)}
+.ms-fab{position:fixed;z-index:59;overflow:hidden;
+  right:max(14px,calc((100vw - 760px)/2 + 14px));
+  bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);
+  border-radius:999px;box-shadow:0 6px 20px rgba(23,19,12,.14)}
+.ms-fab button{width:46px;height:46px;border:0;background:none;color:var(--ink);
+  display:grid;place-items:center;cursor:pointer;padding:0}
+.ms-fab button+button{border-top:1px solid #eee5d2}
+.ms-fab button:active{background:#faf3e3}
+.ms-fab button[disabled]{opacity:.28;cursor:default}
+.ms-fab svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;
+  stroke-linecap:round;stroke-linejoin:round}
+.ms-logo:focus-visible,.ms-fab button:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+.ms-reveal.ms-in{animation:ms-rise .55s ease both}
+@keyframes ms-rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.card{scroll-margin-top:60px}
+@media(max-width:640px){.ms-date{display:none}.ms-section{max-width:58%}}
+@media(prefers-reduced-motion:reduce){.ms-mini{transition:none}.ms-reveal.ms-in{animation:none}}
+@media print{.ms-progress,.ms-mini,.ms-fab{display:none!important}}
 
-/* Floating mini-header (appears after masthead, scrollspy label) */
-#mini{position:fixed;top:0;left:0;right:0;max-width:100vw;overflow:hidden;z-index:55;background:rgba(255,255,255,.96);
-  border-bottom:1px solid var(--line);transform:translateY(-110%);transition:transform .25s ease}
-#mini.show{transform:translateY(0)}
-#mini .in{max-width:760px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:10px;min-width:0}
-.mini-logo{display:flex;align-items:center;gap:6px;font-family:"Playfair Display",serif;font-weight:900;font-size:19px;letter-spacing:.02em;white-space:nowrap}
-.mini-logo .sq{background:var(--red);color:#fff;border-radius:5px;width:24px;height:24px;display:grid;place-items:center;font-family:Catamaran,sans-serif;font-weight:900;font-size:17px;line-height:1}
-#miniSection{margin-left:auto;color:var(--red);font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-
-/* Top location bar — same as main edition */
-.topbar{display:flex;align-items:center;gap:8px;padding:14px 0 10px;border-bottom:1px solid var(--line);font-size:16px;color:#4c554d;min-width:0}
-.topbar .loc{display:flex;align-items:center;gap:6px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.topbar .loc b{color:var(--ink);font-weight:700}
-.topbar .count{margin-left:auto;display:flex;align-items:center;gap:6px;white-space:nowrap}
-.topbar svg{flex:none}
-
-/* Masthead */
-.mast{text-align:center;padding:20px 0 4px}
-.logo{display:flex;align-items:center;justify-content:center;gap:12px}
-.logo .sq{background:var(--red);color:#fff;border-radius:14px;width:74px;height:74px;display:grid;place-items:center;font-weight:900;font-size:56px;line-height:1;padding-bottom:8px}
-.logo .word{font-family:"Playfair Display",serif;font-weight:900;font-size:clamp(52px,15vw,84px);letter-spacing:.01em;line-height:1}
-.rule{height:5px;margin:16px 4px 0;background:linear-gradient(to right,var(--red) 0 30%,var(--ink) 30% 100%)}
-.edition{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:14px;color:#55606b;font-weight:800;font-size:16px}
-.edition::before,.edition::after{content:"";height:3px;width:44px;background:var(--red)}
-.dateline{text-align:center;color:#5a5a4e;font-size:clamp(14px,4vw,16px);margin:10px 0 0;display:flex;justify-content:center;gap:4px 8px;align-items:center;flex-wrap:wrap}.dateline .grp{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}.dateline svg{flex:none}
+/* ===== Compact top banner / masthead, same as main edition ===== */
+.topline{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;
+  gap:6px 14px;font-size:.92rem;font-weight:400;color:var(--muted);line-height:1.4;
+  border-bottom:1px solid var(--line);padding:12px 0 8px;min-width:0}
+.topline>span{display:inline-flex;align-items:center;gap:6px;min-width:0}
+.topline .top-left{justify-self:start;white-space:nowrap}
+.topline .top-centre{justify-self:center;text-align:center;justify-content:center}
+.topline .top-centre>span{min-width:0;overflow-wrap:break-word}
+.topline .top-right{justify-self:end;white-space:nowrap}
+.topline .nw{white-space:nowrap}
+.topline svg{color:var(--red);width:16px;height:16px;flex:0 0 auto}
+.masthead-row{display:block;border-bottom:1px solid var(--line);
+  padding-bottom:10px;margin:12px 0 12px;min-width:0}
+.mast-centre{min-width:0;text-align:center;margin-bottom:10px}
+h1.masthead{margin:2px 0 0;line-height:1}
+.inews-logo{display:block;margin:0 auto;width:min(280px,34vw);height:auto}
+.tagline{text-align:center;font-size:14px;font-weight:800;color:#5b6470;margin:4px 0 0}
+.tagline::before,.tagline::after{content:"";display:inline-block;vertical-align:middle;
+  width:34px;border-top:2px solid #cf142b;margin:0 12px}
+.mast-dates-mobile{display:none}
+@media(max-width:960px){
+  .topline{display:flex;justify-content:space-between;align-items:center;gap:10px;
+    font-size:clamp(12px,3.6vw,14px);padding-bottom:8px}
+  .topline .top-centre{display:none}
+  .topline .top-left,.topline .top-right{white-space:nowrap;max-width:none}
+  .topline .top-right{text-align:right}
+  .topline>span{align-items:center;gap:5px}
+  .topline svg{width:15px;height:15px}
+  .mast-dates-mobile{display:block;margin:6px 0 0;text-align:center;
+    font-size:clamp(10.5px,3.3vw,13.5px);font-weight:400;line-height:1.45;color:var(--muted)}
+  .mast-dates-mobile>span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mast-dates-mobile svg{color:var(--red);width:1.1em;height:1.1em;vertical-align:-2px;margin-right:6px}
+}
+@media(min-width:641px) and (max-width:960px){
+  .topline{font-size:15px}
+  .mast-dates-mobile{font-size:15px}
+}
 
 /* Direction selector row — like main edition section header */
-.selrow{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px 12px;margin:26px 0 0;border-bottom:2px solid #e3e6e8;padding-bottom:0;min-width:0}
+.selrow{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px 12px;margin:18px 0 0;scroll-margin-top:60px;border-bottom:2px solid #e3e6e8;padding-bottom:0;min-width:0}
 .selrow h1{margin:0;font-size:clamp(23px,6.4vw,40px);font-weight:900;line-height:1.15;padding-bottom:8px;border-bottom:5px solid var(--blue);margin-bottom:-2px;white-space:nowrap}
 #openSel{margin-left:auto;flex:none;white-space:nowrap;background:#f0f0ef;border:0;border-radius:4px;padding:10px 14px;
   font-size:17px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:8px;margin-bottom:8px}
@@ -69,9 +123,7 @@ button{font:inherit;cursor:pointer;min-height:44px}
 /* Cards */
 #cards{display:grid;gap:18px;margin:18px 0 0}
 @media (min-width:680px){#cards{grid-template-columns:1fr 1fr}#cards .card.lead{grid-column:1/-1}}
-.card{border:1px solid #e2e4e0;border-radius:14px;padding:16px 16px 14px;background:#fff;min-width:0;
-  animation:cardIn .45s ease both}
-@keyframes cardIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.card{border:1px solid #e2e4e0;border-radius:14px;padding:16px 16px 14px;background:#fff;min-width:0}
 .card.lead{border-top:6px solid var(--red);padding-top:14px}
 .card .meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
 .num{background:var(--ink);color:#fff;font-weight:900;font-size:15px;min-width:26px;height:26px;border-radius:4px;display:grid;place-items:center;padding:0 5px;flex:none}
@@ -115,45 +167,38 @@ footer{margin:34px 0 0;border-top:1px solid var(--line);padding-top:14px;color:v
 .dir.on .dname{color:var(--blue)}
 .dir:active{background:#f0f0ef}
 
-/* Floating up / next */
-#floatNav{position:fixed;right:14px;z-index:55;display:flex;flex-direction:column;gap:8px;
-  bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 16px)}
-#floatNav button{width:46px;height:46px;border-radius:50%;border:1px solid #d8dcd6;background:#fff;
-  font-size:19px;box-shadow:0 4px 14px rgba(0,0,0,.14);display:grid;place-items:center;padding:0}
 </style>
 </head>
 <body>
-<div id="progress"></div>
-
-<header id="mini" aria-hidden="true">
-  <div class="in">
-    <span class="mini-logo"><span class="sq">i</span>NEWS</span>
-    <span id="miniSection">வடக்கு</span>
+<!-- Medium-style scrolling, same as main edition: progress bar,
+     floating mini-header, floating back-to-top / next-story. -->
+<div class="ms-progress" aria-hidden="true"><i id="msBar"></i></div>
+<div class="ms-mini" id="msMini">
+  <div class="ms-mini-in">
+    <button type="button" class="ms-logo" id="msHome" aria-label="iNEWS — மேலே செல்"><span class="ms-i" aria-hidden="true">i</span><b>NEWS</b></button>
+    <span class="ms-date" id="msDate"></span>
+    <span class="ms-section" id="msSection"></span>
   </div>
-</header>
+</div>
+<div class="ms-fab" id="msFab">
+  <button type="button" id="msTop" aria-label="மேலே செல்" title="மேலே"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button>
+  <button type="button" id="msNext" aria-label="அடுத்த செய்தி" title="அடுத்த செய்தி"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
+</div>
 
 <main class="wrap">
-  <!-- Top bar: direction changes with selector -->
-  <div class="topbar">
-    <span class="loc">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#b3121a" stroke-width="2"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
-      <span><b id="locName">வடக்கு</b> · தமிழ்நாடு</span>
-    </span>
-    <span class="count">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#b3121a" stroke-width="2"><rect x="3" y="5" width="15" height="14" rx="2"/><path d="M18 9h2a1 1 0 0 1 1 1v7a2 2 0 0 1-2 2M7 9h7M7 13h7M7 17h4"/></svg>
-      <span id="countLabel">15 செய்திகள்</span>
-    </span>
+  <!-- Compact top banner, same as main edition: topline,
+       centred logo, edition tagline, date line on phone -->
+  <div class="topline">
+    <span class="top-left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21.5S5 15.6 5 9.8A7 7 0 0 1 19 9.8C19 15.6 12 21.5 12 21.5Z"/><circle cx="12" cy="9.8" r="2.6"/></svg><span><span class="nw"><b id="locName">வடக்கு</b> ·</span> <span class="nw">தமிழ்நாடு</span></span></span>
+    <span class="top-centre"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>29 Dec 2026, Tuesday | 29 டிச. 2026, செவ்வாய் | மார்கழி 14 பராபவ ஆண்டு</span></span>
+    <span class="top-right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3.5" y="5" width="14" height="14" rx="1.5"/><path d="M17.5 9.5h1a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-1M7 9h7M7 12.5h7M7 16h4.5"/></svg><span><span class="nw" id="countLabel">15 செய்திகள்</span></span></span>
   </div>
-
-  <!-- Masthead -->
-  <div class="mast" id="mast">
-    <div class="logo"><span class="sq">i</span><span class="word">NEWS</span></div>
-    <div class="rule"></div>
-    <div class="edition">மாவட்டப் பதிப்பு</div>
-    <p class="dateline">
-      <span class="grp"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#b3121a" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>29 Dec 2026 Tuesday</span></span>
-      <span class="grp">மார்கழி 14 பராபவ ஆண்டு</span>
-    </p>
+  <div class="masthead-row">
+    <div class="mast-centre" id="mast">
+      <h1 class="masthead" aria-label="iNEWS — மாவட்டப் பதிப்பு"><svg class="inews-logo" viewBox="0 0 276 92" role="img" aria-label="iNEWS" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="8" width="62" height="62" rx="10" fill="#cf142b"/><circle cx="37" cy="28" r="7" fill="#ffffff"/><rect x="31" y="42" width="12" height="20" rx="3" fill="#ffffff"/><text x="82" y="62" font-family="'Playfair Display',Georgia,serif" font-size="58" font-weight="900" letter-spacing="2" fill="#14181d">NEWS</text><rect x="6" y="82" width="264" height="3" fill="#14181d"/><rect x="6" y="82" width="62" height="3" fill="#cf142b"/></svg></h1>
+      <p class="tagline">மாவட்டப் பதிப்பு</p>
+      <p class="mast-dates-mobile"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>29 Dec 2026 Tuesday · மார்கழி 14 பராபவ ஆண்டு</span></p>
+    </div>
   </div>
 
   <!-- Selector row: direction name + selector button -->
@@ -184,12 +229,17 @@ footer{margin:34px 0 0;border-top:1px solid var(--line);padding-top:14px;color:v
   </div>
 </div>
 
-<div id="floatNav">
-  <button id="toTop" aria-label="மேலே செல்">⌃</button>
-  <button id="toNext" aria-label="அடுத்த செய்தி">⌄</button>
-</div>
-
 <script>
+/* Always load at the top, same as main edition: scroll
+   restoration must not jump the page down on refresh.
+   The ?direction= choice in the address is kept. */
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+if (location.hash) {
+  history.replaceState(null, "", location.pathname + location.search);
+}
+window.scrollTo(0, 0);
+window.addEventListener("load", function () { window.scrollTo(0, 0); });
+
 /* 38 districts grouped into 5 directions (9 + 9 + 8 + 5 + 7 = 38). */
 var DIRECTIONS = [
  {id:"north", name:"வடக்கு", districts:["சென்னை","செங்கல்பட்டு","காஞ்சிபுரம்","திருவள்ளூர்","வேலூர்","இராணிப்பேட்டை","திருப்பத்தூர்","திருவண்ணாமலை","விழுப்புரம்"]},
@@ -1136,10 +1186,10 @@ function selectDirection(id, scroll){
   var dir = DIR[id], cards = DATA[id];
   $("locName").textContent = dir.name;
   $("directionTitle").textContent = dir.name;
-  $("miniSection").textContent = dir.name;
+  $("msSection").textContent = dir.name;
   $("countLabel").textContent = cards.length + " செய்திகள்";
   $("cards").innerHTML = cards.map(function(c,i){
-    return '<article class="card'+(i===0?" lead":"")+'" style="animation-delay:'+(i*60)+'ms" data-district="'+esc(c.district)+'">'
+    return '<article class="card'+(i===0?" lead":"")+'" data-district="'+esc(c.district)+'">'
       + '<div class="meta"><span class="num">'+(i+1)+'</span>'
       + '<span class="dist-tag">'+PIN+esc(c.district)+'</span>'
       + '<span class="cat">'+esc(c.cat)+'</span>'
@@ -1148,9 +1198,11 @@ function selectDirection(id, scroll){
       + "<ul>"+c.pts.map(function(p){return "<li>"+esc(p)+"</li>";}).join("")+"</ul>"
       + "</article>";
   }).join("");
+  setupReveal();
+  scheduleUpdate();
   if(scroll){
-    var y = $("selrow").getBoundingClientRect().top + window.scrollY - 8;
-    window.scrollTo({top:y, behavior:"smooth"});
+    var y = $("selrow").getBoundingClientRect().top + window.scrollY - 58;
+    window.scrollTo({top:y, behavior:reducedMotion ? "auto" : "smooth"});
   }
 }
 
@@ -1163,34 +1215,105 @@ $("closeSel").onclick = closeSheet;
 $("backdrop").onclick = closeSheet;
 document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeSheet(); });
 
-/* Medium-style: progress + mini-header scrollspy (direction · district) */
-function onScroll(){
-  var h = document.documentElement;
-  var max = h.scrollHeight - window.innerHeight;
-  $("progress").style.width = (max>0 ? (window.scrollY/max*100) : 0) + "%";
-  var mastBottom = $("mast").getBoundingClientRect().bottom;
-  $("mini").classList.toggle("show", mastBottom < 0);
+/* Medium-style scrolling, same as main edition: progress bar,
+   floating mini-header with the current direction · district,
+   card reveal fade-in, floating back-to-top / next-story. */
+var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var msBehaviour = reducedMotion ? "auto" : "smooth";
+
+/* mini-header date, read from the masthead so it always
+   matches the edition on the page */
+(function(){
+  var dateSrc = document.querySelector(".mast-dates-mobile span") ||
+                document.querySelector(".top-centre span:last-child");
+  var dateEl = $("msDate");
+  if (dateSrc && dateEl) dateEl.textContent = dateSrc.textContent.trim();
+})();
+
+/* Reading line just below the 46px mini-header, as on main:
+   the card whose box contains this line is the one being read,
+   so the label flips the moment a card top reaches the header. */
+var MS_PROBE = 64;
+function currentLabel(){
   var label = DIR[current].name, best = null, bestTop = -Infinity;
   Array.prototype.forEach.call(document.querySelectorAll(".card"),function(c){
     var t = c.getBoundingClientRect().top;
-    if(t <= 120 && t > bestTop){ bestTop = t; best = c; }
+    if(t <= MS_PROBE && t > bestTop){ bestTop = t; best = c; }
   });
   if(best) label = DIR[current].name + " · " + best.getAttribute("data-district");
-  $("miniSection").textContent = label;
+  return label;
 }
-window.addEventListener("scroll",onScroll,{passive:true});
-window.addEventListener("resize",onScroll);
 
-/* Floating nav */
-$("toTop").onclick=function(){ window.scrollTo({top:0,behavior:"smooth"}); };
-$("toNext").onclick=function(){
-  var cards = document.querySelectorAll(".card"), target = null;
-  for(var i=0;i<cards.length;i++){
-    if(cards[i].getBoundingClientRect().top > 90){ target = cards[i]; break; }
+var msTicking = false;
+function msUpdate(){
+  msTicking = false;
+  var y = window.pageYOffset;
+  var max = document.documentElement.scrollHeight - window.innerHeight;
+  var p = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
+  $("msBar").style.transform = "scaleX(" + p + ")";
+  var mast = $("mast");
+  var mastBottom = mast ? mast.getBoundingClientRect().bottom + y : 320;
+  $("msMini").classList.toggle("ms-show", y >= mastBottom);
+  $("msTop").disabled = y <= 320;
+  var label = currentLabel();
+  if ($("msSection").textContent !== label) $("msSection").textContent = label;
+  /* next-story greys out once the last card is reached */
+  var cards = document.querySelectorAll(".card");
+  var last = cards.length ? cards[cards.length - 1] : null;
+  $("msNext").disabled = !last ||
+    last.getBoundingClientRect().top < window.innerHeight * 0.5;
+}
+function scheduleUpdate(){
+  if (!msTicking) { msTicking = true; window.requestAnimationFrame(msUpdate); }
+}
+window.addEventListener("scroll", scheduleUpdate, { passive: true });
+window.addEventListener("resize", scheduleUpdate);
+window.addEventListener("orientationchange", scheduleUpdate);
+window.addEventListener("load", scheduleUpdate);
+if ("ResizeObserver" in window) {
+  /* layout shifts without a scroll (fonts loading)
+     still refresh the label from live positions */
+  new ResizeObserver(scheduleUpdate).observe(document.body);
+}
+
+function msToTop(){ window.scrollTo({ top: 0, behavior: msBehaviour }); }
+$("msTop").addEventListener("click", msToTop);
+$("msHome").addEventListener("click", msToTop);
+$("msNext").addEventListener("click", function(){
+  var cards = document.querySelectorAll(".card");
+  for (var j = 0; j < cards.length; j++) {
+    if (cards[j].getBoundingClientRect().top > 90) {
+      cards[j].scrollIntoView({ behavior: msBehaviour, block: "start" });
+      return;
+    }
   }
-  if(target) window.scrollTo({top:target.getBoundingClientRect().top + window.scrollY - 64, behavior:"smooth"});
-  else window.scrollTo({top:document.body.scrollHeight, behavior:"smooth"});
-};
+});
+
+/* reveal fade-in, as on main: only cards below the first screen
+   animate, triggered just before they enter; cards stay visible
+   by default, so nothing can be left hidden. Re-run whenever a
+   new direction's cards are rendered. */
+var msObserver = null;
+function setupReveal(){
+  if (msObserver) { msObserver.disconnect(); msObserver = null; }
+  if (reducedMotion || !("IntersectionObserver" in window)) return;
+  var wide = window.matchMedia("(min-width: 900px)").matches;
+  msObserver = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting) {
+        e.target.classList.add("ms-in");
+        msObserver.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0, rootMargin: "0px 0px 12% 0px" });
+  Array.prototype.forEach.call(document.querySelectorAll(".card"), function(el, idx){
+    if (el.getBoundingClientRect().top > window.innerHeight * 0.92) {
+      el.classList.add("ms-reveal");
+      if (wide) el.style.animationDelay = ((idx % 3) * 70) + "ms";
+      msObserver.observe(el);
+    }
+  });
+}
 
 var initialDirection = "north";
 try {
@@ -1201,7 +1324,8 @@ try {
   }
 } catch(e) {}
 selectDirection(initialDirection,false);
-onScroll();
+window.scrollTo(0, 0);
+msUpdate();
 </script>
 </body>
 </html>
