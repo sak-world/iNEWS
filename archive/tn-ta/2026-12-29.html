@@ -629,14 +629,48 @@
     .tagline::before,.tagline::after{width:22px;margin:0 8px}
     #geoNote{font-size:12px}
   }
+
+  /* ===== top line + masthead bottom rule, 29 Dec 2026 (Elite) ===== */
+  /* one very-top line, three parts, same font and colour throughout */
+  .topline{
+    display:grid;grid-template-columns:auto minmax(0,1fr) auto;
+    align-items:center;gap:6px 14px;justify-content:normal;flex-wrap:nowrap;
+    font-family:"Noto Sans Tamil",system-ui,sans-serif;
+    font-size:.92rem;font-weight:400;letter-spacing:0;text-transform:none;
+    color:var(--muted);line-height:1.4;
+    border-bottom:1px solid var(--hair);padding-bottom:8px;
+  }
+  .topline>span{display:inline-flex;align-items:center;gap:6px;min-width:0}
+  .topline .top-left{justify-self:start;white-space:nowrap}
+  .topline .top-centre{justify-self:center;text-align:center;justify-content:center}
+  .topline .top-centre>span{min-width:0;overflow-wrap:break-word}
+  .topline .top-right{justify-self:end;white-space:nowrap}
+  .topline b{color:inherit;font-weight:400}
+  .topline .ic{color:var(--red);width:16px;height:16px;flex:0 0 auto}
+  /* bottom rule under the masthead, same hairline as the top line */
+  .masthead-row{border-bottom:1px solid var(--hair);padding-bottom:14px;margin-bottom:16px}
+  @media(max-width:640px){
+    /* phone: same left–centre–right order, smaller type; the side parts
+       wrap onto two lines so the centred date gets room to wrap cleanly */
+    .topline{gap:4px 7px;font-size:10.5px;line-height:1.45;padding-bottom:7px;
+      align-items:start}
+    .topline>span{gap:4px;align-items:flex-start}
+    .topline .top-left{white-space:normal;max-width:78px}
+    .topline .top-right{white-space:normal;max-width:76px;text-align:right}
+    .topline .top-left>span,.topline .top-right>span{min-width:0}
+    .topline .nw{white-space:nowrap}
+    .topline .top-centre{justify-content:center}
+    .topline .ic{width:12px;height:12px;margin-top:2px}
+  }
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21.5S5 15.6 5 9.8A7 7 0 0 1 19 9.8C19 15.6 12 21.5 12 21.5Z"/><circle cx="12" cy="9.8" r="2.6"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol><symbol id="i-news" viewBox="0 0 24 24"><rect x="3.5" y="5" width="14" height="14" rx="1.5"/><path d="M17.5 9.5h1a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-1M7 9h7M7 12.5h7M7 16h4.5"/></symbol><symbol id="i-coffee" viewBox="0 0 24 24"><path d="M5 9.5h11V14a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5Z"/><path d="M16 10.5h1.2a2.8 2.8 0 0 1 0 5.6H16M8.2 3.8c0 1.1-1 1.3-1 2.4M12.2 3.8c0 1.1-1 1.3-1 2.4"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8L3.5 9.6l5.9-.8Z"/></symbol><symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3s5.5 4.6 5.5 9.3a5.5 5.5 0 0 1-11 0c0-2.5 1.5-4.1 2.9-5.7.3 1.2 1 2.1 2 2.6C11.2 7.2 11.4 5 12 3Z"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5Z"/></symbol><symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h8M18 7h2M4 17h2M12 17h8"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.2l2.4 2.4 4.6-5"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4L2.8 20h18.4Z"/><path d="M12 10v4.5M12 17.2v.3"/></symbol><symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M7 3.5h10M7 20.5h10M8 3.5c0 4.8 8 4.8 8 8.5s-8 3.7-8 8.5M16 3.5c0 4.8-8 4.8-8 8.5s8 3.7 8 8.5"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M18.4 5.6l-1.8 1.8M7.4 16.6l-1.8 1.8"/></symbol><symbol id="i-sunrise" viewBox="0 0 24 24"><path d="M12 8.5V3.5M9.5 6L12 3.5 14.5 6"/><path d="M6.5 17a5.5 5.5 0 0 1 11 0M3 20.5h18M4.8 10.8l1.7 1.7M19.2 10.8l-1.7 1.7"/></symbol><symbol id="i-sunset" viewBox="0 0 24 24"><path d="M12 3.5v5M9.5 6L12 8.5 14.5 6"/><path d="M6.5 17a5.5 5.5 0 0 1 11 0M3 20.5h18M4.8 10.8l1.7 1.7M19.2 10.8l-1.7 1.7"/></symbol><symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M11 3l1.6 5.4L18 10l-5.4 1.6L11 17l-1.6-5.4L4 10l5.4-1.6Z"/><circle cx="18.5" cy="17.5" r="1.1"/></symbol><symbol id="i-lotus" viewBox="0 0 24 24"><path d="M12 17.5c-2.4-1.9-3.4-4.6-3.4-7.7 1.7.7 2.9 1.9 3.4 3.6.5-1.7 1.7-2.9 3.4-3.6 0 3.1-1 5.8-3.4 7.7Z"/><path d="M3.5 14.5c2.2 3.4 5.1 5 8.5 5s6.3-1.6 8.5-5c-2.9-.3-5.3.6-7 2.4M3.5 14.5c2.9-.3 5.3.6 7 2.4"/></symbol><symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></symbol><symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19C5 11 11 5 20 4c-.6 9-5 15-13 15M5 19c2-5 6-9 11-11"/></symbol><symbol id="i-lamp" viewBox="0 0 24 24"><path d="M4 15h16c-.8 3-3.8 5-8 5s-7.2-2-8-5Z"/><path d="M12 11.5c1.2-1.8 1.2-3.8 0-5.8-1.2 2-1.2 4 0 5.8ZM8 21.5h8"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.2C10 4.6 7.5 4.2 4 4.2v14c3.5 0 6 .4 8 2 2-1.6 4.5-2 8-2v-14c-3.5 0-6 .4-8 2Z"/><path d="M12 6.2v14"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></symbol><symbol id="i-megaphone" viewBox="0 0 24 24"><path d="M3.5 10.5v3L15 19V5L3.5 10.5Z"/><path d="M7 13.8V19a1.8 1.8 0 0 0 3.6 0v-3.4M18.5 9.2a4.2 4.2 0 0 1 0 5.6"/></symbol><symbol id="i-temple" viewBox="0 0 24 24"><path d="M12 2.5 15 8H9Z"/><path d="M8 8h8l1.2 5H6.8Z"/><path d="M6 13h12l1.4 8H4.6Z"/><path d="M10.2 21v-3.4a1.8 1.8 0 0 1 3.6 0V21"/></symbol><symbol id="i-building" viewBox="0 0 24 24"><path d="M5 21V8l7-5 7 5v13"/><path d="M3.5 21h17M9.5 21v-6h5v6"/></symbol><symbol id="i-landmark" viewBox="0 0 24 24"><path d="M3 21h18M5 21v-9M9.5 21v-9M14.5 21v-9M19 21v-9M2.5 12 12 4l9.5 8Z"/></symbol><symbol id="i-clapper" viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="11" rx="1.5"/><path d="M3.5 9 5 4.5h15.5L19 9M8 4.8 10 9M13 4.8 15 9"/></symbol><symbol id="i-rain" viewBox="0 0 24 24"><path d="M7 15a4.5 4.5 0 1 1 .8-8.93A5.5 5.5 0 0 1 18.5 8 3.8 3.8 0 0 1 17.5 15Z"/><path d="M8 18l-1 2.4M12.5 18l-1 2.4M17 18l-1 2.4"/></symbol><symbol id="i-gold" viewBox="0 0 24 24"><path d="M6 17.5h12L16.4 12H7.6Z"/><path d="M9.5 12 11 7h2l1.5 5M4 21h16"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 20.5h18"/><path d="M5 16l4-5 3.5 3L18 7"/><path d="M14.5 7H18v3.5"/></symbol><symbol id="i-orbit" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(-20 12 12)"/></symbol><symbol id="i-fuel" viewBox="0 0 24 24"><path d="M5 21V6a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v15"/><path d="M3.5 21h13M15 10l2.5 2.5V18a2 2 0 0 0 4 0v-6.5L19 9"/><path d="M8 8h4v4H8z"/></symbol><symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3.5s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11Z"/></symbol><symbol id="i-train" viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="13" rx="3"/><path d="M5 11h14M9 20l-2.5 2M15 20l2.5 2"/><circle cx="9" cy="14" r=".6"/><circle cx="15" cy="14" r=".6"/></symbol><symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4v16M6 20h12M12 6H5m7 0h7"/><path d="M5 6l-2.5 6a3.6 3.6 0 0 0 5 0Z"/><path d="M19 6l-2.5 6a3.6 3.6 0 0 0 5 0Z"/></symbol><symbol id="i-wheat" viewBox="0 0 24 24"><path d="M12 21v-9"/><path d="M12 12c-3 0-5-2-5-5 3 0 5 2 5 5Zm0 0c3 0 5-2 5-5-3 0-5 2-5 5Zm0-5c-2.6-.6-4-2.6-4-5.5C10.6 2 12 4 12 7Zm0 0c2.6-.6 4-2.6 4-5.5C13.4 2 12 4 12 7Z"/></symbol><symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0Z"/><path d="M7 5H4a3 3 0 0 0 3 4M17 5h3a3 3 0 0 1-3 4M12 14v4M8.5 21h7M10 18h4l.7 3H9.3Z"/></symbol><symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5S4 15.3 4 9.6A4.4 4.4 0 0 1 12 6a4.4 4.4 0 0 1 8 3.6c0 5.7-8 10.9-8 10.9Z"/><path d="M4 12h4l1.5-3 2.5 5 1.5-2H20"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 1 0-6-6l-1.5 1.5M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 1 0 6 6L12.5 17.5"/></symbol></defs></svg>
 <div class="sheet">
-  <p class="mast-date"><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg><span>29 டிச. 2026, செவ்வாய் | மார்கழி 14 பராபவ ஆண்டு · சென்னை · தமிழ்நாடு</span></p>
   <div class="topline">
-    <span><svg class="ic" aria-hidden="true"><use href="#i-news"/></svg><span><b>60 செய்திகள்</b></span></span>
+    <span class="top-left"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span><span class="nw">சென்னை ·</span> <span class="nw">தமிழ்நாடு</span></span></span>
+    <span class="top-centre"><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg><span>29 Dec 2026, Tuesday | 29 டிச. 2026, செவ்வாய் | மார்கழி 14 பராபவ ஆண்டு</span></span>
+    <span class="top-right"><svg class="ic" aria-hidden="true"><use href="#i-news"/></svg><span><b><span class="nw">60</span> <span class="nw">செய்திகள்</span></b></span></span>
   </div>
   <div class="masthead-row">
     <div class="mast-flank" aria-label="நல்ல நேரம், ராகு காலம்">
@@ -654,8 +688,7 @@
     </div>
   </div>
 
-  <h2 class="data-head"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg>Data Strip (சென்னை)</h2>
-  <div class="data-strip" aria-label="Data Strip (சென்னை)">
+  <div class="data-strip" aria-label="சென்னை தரவுகள்">
     <div class="data-cell"><h3><svg class="ic" aria-hidden="true"><use href="#i-rain"/></svg>வானிலை இன்று</h3><p class="big">29°C/26°C</p><p>பகுதி மேகமூட்டம், ஆங்காங்கே லேசான மழை வாய்ப்பு</p></div><div class="data-cell"><h3><svg class="ic" aria-hidden="true"><use href="#i-gold"/></svg>தங்கம் 22 கேரட் (28 டிச.)</h3><p class="big">கிராம் ₹11,545</p><p>சவரன் ₹92,360 (₹960 குறைவு)</p></div><div class="data-cell"><h3><svg class="ic" aria-hidden="true"><use href="#i-coin"/></svg>வெள்ளி</h3><p class="big">கிராம் ₹160</p></div><div class="data-cell"><h3><svg class="ic" aria-hidden="true"><use href="#i-fuel"/></svg>பெட்ரோல் (28 டிச.)</h3><p class="big">₹107.76/லிட்டர்</p></div><div class="data-cell"><h3><svg class="ic" aria-hidden="true"><use href="#i-fuel"/></svg>டீசல்</h3><p class="big">₹99.55/லிட்டர்</p></div><div class="data-cell"><h3><svg class="ic" aria-hidden="true"><use href="#i-drop"/></svg>நீர்த்தேக்கங்கள்</h3><p class="big">29.41%</p><p>சென்னை (செய்தி 13)</p></div>
   </div>
 
@@ -1358,26 +1391,6 @@
       target.scrollIntoView({ behavior: "smooth", block: "start" });
     });
   }
-
-  /* Top line: size it to stay on one line — up to .92rem where it fits,
-     smaller on phones. CSS clamp() is the no-JS fallback. */
-  var el = document.querySelector(".mast-date");
-  if (!el) return;
-  var icon = el.querySelector(".ic"), text = el.querySelector("span");
-  function fit() {
-    el.style.fontSize = "";
-    var base = parseFloat(getComputedStyle(el).fontSize);
-    var cap = parseFloat(getComputedStyle(document.documentElement).fontSize) * 0.92;
-    var need = (icon ? icon.getBoundingClientRect().width : 0) + 6 + text.offsetWidth;
-    var avail = el.clientWidth;
-    if (need > 0 && avail > 0) {
-      var size = Math.min(cap, Math.max(7, base * avail / need * 0.99));
-      el.style.fontSize = size + "px";
-    }
-  }
-  fit();
-  window.addEventListener("resize", fit);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 })();
 </script>
 </body>
