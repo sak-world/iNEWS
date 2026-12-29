@@ -14,32 +14,57 @@
 :root{--ink:#14181d;--muted:#5b6470;--red:#cf142b;--blue:#0b6bcb;--hair:#d9d4c7;--line:#e2e6ea;--gold:#b8860b}
 html{-webkit-text-size-adjust:100%;background:#fff;scroll-behavior:smooth}
 body{margin:0;background:#fff;color:var(--ink);font-family:"Noto Sans Tamil","Segoe UI",system-ui,sans-serif;font-size:17px;line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
-.sheet{max-width:820px;margin:0 auto;padding:14px clamp(14px,4vw,36px) 40px}
+.sheet{max-width:1020px;margin:0 auto;padding:18px clamp(14px,4vw,36px) 40px}
 .ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto;vertical-align:-4px}
 /* Medium-style scrolling: progress + mini header + back to top */
 #progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--red);z-index:70}
 #mini{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);transform:translateY(-110%);transition:transform .25s ease}
 #mini.show{transform:none}
-#mini .in{max-width:820px;margin:0 auto;padding:8px clamp(14px,4vw,36px);display:flex;align-items:center;gap:10px}
+#mini .in{max-width:1020px;margin:0 auto;padding:8px clamp(14px,4vw,36px);display:flex;align-items:center;gap:10px}
 .ms-i{width:24px;height:24px;border-radius:5px;background:var(--red);color:#fff;display:grid;place-items:center;font-family:"Playfair Display",Georgia,serif;font-weight:900;font-size:16px}
 #mini b{font-family:"Playfair Display",Georgia,serif;letter-spacing:.06em}
 #mini .sec{margin-left:auto;font-family:"Noto Serif Tamil",serif;font-weight:700;color:var(--red);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #mini .dt{color:var(--muted);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:560px){#mini .dt{display:none}}
-#toTop{position:fixed;right:max(14px,calc((100vw - 820px)/2 + 14px));bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:48px;height:48px;border-radius:999px;border:1px solid var(--line);background:#fff;box-shadow:0 6px 20px rgba(23,19,12,.16);cursor:pointer;display:none;place-items:center;color:var(--ink);z-index:60}
+#toTop{position:fixed;right:max(14px,calc((100vw - 1020px)/2 + 14px));bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:48px;height:48px;border-radius:999px;border:1px solid var(--line);background:#fff;box-shadow:0 6px 20px rgba(23,19,12,.16);cursor:pointer;display:none;place-items:center;color:var(--ink);z-index:60}
 #toTop.show{display:grid}
 #toTop svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-/* iNEWS masthead (same as main edition) */
-.topline{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--hair);padding-bottom:8px}
-.topline b{color:var(--red)}
-h1.masthead{margin:14px 0 0;line-height:1;text-align:center}
-.inews-logo{width:min(300px,72vw);height:auto}
-.tamil-sub{font-family:"Noto Serif Tamil",serif;font-weight:800;text-align:center;font-size:clamp(1.25rem,5vw,1.7rem);color:var(--red);margin:4px 0 10px}
-.edition-line{border-top:3px double var(--ink);border-bottom:3px double var(--ink);padding:8px 4px;display:flex;justify-content:space-between;gap:8px 14px;flex-wrap:wrap;font-size:.92rem}
-.edition-line .place{font-weight:800;color:var(--blue);display:inline-flex;align-items:center;gap:6px}
-.edition-line .method{color:var(--muted)}
+/* iNEWS masthead — exactly as main iNEWS TN edition, 29 Dec 2026:
+   topline, big iNEWS logo, QUICK ROUNDUP, date line */
+.topline{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:6px 14px;font-family:"Noto Sans Tamil",system-ui,sans-serif;font-size:.92rem;font-weight:400;letter-spacing:0;text-transform:none;color:var(--muted);line-height:1.4;border-bottom:1px solid var(--hair);padding-bottom:8px}
+.topline>span{display:inline-flex;align-items:center;gap:6px;min-width:0}
+.topline .top-left{justify-self:start;white-space:nowrap}
+.topline .top-centre{justify-self:center;text-align:center;justify-content:center}
+.topline .top-centre>span{min-width:0;overflow-wrap:break-word}
+.topline .top-right{justify-self:end;white-space:nowrap}
+.topline b{color:inherit;font-weight:400}
+.topline .ic{color:var(--red);width:16px;height:16px;flex:0 0 auto}
+.topline .nw{white-space:nowrap}
+.masthead-row{display:block;margin-top:14px;border-bottom:1px solid var(--hair);padding-bottom:10px;margin-bottom:12px}
+.mast-centre{min-width:0;text-align:center;margin-bottom:10px}
+.mast-centre h1.masthead{margin:2px 0 0;line-height:1}
+.inews-logo{display:block;margin:0 auto;width:min(280px,34vw);height:auto}
+.tagline{text-align:center;font-family:"Noto Sans Tamil",system-ui,sans-serif;font-size:13px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:#5b6470;margin:4px 0 0;padding-left:.3em}
+.tagline::before,.tagline::after{content:"";display:inline-block;vertical-align:middle;width:34px;border-top:2px solid #cf142b;margin:0 12px}
+.mast-dates-mobile{display:none}
+@media(max-width:960px){
+.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:clamp(12px,3.6vw,14px);line-height:1.4;padding-bottom:8px}
+.topline .top-centre{display:none}
+.topline .top-left,.topline .top-right{white-space:nowrap;max-width:none}
+.topline .top-right{text-align:right}
+.topline>span{align-items:center;gap:5px}
+.topline .ic{width:15px;height:15px;margin-top:0}
+.mast-centre{margin-bottom:8px}
+.mast-centre .inews-logo{width:min(270px,76vw)}
+.mast-centre .tagline{font-size:12px;letter-spacing:.28em;padding-left:.28em;margin:6px 0 8px}
+.mast-centre .tagline::before,.mast-centre .tagline::after{width:28px;margin:0 10px}
+.mast-dates-mobile{display:block;margin:0 0 6px;text-align:center;font-family:"Noto Sans Tamil",system-ui,sans-serif;font-size:clamp(10.5px,3.3vw,13.5px);font-weight:400;line-height:1.45;color:var(--muted)}
+.mast-dates-mobile>span{display:block;white-space:nowrap}
+.mast-dates-mobile .ic{color:var(--red);width:1.1em;height:1.1em;vertical-align:-2px;margin-right:6px}
+}
+@media(min-width:641px) and (max-width:960px){.topline{font-size:15px}.mast-dates-mobile{font-size:15px}}
 /* date picker « » */
-.cal-nav{display:flex;gap:8px;margin-top:18px;align-items:stretch}
+.cal-nav{display:flex;gap:8px;margin-top:4px;align-items:stretch}
 .cal-nav button{flex:0 0 54px;min-height:52px;display:flex;align-items:center;justify-content:center;background:#f7f9fb;border:1px solid #d8dee5;border-radius:12px;color:var(--ink);cursor:pointer}
 .cal-nav button:active{background:#eaf1f8}
 .cal-date-input{flex:1 1 auto;min-width:0;display:flex;align-items:center;justify-content:center;border:1px solid #d8dee5;border-radius:12px;background:#fff;padding:8px;min-height:52px}
@@ -141,6 +166,7 @@ footer .end{font-family:"Playfair Display",Georgia,serif;color:var(--ink);letter
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21.5S5 15.6 5 9.8A7 7 0 0 1 19 9.8C19 15.6 12 21.5 12 21.5Z"/><circle cx="12" cy="9.8" r="2.6"/></symbol>
 <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+<symbol id="i-news" viewBox="0 0 24 24"><rect x="3.5" y="5" width="14" height="14" rx="1.5"/><path d="M17.5 9.5h1a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-1M7 9h7M7 12.5h7M7 16h4.5"/></symbol>
 <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
 <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5Z"/></symbol>
 <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.2l2.4 2.4 4.6-5"/></symbol>
@@ -167,12 +193,17 @@ footer .end{font-family:"Playfair Display",Georgia,serif;color:var(--ink);letter
 </div></div>
 
 <div class="sheet">
-  <div class="topline"><span><b>iNEWS</b> · தமிழ்நாடு</span><span>பஞ்சாங்கம் · ஜோதிடம்</span></div>
-  <h1 class="masthead" aria-label="iNEWS"><svg class="inews-logo" viewBox="0 0 276 92" role="img" aria-label="iNEWS" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="8" width="62" height="62" rx="10" fill="#cf142b"/><circle cx="37" cy="28" r="7" fill="#ffffff"/><rect x="31" y="42" width="12" height="20" rx="3" fill="#ffffff"/><text x="82" y="62" font-family="'Playfair Display',Georgia,serif" font-size="58" font-weight="900" letter-spacing="2" fill="#14181d">NEWS</text><rect x="6" y="82" width="264" height="3" fill="#14181d"/><rect x="6" y="82" width="62" height="3" fill="#cf142b"/></svg></h1>
-  <p class="tamil-sub">தினசரி பஞ்சாங்கம்</p>
-  <div class="edition-line">
-    <span class="place"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span id="placeLabel">சென்னை</span></span>
-    <span class="method">NILA · திருக்கணிதம் · <span id="tzLabel">இந்திய நேரம் IST (UTC+5:30)</span></span>
+  <div class="topline">
+    <span class="top-left"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span id="topPlace"><span class="nw">சென்னை ·</span> <span class="nw">தமிழ்நாடு</span></span></span>
+    <span class="top-centre"><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg><span id="topDate">29 Dec 2026, Tuesday | 29 டிச. 2026, செவ்வாய் | மார்கழி 14 பராபவ ஆண்டு</span></span>
+    <span class="top-right"><svg class="ic" aria-hidden="true"><use href="#i-news"/></svg><span><b><span class="nw">60</span> <span class="nw">செய்திகள்</span></b></span></span>
+  </div>
+  <div class="masthead-row">
+    <div class="mast-centre">
+  <h1 class="masthead" aria-label="iNEWS — Quick roundup"><svg class="inews-logo" viewBox="0 0 276 92" role="img" aria-label="iNEWS" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="8" width="62" height="62" rx="10" fill="#cf142b"/><circle cx="37" cy="28" r="7" fill="#ffffff"/><rect x="31" y="42" width="12" height="20" rx="3" fill="#ffffff"/><text x="82" y="62" font-family="'Playfair Display',Georgia,serif" font-size="58" font-weight="900" letter-spacing="2" fill="#14181d">NEWS</text><rect x="6" y="82" width="264" height="3" fill="#14181d"/><rect x="6" y="82" width="62" height="3" fill="#cf142b"/></svg></h1>
+  <p class="tagline">Quick roundup</p>
+  <p class="mast-dates-mobile"><span><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg><span id="mastDate">29 Dec 2026 Tuesday · மார்கழி 14 பராபவ ஆண்டு</span></span></p>
+    </div>
   </div>
 
   <div class="cal-nav">
@@ -489,6 +520,8 @@ footer .end{font-family:"Playfair Display",Georgia,serif;color:var(--ink);letter
   var MONTH_SHORT = ["ஜன.","பிப்.","மார்.","ஏப்.","மே","ஜூன்","ஜூலை","ஆக.","செப்.","அக்.","நவ.","டிச."];
   var WEEKDAY_SHORT = ["ஞா","தி","செ","பு","வி","வெ","ச"];
   var WEEKDAY_MED = ["ஞாயிறு","திங்கள்","செவ்வாய்","புதன்","வியாழன்","வெள்ளி","சனி"];
+  var EN_MONTH_SHORT = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  var EN_WEEKDAY = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
   var YEAR_NAMES = ["பிரபவ","விபவ","சுக்ல","பிரமோதூத","பிரஜோத்பத்தி","ஆங்கீரச","ஸ்ரீமுக","பவ","யுவ","தாது",
     "ஈஸ்வர","வெகுதான்ய","பிரமாதி","விக்ரம","விஷு","சித்திரபானு","சுபானு","தாரண","பார்த்திப","வியய",
     "சர்வஜித்","சர்வதாரி","விரோதி","விகிருதி","கர","நந்தன","விஜய","ஜய","மன்மத","துர்முகி",
@@ -619,8 +652,6 @@ footer .end{font-family:"Playfair Display",Georgia,serif;color:var(--ink);letter
     var y = parts[0], m = parts[1], day = parts[2];
     var weekday = new Date(Date.UTC(y, m - 1, day)).getUTCDay();
     var place = resolvePlace(y, m, day);
-    document.getElementById("placeLabel").textContent = place.label;
-    document.getElementById("tzLabel").textContent = place.tz;
     document.getElementById("miniDate").textContent =
       day + " " + MONTH[m - 1] + " " + y + " · " + WEEKDAY_MED[weekday];
     var times = sunTimes(y, m, day, place.lat, place.lon, place.offset);
@@ -683,6 +714,18 @@ footer .end{font-family:"Playfair Display",Georgia,serif;color:var(--ink);letter
     }).join(" · ");
 
     var tcal = tamilCalendar(y, m, day, place.offset, sunriseMs, pos.Sun);
+    /* masthead exactly as main edition: topline centre date (desktop)
+       and date line under QUICK ROUNDUP (phone), for the selected date */
+    var enDate = day + " " + EN_MONTH_SHORT[m - 1] + " " + y;
+    var tamilDate = tcal.month + " " + tcal.day + " " + tcal.yearName + " ஆண்டு";
+    document.getElementById("topDate").textContent =
+      enDate + ", " + EN_WEEKDAY[weekday] + " | " + day + " " + MONTH_SHORT[m - 1] +
+      " " + y + ", " + WEEKDAY_MED[weekday] + " | " + tamilDate;
+    document.getElementById("mastDate").textContent =
+      enDate + " " + EN_WEEKDAY[weekday] + " · " + tamilDate;
+    document.getElementById("topPlace").innerHTML = place.label === "சென்னை"
+      ? '<span class="nw">சென்னை ·</span> <span class="nw">தமிழ்நாடு</span>'
+      : esc(place.label);
     var tm = computeTimings(y, m, day, place);
     function timingCard(label, value, cls, icn) {
       return '<div class="timing-card ' + cls + '"><dt>' + icon(icn) + label + "</dt><dd>" + value + "</dd></div>";
