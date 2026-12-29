@@ -8,22 +8,22 @@
 <title>iNEWS District — மாவட்ட செய்திகள்</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Catamaran:wght@400;500;600;700;800;900&family=Noto+Sans+Tamil:wght@400;700&family=Noto+Serif+Tamil:wght@700;800&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Noto+Serif+Tamil:wght@500;700;800;900&family=Noto+Sans+Tamil:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --red:#d71920; --ink:#14181d; --muted:#5c665f; --line:#ddd8c8;
-  --blue:#0b6fd6; --green:#0c7a3e; --paper:#ffffff; --wash:#f6f6f3;
-  --amber:#b7791f;
+  --red:#a31621; --ink:#17130c; --muted:#5d5546; --line:#d9d4c7;
+  --hair:#c9bda0; --paper:#ffffff;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;overflow-x:clip}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 body{margin:0;background:var(--paper);color:var(--ink);
-  font-family:"Catamaran","Noto Sans Tamil",system-ui,sans-serif;
+  font-family:"Noto Serif Tamil","Source Serif 4",Georgia,serif;
   padding-bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 84px);
   overflow-x:hidden}
 button{font:inherit;cursor:pointer;min-height:44px}
-.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.wrap{max-width:1180px;margin:0 auto;padding:18px clamp(16px,4vw,48px) 34px;width:100%}
+@media(max-width:640px){.wrap{padding:14px 16px 28px}}
 
 /* ===== Medium-style scrolling, same as main edition =====
    1) reading progress bar, 2) floating mini-header once the
@@ -33,10 +33,10 @@ button{font:inherit;cursor:pointer;min-height:44px}
 .ms-progress i{display:block;height:100%;background:#cf142b;transform:scaleX(0);transform-origin:0 50%}
 .ms-mini{position:fixed;top:0;left:0;right:0;z-index:59;background:rgba(255,255,255,.96);
   backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
-  border-bottom:1px solid var(--line);transform:translateY(-110%);visibility:hidden;
+  border-bottom:1px solid var(--hair);transform:translateY(-110%);visibility:hidden;
   transition:transform .32s ease,visibility 0s .32s}
 .ms-mini.ms-show{transform:none;visibility:visible;transition:transform .32s ease}
-.ms-mini-in{max-width:760px;margin:0 auto;height:46px;padding:0 16px;
+.ms-mini-in{max-width:1180px;margin:0 auto;height:46px;padding:0 clamp(16px,4vw,48px);
   display:flex;align-items:center;gap:14px;min-width:0}
 .ms-logo{flex:0 0 auto;display:flex;align-items:center;gap:7px;border:0;background:none;
   padding:4px 2px;cursor:pointer;min-height:0}
@@ -51,9 +51,9 @@ button{font:inherit;cursor:pointer;min-height:44px}
   text-overflow:ellipsis;text-align:right;font-family:"Noto Serif Tamil",serif;
   font-weight:700;font-size:14.5px;color:var(--red)}
 .ms-fab{position:fixed;z-index:59;overflow:hidden;
-  right:max(14px,calc((100vw - 760px)/2 + 14px));
+  right:max(14px,calc((100vw - 1180px)/2 + 14px));
   bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-  display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);
+  display:flex;flex-direction:column;background:#fff;border:1px solid var(--hair);
   border-radius:999px;box-shadow:0 6px 20px rgba(23,19,12,.14)}
 .ms-fab button{width:46px;height:46px;border:0;background:none;color:var(--ink);
   display:grid;place-items:center;cursor:pointer;padding:0}
@@ -77,7 +77,7 @@ button{font:inherit;cursor:pointer;min-height:44px}
   gap:6px 14px;font-family:"Noto Sans Tamil",system-ui,sans-serif;
   font-size:.92rem;font-weight:400;letter-spacing:0;text-transform:none;
   color:#5d5546;line-height:1.4;
-  border-bottom:1px solid #c9bda0;padding:18px 0 8px;min-width:0}
+  border-bottom:1px solid #c9bda0;padding:0 0 8px;min-width:0}
 .topline>span{display:inline-flex;align-items:center;gap:6px;min-width:0}
 .topline .top-left{justify-self:start;white-space:nowrap}
 .topline .top-centre{justify-self:center;text-align:center;justify-content:center}
@@ -121,64 +121,89 @@ h1.masthead{margin:2px 0 0;line-height:1}
   .mast-dates-mobile{font-size:15px}
 }
 
-/* Direction selector row — like main edition section header */
-.selrow{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px 12px;margin:18px 0 0;scroll-margin-top:60px;border-bottom:2px solid #e3e6e8;padding-bottom:0;min-width:0}
-.selrow h1{margin:0;font-size:clamp(23px,6.4vw,40px);font-weight:900;line-height:1.15;padding-bottom:8px;border-bottom:5px solid var(--blue);margin-bottom:-2px;white-space:nowrap}
-#openSel{margin-left:auto;flex:none;white-space:nowrap;background:#f0f0ef;border:0;border-radius:4px;padding:10px 14px;
-  font-size:17px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:8px;margin-bottom:8px}
-#openSel .chev{font-size:14px;color:#555}
+/* Direction selector row — main edition cat-head system:
+   serif section title, double rule filling the row, square
+   bordered selector button (no blue underline, no pills) */
+.selrow{display:flex;align-items:center;gap:8px 14px;margin:18px 0 16px;scroll-margin-top:60px;min-width:0}
+.selrow h1{order:1;margin:0;font-family:"Noto Serif Tamil",serif;font-weight:800;
+  font-size:clamp(1.3rem,3.4vw,1.6rem);line-height:1.3;white-space:nowrap;min-width:0}
+.selrow::after{content:"";order:2;flex:1 1 24px;min-width:0;border-top:3px double var(--ink)}
+#openSel{order:3;flex:none;white-space:nowrap;background:#fff;border:1.5px solid var(--line);
+  border-radius:0;padding:8px 14px;font-family:"Noto Sans Tamil",system-ui,sans-serif;
+  font-size:15px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:8px}
+#openSel:hover,#openSel:focus-visible{border-color:var(--red);color:var(--red)}
+#openSel .chev{font-size:14px;color:var(--red)}
+@media(max-width:640px){.selrow h1{font-size:20px}}
 @media (max-width:430px){
-  #openSel{font-size:14.5px;padding:8px 10px}
-  .selrow{gap:6px 8px}
+  #openSel{font-size:14px;padding:8px 10px}
+  .selrow{gap:6px 10px}
 }
 
 
-/* Cards */
-#cards{display:grid;gap:18px;margin:18px 0 0}
-@media (min-width:680px){#cards{grid-template-columns:1fr 1fr}#cards .card.lead{grid-column:1/-1}}
-.card{border:1px solid #e2e4e0;border-radius:14px;padding:16px 16px 14px;background:#fff;min-width:0}
-.card.lead{border-top:6px solid var(--red);padding-top:14px}
-.card .meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
-.num{background:var(--ink);color:#fff;font-weight:900;font-size:15px;min-width:26px;height:26px;border-radius:4px;display:grid;place-items:center;padding:0 5px;flex:none}
-.dist-tag{display:inline-flex;align-items:center;gap:5px;background:#b3121a;color:#fff;font-weight:800;
-  font-size:14.5px;padding:3px 11px;border-radius:999px;max-width:100%;overflow-wrap:anywhere}
+/* Cards — main edition story boxes: square 1.5px hairline
+   boxes, gap 10, serif headings, kicker meta line */
+#cards{display:grid;gap:10px;margin:0;grid-template-columns:minmax(0,1fr)}
+@media (min-width:700px){#cards{grid-template-columns:repeat(2,minmax(0,1fr))}#cards .card.lead{grid-column:1/-1}}
+@media (min-width:1020px){#cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card{border:1.5px solid var(--line);background:#fff;padding:14px;min-width:0;overflow-wrap:break-word}
+.card .meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;
+  color:var(--red);font-weight:700;font-size:.85rem;letter-spacing:.04em}
+.num{display:inline-block;background:var(--ink);color:#fff;font-weight:700;font-size:.8rem;
+  min-width:1.7em;text-align:center;padding:2px 5px;flex:none}
+.dist-tag{display:inline-flex;align-items:center;gap:5px;color:var(--red);font-weight:800;
+  max-width:100%;overflow-wrap:anywhere}
 .dist-tag svg{flex:none}
-.cat{font-weight:800;font-size:14px;padding:2px 10px;border-radius:999px;background:#eef4fb;color:var(--blue)}
-.card h3{margin:10px 0 6px;font-size:22px;line-height:1.35;font-weight:900;overflow-wrap:break-word}
-.card.lead h3{font-size:26px}
-.card p{margin:0;font-size:16.5px;line-height:1.65;color:#2b3138}
-.card ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:6px}
-.card li{font-size:15.5px;line-height:1.55;padding-left:18px;position:relative;color:#333a41}
-.card li::before{content:"";position:absolute;left:2px;top:.52em;width:7px;height:7px;border-radius:50%;background:var(--red)}
-.card.lead li::before{background:var(--green)}
+.cat{color:var(--muted);font-weight:700}
+.cat::before{content:"·";margin-right:8px;color:var(--hair)}
+.card h3{font-family:"Noto Serif Tamil",serif;font-weight:700;font-size:1.16rem;
+  line-height:1.4;margin:8px 0 7px;overflow-wrap:break-word;hyphens:none}
+.card.lead h3{font-size:clamp(1.25rem,3.6vw,1.55rem);line-height:1.35}
+.card p{margin:0;font-size:.99rem;line-height:1.65;text-align:left;hyphens:none}
+.card.lead p{font-size:1.02rem;line-height:1.7}
+.card ul{margin:8px 0 0;padding-left:1.15rem}
+.card li{font-size:.95rem;line-height:1.5;margin-bottom:5px}
+.card li::marker{color:var(--red)}
+@media(max-width:640px){
+  .card{padding:12px 13px}
+  .card h3{font-size:19px;line-height:1.35}
+  .card.lead h3{font-size:20px}
+  .card p{font-size:15.5px;line-height:1.58}
+  .card.lead p{font-size:16px;line-height:1.6}
+  .card li{font-size:15px}
+}
 
 
 
-footer{margin:34px 0 0;border-top:1px solid var(--line);padding-top:14px;color:var(--muted);font-size:14px;line-height:1.6;text-align:center}
+footer{margin-top:30px;border-top:3px double var(--ink);padding-top:12px;color:var(--muted);font-size:.85rem;line-height:1.6;text-align:center}
 
-/* Direction picker sheet */
+/* Direction picker sheet — same square boxes and serif
+   headings as the body; centred column on wide screens */
 #sheetWrap{position:fixed;inset:0;z-index:70;display:none}
 #sheetWrap.open{display:block}
-#backdrop{position:absolute;inset:0;background:rgba(15,18,22,.45)}
-#sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:18px 18px 0 0;
+#backdrop{position:absolute;inset:0;background:rgba(23,19,12,.45)}
+#sheet{position:absolute;left:0;right:0;bottom:0;margin:0 auto;max-width:760px;
+  background:#fff;border-top:3px double var(--ink);
   max-height:82dvh;display:flex;flex-direction:column;
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 #sheet .head{display:flex;align-items:center;gap:10px;padding:16px 18px 8px}
-#sheet .head h2{margin:0;font-size:20px;font-weight:900;white-space:nowrap}
-#sheet .head span{color:var(--muted);font-size:13.5px;font-weight:700;white-space:nowrap}
-#closeSel{margin-left:auto;border:0;background:#f0f0ef;border-radius:50%;width:40px;height:40px;font-size:17px;flex:none}
-#sheet .hint{padding:0 18px 10px;color:var(--muted);font-size:14px;line-height:1.5}
-#directionList{overflow-y:auto;padding:0 12px 16px;display:grid;gap:6px}
-.dir{border:1px solid #e6e8e4;background:#fff;text-align:left;border-radius:12px;padding:12px 14px;
+#sheet .head h2{margin:0;font-family:"Noto Serif Tamil",serif;font-size:1.35rem;font-weight:800;white-space:nowrap;min-width:0}
+@media(max-width:480px){#sheet .head span{display:none}#sheet .head h2{font-size:20px}}
+#sheet .head span{color:var(--muted);font-family:"Noto Sans Tamil",system-ui,sans-serif;font-size:13.5px;font-weight:700;white-space:nowrap}
+#closeSel{margin-left:auto;border:1.5px solid var(--line);background:#fff;border-radius:0;width:40px;height:40px;font-size:17px;flex:none;color:var(--ink)}
+#closeSel:hover,#closeSel:focus-visible{border-color:var(--red);color:var(--red)}
+#sheet .hint{padding:0 18px 10px;color:var(--muted);font-family:"Noto Sans Tamil",system-ui,sans-serif;font-size:14px;line-height:1.5}
+#directionList{overflow-y:auto;padding:0 18px 16px;display:grid;gap:10px}
+.dir{border:1.5px solid var(--line);background:#fff;text-align:left;border-radius:0;padding:12px 14px;
   display:block;width:100%;min-width:0;color:var(--ink)}
 .dir .drow{display:flex;align-items:center;gap:8px;min-width:0}
-.dir .dname{font-size:19px;font-weight:900;white-space:nowrap}
-.dir .dcount{margin-left:auto;font-size:12.5px;font-weight:800;color:var(--blue);background:#eef4fb;
-  border-radius:999px;padding:2px 10px;white-space:nowrap;flex:none}
-.dir .dlist{display:block;margin-top:4px;font-size:13.5px;line-height:1.55;color:var(--muted);overflow-wrap:break-word}
-.dir.on{background:#eef4fb;border-color:#bcd7f2}
-.dir.on .dname{color:var(--blue)}
-.dir:active{background:#f0f0ef}
+.dir .dname{font-family:"Noto Serif Tamil",serif;font-size:19px;font-weight:800;white-space:nowrap}
+.dir .dcount{margin-left:auto;font-family:"Noto Sans Tamil",system-ui,sans-serif;font-size:12.5px;font-weight:700;
+  color:#fff;background:var(--ink);padding:2px 8px;white-space:nowrap;flex:none}
+.dir .dlist{display:block;margin-top:4px;font-family:"Noto Sans Tamil",system-ui,sans-serif;
+  font-size:13.5px;line-height:1.55;color:var(--muted);overflow-wrap:break-word}
+.dir.on{border-color:var(--red);background:#fdf3f3}
+.dir.on .dname{color:var(--red)}
+.dir:active{background:#faf3e3}
 
 </style>
 </head>
@@ -1180,7 +1205,7 @@ var current = "north";
 
 var $ = function(id){ return document.getElementById(id); };
 function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
-var PIN = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>';
+var PIN = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>';
 
 function renderDirectionList(){
   $("directionList").innerHTML = DIRECTIONS.map(function(d){
