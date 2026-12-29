@@ -167,130 +167,98 @@
     font-size:.85rem; color:var(--muted); line-height:1.6; text-align:center;
   }
   footer .end{font-family:"Playfair Display",serif; color:var(--ink); letter-spacing:.2em; text-transform:uppercase; font-size:.8rem}
-  /* ---------- astro box: daily-calendar style (dynamic) ---------- */
-  .astro{margin-top:30px;background:#fff;border:1px solid #dfe3e8;border-radius:14px;
-    box-shadow:0 2px 16px rgba(20,30,45,.10);padding:18px clamp(14px,3vw,26px) 16px;
-    font-family:"Noto Sans Tamil","Segoe UI",system-ui,sans-serif;color:#14181d;
-    font-size:17px;line-height:1.55}
-  .astro-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-  .astro-head h2{font-size:20px;font-weight:800;margin:0;letter-spacing:-.01em}
-  .method-badge{background:#eef4fb;color:#0b5fa5;border:1px solid #c9def2;border-radius:999px;
-    font-size:17px;font-weight:700;padding:4px 11px;white-space:nowrap}
-  .cal-nav{display:flex;gap:8px;margin-top:14px;align-items:stretch}
-  .cal-nav button{flex:0 0 52px;width:52px;min-width:52px;display:flex;align-items:center;justify-content:center;
-    padding:0;min-height:48px;overflow:hidden;
-    background:#f7f9fb;border:1px solid #d8dee5;border-radius:10px;color:#14181d;cursor:pointer}
-  .cal-nav button svg{display:block;flex:0 0 auto}
-  .cal-nav button:active{background:#eaf1f8}
-  .cal-date-input{flex:1 1 auto;min-width:0;display:flex;align-items:center;justify-content:center;
-    font:inherit;font-weight:700;font-size:16px;padding:10px 8px;min-height:48px;
-    border:1px solid #d8dee5;border-radius:10px;color:#14181d;cursor:text;background:#fff;overflow:hidden}
-  .cal-date-input input{font:inherit;font-size:16px;font-weight:700;border:none;background:transparent;color:#14181d;
-    min-width:0;width:100%;max-width:100%;text-align:center;padding:0}
-  .cal-date-input input:focus{outline:none}
-  .cal-date-input:focus-within{border-color:#0b6bcb;box-shadow:0 0 0 3px rgba(11,107,203,.18)}
-  .custom-fields{display:none;flex-wrap:wrap;gap:10px 14px;margin-top:10px;font-size:17px}
-  .custom-fields.open{display:flex}
-  .custom-fields label{display:flex;flex-direction:column;gap:4px;font-weight:600}
-  .custom-fields input{font:inherit;padding:7px 9px;border:1px solid #d8dee5;border-radius:8px;min-height:40px;width:8em;background:#fff;color:#14181d}
-  .astro-note{color:#5b6470;font-size:17px;line-height:1.65;margin:12px 0 0}
-  .astro-note b{color:#14181d}
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
   /* split date header */
-  .cal-date{display:grid;grid-template-columns:1fr 1fr;border:1px solid #e2e6ea;border-radius:12px;
-    overflow:hidden;text-align:center;margin-top:16px;background:#fff}
-  .cal-date>div{padding:16px 8px 14px;min-width:0}
-  .cal-date>div+div{border-left:1px solid #e2e6ea}
-  .cal-month{font-weight:700;font-size:17px}
-  .cal-bignum{font-size:clamp(3.1rem,11vw,4.4rem);font-weight:800;line-height:1.08;letter-spacing:-.02em}
-  .cal-bignum.red{color:#cf142b}
-  .cal-sub{color:#6b7280;font-size:17px;font-weight:500}
-  /* colour timing cards: நல்ல நேரம் / ராகு / எமகண்டம் / குளிகை */
-  .timing-cards{display:flex;flex-direction:column;gap:10px;margin:14px 0 0}
-  .timing-card{display:flex;justify-content:space-between;align-items:center;gap:14px 18px;
-    padding:16px 18px;border-radius:14px;border:1px solid;
-    font-size:17px;line-height:1.5}
-  .timing-card dt{font-weight:800;white-space:nowrap;display:flex;align-items:center;gap:10px;color:#14181d}
-  .timing-card dt::before{content:"";flex:0 0 auto;width:11px;height:11px;border-radius:50%;background:var(--dot)}
-  .timing-card dd{margin:0;min-width:0;text-align:right;font-weight:800;color:var(--time)}
-  .timing-card .time-range{white-space:nowrap}
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
   /* phone: label on its own row, times full-width below, one range per line */
-  @media(max-width:640px){
-    .timing-cards{gap:8px}
-    .timing-card{flex-direction:column;align-items:flex-start;justify-content:flex-start;
-      gap:3px;padding:11px 14px 12px;border-radius:12px;
-      font-size:17px;line-height:1.45}
-    .timing-card dt{gap:8px}
-    .timing-card dt::before{width:9px;height:9px}
-    .timing-card dd{width:100%;text-align:left;padding-left:17px}
-    .timing-card .time-range{display:block;white-space:nowrap}
-    .timing-card .range-sep{display:none}
-    .pan-rows .pan-row{flex-direction:column;align-items:flex-start;gap:2px;padding:11px 14px 12px}
-    .pan-rows .pan-row dd{width:100%;text-align:left}
-  }
-  .timing-card.good{background:#e6f4ea;border-color:#bfe3cc;--dot:#0a7d42;--time:#067a3d}
-  .timing-card.rahu{background:#fdecec;border-color:#f5c6c6;--dot:#cf142b;--time:#b42318}
-  .timing-card.yama{background:#fff4e0;border-color:#f3ddae;--dot:#d98e00;--time:#9a6200}
-  .timing-card.kuli{background:#f1eafd;border-color:#ddd0f7;--dot:#7c3aed;--time:#6d28d9}
-  /* பஞ்சாங்கம்: soft alternating row cards */
-  .panchangam{margin-top:24px}
-  .panchangam>h3{font-size:19px;font-weight:800;margin:0 0 12px;padding-bottom:9px;
-    border-bottom:1px solid #e2e6ea}
-  .panchangam>h3 span{border-bottom:3px solid #0b6bcb;padding-bottom:7px}
-  .pan-rows{display:flex;flex-direction:column;gap:8px;margin:0}
-  .pan-row{display:flex;justify-content:space-between;align-items:baseline;gap:14px 18px;
-    padding:15px 18px;border-radius:12px;border:1px solid #e2eaf2;background:#f4f7fb;
-    font-size:17px;line-height:1.55}
-  .pan-row:nth-child(even){background:#fdf7ec;border-color:#f0e3cb}
-  .pan-row dt{font-weight:700;color:#5b6470;white-space:nowrap}
-  .pan-row dd{margin:0;text-align:right;font-weight:800;color:#14181d}
-  .pan-row dd .until{color:#5b6470;font-weight:600;font-size:17px}
-  .pan-row.chandra{background:#fdecec;border-color:#f5c6c6}
-  .pan-row.chandra dt{color:#8a3a3a}
-  .pan-row.chandra dd{color:#b42318}
-  .pan-row.special{background:#fff6dd;border-color:#eed9a0}
-  .pan-row.special dd{color:#8a5a00}
-  .pan-row.sun{background:#fff8e6;border-color:#f0e0b8}
-  .cal-foot{padding:10px 4px 0;margin:0;color:#5b6470;font-size:17px;line-height:1.65}
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
   /* special note box */
-  .cal-special{display:flex;gap:14px;align-items:center;background:#eef4fb;border:1px solid #d7e6f5;
-    border-radius:12px;padding:13px 16px;margin-top:14px;line-height:1.6;font-size:17px}
-  .cal-special .moon-thumb{flex:0 0 auto}
-  .cal-special b{font-weight:800}
+  
+  
+  
   /* section headings with blue underline */
-  .cal-sec{margin-top:26px}
-  .cal-sec>h3{font-size:19px;font-weight:800;margin:0 0 12px;padding-bottom:9px;
-    border-bottom:1px solid #e2e6ea}
-  .cal-sec>h3 span{border-bottom:3px solid #0b6bcb;padding-bottom:7px}
-  .cal-list{list-style:none;margin:0;padding:0}
-  .cal-list li{position:relative;padding:5px 0 5px 22px;line-height:1.65;font-size:17px}
-  .cal-list li::before{content:"";position:absolute;left:2px;top:.72em;width:8px;height:8px;
-    border-radius:50%;background:#0b6bcb}
-  .demo-tag-cal{display:inline-block;background:#fff3e0;color:#9a5b00;border:1px solid #f0d9ae;
-    font-size:17px;font-weight:700;border-radius:999px;padding:1px 8px;vertical-align:2px;margin-left:6px}
-  /* gowri chips */
-  .gowri-strip{display:flex;flex-wrap:wrap;gap:7px}
-  .gowri-chip{border:1px solid #e2e6ea;border-radius:9px;padding:7px 6px;font-size:17px;line-height:1.45;
-    background:#f7f9fb;text-align:center;flex:1 1 30%;color:#5b6470}
-  @media(min-width:760px){.gowri-chip{flex-basis:11%}}
-  .gowri-chip b{display:block;font-size:17px;color:#14181d}
-  .gowri-chip.good{background:#e7f4ec;border-color:#bfe0cc}
-  .gowri-chip.good b{color:#0a7d42}
-  .gowri-chip.now{outline:2px solid #cf142b;outline-offset:1px}
-  .gowri-chip .now-tag{display:block;color:#cf142b;font-weight:700;font-size:17px}
-  /* one-word rasi table */
-  .rasi-table{width:100%;max-width:100%;table-layout:fixed;border-collapse:collapse;font-size:17px}
-  .rasi-table td{border:1px solid #e5e8eb;padding:11px 12px;line-height:1.45;overflow-wrap:anywhere}
-  .rasi-table td:first-child{width:46%;font-weight:600}
-  .rasi-table tr:nth-child(even) td{background:#f6f8fa}
-  .rasi-table .word{font-weight:700}
-  .rasi-table .rasi-score{display:block;color:#8a929c;font-size:17px;letter-spacing:0;margin-top:2px}
-  @media(min-width:700px){.rasi-table .rasi-score{display:inline;margin:0 0 0 8px}}
-  .rasi-table tr.chandra td{background:#fdecec}
-  .rasi-table .chandra-tag{display:block;color:#cf142b;font-size:17px;font-weight:700;margin-top:2px}
-  @media(min-width:700px){.rasi-table .chandra-tag{display:inline;margin:0 0 0 6px}}
-  .graha-line{font-size:17px;line-height:1.7;color:#3c434c;margin:12px 0 0}
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
 
-  /* ---------- graphics: data strip, category icons, astro visuals ---------- */
+  
   .data-strip{display:grid;grid-template-columns:1fr;gap:0;margin-top:20px;border:2px solid var(--ink);background:var(--paper2)}
   @media(min-width:700px){.data-strip{grid-template-columns:1.2fr 1fr 1.2fr}}
   .data-cell{padding:12px 16px 10px;border-top:1px solid var(--hair)}
@@ -300,21 +268,21 @@
   .data-cell .big{font-family:"Playfair Display",serif;font-weight:900;font-size:1.55rem;line-height:1.15;margin:2px 0}
   .data-cell p{margin:2px 0;font-size:.9rem;line-height:1.5;color:#332c1e}
   .data-cell svg.spark{display:block;width:100%;max-width:220px;height:auto;margin-top:4px}
-  .demo-tag{display:inline-block;background:var(--red);color:#fff8ea;font-size:.68rem;font-weight:700;letter-spacing:.1em;padding:1px 7px;vertical-align:2px}
+  
   .data-note{grid-column:1/-1;border-top:1px solid var(--hair);padding:7px 16px;font-size:.82rem;color:var(--muted);line-height:1.5;font-family:"Noto Serif Tamil",serif}
   .cat-icon{flex:0 0 auto;width:30px;height:30px;color:var(--red)}
-  .astro-visuals{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
-  @media(min-width:700px){.astro-visuals{grid-template-columns:1fr 1.25fr 1.25fr}}
-  .astro-visual{border:1px solid #e2e6ea;border-radius:12px;background:#fbfcfd;padding:12px;text-align:center}
-  .astro-visual h4{margin:0 0 8px;font-size:19px;font-weight:800;color:#14181d}
-  .astro-visual svg{display:block;margin:0 auto;max-width:100%;height:auto}
-  .astro-visual .cap{font-size:17px;line-height:1.6;color:#3c434c;margin:8px 0 2px}
-  .kattam{display:grid;grid-template-columns:repeat(4,1fr);border:1.5px solid #14181d;border-radius:6px;overflow:hidden;max-width:340px;margin:0 auto;background:#fff}
-  .kattam .cell{border:.5px solid #e2e6ea;min-height:46px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:17px;font-weight:600;line-height:1.3;padding:3px 1px}
-  .kattam .cell.chandra{background:#cf142b;color:#fff;font-weight:700}
-  .kattam .cell .moon-dot{color:#cf142b;font-size:17px;line-height:1}
-  .kattam .cell.chandra .moon-dot{color:#ffd98a}
-  .kattam .centre{grid-column:2/4;grid-row:2/4;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;color:#5b6470;border:.5px solid #e2e6ea;text-align:center;padding:4px;background:#f6f8fa}
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
   /* phone: newspaper type scaled down so headings sit comfortably on a handset */
   @media(max-width:640px){
     .sheet{padding:14px 16px 28px}
@@ -343,10 +311,10 @@
   .sheet{width:100%}
   img,svg,table,figure{max-width:100%}
   .standfirst{max-width:min(44rem,100%)}
-  .topline,.edition-line,.astro-head,.cal-nav,.cat-head{width:100%;max-width:100%}
-  .topline>*,.edition-line>*,.astro-head>*{min-width:0;overflow-wrap:break-word}
+  .topline,.edition-line,.cat-head{width:100%;max-width:100%}
+  .topline>*,.edition-line>*{min-width:0;overflow-wrap:break-word}
   h1.masthead,.tamil-sub,.lead h2,article.story h3,.cat-head h2{overflow-wrap:break-word}
-  .data-strip,.five,.lead-banner,.astro,.watch{width:100%;max-width:100%}
+  .data-strip,.five,.lead-banner,.watch{width:100%;max-width:100%}
   .lead-banner li{max-width:min(36rem,100%)}
   .cat-head::after{flex:1 1 24px;min-width:0}
   .src a{overflow-wrap:anywhere}
@@ -359,39 +327,39 @@
   @media(min-width:1020px){.stories.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
   .data-strip{grid-template-columns:minmax(0,1fr)}
   @media(min-width:700px){.data-strip{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1.2fr)}}
-  .front-grid>*,.stories>*,.data-strip>*,.astro-visuals>*{min-width:0;max-width:100%}
+  .front-grid>*,.stories>*,.data-strip>*{min-width:0;max-width:100%}
   article.story,.data-cell{min-width:0;overflow-wrap:break-word}
-  /* astro box: every inner box spans the same container width */
-  #astroBody,#astroBody>*{max-width:100%;min-width:0}
-  .method-badge{white-space:normal;text-align:center}
-  .custom-fields{max-width:100%}
-  .custom-fields label{flex:1 1 140px;min-width:0}
-  .custom-fields input{width:100%;max-width:100%}
-  .cal-date{grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
-  .cal-month,.cal-sub{overflow-wrap:break-word}
-  .timing-cards,.pan-rows,.gowri-strip,.astro-visuals{width:100%}
-  .timing-card,.pan-row,.cal-special,.astro-visual{width:100%;max-width:100%;min-width:0}
-  .timing-card dt,.timing-card dd,.pan-row dt,.pan-row dd{min-width:0;overflow-wrap:break-word}
-  .timing-card .time-range{white-space:normal}
-  .cal-special>div{min-width:0;overflow-wrap:break-word}
-  .cal-special .moon-thumb{flex:0 0 52px}
-  .cal-special svg{display:block;width:52px;max-width:100%;height:auto}
-  .astro-visuals{grid-template-columns:minmax(0,1fr)}
-  @media(min-width:700px){.astro-visuals{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1.25fr)}}
-  .astro-visual .cap{overflow-wrap:break-word}
-  .kattam{grid-template-columns:repeat(4,minmax(0,1fr));width:100%;max-width:min(340px,100%)}
-  .kattam .cell,.kattam .centre{min-width:0;overflow-wrap:anywhere}
-  .gowri-chip{flex:1 1 calc(33.333% - 7px);min-width:0;overflow-wrap:anywhere}
-  @media(min-width:760px){.gowri-chip{flex-basis:calc(12.5% - 7px)}}
-  .cal-list li,.graha-line,.astro-note,.cal-foot{overflow-wrap:break-word;max-width:100%}
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
   @media(max-width:640px){
     .five{outline:none}
     .edition-line{gap:6px 10px}
-    .cal-special{gap:10px;padding:12px 14px}
-    .astro-visual{padding:12px 10px}
-    .kattam .cell,.kattam .centre{font-size:15.5px}
-    .gowri-chip{font-size:16px;padding:7px 4px}
-    .gowri-chip b{font-size:16px}
+    
+    
+    
+    
+    
   }
 
   /* ---------- icons: one consistent inline-SVG stroke set ---------- */
@@ -409,37 +377,34 @@
   .cat-icon{width:28px;height:28px}
   footer .ic{width:16px;height:16px;color:var(--red)}
   footer .end .ic{width:14px;height:14px;vertical-align:-2px}
-  /* astro icons */
-  .astro-head h2{display:flex;align-items:center;gap:9px}
-  .astro-head h2 .ic{color:#0b6bcb;width:23px;height:23px}
-  .method-badge{display:inline-flex;align-items:center;gap:6px}
-  .method-badge .ic{width:16px;height:16px}
-  .cal-month{display:flex;align-items:center;justify-content:center;gap:6px}
-  .cal-month .ic{width:16px;height:16px;color:#0b6bcb}
-  .cal-date>div+div .cal-month .ic{color:#cf142b}
-  .timing-card dt::before{display:none}
-  .timing-card dt .ic{width:24px;height:24px;padding:3.5px;color:var(--dot);
-    background:rgba(255,255,255,.65);border-radius:50%}
-  .pan-row dt{display:flex;align-items:center;gap:8px}
-  .pan-row dt .ic{width:19px;height:19px;color:#0b6bcb}
-  .pan-row.chandra dt .ic{color:#cf142b}
-  .pan-row.special dt .ic{color:#b77900}
-  .pan-row.sun dt .ic{color:#d98e00}
-  .panchangam>h3,.cal-sec>h3{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
-  .panchangam>h3>.ic,.cal-sec>h3>.ic{color:#0b6bcb;width:22px;height:22px}
-  .cal-special .ic{color:#b77900;width:18px;height:18px}
-  .astro-visual h4{display:flex;align-items:center;justify-content:center;gap:8px}
-  .astro-visual h4 .ic{color:#0b6bcb;width:20px;height:20px}
-  .rasi-glyph{display:inline-flex;align-items:center;justify-content:center;
-    width:25px;height:25px;margin-right:8px;border-radius:50%;vertical-align:-6px;
-    background:#fdf0f1;color:#a31621;font-size:15px;line-height:1}
-  .rasi-table tr.chandra .rasi-glyph{background:#fff;color:#cf142b}
-  .graha-line .ic{color:#0b6bcb;width:18px;height:18px}
-  .cal-foot .ic{color:#0b6bcb;width:16px;height:16px}
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
   @media(max-width:640px){
     .cat-icon{width:24px;height:24px}
-    .timing-card dd{padding-left:32px}
-    .rasi-glyph{width:23px;height:23px;margin-right:6px;font-size:14px}
+    
+    
   }
   @media print{ body{background:#fff} .sheet{box-shadow:none; max-width:none} }
 
@@ -462,8 +427,8 @@
   .lead li{margin-bottom:7px}
   .lead li::marker{color:var(--red)}
   .lead-banner .banner-title{font-size:clamp(2.1rem,7vw,3.6rem)}
-  .data-head{display:flex;align-items:center;gap:9px;margin:24px 0 10px;font-family:"Noto Serif Tamil",serif;font-size:1.2rem}
-  .data-head .ic{color:var(--red);width:23px;height:23px}
+  
+  
   .data-strip{border:none;background:#fff;gap:10px;margin-top:0;
     grid-template-columns:repeat(2,minmax(0,1fr))}
   @media(min-width:700px){.data-strip{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -537,35 +502,31 @@
     color:#5b6470;margin:6px 0 12px;padding-left:.3em}
   .tagline::before,.tagline::after{content:"";display:inline-block;vertical-align:middle;
     width:34px;border-top:2px solid #cf142b;margin:0 12px}
-  /* masthead flanks: short fixed date + timing pills either side of iNEWS */
+  
   .masthead-row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
     gap:10px 14px;align-items:start;margin-top:14px;width:100%}
   .mast-centre{min-width:0;text-align:center}
   .mast-centre h1.masthead{margin:2px 0 0}
   .mast-centre .inews-logo{width:min(300px,34vw)}
-  .mast-flank{display:flex;flex-direction:column;gap:7px;min-width:0;width:100%;
-    max-width:300px;font-family:"Noto Sans Tamil","Segoe UI",system-ui,sans-serif}
-  .mast-flank:last-child{justify-self:end}
-  .flank-date{display:flex;align-items:center;gap:7px;margin:2px 0 1px;
-    font-size:16px;font-weight:800;line-height:1.3;color:#14181d;overflow-wrap:break-word}
-  .flank-date .ic{width:18px;height:18px;color:#0b6bcb}
-  .mast-flank:last-child .flank-date .ic{color:#cf142b}
-  .flank-date small{display:block;font-size:13px;font-weight:600;color:#5b6470}
-  .flank-pill{display:flex;align-items:flex-start;gap:7px;margin:0;padding:7px 12px;
-    border:1.5px solid;border-radius:999px;font-size:14px;line-height:1.4;color:#14181d;
-    min-width:0;overflow-wrap:break-word}
-  .flank-pill .ic{width:17px;height:17px;margin-top:2px}
-  .flank-pill>span,.flank-date>span{min-width:0}
-  .flank-pill b{font-weight:800;overflow-wrap:break-word}
-  .flank-pill .pill-times{display:block;font-weight:700;overflow-wrap:break-word}
-  .flank-pill.good{background:#e6f4ea;border-color:#bfe3cc}
-  .flank-pill.good .ic,.flank-pill.good .pill-times{color:#067a3d}
-  .flank-pill.rahu{background:#fdecec;border-color:#f5c6c6}
-  .flank-pill.rahu .ic,.flank-pill.rahu .pill-times{color:#b42318}
-  .flank-pill.yama{background:#fff4e0;border-color:#f3ddae}
-  .flank-pill.yama .ic,.flank-pill.yama .pill-times{color:#9a6200}
-  .flank-pill.kuli{background:#f1eafd;border-color:#ddd0f7}
-  .flank-pill.kuli .ic,.flank-pill.kuli .pill-times{color:#6d28d9}
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
   /* one centred top line: calendar icon + date · place, same style throughout */
   .mast-date{display:flex;justify-content:center;align-items:center;gap:6px;
     text-align:center;white-space:nowrap;
@@ -575,30 +536,27 @@
   .mast-date .ic{color:var(--red);width:1.15em;height:1.15em}
   .mast-date>span{flex:0 0 auto}
   .topline{justify-content:flex-end}
-  .pan-link-row{text-align:center;margin:12px 0 2px}
-  .pan-link{display:inline-flex;align-items:center;gap:7px;font-weight:800;font-size:16px;
-    color:#0b6bcb;text-decoration:none;border:1.5px solid #bcd6ef;border-radius:999px;
-    padding:8px 18px;min-height:42px;background:#fff;
-    font-family:"Noto Sans Tamil","Segoe UI",system-ui,sans-serif}
-  .pan-link:hover,.pan-link:focus-visible{background:#eef4fb}
-  .panchangam{scroll-margin-top:16px}
-  /* kattam + upcoming side by side */
-  .kattam-row{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:14px;width:100%}
-  @media(min-width:760px){.kattam-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}}
-  .kattam-row>*{min-width:0;max-width:100%}
-  .upcoming-card{margin-top:0;border:1px solid #e2e6ea;border-radius:12px;background:#fbfcfd;padding:12px 16px}
-  .kattam-card h4{padding-bottom:9px;border-bottom:1px solid #e2e6ea;margin-bottom:12px}
-  .h4-in{display:inline-flex;align-items:center;gap:8px}
-  .upcoming-card>h3{justify-content:flex-start}
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
   @media(max-width:640px){
     .masthead-row{gap:8px}
     .mast-centre .inews-logo{width:min(112px,30vw)}
-    .flank-date{font-size:13.5px;gap:5px}
-    .flank-date .ic{width:15px;height:15px}
-    .flank-date small{font-size:11.5px}
-    .flank-pill{gap:4px;padding:6px 7px;font-size:12px;border-radius:16px}
-    .flank-pill .ic{width:13px;height:13px}
-    .flank-pill .pill-times{font-size:11.5px}
+    
+    
+    
+    
+    
+    
     .mast-centre .tagline{font-size:10px;letter-spacing:.1em;padding-left:.1em}
     .mast-centre .tagline::before,.mast-centre .tagline::after{width:7px;margin:0 4px}
     .tagline{font-size:11.5px;letter-spacing:.24em}
@@ -638,14 +596,7 @@
     .topline .ic{width:12px;height:12px;margin-top:2px}
   }
 
-  /* ===== mobile masthead, 29 Dec 2026 (Elite approved mockup) =====
-     Up to 960px: wider screens keep the flank layout above, whose
-     நல்ல நேரம் two-range line only fits from there up. Top line:
-     place left, news count right, one line. Logo centred full
-     width, date in one centred line below it, then just two
-     timing blocks (நல்ல நேரம் + ராகு காலம் | எமகண்டம் + குளிகை),
-     font colours kept, no word breaking. The blocks stack full
-     width (AM/PM round below) so நல்ல நேரம் fits two lines. */
+  
   .mast-dates-mobile{display:none}
   @media(max-width:960px){
     .topline{display:flex;justify-content:space-between;align-items:center;
@@ -657,13 +608,8 @@
     .topline .ic{width:15px;height:15px;margin-top:0}
     .masthead-row{grid-template-columns:repeat(2,minmax(0,1fr));
       align-items:stretch;gap:8px;margin-top:12px;padding-bottom:14px}
-    /* exactly two blocks total: block 1 நல்ல நேரம் + ராகு காலம்,
-       block 2 எமகண்டம் + குளிகை. No background colour at all —
-       transparent, thin border only. The two 1fr columns and stretch
-       alignment keep both blocks the same width and height. */
-    .mast-flank{display:flex;flex-direction:column;gap:0;max-width:none;
-      background:transparent;border:1px solid #d9d4c7;border-radius:14px;
-      overflow:hidden}
+    
+    
     .mast-centre{grid-column:1/-1;order:-1}
     .mast-centre .inews-logo{width:min(270px,76vw)}
     .mast-centre .tagline{font-size:12px;letter-spacing:.28em;padding-left:.28em;
@@ -676,386 +622,160 @@
     .mast-dates-mobile>span{display:block;white-space:nowrap}
     .mast-dates-mobile .ic{color:var(--red);width:1.1em;height:1.1em;
       vertical-align:-2px;margin-right:6px}
-    /* both timings sit as plain rows inside their single block — no
-       pill fill, no outline, no divider between them (that divider
-       made it read as four blocks). Only the font colours carry
-       over: green / red / amber / purple icons and times.
-       flex:1 shares the block height evenly between the two rows. */
-    .mast-flank .flank-pill,
-    .mast-flank .flank-pill.good,.mast-flank .flank-pill.rahu,
-    .mast-flank .flank-pill.yama,.mast-flank .flank-pill.kuli{
-      flex:1 1 0;align-items:flex-start;gap:5px;
-      padding:9px clamp(6px,2.5vw,11px);
-      border:none;border-radius:0;background:transparent;
-      font-size:clamp(11px,3.7vw,14px);line-height:1.45}
-    .mast-flank .flank-pill .ic{width:14px;height:14px;margin-top:3px}
-    .mast-flank .flank-pill b{white-space:nowrap;overflow-wrap:normal}
+    
+    
+    
+    
     /* reader-location ranges can cross noon (AM … → PM …),
        so let a range wrap at its spaces rather than spill or break a word */
-    .mast-flank .flank-pill .pill-times{white-space:normal;overflow-wrap:normal;
-      font-size:clamp(9px,3.25vw,12.5px)}
+    
   }
 
-  /* ===== AM/PM standard + compact நல்ல நேரம், 29 Dec 2026 (Elite) =====
-     Every clock time in the paper reads start → end with AM/PM on
-     both ends, Gowri chips included (their time wraps cleanly
-     after the arrow inside the chip). A range never breaks in
-     the middle: ranges wrap whole, joined by a clean " · ".
-     நல்ல நேரம் max two lines on every device: bottom card one
-     line on desktop, two on phone; masthead flank two ranges on
-     line one, the rest on line two. On phone/tablet the two
-     masthead blocks stack full width — same two blocks, same
-     grouping, no background, font colours kept — because two
-     AM/PM ranges cannot share a line in a half-width block at a
-     readable size. Spacing tightened to use the freed line;
-     blocks stay uniform, nothing spills. */
-  .time-range{white-space:nowrap}
-  .range-sep{white-space:nowrap}
+  
+  
+  
   /* masthead: wider flanks use the space beside the logo, both
      flanks stretch to the same height, pills share it evenly */
   .masthead-row{align-items:stretch;padding-bottom:12px;margin-bottom:14px}
-  .mast-flank{max-width:340px;gap:8px}
-  .mast-flank .flank-pill{flex:1 1 0;padding:8px 14px}
-  .mast-flank .pill-times{font-size:clamp(12.5px,1.3vw,14px)}
-  /* astro box: modest tightening throughout, uniform cards */
-  .astro{padding:16px clamp(14px,3vw,26px) 14px}
-  .cal-nav{margin-top:12px}
-  .cal-date{margin-top:14px}
-  .cal-date>div{padding:14px 8px 12px}
-  .timing-cards{gap:8px;margin-top:12px}
-  .timing-card{padding:13px 18px}
-  .timing-card .time-range{display:inline-block}
-  .panchangam{margin-top:20px}
-  .pan-rows{gap:7px}
-  .pan-row{padding:13px 18px}
-  .cal-sec{margin-top:22px}
-  .gowri-chip{padding:8px 6px}
-  .gowri-chip b{font-size:16px}
-  .gowri-time{display:block;font-size:14px;line-height:1.4}
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
   @media(max-width:960px){
-    /* two blocks stacked full width, uniform width/padding/type;
-       நல்ல நேரம் label above its two time lines, the single-range
-       timings label + range on one line */
+    
     .masthead-row{grid-template-columns:minmax(0,1fr);padding-bottom:12px}
-    .mast-flank{gap:0;width:100%;max-width:600px;justify-self:center}
-    .mast-flank .flank-pill{flex:0 0 auto;padding:8px 12px}
-    .mast-flank .flank-pill>span{display:flex;align-items:baseline;
-      gap:10px;flex:1 1 auto;min-width:0}
-    .mast-flank .flank-pill.good>span{flex-direction:column;
-      align-items:flex-start;gap:1px}
-    .mast-flank .flank-pill .pill-times{font-size:clamp(11.5px,3.4vw,13.5px)}
-    .mast-flank .time-range{display:inline-block}
-    .mast-flank .range-sep{display:inline}
-    .mast-flank .range-break{display:block}
+    
+    
+    
+    
+    
+    
+    
+    
   }
   @media(min-width:641px) and (max-width:960px){
     .topline{font-size:15px}
     .mast-centre .inews-logo{width:min(320px,60vw)}
     .mast-dates-mobile{font-size:15px}
   }
-  @media(max-width:640px){
-    .astro{padding:16px 12px 14px}
-    .timing-cards{gap:7px}
-    .timing-card{padding:10px 11px 11px}
-    /* times full card width (no icon indent) and sized so two
-       ranges share a line: நல்ல நேரம் stays within two lines */
-    .timing-card dd{padding-left:0;letter-spacing:-.01em;
-      font-size:clamp(12.5px,4vw,16px);line-height:1.5}
-    .timing-card .time-range{display:inline-block;white-space:nowrap}
-    .timing-card .range-sep{display:inline}
-    .pan-rows .pan-row{padding:10px 12px 11px}
-    .gowri-chip{padding:7px 4px}
-    .gowri-chip b{font-size:15px}
-    .gowri-time{font-size:13.5px}
-  }
+  
 
-  /* ===== compact 1-card timings, 29 Dec 2026 (Elite) =====
-     TOP: all four masthead timings (நல்ல நேரம் / ராகு காலம் /
-     எமகண்டம் / குளிகை) merge into ONE card under the centred logo
-     on every device — four columns on desktop (நல்ல நேரம் wider for
-     its ranges), four stacked rows on phone/tablet. BOTTOM: the
-     four tinted astro cards become the same compact 1-card row
-     layout. Everywhere: no tinted background, font colours kept
-     (green / red / amber / purple), label and AM/PM ranges
-     together, ranges wrapping whole so நல்ல நேரம் packs into two
-     lines on a phone. Top stays today-fixed at the reader's
-     place, bottom stays date-picker driven at the same place —
-     ids and timing logic unchanged, this is layout only. */
+  
   .masthead-row{display:block;padding-bottom:10px;margin-bottom:12px}
   .mast-centre{margin-bottom:10px}
   .mast-centre .inews-logo{width:min(280px,34vw)}
   .mast-centre .tagline{margin:4px 0 0}
-  .mast-timings{display:grid;width:100%;max-width:1020px;margin:0 auto;
-    grid-template-columns:minmax(0,2.25fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);
-    background:transparent;border:1px solid #d9d4c7;border-radius:14px;
-    overflow:hidden;font-family:"Noto Sans Tamil","Segoe UI",system-ui,sans-serif}
-  .mast-timings .flank-pill,
-  .mast-timings .flank-pill.good,.mast-timings .flank-pill.rahu,
-  .mast-timings .flank-pill.yama,.mast-timings .flank-pill.kuli{
-    align-items:flex-start;gap:6px;padding:8px 14px;min-width:0;
-    border:none;border-radius:0;background:transparent;
-    font-size:14.5px;line-height:1.45}
-  .mast-timings .flank-pill+.flank-pill{border-left:1px solid #f0ece1}
-  .mast-timings .flank-pill .ic{width:16px;height:16px;margin-top:3px}
-  .mast-timings .flank-pill>span{display:flex;flex-wrap:wrap;
-    align-items:baseline;gap:1px 10px;flex:1 1 auto;min-width:0}
-  .mast-timings .flank-pill b{white-space:nowrap}
-  .mast-timings .flank-pill .pill-times{display:inline;
-    font-size:13.5px;white-space:normal}
-  .mast-timings .time-range{display:inline-block}
-  /* bottom astro timings: one card, four compact rows */
-  .timing-cards{gap:0;margin-top:10px;background:transparent;
-    border:1px solid #d9d4c7;border-radius:14px;overflow:hidden;
-    padding:3px 0}
-  .timing-cards .timing-card{background:transparent;border:none;
-    border-radius:0;padding:6px 16px;gap:4px 14px;
-    align-items:baseline;justify-content:flex-start;
-    font-size:16px;line-height:1.45}
-  .timing-cards .timing-card+.timing-card{border-top:1px solid #f0ece1}
-  .timing-cards .timing-card dt{flex:0 0 150px;gap:8px}
-  .timing-cards .timing-card dt .ic{width:19px;height:19px;padding:0;
-    background:transparent;border-radius:0}
-  .timing-cards .timing-card dd{flex:1 1 auto;text-align:left;
-    padding-left:0}
-  .timing-cards .timing-card .time-range{display:inline-block;
-    white-space:nowrap}
-  .timing-cards .timing-card .range-sep{display:inline}
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
   @media(max-width:960px){
     /* one card, four stacked rows under the logo */
     .mast-centre{margin-bottom:8px}
     .mast-centre .inews-logo{width:min(270px,76vw)}
     .mast-centre .tagline{margin:6px 0 8px}
-    .mast-timings{display:block;max-width:600px}
-    .mast-timings .flank-pill,
-    .mast-timings .flank-pill.good,.mast-timings .flank-pill.rahu,
-    .mast-timings .flank-pill.yama,.mast-timings .flank-pill.kuli{
-      padding:5px 12px;
-      font-size:clamp(13px,3.7vw,15px);line-height:1.42}
-    .mast-timings .flank-pill+.flank-pill{border-left:none}
-    .mast-timings .flank-pill:first-child{padding-top:9px}
-    .mast-timings .flank-pill:last-child{padding-bottom:9px}
-    .mast-timings .flank-pill .ic{width:15px;height:15px;margin-top:3px}
-    /* label and ranges flow as one line of text: நல்ல நேரம் label +
-       first range on line one, remaining ranges pack on line two */
-    .mast-timings .flank-pill>span{display:block}
-    .mast-timings .flank-pill b{margin-right:10px}
-    .mast-timings .flank-pill .pill-times{display:inline;
-      font-size:clamp(12.5px,3.5vw,14px)}
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
   }
   @media(max-width:640px){
     /* label and times flow as one line of text, ranges wrapping
        whole underneath — same packing as the top card */
-    .timing-cards .timing-card{display:block;padding:5px 12px;
-      font-size:15.5px;line-height:1.45}
-    .timing-cards .timing-card:first-child{padding-top:8px}
-    .timing-cards .timing-card:last-child{padding-bottom:8px}
-    .timing-cards .timing-card dt{display:inline-flex;vertical-align:baseline}
-    .timing-cards .timing-card dt .ic{width:17px;height:17px;
-      align-self:center}
-    .timing-cards .timing-card dd{display:inline;margin-left:10px;
-      font-size:clamp(13.5px,3.9vw,15px)}
+    
+    
+    
+    
+    
+    
   }
 
-  /* ===== diamond separator timings, 29 Dec 2026 (Elite approved mockup) =====
-     TOP and BOTTOM are the same 1-card layout: uniform rows,
-     label left (icon + name in a fixed column), AM/PM times in
-     the right column, so every row lines up and எமகண்டம் no
-     longer wraps unevenly. No background colour; font colours
-     kept (green / red / amber / purple). A small gold ◆ sits
-     centred on each row divider, and the same small gold ◆
-     separates the நல்ல நேரம் ranges (attached to the range
-     before it, so it never leads a wrapped line). Top stays
-     today-fixed, bottom stays date-picker driven. */
-  .time-unit{display:inline-block;white-space:nowrap}
-  .range-sep{color:#c49a12;font-size:.5em;vertical-align:.22em;
-    margin:0 .5em;white-space:nowrap}
+  
+  
+  
   /* top card: four stacked rows on every device */
-  .mast-timings{display:block;max-width:820px}
-  .mast-timings .flank-pill,
-  .mast-timings .flank-pill.good,.mast-timings .flank-pill.rahu,
-  .mast-timings .flank-pill.yama,.mast-timings .flank-pill.kuli{
-    display:grid;grid-template-columns:26px 132px minmax(0,1fr);
-    align-items:baseline;column-gap:8px;position:relative;
-    padding:9px 16px;background:transparent}
-  .mast-timings .flank-pill>span{display:contents}
-  .mast-timings .flank-pill .ic{width:18px;height:18px;margin:3px 0 0;align-self:start}
-  .mast-timings .flank-pill b{font-size:16px;white-space:nowrap;margin:0}
-  .mast-timings .flank-pill .pill-times{font-size:15.5px;text-align:left}
-  .mast-timings .flank-pill+.flank-pill{border-left:none;
-    border-top:1px solid #e7e0cf}
-  .mast-timings .flank-pill+.flank-pill::before,
-  .timing-cards .timing-card+.timing-card::before{
-    content:"◆";position:absolute;top:0;left:50%;z-index:1;
-    transform:translate(-50%,-54%);color:#c49a12;background:#fff;
-    padding:0 7px;font-size:9px;line-height:1}
+  
+  
+  
+  
+  
+  
+  
+  
   /* bottom card: identical rows */
-  .timing-cards{padding:2px 0}
-  .timing-cards .timing-card{display:grid;position:relative;
-    grid-template-columns:166px minmax(0,1fr);
-    align-items:baseline;column-gap:8px;padding:9px 16px;
-    background:transparent;font-size:16px;line-height:1.45}
-  .timing-cards .timing-card+.timing-card{border-top:1px solid #e7e0cf}
-  .timing-cards .timing-card dt{flex:none;white-space:nowrap}
-  .timing-cards .timing-card dd{text-align:left;font-size:15.5px;margin:0}
-  @media(max-width:960px){
-    .mast-timings{max-width:600px}
-    .mast-timings .flank-pill,
-    .mast-timings .flank-pill.good,.mast-timings .flank-pill.rahu,
-    .mast-timings .flank-pill.yama,.mast-timings .flank-pill.kuli{
-      padding:8px 14px}
-    .mast-timings .flank-pill:first-child{padding-top:10px}
-    .mast-timings .flank-pill:last-child{padding-bottom:10px}
-  }
-  @media(max-width:640px){
-    /* fixed label column, times right: single-range rows stay on
-       one line (எமகண்டம் included); நல்ல நேரம் ranges wrap
-       whole in the time column, diamond between them */
-    .mast-timings .flank-pill,
-    .mast-timings .flank-pill.good,.mast-timings .flank-pill.rahu,
-    .mast-timings .flank-pill.yama,.mast-timings .flank-pill.kuli{
-      grid-template-columns:20px 102px minmax(0,1fr);
-      column-gap:6px;padding:8px 12px;line-height:1.5}
-    .mast-timings .flank-pill .ic{width:16px;height:16px}
-    .mast-timings .flank-pill b{font-size:15px}
-    .mast-timings .flank-pill .pill-times{
-      font-size:clamp(13px,3.7vw,14.5px);letter-spacing:-.02em}
-    .timing-cards .timing-card{display:grid;
-      grid-template-columns:128px minmax(0,1fr);
-      column-gap:6px;padding:8px 12px;font-size:15px;line-height:1.5}
-    .timing-cards .timing-card:first-child{padding-top:10px}
-    .timing-cards .timing-card:last-child{padding-bottom:10px}
-    .timing-cards .timing-card dt{display:flex;align-items:center;gap:7px}
-    .timing-cards .timing-card dt .ic{width:16px;height:16px}
-    .timing-cards .timing-card dd{margin:0;
-      font-size:clamp(13px,3.7vw,14.5px);letter-spacing:-.02em}
-  }
+  
+  
+  
+  
+  
+  
+  
 
-  /* ===== timing alignment fix, 29 Dec 2026 (Elite) =====
-     Diamond logic: a range ◆ shows ONLY between two ranges that
-     share the same line — syncRangeSeps() hides it when the next
-     range wraps, so no trailing diamond ever ends a line. The
-     divider ◆ is pinned to the exact centre of the card (its
-     grid area spans the full row, so left:50% is the card
-     centre, not the label column). Both cards share one balanced
-     width, label column and time column in the same proportion
-     top and bottom, AM/PM font colours unchanged. On phone the
-     நல்ல நேரம் row flows as text across the full card width —
-     label + first range on line one (first range starting where
-     every other row's time starts), remaining ranges packing
-     underneath from the left edge — so no empty space sits under
-     the label and two ranges share line two with a ◆ between. */
-  .mast-timings{max-width:680px}
-  #astroBody>.timing-cards{max-width:680px;
-    margin-left:auto;margin-right:auto}
-  .mast-timings .flank-pill+.flank-pill::before,
-  .timing-cards .timing-card+.timing-card::before{
-    grid-column:1/-1;grid-row:1;left:50%;right:auto;
-    transform:translate(-50%,-54%)}
-  @media(max-width:640px){
-    .mast-timings .flank-pill.good,
-    .timing-cards .timing-card.good{display:block}
-    .mast-timings .flank-pill.good .ic{display:inline-block;
-      vertical-align:-3px;margin:0 7px 0 0}
-    .mast-timings .flank-pill.good b{display:inline-block;
-      min-width:101px;margin-right:10px}
-    .mast-timings .flank-pill.good .pill-times{display:inline}
-    .timing-cards .timing-card.good dt{display:inline-flex;
-      min-width:124px;margin-right:10px;vertical-align:baseline}
-    .timing-cards .timing-card.good dd{display:inline;margin:0}
-  }
+  
+  
+  
+  
+  
 
-  /* ===== timing fix round, 29 Dec 2026 (Elite) =====
-     1) Divider diamonds removed entirely, top and bottom: the
-        only ◆ left is the range separator, and syncRangeSeps()
-        shows it only between two ranges sharing the same line.
-     2) Label and time on the same baseline in every row
-        (நல்ல நேரம் / ராகு காலம் / எமகண்டம் / குளிகை, both
-        cards): label and AM/PM time now share one font size and
-        line-height, rows align on the text baseline, and the
-        bottom label is no longer a centred flex box (its
-        baseline was being synthesised from the icon, lifting
-        the label off the time's line).
-     3) No refresh flash: timing values stay visibility:hidden
-        (layout held, nothing shifts) until the script has
-        computed the correct times and location is settled —
-        denied keeps the Chennai fallback with no prompt and no
-        visible change; granted reveals once, already localised.
-        The stale static values in the markup never paint. */
-  .mast-timings .flank-pill+.flank-pill::before,
-  .timing-cards .timing-card+.timing-card::before{
-    content:none;display:none}
-  .mast-timings .pill-times,
-  .timing-cards .timing-card dd{visibility:hidden}
-  body.timings-ready .mast-timings .pill-times,
-  body.timings-ready .timing-cards .timing-card dd{visibility:visible}
-  .mast-timings .flank-pill{align-items:baseline}
-  .mast-timings .flank-pill b,
-  .mast-timings .flank-pill .pill-times,
-  .timing-cards .timing-card dt,
-  .timing-cards .timing-card dd{
-    font-size:16px;line-height:1.45;vertical-align:baseline}
-  .mast-timings .flank-pill .ic{align-self:start;margin-top:2px}
-  .timing-cards .timing-card{align-items:baseline}
-  .timing-cards .timing-card dt{display:flex;align-items:baseline;gap:7px}
-  .timing-cards .timing-card dt .ic{align-self:center;flex:0 0 auto}
-  .time-unit{vertical-align:baseline}
-  @media(max-width:640px){
-    .mast-timings .flank-pill b,
-    .mast-timings .flank-pill .pill-times,
-    .timing-cards .timing-card dt,
-    .timing-cards .timing-card dd{font-size:15px;line-height:1.45}
-    /* நல்ல நேரம் flows across the full width (two lines), with
-       the first range starting exactly where every other row's
-       time starts: 16 icon + 6 + 106 label + 6 = 134, matching
-       the grid rows' 20 + 6 + 102 + 6. */
-    .mast-timings .flank-pill.good .ic{
-      display:inline-block;vertical-align:-2px;margin:0 6px 0 0}
-    .mast-timings .flank-pill.good b{
-      display:inline-block;min-width:106px;margin-right:6px;
-      vertical-align:baseline}
-    .mast-timings .flank-pill.good .pill-times{display:inline}
-    /* bottom நல்ல நேரம்: label as an inline block so its text
-       baseline is the row baseline; 128 + 6 matches the grid
-       rows' 128 label column + 6 gap. */
-    .timing-cards .timing-card.good dt{
-      display:inline-block;min-width:128px;margin-right:6px;
-      vertical-align:baseline}
-    .timing-cards .timing-card.good dt .ic{
-      display:inline-block;vertical-align:-2px;margin-right:7px}
-    .timing-cards .timing-card.good dd{display:inline;margin:0}
-  }
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
 
-  /* ===== symbol-alone-line fix, 29 Dec 2026 (Elite) =====
-     Two faults put a symbol on a line of its own:
-     1) .cal-special svg{display:block} was meant for the moon
-        thumbnail but also caught the sparkle icon beside
-        சிறப்பு:, forcing it onto its own line. Scoped to the
-        moon thumbnail now; the sparkle + சிறப்பு: label is one
-        nowrap unit, always on the same line. (.astro-visual svg
-        had the same overreach over the ராசி கட்டம் grid icon.)
-     2) Icon + heading rows used flex-wrap:wrap (astro section
-        headings, category heads): when the heading's full width
-        plus icon exceeded the card, the heading dropped to the
-        next flex line and the icon sat alone — the lamp above
-        the upcoming-events heading. Every icon + heading row in
-        the paper is now nowrap with the heading text allowed to
-        shrink/wrap inside its own box, so the symbol always
-        stays beside its heading. The upcoming heading itself
-        becomes "Upcoming Events" (Elite's fallback): the Tamil
-        does not fit one line on a phone at heading size, the
-        English sits on one line beside the lamp everywhere. */
-  .cal-special svg{display:inline-block}
-  .cal-special .moon-thumb svg{display:block;width:52px;max-width:100%;height:auto}
-  .astro-visual svg{display:inline-block}
-  .astro-visual>svg{display:block;margin:0 auto;max-width:100%;height:auto}
-  .special-label,.graha-label,.foot-label{white-space:nowrap}
-  .special-label .ic,.graha-label .ic,.foot-label .ic{vertical-align:-3px;margin-right:5px}
-  .panchangam>h3,.cal-sec>h3,.cat-head,.astro-head,
-  .five h2,.watch h2,.kicker,.data-head,.astro-head h2,
-  .data-cell h3,.cal-month,.astro-visual h4,.h4-in{flex-wrap:nowrap}
-  .panchangam>h3>span,.cal-sec>h3>span,.cat-head h2,
-  .five h2>span,.watch h2>span,.h4-in>span{min-width:0}
-  .upcoming-card>h3>span{white-space:nowrap}
+  
+  
+  
+  
+  
+  
+  
+  .cat-head,
+  .five h2,.watch h2,.kicker,
+  .data-cell h3{flex-wrap:nowrap}
+  .cat-head h2,
+  .five h2>span,.watch h2>span{min-width:0}
+  
   footer .end{white-space:nowrap}
 
   /* ===== Medium-style scrolling, 29 Dec 2026 (Elite) =====
@@ -1115,7 +835,7 @@
   @keyframes ms-rise{from{opacity:0;transform:translateY(16px)}
     to{opacity:1;transform:none}}
   /* jumps land clear of the mini-header */
-  article.story,article.lead,.watch,.astro,section.cat{
+  article.story,article.lead,.watch,section.cat{
     scroll-margin-top:60px}
   @media(max-width:640px){
     .ms-date{display:none}
@@ -1126,26 +846,39 @@
     .ms-reveal.ms-in{animation:none}
   }
 
-  /* ===== district wiring, 29 Dec 2026 (Elite agreed) =====
-     Below Top 5 / lead, above the categories: சென்னை with the
-     blue underline (district-page header style) + மாவட்ட
-     செய்திகள் ⌄ selector opening the five direction choices,
-     each linking to the relative district/ page. Second link
-     in the footer. Phone: row wraps, menu capped to viewport. */
-  .district-row{display:flex;align-items:flex-end;flex-wrap:wrap;
-    gap:10px 18px;margin:26px 0 2px;width:100%;max-width:100%;
+  /* ===== district wiring, 29 Dec 2026 (Elite) =====
+     District row immediately after the Top 5 News box as one
+     full-width line (phone: Top 5 → district row → lead;
+     desktop: Top 5 beside the lead, district row spanning
+     the full width under both, so சென்னை and the selector
+     never wrap/stack). சென்னை keeps the blue underline;
+     மாவட்ட செய்திகள் ⌄ is a curved-corner pill selector
+     opening the five direction choices, each linking to the
+     relative district/ page. Second link in the footer. */
+  .front-grid{grid-template-areas:"five" "district" "lead"}
+  @media(min-width:860px){
+    .front-grid{grid-template-areas:"five lead" "district district"}
+  }
+  .front-left{display:contents}
+  .front-left>.five{grid-area:five;width:100%}
+  .front-grid>article.lead{grid-area:lead}
+  .district-row{grid-area:district;display:flex;align-items:center;
+    flex-wrap:nowrap;justify-content:space-between;
+    gap:10px 18px;margin:0;width:100%;max-width:100%;
     font-family:"Noto Sans Tamil","Segoe UI",system-ui,sans-serif}
   .district-title{margin:0;min-width:0;font-weight:800;color:#14181d;
-    font-size:clamp(28px,6vw,40px);line-height:1.3}
+    font-size:clamp(28px,6vw,40px);line-height:1.3;white-space:nowrap}
   .district-title a{color:inherit;text-decoration:none;display:inline-block;
     padding-bottom:7px;border-bottom:6px solid #0b6bcb}
   .district-title a:hover,.district-title a:focus-visible{color:#0b6bcb}
-  .district-select{position:relative;margin-left:auto;min-width:0}
+  .district-select{position:relative;margin-left:auto;min-width:0;max-width:100%;
+    flex:0 1 auto}
   .district-select summary{list-style:none;cursor:pointer;
-    display:inline-flex;align-items:center;gap:14px;min-height:52px;
-    background:#f0f0ee;border:1px solid #e3e3e0;border-radius:10px;
-    padding:12px 20px;color:#14181d;font-weight:600;white-space:nowrap;
-    font-size:clamp(17px,4.5vw,21px);line-height:1.35}
+    display:flex;align-items:center;gap:12px;min-height:52px;
+    width:100%;max-width:100%;box-sizing:border-box;
+    background:#f0f0ee;border:1px solid #e3e3e0;border-radius:999px;
+    padding:11px 22px;color:#14181d;font-weight:600;white-space:nowrap;
+    font-size:clamp(17px,4.5vw,20px);line-height:1.35}
   .district-select summary::-webkit-details-marker{display:none}
   .district-select summary:hover{background:#e9e9e6}
   .district-select summary:focus-visible{outline:2px solid #0b6bcb;outline-offset:2px}
@@ -1153,10 +886,10 @@
   .district-select[open] .chev{transform:rotate(180deg)}
   .district-menu{position:absolute;right:0;top:calc(100% + 8px);z-index:40;
     min-width:min(252px,calc(100vw - 32px));max-width:calc(100vw - 32px);
-    background:#fff;border:1px solid #dfe3e8;border-radius:12px;
+    background:#fff;border:1px solid #dfe3e8;border-radius:20px;
     box-shadow:0 10px 30px rgba(20,30,45,.16);padding:6px}
   .district-menu a{display:flex;align-items:center;justify-content:space-between;
-    gap:16px;min-height:46px;padding:10px 14px;border-radius:8px;
+    gap:16px;min-height:46px;padding:10px 14px;border-radius:14px;
     color:#14181d;text-decoration:none;font-size:17px;font-weight:700}
   .district-menu a:hover,.district-menu a:focus-visible{background:#eef4fb;color:#0b6bcb}
   .district-menu a small{color:#5b6470;font-size:13.5px;font-weight:500;white-space:nowrap}
@@ -1169,15 +902,51 @@
   .footer-district a:hover,.footer-district a:focus-visible{background:#eef4fb}
   .footer-district .ic{color:#0b6bcb}
   @media(max-width:640px){
-    .district-row{margin-top:22px;gap:8px 12px}
-    .district-title{font-size:30px}
+    .front-left{gap:16px}
+    .district-row{gap:8px 10px}
+    .district-title{font-size:28px}
     .district-title a{padding-bottom:5px;border-bottom-width:5px}
-    .district-select summary{min-height:48px;padding:10px 16px;font-size:18px;gap:10px}
+    .district-select summary{min-height:48px;padding:10px 14px;font-size:16.5px;gap:8px}
   }
   @media(prefers-reduced-motion:reduce){.district-select .chev{transition:none}}
   @media print{.ms-progress,.ms-mini,.ms-fab{display:none!important}}
+
+  /* ===== Panchangam banner, 29 Dec 2026 (Elite) =====
+     Replaces the top timing card: no timings on the main edition,
+     the whole banner links to the panchangam/ page. */
+  .pan-banner{display:flex;align-items:center;justify-content:space-between;
+    gap:16px;width:100%;max-width:820px;margin:0 auto;min-width:0;
+    background:linear-gradient(135deg,#1d1547 0%,#150f36 55%,#100b2a 100%);
+    border-radius:18px;padding:18px 22px;text-decoration:none;
+    font-family:"Noto Sans Tamil","Segoe UI",system-ui,sans-serif;
+    box-shadow:0 6px 18px rgba(21,15,54,.22)}
+  .pan-banner:hover,.pan-banner:focus-visible{filter:brightness(1.12)}
+  .pan-banner:focus-visible{outline:3px solid #f2c14e;outline-offset:3px}
+  .pan-banner-text{display:block;min-width:0}
+  .pan-banner-title{display:block;font-family:"Noto Serif Tamil",serif;
+    font-weight:800;font-size:clamp(26px,5.2vw,38px);line-height:1.25;
+    color:#f2c14e;overflow-wrap:anywhere}
+  .pan-banner-sub{display:block;margin-top:3px;font-size:clamp(13px,2.6vw,15.5px);
+    font-weight:600;letter-spacing:.04em;line-height:1.45;color:#ece8fa;
+    overflow-wrap:anywhere}
+  .pan-banner-arrow{flex:0 0 auto;display:flex;align-items:center;
+    justify-content:center;width:58px;height:58px;border-radius:50%;
+    background:#cf142b;color:#fff}
+  .pan-banner-arrow svg{width:30px;height:24px;animation:pan-forward 1.15s ease-in-out infinite}
+  .pan-banner-arrow .chev-a{animation:pan-chev 1.15s ease-in-out infinite}
+  .pan-banner-arrow .chev-b{animation:pan-chev 1.15s ease-in-out .18s infinite}
+  @keyframes pan-forward{0%,100%{transform:translateX(-2px)}50%{transform:translateX(3px)}}
+  @keyframes pan-chev{0%,100%{opacity:.45}50%{opacity:1}}
+  @media(max-width:640px){
+    .pan-banner{gap:12px;border-radius:16px;padding:15px 17px}
+    .pan-banner-arrow{width:50px;height:50px}
+    .pan-banner-arrow svg{width:26px;height:21px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .pan-banner-arrow svg,.pan-banner-arrow .chev-a,
+    .pan-banner-arrow .chev-b{animation:none}
+  }
 </style>
-<noscript><style>.mast-timings .pill-times{visibility:visible}</style></noscript>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21.5S5 15.6 5 9.8A7 7 0 0 1 19 9.8C19 15.6 12 21.5 12 21.5Z"/><circle cx="12" cy="9.8" r="2.6"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol><symbol id="i-news" viewBox="0 0 24 24"><rect x="3.5" y="5" width="14" height="14" rx="1.5"/><path d="M17.5 9.5h1a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-1M7 9h7M7 12.5h7M7 16h4.5"/></symbol><symbol id="i-coffee" viewBox="0 0 24 24"><path d="M5 9.5h11V14a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5Z"/><path d="M16 10.5h1.2a2.8 2.8 0 0 1 0 5.6H16M8.2 3.8c0 1.1-1 1.3-1 2.4M12.2 3.8c0 1.1-1 1.3-1 2.4"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8L3.5 9.6l5.9-.8Z"/></symbol><symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3s5.5 4.6 5.5 9.3a5.5 5.5 0 0 1-11 0c0-2.5 1.5-4.1 2.9-5.7.3 1.2 1 2.1 2 2.6C11.2 7.2 11.4 5 12 3Z"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5Z"/></symbol><symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h8M18 7h2M4 17h2M12 17h8"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.2l2.4 2.4 4.6-5"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4L2.8 20h18.4Z"/><path d="M12 10v4.5M12 17.2v.3"/></symbol><symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M7 3.5h10M7 20.5h10M8 3.5c0 4.8 8 4.8 8 8.5s-8 3.7-8 8.5M16 3.5c0 4.8-8 4.8-8 8.5s8 3.7 8 8.5"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M18.4 5.6l-1.8 1.8M7.4 16.6l-1.8 1.8"/></symbol><symbol id="i-sunrise" viewBox="0 0 24 24"><path d="M12 8.5V3.5M9.5 6L12 3.5 14.5 6"/><path d="M6.5 17a5.5 5.5 0 0 1 11 0M3 20.5h18M4.8 10.8l1.7 1.7M19.2 10.8l-1.7 1.7"/></symbol><symbol id="i-sunset" viewBox="0 0 24 24"><path d="M12 3.5v5M9.5 6L12 8.5 14.5 6"/><path d="M6.5 17a5.5 5.5 0 0 1 11 0M3 20.5h18M4.8 10.8l1.7 1.7M19.2 10.8l-1.7 1.7"/></symbol><symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M11 3l1.6 5.4L18 10l-5.4 1.6L11 17l-1.6-5.4L4 10l5.4-1.6Z"/><circle cx="18.5" cy="17.5" r="1.1"/></symbol><symbol id="i-lotus" viewBox="0 0 24 24"><path d="M12 17.5c-2.4-1.9-3.4-4.6-3.4-7.7 1.7.7 2.9 1.9 3.4 3.6.5-1.7 1.7-2.9 3.4-3.6 0 3.1-1 5.8-3.4 7.7Z"/><path d="M3.5 14.5c2.2 3.4 5.1 5 8.5 5s6.3-1.6 8.5-5c-2.9-.3-5.3.6-7 2.4M3.5 14.5c2.9-.3 5.3.6 7 2.4"/></symbol><symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></symbol><symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19C5 11 11 5 20 4c-.6 9-5 15-13 15M5 19c2-5 6-9 11-11"/></symbol><symbol id="i-lamp" viewBox="0 0 24 24"><path d="M4 15h16c-.8 3-3.8 5-8 5s-7.2-2-8-5Z"/><path d="M12 11.5c1.2-1.8 1.2-3.8 0-5.8-1.2 2-1.2 4 0 5.8ZM8 21.5h8"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.2C10 4.6 7.5 4.2 4 4.2v14c3.5 0 6 .4 8 2 2-1.6 4.5-2 8-2v-14c-3.5 0-6 .4-8 2Z"/><path d="M12 6.2v14"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></symbol><symbol id="i-megaphone" viewBox="0 0 24 24"><path d="M3.5 10.5v3L15 19V5L3.5 10.5Z"/><path d="M7 13.8V19a1.8 1.8 0 0 0 3.6 0v-3.4M18.5 9.2a4.2 4.2 0 0 1 0 5.6"/></symbol><symbol id="i-temple" viewBox="0 0 24 24"><path d="M12 2.5 15 8H9Z"/><path d="M8 8h8l1.2 5H6.8Z"/><path d="M6 13h12l1.4 8H4.6Z"/><path d="M10.2 21v-3.4a1.8 1.8 0 0 1 3.6 0V21"/></symbol><symbol id="i-building" viewBox="0 0 24 24"><path d="M5 21V8l7-5 7 5v13"/><path d="M3.5 21h17M9.5 21v-6h5v6"/></symbol><symbol id="i-landmark" viewBox="0 0 24 24"><path d="M3 21h18M5 21v-9M9.5 21v-9M14.5 21v-9M19 21v-9M2.5 12 12 4l9.5 8Z"/></symbol><symbol id="i-clapper" viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="11" rx="1.5"/><path d="M3.5 9 5 4.5h15.5L19 9M8 4.8 10 9M13 4.8 15 9"/></symbol><symbol id="i-rain" viewBox="0 0 24 24"><path d="M7 15a4.5 4.5 0 1 1 .8-8.93A5.5 5.5 0 0 1 18.5 8 3.8 3.8 0 0 1 17.5 15Z"/><path d="M8 18l-1 2.4M12.5 18l-1 2.4M17 18l-1 2.4"/></symbol><symbol id="i-gold" viewBox="0 0 24 24"><path d="M6 17.5h12L16.4 12H7.6Z"/><path d="M9.5 12 11 7h2l1.5 5M4 21h16"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 20.5h18"/><path d="M5 16l4-5 3.5 3L18 7"/><path d="M14.5 7H18v3.5"/></symbol><symbol id="i-orbit" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(-20 12 12)"/></symbol><symbol id="i-fuel" viewBox="0 0 24 24"><path d="M5 21V6a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v15"/><path d="M3.5 21h13M15 10l2.5 2.5V18a2 2 0 0 0 4 0v-6.5L19 9"/><path d="M8 8h4v4H8z"/></symbol><symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3.5s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11Z"/></symbol><symbol id="i-train" viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="13" rx="3"/><path d="M5 11h14M9 20l-2.5 2M15 20l2.5 2"/><circle cx="9" cy="14" r=".6"/><circle cx="15" cy="14" r=".6"/></symbol><symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4v16M6 20h12M12 6H5m7 0h7"/><path d="M5 6l-2.5 6a3.6 3.6 0 0 0 5 0Z"/><path d="M19 6l-2.5 6a3.6 3.6 0 0 0 5 0Z"/></symbol><symbol id="i-wheat" viewBox="0 0 24 24"><path d="M12 21v-9"/><path d="M12 12c-3 0-5-2-5-5 3 0 5 2 5 5Zm0 0c3 0 5-2 5-5-3 0-5 2-5 5Zm0-5c-2.6-.6-4-2.6-4-5.5C10.6 2 12 4 12 7Zm0 0c2.6-.6 4-2.6 4-5.5C13.4 2 12 4 12 7Z"/></symbol><symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0Z"/><path d="M7 5H4a3 3 0 0 0 3 4M17 5h3a3 3 0 0 1-3 4M12 14v4M8.5 21h7M10 18h4l.7 3H9.3Z"/></symbol><symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5S4 15.3 4 9.6A4.4 4.4 0 0 1 12 6a4.4 4.4 0 0 1 8 3.6c0 5.7-8 10.9-8 10.9Z"/><path d="M4 12h4l1.5-3 2.5 5 1.5-2H20"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 1 0-6-6l-1.5 1.5M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 1 0 6 6L12.5 17.5"/></symbol></defs></svg>
@@ -1208,25 +977,37 @@
   <p class="tagline">Quick roundup</p>
   <p class="mast-dates-mobile"><span><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg>29 Dec 2026 Tuesday · மார்கழி 14 பராபவ ஆண்டு</span></p>
     </div>
-    <div class="mast-timings" aria-label="நல்ல நேரம், ராகு காலம், எமகண்டம், குளிகை">
-      <p class="flank-pill good"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span><b>நல்ல நேரம்</b><span class="pill-times" id="mastGood"><span class="time-unit"><span class="time-range">7.55 AM → 12.10 PM</span><span class="range-sep" aria-hidden="true">◆</span></span><span class="time-unit"><span class="time-range">1.36 PM → 3.01 PM</span><span class="range-sep" aria-hidden="true">◆</span></span><span class="time-unit"><span class="time-range">4.26 PM → 5.51 PM</span></span></span></span></p>
-      <p class="flank-pill rahu"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg><span><b>ராகு காலம்</b><span class="pill-times" id="mastRahu">3.01 PM → 4.27 PM</span></span></p>
-      <p class="flank-pill yama"><svg class="ic" aria-hidden="true"><use href="#i-hourglass"/></svg><span><b>எமகண்டம்</b><span class="pill-times" id="mastYama">9.20 AM → 10.46 AM</span></span></p>
-      <p class="flank-pill kuli"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg><span><b>குளிகை</b><span class="pill-times" id="mastKuli">12.11 PM → 1.36 PM</span></span></p>
-    </div>
+    <a class="pan-banner" href="panchangam/" aria-label="பஞ்சாங்கம் Panchangam — தினசரி காலண்டர் பார்க்க">
+      <span class="pan-banner-text"><span class="pan-banner-title">பஞ்சாங்கம்</span><span class="pan-banner-sub">தினசரி காலண்டர் · PANCHANGAM</span></span>
+      <span class="pan-banner-arrow" aria-hidden="true"><svg viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path class="chev-a" d="M6 4l8 8-8 8"/><path class="chev-b" d="M17 4l8 8-8 8"/></svg></span>
+    </a>
   </div>
 
   <div class="data-strip" aria-label="சென்னை தரவுகள்">
     <div class="data-cell"><h3><svg class="ic" aria-hidden="true"><use href="#i-rain"/></svg>வானிலை இன்று</h3><p class="big">29°C/26°C</p><p>பகுதி மேகமூட்டம், ஆங்காங்கே லேசான மழை வாய்ப்பு</p></div><div class="data-cell"><h3><svg class="ic" aria-hidden="true"><use href="#i-gold"/></svg>தங்கம் 22 கேரட் (28 டிச.)</h3><p class="big">கிராம் ₹11,545</p><p>சவரன் ₹92,360 (₹960 குறைவு)</p></div><div class="data-cell"><h3><svg class="ic" aria-hidden="true"><use href="#i-coin"/></svg>வெள்ளி</h3><p class="big">கிராம் ₹160</p></div><div class="data-cell"><h3><svg class="ic" aria-hidden="true"><use href="#i-fuel"/></svg>பெட்ரோல் (28 டிச.)</h3><p class="big">₹107.76/லிட்டர்</p></div><div class="data-cell"><h3><svg class="ic" aria-hidden="true"><use href="#i-fuel"/></svg>டீசல்</h3><p class="big">₹99.55/லிட்டர்</p></div><div class="data-cell"><h3><svg class="ic" aria-hidden="true"><use href="#i-drop"/></svg>நீர்த்தேக்கங்கள்</h3><p class="big">29.41%</p><p>சென்னை (செய்தி 13)</p></div>
   </div>
 
-  <p class="pan-link-row"><a class="pan-link" href="#panchangam">↓ பஞ்சாங்கம்</a></p>
 
   <div class="front-grid">
+    <div class="front-left">
     <aside class="five" aria-label="Top 5 News">
       <h2><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg><span>Top 5 News</span></h2>
       <ol><li>மேகதாது அணைக்கு 12 கட்சிகள் ஒருமித்த எதிர்ப்பு; முதல்வர் விஜய் தலைமையில் பிரதமரைச் சந்திக்க அனைத்துக் கட்சிக் குழு. (செய்தி 1)</li><li>இன்று 15 மாவட்டங்களில் மழை வாய்ப்பு; சென்னை நீர்த்தேக்கங்கள் 29.41% மட்டுமே, ஒரு நாள் விட்டு ஒரு நாள் குடிநீர். (செய்தி 13, 23)</li><li>வறட்சி அறிவிப்பு, ஏக்கருக்கு ₹35,000 கோரி தூத்துக்குடி, திருநெல்வேலி, திருச்சியில் விவசாயிகள் போராட்டம். (செய்தி 24, 25)</li><li>அதிமுக பொதுக்குழு 19 தீர்மானங்கள்; தூத்துக்குடியில் திமுக–காங்கிரஸ் மோதல், கூட்டணி பதற்றம் தீவிரம். (செய்தி 4, 6)</li><li>உலக ரேபிட் செஸ்: பிரக்ஞானந்தாவை வீழ்த்தி வி. பிரணவ் சாம்பியன்; ஆனந்துக்குப் பின் இந்தியாவின் இரண்டாவது வெற்றி. (செய்தி 57)</li></ol>
     </aside>
+    <div class="district-row">
+      <h2 class="district-title"><a href="district/?direction=north" aria-label="சென்னை மாவட்ட செய்திகள்">சென்னை</a></h2>
+      <details class="district-select">
+        <summary aria-label="மாவட்ட செய்திகள் — திசை தேர்வு">மாவட்ட செய்திகள் <span class="chev" aria-hidden="true">⌄</span></summary>
+        <nav class="district-menu" aria-label="மாவட்ட செய்திகள் திசைகள்">
+          <a href="district/?direction=north">வடக்கு <small>சென்னை</small></a>
+          <a href="district/?direction=south">தெற்கு <small>மதுரை</small></a>
+          <a href="district/?direction=west">மேற்கு <small>கோயம்புத்தூர்</small></a>
+          <a href="district/?direction=east">கிழக்கு <small>தஞ்சாவூர்</small></a>
+          <a href="district/?direction=central">மத்திய <small>திருச்சிராப்பள்ளி</small></a>
+        </nav>
+      </details>
+    </div>
+    </div>
     <article class="lead" id="story-1">
       <p class="kicker"><svg class="ic" aria-hidden="true"><use href="#i-megaphone"/></svg>அரசியல் · செய்தி 1</p>
       <div class="lead-banner" aria-label="மேகதாது: 12 கட்சிகள் ஒருமித்த எதிர்ப்பு — முக்கிய அம்சங்கள்">
@@ -1243,21 +1024,6 @@
       
     </article>
   </div>
-
-  <div class="district-row">
-    <h2 class="district-title"><a href="district/?direction=north" aria-label="சென்னை மாவட்ட செய்திகள்">சென்னை</a></h2>
-    <details class="district-select">
-      <summary aria-label="மாவட்ட செய்திகள் — திசை தேர்வு">மாவட்ட செய்திகள் <span class="chev" aria-hidden="true">⌄</span></summary>
-      <nav class="district-menu" aria-label="மாவட்ட செய்திகள் திசைகள்">
-        <a href="district/?direction=north">வடக்கு <small>சென்னை</small></a>
-        <a href="district/?direction=south">தெற்கு <small>மதுரை</small></a>
-        <a href="district/?direction=west">மேற்கு <small>கோயம்புத்தூர்</small></a>
-        <a href="district/?direction=east">கிழக்கு <small>தஞ்சாவூர்</small></a>
-        <a href="district/?direction=central">மத்திய <small>திருச்சிராப்பள்ளி</small></a>
-      </nav>
-    </details>
-  </div>
-
   <section class="cat"><div class="cat-head"><svg class="cat-icon ic" aria-hidden="true"><use href="#i-landmark"/></svg><h2>அரசியல்</h2></div><div class="stories three"><article class="story" id="story-2"><h3><span class="num">2</span><a class="head-link" href="https://www.newkerala.com/news/a/will-ensure-tn-gets-cauvery-water-share-without-713.htm" target="_blank" rel="noopener">&quot;தமிழ்நாட்டுக்கு உரிய காவிரி நீர் கிடைக்கும்&quot; — கர்நாடக முதல்வர் சிவகுமார்</a></h3><p>173 டி.எம்.சி. (TMC – Thousand Million Cubic Feet / ஆயிரம் மில்லியன் கன அடி) விடுவிக்க உத்தரவிட்டுள்ளதாகவும், குழப்பம் தீர்க்க மேசையில் அமர்ந்து பேசத் தயார் என்றும் பெங்களூருவில் கூறினார்.</p></article><article class="story" id="story-3"><h3><span class="num">3</span><a class="head-link" href="https://deshflash.in/stalin-urges-tamil-nadu-govt-to-halt-farmer-suicides-demands-immediate-relief" target="_blank" rel="noopener">மூன்று விவசாயிகள் உயிரிழப்பு: &quot;போர்க்கால அடிப்படையில் நடவடிக்கை&quot; — ஸ்டாலின்</a></h3><p>வடகிழக்குப் பருவமழை பலவீனம், கர்நாடகா நீர் விடாதது ஆகியவற்றைச் சுட்டி, நிவாரணம் உடனே வழங்கவும் மேகதாதுவைத் தடுக்கவும் முதல்வரை வலியுறுத்தினார் திமுக தலைவர் மு.க. ஸ்டாலின்.</p></article><article class="story" id="story-4"><h3><span class="num">4</span><a class="head-link" href="https://chennaivision.com/aiadmk-19-resolutions-against-vijay-government-eps/" target="_blank" rel="noopener">அதிமுக பொதுக்குழுவில் 19 தீர்மானங்கள் (27 டிச.)</a></h3><p>சட்டம்–ஒழுங்கு, மேகதாது, விவசாயிகள் துயரம், விலைவாசி, மின்வாரிய நிதி நிலை குறித்து தவெக அரசைத் தாக்கிய குழு, கூட்டுறவுக் கடன் தள்ளுபடி கோரியது; அமைப்புத் தேர்தல் 31.12.2027 வரை நீட்டிப்பு, 85 மாவட்ட அமைப்புகள், எடப்பாடி பழனிசாமிக்கு நம்பிக்கை.</p></article><article class="story" id="story-5"><h3><span class="num">5</span><a class="head-link" href="https://desibeatnews.com/article/aiadmk-general-council-meeting-six-leaders-skip-c114dd56" target="_blank" rel="noopener">அதிமுக பொதுக்குழுவைப் புறக்கணித்த 6 மூத்த தலைவர்கள்</a></h3><p>வேலுமணி, தங்கமணி, அன்பழகன், வீரமணி, நத்தம் விஸ்வநாதன், சண்முகம் வரவில்லை; &quot;திமுக, தவெக என இரு குதிரைகளில் சவாரி&quot; எனப் பழனிசாமி மீது சி.வெ. சண்முகம் குற்றச்சாட்டு.</p></article><article class="story" id="story-6"><h3><span class="num">6</span><a class="head-link" href="https://www.gujaratvarta.com/news/dmk-congress-clash-congress-workers-garland-stalin-udhayanidhi-kanimozhi-effigies-with-slippers-dmk-cadres-allegedly-pelt-stones20261228115233/" target="_blank" rel="noopener">தூத்துக்குடியில் திமுக–காங்கிரஸ் மோதல்</a></h3><p>ஸ்டாலின், உதயநிதி, கனிமொழி உருவபொம்மைகளுக்குச் செருப்பு மாலை அணிவித்த காங்கிரஸ் போராட்டத்தைத் தொடர்ந்து கல்வீச்சு, கார் கண்ணாடி சேதம்; கடும் நடவடிக்கை கோரினார் கனிமொழி.</p></article><article class="story" id="story-7"><h3><span class="num">7</span><a class="head-link" href="https://citylens.news/no-place-in-congress-for-those-who-think-dmk-is-nandhavanam-manickam-tagore-chennai-news/" target="_blank" rel="noopener">&quot;திமுகவை நந்தவனமாக நினைப்பவர்களுக்குக் காங்கிரஸில் இடமில்லை&quot; — மாணிக்கம் தாகூர்</a></h3><p>திருவண்ணாமலையில் தமிழ்நாடு காங்கிரஸ் தலைவர் கடும் பேச்சு; உதயநிதி சட்டமன்ற உறுப்பினர் பதவியை விட்டால் தான் மக்களவைப் பதவியை விடத் தயார் என்றார்.</p></article><article class="story" id="story-8"><h3><span class="num">8</span><a class="head-link" href="https://hiindia.com/tn-women-mlas-move-privilege-complaint-against-udhayanidhi-stalin-over-controversial-remarks/" target="_blank" rel="noopener">உதயநிதி மீது 13 பெண் சட்டமன்ற உறுப்பினர்கள் உரிமை மீறல் புகார்</a></h3><p>காங்கிரஸ் உறுப்பினர் தாரகை கத்பர்ட் குறித்த பேச்சுக்கு எதிராக சபாநாயகர் ஜே.சி.டி. பிரபாகரிடம் மனு; இரு புகார்களையும் ஆய்வு செய்து விரைவில் முடிவு என்றார் சபாநாயகர்.</p></article><article class="story" id="story-9"><h3><span class="num">9</span><a class="head-link" href="https://thereader.ai/news/politics/protests-over-anti-quota-remarks-mine-disaster-bengal-killings-disrupt-both-houses-6b3280922220f8146b2f1963" target="_blank" rel="noopener">இடஒதுக்கீடு கருத்துகளுக்கு எதிராக நாடாளுமன்றத்தில் எதிர்க்கட்சிகள் போராட்டம்</a></h3><p>காங்கிரஸ், சமாஜ்வாதி, திமுக உள்ளிட்ட கட்சிகள் முழக்கம்; மக்களவை நண்பகல் வரை ஒத்திவைப்பு, திமுக வெளிநடப்பு.</p></article><article class="story" id="story-10"><h3><span class="num">10</span><a class="head-link" href="https://flexlanka.com/en/news/judge-g-r-notice-demanding-removal-of-swaminathan-what-are-dmk-s-allegations-what-is-the-procedure" target="_blank" rel="noopener">நீதிபதி சுவாமிநாதன் மீது பதவி நீக்கத் தீர்மானம்: திமுக அழுத்தம்</a></h3><p>டி.ஆர். பாலு, ஆ. ராஜா சபாநாயகர் ஓம் பிர்லாவைச் சந்தித்தனர்; அவசர விவாதம் கோரி மாணிக்கம் தாகூர் ஒத்திவைப்புத் தீர்மான அறிவிப்பு, தலைமை நீதிபதி தலையிடக் கோரி கே.சி. வேணுகோபால் கடிதம்.</p></article><article class="story" id="story-11"><h3><span class="num">11</span><a class="head-link" href="https://dailypinnacle.com/2026/12/26/vijays-pongal-invite-to-dk-shivakumar-amid-dispute-over-mekedatu-dam-sparks-9b3b61/" target="_blank" rel="noopener">பொங்கல் விழாவுக்குச் சிவகுமாருக்கு அழைப்பு: சர்ச்சை (26 டிச.)</a></h3><p>மதுரையில் ஜன. 12–14 வெற்றித் தமிழ்நாடு திருவிழா (₹37.89 கோடி) அழைப்பை பாஜக கண்டித்தது; அதிமுக கருப்புக் கொடி அறிவிப்பு, விசிக ஆதரவு.</p></article><article class="story" id="story-12"><h3><span class="num">12</span><a class="head-link" href="https://www.cityhilights.com/news/tn-orders-new-colours-for-muthalvar-padaippagam" target="_blank" rel="noopener">முதல்வர் படைப்பகம் நிறம் மாற்ற உத்தரவு</a></h3><p>தொண்டையார்பேட்டை கட்டடத்தின் சிவப்பு–மஞ்சள் நிறம் கட்சி நிறம் போல் உள்ளதால் இரு நாட்களில் மாற்ற அரசு உத்தரவு; பொதுக் கட்டடங்களில் கட்சி நிறம் கூடாது என விளக்கம்.</p></article></div></section>
   <section class="cat"><div class="cat-head"><svg class="cat-icon ic" aria-hidden="true"><use href="#i-train"/></svg><h2>சென்னை &amp; உள்கட்டமைப்பு</h2></div><div class="stories three"><article class="story" id="story-13"><h3><span class="num">13</span><a class="head-link" href="https://kumudambiznews.com/news/region/chennai-s-reservoir-storage-falls-below-2019-levels" target="_blank" rel="noopener">பூண்டி நீர் விநியோகம் நிறுத்தம்; நீர்த்தேக்கங்கள் 29.41%</a></h3><p>பூண்டியில் 118 மில்லியன் கன அடி (3.65%) மட்டுமே; ஆறு நீர்த்தேக்கங்களில் 3,889/13,222 மில்லியன் கன அடி. டிச. 10 முதல் 200 வார்டுகளிலும் ஒரு நாள் விட்டு ஒரு நாள் குடிநீர்.</p></article><article class="story" id="story-14"><h3><span class="num">14</span><a class="head-link" href="https://www.chennaionline.com/news/chennais-first-smart-parking-system-coming-to-anna-nagar/amp/" target="_blank" rel="noopener">அண்ணா நகரில் சென்னையின் முதல் AI (Artificial Intelligence / செயற்கை நுண்ணறிவு) ஸ்மார்ட் பார்க்கிங்</a></h3><p>25 கி.மீ. சாலைகளில் 7 ஆண்டு PPP (Public-Private Partnership / பொது–தனியார் கூட்டாண்மை) முறையில், ஆண்டுக்கு ₹7 கோடி வருவாய் எதிர்பார்ப்பு; ஆறு மாதங்களில் செயல்பாட்டுக்கு வரும்.</p></article><article class="story" id="story-15"><h3><span class="num">15</span><a class="head-link" href="https://www.livechennai.com/detailnews.asp?newsid=85982" target="_blank" rel="noopener">வடபழனி–பெசன்ட் நகர் 5E வழித்தடத்தில் 5 AC (Air-Conditioned / குளிர்சாதன) மின்சாரப் பேருந்துகள்</a></h3><p>கே.கே. நகர், சைதாப்பேட்டை, அடையாறு வழியாக; கட்டணம் ₹40.</p></article><article class="story" id="story-16"><h3><span class="num">16</span><a class="head-link" href="https://dailypinnacle.com/2026/12/28/gcc-plans-two-flyovers-bridge-across-buckingham-canal-to-ease-congestion-at-c03236/" target="_blank" rel="noopener">இரு புதிய மேம்பாலங்களுக்கு சாத்தியக்கூறு ஆய்வு</a></h3><p>அம்பத்தூர்–திருமங்கலம் (₹25 லட்சம்), பசுல்லா சாலை–மகாலிங்கபுரம் (₹15 லட்சம்) ஆய்வுகள் 30 நாட்களில்; பக்கிங்ஹாம் கால்வாய் பாலமும் திட்டத்தில்.</p></article><article class="story" id="story-17"><h3><span class="num">17</span><a class="head-link" href="https://www.livechennai.com/detailnews.asp?newsid=85961" target="_blank" rel="noopener">மெட்ரோ இரண்டாம் கட்டம்: ₹140 கோடியில் 4 கூடுதல் சுரங்கத் துளை இயந்திரங்கள்</a></h3><p>துளை இயந்திரங்கள் 23லிருந்து 27 ஆக உயர்வு; தரமணி, இந்திரா நகர், ஆயிரம் விளக்கு கடினப் பாறைப் பகுதிகளுக்கு.</p></article><article class="story" id="story-18"><h3><span class="num">18</span><a class="head-link" href="https://dailypinnacle.com/2026/12/28/dprs-for-four-elevated-corridors-in-chennai-being-prepared-gadkari-47c998/" target="_blank" rel="noopener">சென்னையில் ₹8,385 கோடியில் 4 உயர்மட்ட வழித்தடங்கள்: DPR (Detailed Project Report / விரிவான திட்ட அறிக்கை) தயாரிப்பு</a></h3><p>மதுரவாயல்–CORR (Chennai Outer Ring Road / சென்னை வெளிவட்டச் சாலை), CORR–ஸ்ரீபெரும்புதூர், மாதவரம்–சோழவரம், ஊரப்பாக்கம்–மகிந்திரா சிட்டி; மாநிலங்களவையில் கட்கரி தகவல்.</p></article><article class="story" id="story-19"><h3><span class="num">19</span><a class="head-link" href="http://indianopinion.org/adyar-flyover-to-close-for-metro-work-on-29-december/" target="_blank" rel="noopener">இன்று அடையாறு மேம்பாலம் மூடல், போக்குவரத்து மாற்றம்</a></h3><p>மெட்ரோ D-சுவர் (Diaphragm Wall / தடுப்புச் சுவர்) பணிக்காக சோதனை மாற்றங்கள்; கிண்டி–சாந்தோம், திருவான்மியூர் வழித்தடங்கள் சர்வீஸ் சாலைகள் வழியாக.</p></article><article class="story" id="story-20"><h3><span class="num">20</span><a class="head-link" href="https://kumudambiznews.com/news/region/chennai-metro-phase-ii-progressing-without-delay-assures-union-minister-tokhan-sahu" target="_blank" rel="noopener">சென்னை மெட்ரோ 68.885 கி.மீ.; இரண்டாம் கட்டத்துக்கு ₹17,845.91 கோடி விடுவிப்பு</a></h3><p>மாநிலங்களவையில் மத்திய இணையமைச்சர் தகவல்; விமான நிலையம்–கிளாம்பாக்கம், பூந்தமல்லி–சுங்குவார்சத்திரம், கோயம்பேடு–பட்டாபிராம் நீட்டிப்பு DPRகள் ஆய்வில்.</p></article><article class="story" id="story-21"><h3><span class="num">21</span><a class="head-link" href="https://metrorailnews.in/chennai-metro-anti-drag-system-entire-fleet/" target="_blank" rel="noopener">மெட்ரோ 52 ரயில்களிலும் கதவு இழுப்புத் தடுப்பு அமைப்பு</a></h3><p>ஆடை சிக்கினால் ரயில் நகராது; அக்.–டிச. பல நிகழ்வுகளில் அமைப்பு செயல்பட்டதாக CMRL (Chennai Metro Rail Limited / சென்னை மெட்ரோ ரயில் நிறுவனம்); நாட்டில் முதல் முழு-கடற்படை பொருத்தல் எனக் கூறப்படுகிறது.</p></article><article class="story" id="story-22"><h3><span class="num">22</span><a class="head-link" href="https://www.himachalpatrika.com/news/sc-stays-madras-hc-order-for-removal-of-245-houses-in-chennais-kolathur20261228173251/" target="_blank" rel="noopener">கொளத்தூர் 245 வீடுகள் அகற்ற உத்தரவுக்கு உச்ச நீதிமன்றம் தடை</a></h3><p>ஜன. 4 கெடுவுக்குத் தடை, கட்டாய நடவடிக்கை கூடாது; 6.7 ஏக்கரில் சுமார் 248 குடும்பங்கள் 40 ஆண்டுகளாக வசிப்பு. அடுத்த விசாரணை ஜன. 6.</p></article></div></section>
   <section class="cat"><div class="cat-head"><svg class="cat-icon ic" aria-hidden="true"><use href="#i-wheat"/></svg><h2>மாவட்டங்கள், விவசாயம் &amp; வானிலை</h2></div><div class="stories three"><article class="story" id="story-23"><h3><span class="num">23</span><a class="head-link" href="https://www.newkerala.com/news/a/rain-likely-15-tn-districts-dec-29-chennai-896.htm" target="_blank" rel="noopener">இன்று 15 மாவட்டங்களில் மழை வாய்ப்பு</a></h3><p>கடலூர், தஞ்சாவூர், திருவாரூர், மயிலாடுதுறை, நாகப்பட்டினம், புதுக்கோட்டை, சிவகங்கை, ராமநாதபுரம், மதுரை, விருதுநகர், தேனி, தென்காசி, தூத்துக்குடி, திருநெல்வேலி, கன்னியாகுமரி; நீலகிரி, தேனி, கோவையில் காலை மூடுபனி. சென்னை பகுதி மேகமூட்டம்.</p></article><article class="story" id="story-24"><h3><span class="num">24</span><a class="head-link" href="https://allindia.news/news/farmers-demand-drought-declaration-for-thoothukudi-tirunelveli-districts/" target="_blank" rel="noopener">வறட்சி அறிவிப்பு கோரி தூத்துக்குடி, திருநெல்வேலியில் விவசாயிகள் போராட்டம்</a></h3><p>வாடிய பயிர்களுடன் ஆட்சியரகங்களில் மனு; இழப்பீடு, முழுப் பயிர்க் காப்பீடு, கடன் தள்ளுபடி கோரிக்கை. திருநெல்வேலியில் மழை சராசரியைவிட 50% குறைவு, ஏக்கருக்கு ₹35,000 கோரிக்கை.</p></article><article class="story" id="story-25"><h3><span class="num">25</span><a class="head-link" href="https://allindia.news/news/farmers-protest-at-tiruchi-collectorate-demand-drought-declaration/" target="_blank" rel="noopener">திருச்சியையும் வறட்சிப் பட்டியலில் சேர்க்கக் கோரிக்கை</a></h3><p>24 மாவட்டப் பட்டியலில் திருச்சி விடுபட்டதாக விவசாயிகள் சங்கம் மனு; ஏக்கருக்கு ₹35,000, தொழிலாளர்களுக்கு ₹10,000 கோரிக்கை.</p></article><article class="story" id="story-26"><h3><span class="num">26</span><a class="head-link" href="https://raisinawire.com/article/parliamentary-panel-urges-government-to-negotiate-on-behalf-of-tamil-nadu-fisher" target="_blank" rel="noopener">மீனவர்கள்: குறைந்த சிறைத் தண்டனை, படகு பறிமுதல் தவிர்க்கப் பேச்சுவார்த்தை</a></h3><p>இலங்கையுடன் பேசி தமிழ்நாடு மீனவர்களுக்கு நிவாரணம் பெற வெளியுறவு அமைச்சகத்தை நாடாளுமன்ற நிலைக்குழு வலியுறுத்தியது.</p></article><article class="story" id="story-27"><h3><span class="num">27</span><a class="head-link" href="https://www.newkerala.com/news/a/cm-vijay-launch-development-projects-tirunelveli-tuesday-distribute-331.htm" target="_blank" rel="noopener">இன்று திருநெல்வேலி–அம்பாசமுத்திரத்தில் முதல்வர் பயணம்</a></h3><p>அகஸ்தியார்பட்டியில் திட்டத் திறப்பு, அடிக்கல், நலத்திட்ட உதவிகள்; பாபநாசம் வரை சாலைப் பயணம், காரையாறு காணி பழங்குடி குடியிருப்பு வருகை. திருநெல்வேலியில் ட்ரோன் தடை.</p></article><article class="story" id="story-28"><h3><span class="num">28</span><a class="head-link" href="https://english.tripuratv.in/2026/12/28/cpim-accuses-centre-state-of-holding-back-funds-for-madurai-corporation-tripura-tv/" target="_blank" rel="noopener">மதுரை மாநகராட்சி நிதி நெருக்கடி: மத்திய, மாநில அரசுகள் மீது சிபிஐ(எம்) (CPI(M) – Communist Party of India (Marxist) / இந்தியக் கம்மியூனிஸ்ட் கட்சி (மார்க்சிஸ்ட்)) குற்றச்சாட்டு</a></h3><p>வருவாய் ₹946 கோடி, செலவு சுமார் ₹1,020 கோடி; 15வது நிதிக்குழு நிதி விடுவிக்கப்படவில்லை என மேயர் (பொறுப்பு) நாகராஜன்.</p></article><article class="story" id="story-29"><h3><span class="num">29</span><a class="head-link" href="https://kumudambiznews.com/news/region/semmozhi-poonga-convention-centre-to-open-in-two-weeks" target="_blank" rel="noopener">கோவை செம்மொழிப் பூங்கா மாநாட்டு மையம் இரு வாரங்களில் திறப்பு</a></h3><p>₹40 கோடி, 1,000 இருக்கைகள்; முழு மைய வாடகை நாளுக்கு ₹2.99 லட்சம்.</p></article><article class="story" id="story-30"><h3><span class="num">30</span><a class="head-link" href="https://www.nyoooz.com/coimbatore/brief/2026-12-28?editionId=9c64348a-3d9d-4e9e-8fdd-0b0e0bec15d0" target="_blank" rel="noopener">உக்கடம் பேருந்து நிலையம் II: முக்கியக் கட்டுமானம் முடிவு, முடிப்புப் பணிகள் பாக்கி</a></h3><p>இருக்கைகள், நுழைவு வளைவு, கழிப்பறைப் பணிகள் மீதம்; சுங்கம் பைபாஸ் வெளியேறும் போக்குவரத்து ஆய்வில்.</p></article><article class="story" id="story-31"><h3><span class="num">31</span><a class="head-link" href="https://www.theenvironment.in/2026/12/28/uttar-pradesh-tops-7th-national-water-awards-2025-tamil-nadu-leads-jal-jeevan-mission-category/" target="_blank" rel="noopener">ஜல் ஜீவன் மிஷனில் தமிழ்நாடு முதலிடம்</a></h3><p>7வது தேசிய நீர் விருதுகளில் சிறந்த மாநிலம்; மயிலாடுதுறை தென் மண்டல மாவட்ட வெற்றி. குடியரசுத் தலைவர் முர்மு விருது வழங்கினார்.</p></article><article class="story" id="story-32"><h3><span class="num">32</span><a class="head-link" href="https://www.newkerala.com/news/a/tamil-nadu-regulate-gravel-trade-through-tamin-eyes-124.htm" target="_blank" rel="noopener">சரளை வர்த்தகம் டாமின் (TAMIN – Tamil Nadu Minerals Limited / தமிழ்நாடு கனிம நிறுவனம்) வழியாக: ₹420 கோடி வருவாய் எதிர்பார்ப்பு</a></h3><p>செங்கல்பட்டு, காஞ்சிபுரம், திருவள்ளூரில் 28 ஏரிகளில் அகழ்வு; பிப். 2027 முதல் விற்பனை.</p></article><article class="story" id="story-33"><h3><span class="num">33</span><a class="head-link" href="https://www.newkerala.com/news/a/tn-pongal-free-dhoti-saree-scheme-faces-production-delays-871.htm" target="_blank" rel="noopener">பொங்கல் இலவச வேட்டி–சேலை உற்பத்தி பின்தங்கல்</a></h3><p>திருச்செங்கோடு வட்டத்தில் இலக்கு 75.21 லட்சம் வேட்டி, 59.50 லட்சம் சேலை; டிச. 24 நிலவரம் வேட்டி 71.46%, சேலை 58.43% மட்டுமே.</p></article><article class="story" id="story-34"><h3><span class="num">34</span><a class="head-link" href="https://www.divinegoods.in/blogs/news/todays-spiritual-update-28-december-2026-a-margazhi-monday-under-makam-lamps-for-lord-shiva" target="_blank" rel="noopener">விடுமுறைக் கூட்டம்: திருச்செந்தூர், திருவண்ணாமலையில் மணிக்கணக்கில் காத்திருப்பு</a></h3><p>திருச்செந்தூரில் 6 மணி நேரத்துக்கு மேல், திருவண்ணாமலையில் சுமார் 7 மணி நேரம்; ராமேஸ்வரத்தில் 3 கி.மீ. வாகன வரிசை.</p></article></div></section>
@@ -1270,23 +1036,6 @@
     <ul><li>முதல்வர் விஜய் திருநெல்வேலி–அம்பாசமுத்திரம் பயணம், திட்டத் திறப்புகள் (செய்தி 27)</li><li>15 மாவட்டங்களில் மழை; சென்னை பகுதி மேகமூட்டம் (செய்தி 23)</li><li>அடையாறு மேம்பாலம் மூடல், போக்குவரத்து மாற்றங்கள் (செய்தி 19)</li><li>மேகதாது: பிரதமரைச் சந்திக்கும் அனைத்துக் கட்சிக் குழுவுக்கான நேரம் உறுதியாகக் காத்திருப்பு (செய்தி 1)</li><li>ஸ்ரீரங்கம் தீர்த்தவாரி இன்று, நம்மாழ்வார் மோட்சம் நாளை (செய்தி 60)</li><li>விஜய் ஹசாரே: தமிழ்நாடு–விதர்பா 9.00 AM; ISPL தகுதிச் சுற்றில் சென்னை சிங்கம்ஸ் (செய்தி 58, 59)</li></ul>
   </aside>
 
-  <h2 class="data-head"><svg class="ic" aria-hidden="true"><use href="#i-orbit"/></svg>ஜோதிடம்</h2>
-  <!-- ASTRO BOX (dynamic daily calendar, computed in the browser) -->
-  <section class="astro" id="astro" lang="ta" aria-label="தினசரி காலண்டர் ஜோதிடம் பஞ்சாங்கம்">
-    <div class="astro-head">
-      <h2><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg>தினசரி காலண்டர்</h2>
-    </div>
-
-    <div class="cal-nav">
-      <button type="button" id="astroPrev" aria-label="முந்தைய" title="முந்தைய"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6 7 14l7 8"/><path d="M22 6l-7 8 7 8"/></svg></button>
-      <label class="cal-date-input"><input type="date" id="astroDate" aria-label="தேதி தேர்வு"></label>
-      <button type="button" id="astroNext" aria-label="அடுத்த" title="அடுத்த"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l7 8-7 8"/><path d="M14 6l7 8-7 8"/></svg></button>
-    </div>
-
-    <div id="astroBody"></div>
-
-    <p class="astro-note">சூரிய–சந்திர நிலைகள் உங்கள் உலாவியிலேயே கணக்கிடப்படுகின்றன. அச்சு காலண்டர்களில் திதி, நட்சத்திரம் முடியும் நேரங்களும் ராகு காலம் போன்ற பிரிவுகளும் வேறுபடலாம்; அது முறை வேறுபாடு, பிழை அல்ல. தோராயக் கணிப்பு என்பதால் நேரங்கள் சில நிமிடங்கள் மாறலாம்.</p>
-  </section>
 
   <footer>
     <p><svg class="ic" aria-hidden="true"><use href="#i-news"/></svg> <strong>iNEWS</strong> · தமிழ்நாடு · செவ்வாய், 29 டிசம்பர் 2026 (மார்கழி 14, பராபவ ஆண்டு)</p>
@@ -1295,728 +1044,9 @@
   </footer>
 </div>
 <script>
-/* Dynamic astro box — all computation in the browser.
-   Astronomy: low-precision Sun/Moon/planet longitudes (Schlyter-style orbital
-   elements + major lunar/planetary perturbation terms), Lahiri ayanamsa.
-   Sunrise/sunset: NOAA approximation. Accuracy: a few minutes; the exact
-   NILA engine remains authoritative.
-   Test case (reader location): Madurai 9.9252, 78.1198, Asia/Kolkata (+5:30)
-   on 2026-12-28 -> sunrise ~06:32, sunset ~18:05, Rahu Kalam (Mon) ~07:59-09:26.
-   Newcastle 54.9783, -1.6178 on 2026-12-28 -> sunrise ~08:32, sunset ~15:44,
-   they-pirai Panchami ends ~09:24, Magham ends ~10:58, Rahu ~09:26-10:20,
-   chandrashtamam Makaram. */
 (function () {
-  "use strict";
-  var D = Math.PI / 180;
-  function norm(x) { return ((x % 360) + 360) % 360; }
-  function sind(x) { return Math.sin(x * D); }
-  function cosd(x) { return Math.cos(x * D); }
-  function atan2d(y, x) { return Math.atan2(y, x) / D; }
-  function pad(n) { return (n < 10 ? "0" : "") + n; }
-
-  /* ---------- Tamil names ---------- */
-  var RASI = ["மேஷம்","ரிஷபம்","மிதுனம்","கடகம்","சிம்மம்","கன்னி","துலாம்","விருச்சிகம்","தனுசு","மகரம்","கும்பம்","மீனம்"];
-  var NAK = ["அஸ்வினி","பரணி","கார்த்திகை","ரோகிணி","மிருகசீரிஷம்","திருவாதிரை","புனர்பூசம்","பூசம்","ஆயில்யம்","மகம்","பூரம்","உத்திரம்","ஹஸ்தம்","சித்திரை","சுவாதி","விசாகம்","அனுஷம்","கேட்டை","மூலம்","பூராடம்","உத்திராடம்","திருவோணம்","அவிட்டம்","சதயம்","பூரட்டாதி","உத்திரட்டாதி","ரேவதி"];
-  var TITHI = ["பிரதமை","துவிதியை","திருதியை","சதுர்த்தி","பஞ்சமி","சஷ்டி","சப்தமி","அஷ்டமி","நவமி","தசமி","ஏகாதசி","துவாதசி","திரயோதசி","சதுர்த்தசி"];
-  var YOGA = ["விஷ்கம்பம்","பிரீதி","ஆயுஷ்மான்","சௌபாக்கியம்","சோபனம்","அதிகண்டம்","சுகர்மம்","திருதி","சூலம்","கண்டம்","விருத்தி","துருவம்","வியாகாதம்","ஹர்ஷணம்","வஜ்ரம்","சித்தி","வியதிபாதம்","வரியான்","பரிகம்","சிவம்","சித்தம்","சாத்தியம்","சுபம்","சுக்லம்","பிரம்மம்","ஐந்திரம்","வைதிருதி"];
-  var KARANA_MOVABLE = ["பவம்","பாலவம்","கௌலவம்","தைதிலை","கரசை","வணிசை","பத்திரை"];
-  var WEEKDAY = ["ஞாயிற்றுக்கிழமை","திங்கட்கிழமை","செவ்வாய்க்கிழமை","புதன்கிழமை","வியாழக்கிழமை","வெள்ளிக்கிழமை","சனிக்கிழமை"];
-  var MONTH = ["ஜனவரி","பிப்ரவரி","மார்ச்","ஏப்ரல்","மே","ஜூன்","ஜூலை","ஆகஸ்ட்","செப்டம்பர்","அக்டோபர்","நவம்பர்","டிசம்பர்"];
-  var GRAHA = { Sun:"சூரியன்", Moon:"சந்திரன்", Mars:"செவ்வாய்", Mercury:"புதன்", Jupiter:"குரு", Venus:"சுக்கிரன்", Saturn:"சனி", Rahu:"ராகு" };
-  /* Gochara benefic houses from each rasi (given table). */
-  var BENEFIC = {
-    Saturn:[3,6,11], Jupiter:[2,5,7,9,11], Sun:[3,6,10,11], Moon:[1,3,6,7,10,11],
-    Mars:[3,6,11], Mercury:[2,4,6,8,10,11], Venus:[1,2,3,4,5,8,9,11,12], Rahu:[3,6,11]
-  };
-  var SCORE_LINE = [
-    "மிகக் கவனம் தேவை; அமைதியாக இருப்பதே சிறந்தது.",
-    "கடினமான நாள்; முக்கிய முடிவுகளை ஒத்திவைப்பது நல்லது.",
-    "சவாலான நாள்; செலவிலும் பேச்சிலும் நிதானம் வேண்டும்.",
-    "சற்று கவனம் தேவை; அவசர முடிவுகளைத் தவிர்க்கவும்.",
-    "கலவையான நாள்; பொறுமையுடன் செயல்படவும்.",
-    "சாதகமான நாள்; திட்டமிட்டுச் செயல்பட்டால் பலன் கிடைக்கும்.",
-    "நல்ல நாள்; பணியில் முன்னேற்றமும் மனநிறைவும் உண்டு.",
-    "சிறந்த நாள்; முயற்சிகள் நல்ல பலன் தரும்.",
-    "அனைத்திலும் முன்னேற்றம்; தொடங்கும் காரியம் வெற்றி தரும்."
-  ];
-  /* Daylight segment (1-8) by weekday, Sunday first. */
-  var RAHU_SEG = [8,2,7,5,6,4,3];
-  var YAMA_SEG = [5,4,3,2,1,7,6];
-  var KULI_SEG = [7,6,5,4,3,2,1];
-  var SOOLAM = [
-    ["மேற்கு","வெல்லம்"],["கிழக்கு","தயிர்"],["வடக்கு","பால்"],["வடக்கு","பால்"],
-    ["தெற்கு","தைலம்"],["மேற்கு","வெல்லம்"],["கிழக்கு","தயிர்"]
-  ];
-  var GOWRI_NAME = { Uthi:"உதி", Amirtham:"அமிர்தம்", Rogam:"ரோகம்", Labam:"லாபம்",
-                     Dhanam:"தனம்", Sugam:"சுகம்", Soram:"சோரம்", Visham:"விஷம்" };
-  var GOWRI_GOOD = { Uthi:1, Amirtham:1, Labam:1, Dhanam:1, Sugam:1 };
-  var GOWRI_DAY = [
-    ["Uthi","Amirtham","Rogam","Labam","Dhanam","Sugam","Soram","Visham"],
-    ["Amirtham","Visham","Rogam","Labam","Dhanam","Sugam","Soram","Uthi"],
-    ["Rogam","Labam","Dhanam","Sugam","Soram","Uthi","Visham","Amirtham"],
-    ["Labam","Dhanam","Sugam","Soram","Visham","Uthi","Amirtham","Rogam"],
-    ["Dhanam","Sugam","Soram","Uthi","Amirtham","Visham","Rogam","Labam"],
-    ["Sugam","Soram","Uthi","Visham","Amirtham","Rogam","Labam","Dhanam"],
-    ["Soram","Uthi","Visham","Amirtham","Rogam","Labam","Dhanam","Sugam"]
-  ];
-
-  /* ---------- astronomy ---------- */
-  var ELEM = {
-    Mercury:[48.3313,3.24587e-5, 7.0047,5.00e-8, 29.1241,1.01444e-5, 0.387098,0, 0.205635,5.59e-10, 168.6562,4.0923344368],
-    Venus:  [76.6799,2.46590e-5, 3.3946,2.75e-8, 54.8910,1.38374e-5, 0.723330,0, 0.006773,-1.302e-9, 48.0052,1.6021302244],
-    Mars:   [49.5574,2.11081e-5, 1.8497,-1.78e-8, 286.5016,2.92961e-5, 1.523688,0, 0.093405,2.516e-9, 18.6021,0.5240207766],
-    Jupiter:[100.4542,2.76854e-5, 1.3030,-1.557e-7, 273.8777,1.64505e-5, 5.20256,0, 0.048498,4.469e-9, 19.8950,0.0830853001],
-    Saturn: [113.6634,2.38980e-5, 2.4886,-1.081e-7, 339.3939,2.38980e-5, 9.55475,0, 0.055546,-9.499e-9, 316.9670,0.0334442282],
-    Moon:   [125.1228,-0.0529538083, 5.1454,0, 318.0634,0.1643573223, 60.2666,0, 0.054900,0, 115.3654,13.0649929509]
-  };
-  function elem(name, d) {
-    var e = ELEM[name], out = [];
-    for (var i = 0; i < 12; i += 2) out.push(e[i] + e[i+1] * d);
-    return out; /* N, i, w, a, e, M */
-  }
-  function kepler(M, e) {
-    M = norm(M);
-    var E = e < 0.8 ? M + (e / D) * sind(M) * (1 + e * cosd(M)) : 180;
-    for (var k = 0; k < 30; k++) E = E - (E - (e / D) * sind(E) - M) / (1 - e * cosd(E));
-    return E;
-  }
-  function sunPos(d) {
-    var w = 282.9404 + 4.70935e-5 * d, e = 0.016709 - 1.151e-9 * d;
-    var M = norm(356.0470 + 0.9856002585 * d);
-    var E = kepler(M, e);
-    var xv = cosd(E) - e, yv = Math.sqrt(1 - e * e) * sind(E);
-    var v = atan2d(yv, xv), r = Math.hypot(xv, yv);
-    var lon = norm(v + w);
-    return { lon: lon, r: r, xs: r * cosd(lon), ys: r * sind(lon), M: M };
-  }
-  function moonPos(d) {
-    var el = elem("Moon", d), N = el[0], i = el[1], w = el[2], a = el[3], e = el[4], M = el[5];
-    var E = kepler(M, e);
-    var xv = a * (cosd(E) - e), yv = a * Math.sqrt(1 - e * e) * sind(E);
-    var v = atan2d(yv, xv), r = Math.hypot(xv, yv);
-    var xh = r * (cosd(N) * cosd(v + w) - sind(N) * sind(v + w) * cosd(i));
-    var yh = r * (sind(N) * cosd(v + w) + cosd(N) * sind(v + w) * cosd(i));
-    var lon = norm(atan2d(yh, xh));
-    var sun = sunPos(d), Ms = sun.M, Mm = norm(M);
-    var Dd = norm(lon - sun.lon), F = norm(lon - N);
-    lon += -1.274 * sind(Mm - 2 * Dd) + 0.658 * sind(2 * Dd) - 0.186 * sind(Ms)
-         - 0.059 * sind(2 * Mm - 2 * Dd) - 0.057 * sind(Mm - 2 * Dd + Ms)
-         + 0.053 * sind(Mm + 2 * Dd) + 0.046 * sind(2 * Dd - Ms) + 0.041 * sind(Mm - Ms)
-         - 0.035 * sind(Dd) - 0.031 * sind(Mm + Ms) - 0.015 * sind(2 * F - 2 * Dd)
-         + 0.011 * sind(Mm - 4 * Dd);
-    return { lon: norm(lon), node: norm(N) };
-  }
-  function planetLon(name, d) {
-    var el = elem(name, d), N = el[0], i = el[1], w = el[2], a = el[3], e = el[4], M = el[5];
-    var E = kepler(M, e);
-    var xv = a * (cosd(E) - e), yv = a * Math.sqrt(1 - e * e) * sind(E);
-    var v = atan2d(yv, xv), r = Math.hypot(xv, yv);
-    var xh = r * (cosd(N) * cosd(v + w) - sind(N) * sind(v + w) * cosd(i));
-    var yh = r * (sind(N) * cosd(v + w) + cosd(N) * sind(v + w) * cosd(i));
-    var sun = sunPos(d);
-    var lon = norm(atan2d(yh + sun.ys, xh + sun.xs));
-    if (name === "Jupiter" || name === "Saturn") {
-      var Mj = norm(elem("Jupiter", d)[5]), Msa = norm(elem("Saturn", d)[5]);
-      if (name === "Jupiter") {
-        lon += -0.332 * sind(2*Mj - 5*Msa - 67.6) - 0.056 * sind(2*Mj - 2*Msa + 21)
-             + 0.042 * sind(3*Mj - 5*Msa + 21) - 0.036 * sind(Mj - 2*Msa)
-             + 0.022 * cosd(Mj - Msa) + 0.023 * sind(2*Mj - 3*Msa + 52) - 0.016 * sind(Mj - 5*Msa - 69);
-      } else {
-        lon += 0.812 * sind(2*Mj - 5*Msa - 67.6) - 0.229 * cosd(2*Mj - 4*Msa - 2)
-             + 0.119 * sind(Mj - 2*Msa - 3) + 0.046 * sind(2*Mj - 6*Msa - 69)
-             + 0.014 * sind(Mj - 3*Msa + 32);
-      }
-    }
-    return norm(lon);
-  }
-  function ayanamsa(jd) { return 23.85306 + (jd - 2451545.0) / 365.25 * 0.0139697222; }
-  /* Sidereal longitudes at a UTC instant (ms). */
-  function sidereal(ms) {
-    var jd = ms / 86400000 + 2440587.5;
-    var d = jd - 2451543.5;
-    var ay = ayanamsa(jd);
-    var sun = sunPos(d), moon = moonPos(d);
-    var out = {
-      Sun: norm(sun.lon - ay), Moon: norm(moon.lon - ay), Rahu: norm(moon.node - ay),
-      elong: norm(moon.lon - sun.lon)
-    };
-    ["Mercury","Venus","Mars","Jupiter","Saturn"].forEach(function (n) {
-      out[n] = norm(planetLon(n, d) - ay);
-    });
-    return out;
-  }
-  /* NOAA sunrise/sunset, returns local hours or null (polar day/night). */
-  function sunTimes(y, m, day, lat, lon, offset) {
-    var start = Date.UTC(y, 0, 0), N = Math.floor((Date.UTC(y, m - 1, day) - start) / 86400000);
-    var lngHour = lon / 15, result = {};
-    [["rise", true], ["set", false]].forEach(function (pair) {
-      var t = N + ((pair[1] ? 6 : 18) - lngHour) / 24;
-      var M = 0.9856 * t - 3.289;
-      var L = norm(M + 1.916 * sind(M) + 0.020 * sind(2 * M) + 282.634);
-      var RA = Math.atan(0.91764 * Math.tan(L * D)) / D;
-      RA = norm(RA);
-      RA += Math.floor(L / 90) * 90 - Math.floor(RA / 90) * 90;
-      RA /= 15;
-      var sinDec = 0.39782 * sind(L), cosDec = Math.cos(Math.asin(sinDec));
-      var cosH = (cosd(90.833) - sinDec * sind(lat)) / (cosDec * cosd(lat));
-      if (cosH > 1 || cosH < -1) { result[pair[0]] = null; return; }
-      var H = pair[1] ? 360 - Math.acos(cosH) / D : Math.acos(cosH) / D;
-      H /= 15;
-      var T = H + RA - 0.06571 * t - 6.622;
-      result[pair[0]] = ((T - lngHour + offset) % 24 + 24) % 24;
-    });
-    return result;
-  }
-  /* Find when angle fn(ms) next crosses a multiple of step, from startMs. */
-  function nextCrossing(fn, startMs, step) {
-    var a0 = fn(startMs), idx = Math.floor(a0 / step);
-    var need = (idx + 1) * step - a0;
-    var prevMs = startMs, prevA = a0, acc = 0, stepMs = 5 * 60000;
-    for (var k = 1; k <= 576; k++) {
-      var ms = startMs + k * stepMs, a = fn(ms);
-      var delta = ((a - prevA + 540) % 360) - 180;
-      if (acc + delta >= need) {
-        var lo = prevMs, hi = ms, base = acc, aBase = prevA;
-        for (var j = 0; j < 40; j++) {
-          var mid = (lo + hi) / 2;
-          var dm = ((fn(mid) - aBase + 540) % 360) - 180;
-          if (base + dm >= need) hi = mid; else lo = mid;
-        }
-        return { endMs: hi, idx: idx, nextIdx: idx + 1 };
-      }
-      acc += delta; prevMs = ms; prevA = a;
-    }
-    return { endMs: null, idx: idx, nextIdx: idx + 1 };
-  }
-
-  /* ---------- place / date state ---------- */
-  var PRESETS = [
-    { name: "சென்னை", lat: 13.0827, lon: 80.2707 },
-    { name: "மதுரை", lat: 9.9252, lon: 78.1198 },
-    { name: "லண்டன்", lat: 51.5074, lon: -0.1278 }
-  ];
-  var state = { mode: "chennai", readerLat: null, readerLon: null };
-
-  function lastSunday(y, m) {
-    var d = new Date(Date.UTC(y, m, 0));
-    return d.getUTCDate() - d.getUTCDay();
-  }
-  function ukOffset(y, m, day) {
-    var cur = m * 100 + day;
-    var start = 300 + lastSunday(y, 3), end = 1000 + lastSunday(y, 10);
-    return (cur >= start && cur < end) ? 1 : 0;
-  }
-  function readerOffset(y, m, day) {
-    return -new Date(y, m - 1, day, 12).getTimezoneOffset() / 60;
-  }
-  function haversineKm(lat1, lon1, lat2, lon2) {
-    var dLat = (lat2 - lat1) * D, dLon = (lon2 - lon1) * D;
-    var a = Math.sin(dLat/2) * Math.sin(dLat/2) +
-            cosd(lat1) * cosd(lat2) * Math.sin(dLon/2) * Math.sin(dLon/2);
-    return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-  }
-  function resolvePlace(y, m, day) {
-    if (state.mode === "chennai") {
-      return { lat: 13.0827, lon: 80.2707, offset: 5.5, label: "சென்னை", tz: "இந்திய நேரம் IST (UTC+5:30)" };
-    }
-    if (state.mode === "reader" && state.readerLat !== null) {
-      var off = readerOffset(y, m, day);
-      var near = null;
-      PRESETS.forEach(function (p) {
-        if (haversineKm(state.readerLat, state.readerLon, p.lat, p.lon) < 60) near = p.name;
-      });
-      var label = near ? near + " அருகில்" : "உங்கள் இடம்";
-      return { lat: state.readerLat, lon: state.readerLon, offset: off, label: label,
-               tz: "UTC" + (off >= 0 ? "+" : "") + off };
-    }
-    return { lat: 13.0827, lon: 80.2707, offset: 5.5, label: "சென்னை", tz: "இந்திய நேரம் IST (UTC+5:30)" };
-  }
-
-  /* ---------- formatting ---------- */
-  /* AM/PM standard (Elite, 29 Dec 2026): every clock time in the
-     paper is "9.26 AM" style, and every range shows start → end
-     with AM/PM on both ends, e.g. "9.26 AM → 12.08 PM". Rounding
-     happens first, so 11.999 reads 12.00 PM, never 12.00 AM. */
-  function clockParts(h) {
-    var mins = Math.round(((h % 24) + 24) % 24 * 60) % 1440;
-    var hh24 = Math.floor(mins / 60);
-    var hh = hh24 % 12; if (hh === 0) hh = 12;
-    return { clock: hh + "." + pad(mins % 60), mer: hh24 < 12 ? "AM" : "PM" };
-  }
-  function fmtTime(h) {
-    if (h === null || h === undefined || isNaN(h)) return "—";
-    var p = clockParts(h);
-    return p.clock + " " + p.mer;
-  }
-  function fmtRange(a, b) { return fmtTime(a) + " → " + fmtTime(b); }
-  function fmtMsTime(ms, offset, dateVal) {
-    var d = new Date(ms + offset * 3600000);
-    var h = d.getUTCHours() + d.getUTCMinutes() / 60;
-    var extra = localDateStr(ms, offset) !== dateVal ? " (அடுத்த நாள்)" : "";
-    return fmtTime(h) + extra;
-  }
-  function localDateStr(ms, offset) {
-    var d = new Date(ms + offset * 3600000);
-    return d.getUTCFullYear() + "-" + pad(d.getUTCMonth() + 1) + "-" + pad(d.getUTCDate());
-  }
-  function tithiName(idx) {
-    idx = ((idx % 30) + 30) % 30;
-    if (idx === 14) return "பௌர்ணமி";
-    if (idx === 29) return "அமாவாசை";
-    return (idx < 15 ? "வளர்பிறை " : "தேய்பிறை ") + TITHI[idx % 15];
-  }
-  function karanaName(idx) {
-    idx = ((idx % 60) + 60) % 60;
-    if (idx === 0) return "கிம்ஸ்துக்னம்";
-    if (idx === 57) return "சகுனி";
-    if (idx === 58) return "சதுஷ்பாதம்";
-    if (idx === 59) return "நாகவம்";
-    return KARANA_MOVABLE[(idx - 1) % 7];
-  }
-  function vratham(idx) {
-    var map = { 3:"சதுர்த்தி", 5:"சஷ்டி", 7:"அஷ்டமி", 10:"ஏகாதசி விரதம்",
-                12:"பிரதோஷம்", 14:"பௌர்ணமி", 18:"சங்கடஹர சதுர்த்தி",
-                20:"சஷ்டி", 22:"அஷ்டமி", 25:"ஏகாதசி விரதம்",
-                27:"பிரதோஷம்", 29:"அமாவாசை" };
-    return map[idx] || "விசேஷ விரதம் இல்லை";
-  }
-  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
-  function icon(name) { return '<svg class="ic" aria-hidden="true"><use href="#i-' + name + '"/></svg>'; }
-  var RASI_GLYPH = ["♈","♉","♊","♋","♌","♍","♎","♏","♐","♑","♒","♓"];
-
-  /* ---------- daily-calendar helpers ---------- */
-  var TAMIL_MONTH = ["சித்திரை","வைகாசி","ஆனி","ஆடி","ஆவணி","புரட்டாதி","ஐப்பசி","கார்த்திகை","மார்கழி","தை","மாசி","பங்குனி"];
-  var MONTH_SHORT = ["ஜன.","பிப்.","மார்.","ஏப்.","மே","ஜூன்","ஜூலை","ஆக.","செப்.","அக்.","நவ.","டிச."];
-  var WEEKDAY_SHORT = ["ஞா","தி","செ","பு","வி","வெ","ச"];
-  var WEEKDAY_MED = ["ஞாயிறு","திங்கள்","செவ்வாய்","புதன்","வியாழன்","வெள்ளி","சனி"];
-  var YEAR_NAMES = ["பிரபவ","விபவ","சுக்ல","பிரமோதூத","பிரஜோத்பத்தி","ஆங்கீரச","ஸ்ரீமுக","பவ","யுவ","தாது",
-    "ஈஸ்வர","வெகுதான்ய","பிரமாதி","விக்ரம","விஷு","சித்திரபானு","சுபானு","தாரண","பார்த்திப","வியய",
-    "சர்வஜித்","சர்வதாரி","விரோதி","விகிருதி","கர","நந்தன","விஜய","ஜய","மன்மத","துர்முகி",
-    "ஹேவிளம்பி","விளம்பி","விகாரி","சார்வரி","பிளவ","சுபகிருது","சோபகிருது","குரோதி","விசுவாவசு","பராபவ",
-    "பிளவங்க","கீலக","சௌம்ய","சாதாரண","விரோதிகிருது","பரிதாபி","பிரமாதீச","ஆனந்த","ராட்சச","நள",
-    "பிங்கள","காளயுக்தி","சித்தார்த்தி","ரௌத்திரி","துன்மதி","துந்துபி","ருதிரோத்காரி","ரக்தாட்சி","குரோதன","அட்சய"];
-  var ONE_WORD = ["அமைதி","நிதானம்","பொறுமை","கவனம்","சமநிலை","முயற்சி","முன்னேற்றம்","நன்மை","வெற்றி"];
-  var WORSHIP = ["சூரிய வழிபாட்டு நாள்","சிவ வழிபாட்டு நாள்","முருக வழிபாட்டு நாள்","பெருமாள் வழிபாட்டு நாள்",
-                 "குரு வழிபாட்டு நாள்","அம்மன் வழிபாட்டு நாள்","ஹனுமன் வழிபாட்டு நாள்"];
-  /* Tamil solar month/date from sidereal Sun; year name from 60-year cycle
-     (2026-27 = Parabhava). Ingress found by bisection on Sun longitude. */
-  function tamilCalendar(y, m, day, offset, sunriseMs, sunLon) {
-    var monthIdx = Math.floor(sunLon / 30) % 12;
-    var target = monthIdx * 30;
-    function diff(ms) { return ((sidereal(ms).Sun - target + 540) % 360) - 180; }
-    var lo = sunriseMs - 35 * 86400000, hi = sunriseMs;
-    for (var k = 0; k < 50; k++) {
-      var mid = (lo + hi) / 2;
-      if (diff(mid) < 0) lo = mid; else hi = mid;
-    }
-    var ingressLocal = new Date(hi + offset * 3600000);
-    var ingressDay = Date.UTC(ingressLocal.getUTCFullYear(), ingressLocal.getUTCMonth(), ingressLocal.getUTCDate());
-    var tamilDay = Math.round((Date.UTC(y, m - 1, day) - ingressDay) / 86400000) + 1;
-    var startYear = monthIdx >= 9 ? y - 1 : y; /* Thai..Panguni belong to the year begun last Chithirai */
-    var yearName = YEAR_NAMES[((startYear - 2026 + 39) % 60 + 60) % 60];
-    return { month: TAMIL_MONTH[monthIdx], day: tamilDay, yearName: yearName };
-  }
-
-  /* ---------- timing blocks model (Elite, 29 Dec 2026) ----------
-     TOP masthead blocks: TODAY at the reader's place (Chennai
-     fallback), fixed — the date picker never touches them.
-     BOTTOM astro timings: the date-picker date, same place, and
-     they move with « ». Both are written from computeTimings()
-     with the same place, so on the default date (today) the
-     start–end ranges at the top and the bottom are identical. */
-  function computeTimings(y, m, day, place) {
-    var weekday = new Date(Date.UTC(y, m - 1, day)).getUTCDay();
-    var dateVal = y + "-" + pad(m) + "-" + pad(day);
-    var isNila = dateVal === "2026-12-29" && state.mode === "chennai";
-    var times = sunTimes(y, m, day, place.lat, place.lon, place.offset);
-    var riseH = times.rise === null ? 6 : times.rise;
-    var setH = times.set === null ? 18 : times.set;
-    if (setH <= riseH) setH += 24;
-    var seg = (setH - riseH) / 8;
-    /* நல்ல நேரம்: merged good Gowri segments */
-    var gowri = GOWRI_DAY[weekday], goodRanges = [], runStart = null;
-    for (var i = 0; i < 8; i++) {
-      var a = riseH + i * seg, b = a + seg;
-      var good = !!GOWRI_GOOD[gowri[i]];
-      if (good && runStart === null) runStart = a;
-      if ((!good || i === 7) && runStart !== null) {
-        goodRanges.push([runStart, good && i === 7 ? b : a]);
-        runStart = null;
-      }
-    }
-    function segRangeText(segNo) {
-      var s = riseH + (segNo - 1) * seg;
-      return fmtRange(s, s + seg);
-    }
-    return {
-      goodTexts: isNila
-        ? ["7.55 AM → 12.10 PM", "1.36 PM → 3.01 PM", "4.26 PM → 5.51 PM"]
-        : goodRanges.map(function (rg) { return fmtRange(rg[0], rg[1]); }),
-      rahuText: isNila ? "3.01 PM → 4.27 PM" : segRangeText(RAHU_SEG[weekday]),
-      yamaText: isNila ? "9.20 AM → 10.46 AM" : segRangeText(YAMA_SEG[weekday]),
-      kuliText: isNila ? "12.11 PM → 1.36 PM" : segRangeText(KULI_SEG[weekday])
-    };
-  }
-  /* Today at the current place: reader location if allowed, else
-     Chennai. The offset can shift the calendar date (e.g. Newcastle
-     still on the 29th while Chennai is on the 30th), so resolve the
-     place for the guessed date, then re-check the date at that
-     place's offset. */
-  function todayAtPlace() {
-    var guess = state.mode === "reader"
-      ? localDateStr(Date.now(), -new Date().getTimezoneOffset() / 60)
-      : localDateStr(Date.now(), 5.5);
-    for (var k = 0; k < 2; k++) {
-      var p = guess.split("-").map(Number);
-      var place = resolvePlace(p[0], p[1], p[2]);
-      var actual = localDateStr(Date.now(), place.offset);
-      if (actual === guess) {
-        return { dateVal: guess, y: p[0], m: p[1], day: p[2], place: place };
-      }
-      guess = actual;
-    }
-    var q = guess.split("-").map(Number);
-    return { dateVal: guess, y: q[0], m: q[1], day: q[2],
-             place: resolvePlace(q[0], q[1], q[2]) };
-  }
-  /* TOP blocks only. Called on load, when location arrives, and on
-     the minute tick (so they roll to the new day at midnight) —
-     never from the date picker. */
-  /* நல்ல நேரம் ranges: whole ranges joined by a small gold ◆, never split
-     mid-range, wrapping naturally after the label in the compact
-     1-card layout — two lines on a phone, one on desktop. */
-  function goodRangesHtml(texts) {
-    return texts.map(function (t, i) {
-      var last = i === texts.length - 1;
-      return '<span class="time-unit"><span class="time-range">' + t + "</span>" +
-        (last ? "" : '<span class="range-sep" aria-hidden="true">◆</span>') + "</span>";
-    }).join("");
-  }
-  /* Diamond logic (Elite, 29 Dec 2026): a ◆ separator shows ONLY
-     between two ranges sharing the same line. When the next range
-     wraps to its own line the diamond is removed from view — no
-     trailing ◆ at a line end, top card and bottom card alike.
-     visibility (not display) keeps the measured wrap stable, so
-     hiding a diamond can never pull the next range up and flip
-     the decision back. Re-run after every render, on resize, and
-     once web fonts land (they can re-wrap the ranges). */
-  function syncRangeSeps() {
-    var containers = document.querySelectorAll(
-      ".mast-timings .pill-times, .timing-cards .timing-card dd");
-    containers.forEach(function (box) {
-      var units = box.querySelectorAll(".time-unit");
-      for (var i = 0; i < units.length - 1; i++) {
-        var sep = units[i].querySelector(".range-sep");
-        if (sep) {
-          sep.style.visibility =
-            units[i].offsetTop === units[i + 1].offsetTop ? "visible" : "hidden";
-        }
-      }
-    });
-  }
-  function renderMasthead() {
-    var t = todayAtPlace();
-    var tm = computeTimings(t.y, t.m, t.day, t.place);
-    function setMasthead(id, html) {
-      var el = document.getElementById(id);
-      if (el) el.innerHTML = html;
-    }
-    setMasthead("mastGood", goodRangesHtml(tm.goodTexts));
-    setMasthead("mastRahu", tm.rahuText);
-    setMasthead("mastYama", tm.yamaText);
-    setMasthead("mastKuli", tm.kuliText);
-    syncRangeSeps();
-  }
-
-  /* ---------- render: BOTTOM astro box (date-picker date) ---------- */
-  function render() {
-    var dateVal = document.getElementById("astroDate").value;
-    if (!dateVal) return;
-    var parts = dateVal.split("-").map(Number);
-    var y = parts[0], m = parts[1], day = parts[2];
-    var weekday = new Date(Date.UTC(y, m - 1, day)).getUTCDay();
-    var place = resolvePlace(y, m, day);
-    var isNila = dateVal === "2026-12-29" && state.mode === "chennai";
-    var NILA_RASI = ["எச்சரிக்கை","எச்சரிக்கை","கவனம்","சமம்","கவனம்","எச்சரிக்கை","நன்மை","சமம்","எச்சரிக்கை","எச்சரிக்கை","சாதகம்","நன்மை"];
-    var times = sunTimes(y, m, day, place.lat, place.lon, place.offset);
-    var riseH = times.rise === null ? 6 : times.rise;
-    var setH = times.set === null ? 18 : times.set;
-    if (setH <= riseH) setH += 24;
-    var dayLen = setH - riseH, seg = dayLen / 8;
-    var sunriseMs = Date.UTC(y, m - 1, day) + (riseH - place.offset) * 3600000;
-    var pos = sidereal(sunriseMs);
-    var moonRasi = Math.floor(pos.Moon / 30);
-    var chandraRasi = ((moonRasi - 7) % 12 + 12) % 12;
-
-    var tithi = nextCrossing(function (ms) { return sidereal(ms).elong; }, sunriseMs, 12);
-    var nak = nextCrossing(function (ms) { return sidereal(ms).Moon; }, sunriseMs, 40 / 3);
-    var yoga = nextCrossing(function (ms) { var p = sidereal(ms); return norm(p.Sun + p.Moon); }, sunriseMs, 40 / 3);
-    var karana = nextCrossing(function (ms) { return sidereal(ms).elong; }, sunriseMs, 6);
-    var tithiIdx = ((tithi.idx % 30) + 30) % 30;
-
-    /* Gowri + nalla neram (merged good segments) */
-    var gowri = GOWRI_DAY[weekday];
-    var nowLocalH = null;
-    if (localDateStr(Date.now(), place.offset) === dateVal) {
-      var nd = new Date(Date.now() + place.offset * 3600000);
-      nowLocalH = nd.getUTCHours() + nd.getUTCMinutes() / 60;
-    }
-    var chips = "";
-    for (var i = 0; i < 8; i++) {
-      var a = riseH + i * seg, b = a + seg;
-      var good = !!GOWRI_GOOD[gowri[i]];
-      var isNow = nowLocalH !== null && nowLocalH >= a && nowLocalH < b;
-      chips += '<span class="gowri-chip ' + (good ? "good" : "bad") + (isNow ? " now" : "") + '">' +
-        "<b>" + GOWRI_NAME[gowri[i]] + '</b><span class="gowri-time">' +
-        '<span class="time-range">' + fmtTime(a) + " →</span> " +
-        '<span class="time-range">' + fmtTime(b) + "</span></span>" +
-        (isNow ? '<span class="now-tag">இப்போது</span>' : "") + "</span>";
-    }
-
-    /* Rasi palan from gochara benefic houses */
-    var grahaOrder = ["Sun","Moon","Mars","Mercury","Jupiter","Venus","Saturn","Rahu"];
-    var grahaRasi = {};
-    grahaOrder.forEach(function (g) { grahaRasi[g] = Math.floor(pos[g] / 30); });
-    var rasiHtml = "";
-    for (var r = 0; r < 12; r++) {
-      var benefic = grahaOrder.filter(function (g) {
-        var house = ((grahaRasi[g] - r) % 12 + 12) % 12 + 1;
-        return BENEFIC[g].indexOf(house) !== -1;
-      });
-      var score = benefic.length;
-      var dots = "";
-      for (var s2 = 0; s2 < 8; s2++) dots += s2 < score ? "●" : "○";
-      rasiHtml += '<tr' + (r === chandraRasi ? ' class="chandra"' : "") + '><td><span class="rasi-glyph" aria-hidden="true">' + RASI_GLYPH[r] + "</span>" + RASI[r] +
-        (r === chandraRasi ? '<span class="chandra-tag">சந்திராஷ்டமம்</span>' : "") +
-        '</td><td><span class="word">' + (isNila ? NILA_RASI[r] : ONE_WORD[score]) + '</span>' + (isNila ? "" :
-        '<span class="rasi-score">' + dots + " " + score + "/8</span>") + "</td></tr>";
-    }
-    var grahaLine = grahaOrder.map(function (g) {
-      return GRAHA[g] + " — " + RASI[grahaRasi[g]];
-    }).join(" · ");
-
-    var tcal = tamilCalendar(y, m, day, place.offset, sunriseMs, pos.Sun);
-    function timeRangeHtml(text) {
-      return '<span class="time-range">' + text + "</span>";
-    }
-    /* BOTTOM timings follow the date picker, at the same place as
-       the top blocks. The masthead is deliberately NOT written
-       here: it stays fixed to today (renderMasthead), so shifting
-       « » changes this box only. On today, computeTimings() gets
-       the same date and place for both, so the ranges match. */
-    var bottomTimings = computeTimings(y, m, day, place);
-    var rahuText = bottomTimings.rahuText;
-    var yamaText = bottomTimings.yamaText;
-    var kuliText = bottomTimings.kuliText;
-    var nallaNeram = goodRangesHtml(bottomTimings.goodTexts);
-    function timingCard(label, value, cls, icn) {
-      return '<div class="timing-card ' + cls + '"><dt>' + icon(icn) + label + "</dt><dd>" + value + "</dd></div>";
-    }
-    function panRow(label, value, cls, icn) {
-      return '<div class="pan-row' + (cls ? " " + cls : "") + '"><dt>' + icon(icn) + label +
-        "</dt><dd>" + value + "</dd></div>";
-    }
-    var tithiShort = tithiName(tithiIdx).replace("வளர்பிறை ", "").replace("தேய்பிறை ", "");
-    var nakName = NAK[((nak.idx % 27) + 27) % 27];
-    var vrathamToday = vratham(tithiIdx);
-
-    var splitHeader = '<div class="cal-date">' +
-      "<div><div class=\"cal-month\">" + icon("calendar") + MONTH[m - 1] + " " + y + '</div>' +
-      '<div class="cal-bignum">' + day + "</div>" +
-      '<div class="cal-sub">' + WEEKDAY_MED[weekday] + "</div></div>" +
-      "<div><div class=\"cal-month\">" + icon("sun") + tcal.month + "</div>" +
-      '<div class="cal-bignum red">' + tcal.day + "</div>" +
-      '<div class="cal-sub">' + tcal.yearName + " வருடம்</div></div></div>";
-
-    var timingHtml = '<dl class="timing-cards">' +
-      timingCard("நல்ல நேரம்", nallaNeram, "good", "check") +
-      timingCard("ராகு காலம்", timeRangeHtml(rahuText), "rahu", "alert") +
-      timingCard("எமகண்டம்", timeRangeHtml(yamaText), "yama", "hourglass") +
-      timingCard("குளிகை", timeRangeHtml(kuliText), "kuli", "moon") +
-      "</dl>";
-    var rowsHtml =
-      '<div class="panchangam" id="panchangam"><h3>' + icon("compass") + '<span>பஞ்சாங்கம்</span></h3><dl class="pan-rows">' +
-      panRow("திதி", isNila ? "கிருஷ்ண பட்ச சஷ்டி" : tithiName(tithiIdx), "", "moon") +
-      panRow("திதி நேரம்", isNila ? "சஷ்டி 1.25 PM வரை, பின் சப்தமி" : tithiShort + " " + fmtMsTime(tithi.endMs, place.offset, dateVal), "", "clock") +
-      panRow("நட்சத்திரம்", isNila ? "பூரம் 3.43 PM வரை, பின் உத்திரம்" : nakName + " " + fmtMsTime(nak.endMs, place.offset, dateVal), "", "sparkle") +
-      panRow("யோகம்", isNila ? 'ஆயுஷ்மான் <span class="until">3.31 PM வரை</span>' : YOGA[((yoga.idx % 27) + 27) % 27] +
-        ' <span class="until">' + fmtMsTime(yoga.endMs, place.offset, dateVal) + " வரை</span>", "", "lotus") +
-      panRow("கரணம்", isNila ? 'வணிஜம் <span class="until">1.25 PM வரை</span>' : karanaName(karana.idx) +
-        ' <span class="until">' + fmtMsTime(karana.endMs, place.offset, dateVal) + " வரை</span>", "", "gear") +
-      panRow("சந்திராஷ்டமம்", isNila ? "மகரம் 9.37 PM வரை, பின் கும்பம்" : RASI[chandraRasi], "chandra", "alert") +
-      panRow("சூலம்", SOOLAM[weekday][0], "", "compass") +
-      panRow("பரிகாரம்", SOOLAM[weekday][1], "", "leaf") +
-      panRow("விசேஷம்", isNila ? "சஷ்டி விரதம்" : vrathamToday,
-        (isNila || vrathamToday !== "விசேஷ விரதம் இல்லை") ? "special" : "", "lamp") +
-      panRow("சூரிய உதயம்", isNila ? "6.30 AM" : fmtTime(times.rise), "sun", "sunrise") +
-      panRow("சூரிய அஸ்தமனம்", isNila ? "5.52 PM" : fmtTime(times.set), "sun", "sunset") +
-      "</dl>" +
-      '<p class="cal-foot"><span class="foot-label">' + icon("compass") + '*திதி,</span> நட்சத்திரம் முடியும் நேரம் — ' +
-      esc(place.label) + " நேரம்.</p></div>";
-
-    /* Astro visuals: moon phase, sunrise arc, rasi kattam (all from live state) */
-    var elong = pos.elong, illum = Math.round((1 - cosd(elong)) / 2 * 100);
-    var waxing = elong < 180, mR = 34, mRx = Math.max(0.1, Math.abs(cosd(elong)) * mR);
-    var outerSweep = waxing ? 1 : 0;
-    var ellipseSweep = ((cosd(elong) > 0) === waxing) ? 1 : 0;
-    var moonThumb = '<svg viewBox="0 0 80 80" width="52" height="52" role="img" aria-label="சந்திரன்">' +
-      '<circle cx="40" cy="40" r="34" fill="#2b3440"/>' +
-      '<path d="M40 6 A34 34 0 0 ' + outerSweep + ' 40 74 A' + mRx.toFixed(1) + ' 34 0 0 ' + ellipseSweep + ' 40 6Z" fill="#e8c96a"/></svg>';
-    var vr = isNila ? "சஷ்டி விரதம்" : vratham(tithiIdx);
-    var specialHtml = '<div class="cal-special"><span class="moon-thumb">' + moonThumb + "</span><div>" +
-      "<b class=\"special-label\">" + icon("sparkle") + "சிறப்பு:</b> " + WEEKDAY[weekday] + " — " + WORSHIP[weekday] + "." +
-      (vr !== "விசேஷ விரதம் இல்லை" ? " இன்று <b>" + vr + "</b>." : "") +
-      "<br>சந்திரன் " + RASI[moonRasi] + " ராசியில், " + tithiName(tithiIdx) + " (ஒளி " + illum + "%).</div></div>";
-
-    var kattamOrder = [11,0,1,2, 10,-1,-1,3, 9,-1,-1,4, 8,7,6,5];
-    var kattam = '<div class="kattam" role="img" aria-label="ராசி கட்டம்: சந்திராஷ்டமம் ' + RASI[chandraRasi] + ', சந்திரன் ' + RASI[moonRasi] + '">';
-    kattamOrder.forEach(function (idx, i) {
-      if (i === 5) { kattam += '<div class="centre">ராசி<br>கட்டம்</div>'; return; }
-      if (idx === -1) return;
-      kattam += '<div class="cell' + (idx === chandraRasi ? " chandra" : "") + '">' + RASI[idx] +
-        (idx === moonRasi ? '<span class="moon-dot">☽</span>' : "") + "</div>";
-    });
-    kattam += "</div>";
-    var kattamHtml = '<div class="astro-visual kattam-card"><h4><span class="h4-in">' + icon("grid") +
-        '<span>ராசி கட்டம்</span></span></h4>' + kattam +
-        '<p class="cap">சிவப்பு: சந்திராஷ்டமம் (' + RASI[chandraRasi] + ')<br>☽ சந்திரன் இருக்கும் ராசி</p></div>';
-
-    /* Upcoming vratham days, computed from tithi at sunrise (next 30 days) */
-    var upcoming = [];
-    for (var u = 1; u <= 30 && upcoming.length < 6; u++) {
-      var ud = new Date(Date.UTC(y, m - 1, day + u));
-      var ums = Date.UTC(ud.getUTCFullYear(), ud.getUTCMonth(), ud.getUTCDate()) + (6 - place.offset) * 3600000;
-      var utithi = Math.floor(sidereal(ums).elong / 12) % 30;
-      var uname = { 10:"ஏகாதசி விரதம்", 25:"ஏகாதசி விரதம்", 12:"பிரதோஷம்", 27:"பிரதோஷம்",
-                    14:"பௌர்ணமி", 29:"அமாவாசை", 5:"சஷ்டி", 20:"சஷ்டி" }[utithi];
-      if (uname) {
-        upcoming.push("<li>" + MONTH_SHORT[ud.getUTCMonth()] + ", " + pad(ud.getUTCDate()) +
-          " (" + WEEKDAY_SHORT[ud.getUTCDay()] + ") " + uname + "</li>");
-      }
-    }
-
-    document.getElementById("astroBody").innerHTML =
-      splitHeader + timingHtml + rowsHtml + specialHtml +
-      '<div class="kattam-row">' + kattamHtml +
-      '<div class="cal-sec upcoming-card"><h3>' + icon("lamp") + '<span lang="en">Upcoming Events</span></h3>' +
-      '<ul class="cal-list">' + upcoming.join("") + "</ul></div></div>" +
-      '<div class="cal-sec"><h3>' + icon("clock") + '<span>கௌரி பஞ்சாங்கம்</span></h3>' +
-      '<div class="gowri-strip">' + chips + "</div></div>" +
-      '<div class="cal-sec"><h3>' + icon("orbit") + '<span>இன்றைய ராசி</span></h3>' +
-      '<table class="rasi-table"><tbody>' + rasiHtml + "</tbody></table>" +
-      '<p class="graha-line"><span class="graha-label">' + icon("orbit") + '<b>கிரக நிலை:</b></span> ' + grahaLine + "</p></div>";
-    syncRangeSeps();
-  }
-
-  /* ---------- controls: « date » only (bottom box) ---------- */
-  var dateInput = document.getElementById("astroDate");
-  /* Default the picker to today, so the bottom timings start out
-     identical to the top blocks. Once the reader picks or shifts a
-     date, the picker is theirs and location no longer moves it. */
-  var pickerTouched = false;
-  dateInput.value = todayAtPlace().dateVal;
-  dateInput.addEventListener("change", function () {
-    pickerTouched = true;
-    render();
-  });
-  function shiftDate(days) {
-    pickerTouched = true;
-    var p = dateInput.value.split("-").map(Number);
-    var d = new Date(Date.UTC(p[0], p[1] - 1, p[2] + days));
-    dateInput.value = d.getUTCFullYear() + "-" + pad(d.getUTCMonth() + 1) + "-" + pad(d.getUTCDate());
-    render(); /* bottom only — masthead stays on today */
-  }
-  document.getElementById("astroPrev").addEventListener("click", function () { shiftDate(-1); });
-  document.getElementById("astroNext").addEventListener("click", function () { shiftDate(1); });
-
-  /* ---------- reader location, silently (never sent or stored) ----------
-     No place controls on the page: if the reader allows location,
-     BOTH the masthead blocks (today) and the astro box (picker
-     date) switch to that place together; if not, both stay on
-     Chennai. Location is the one thing that moves the top blocks
-     besides the day itself rolling over. */
-  /* Timing values are visibility:hidden in CSS until this runs,
-     so a refresh can never paint the static markup values and
-     then swap them for the computed ones. Reveal happens once:
-     after the Chennai fallback is computed and location is
-     settled (see requestLocation). */
-  var timingsRevealed = false;
-  function revealTimings() {
-    if (timingsRevealed) return;
-    timingsRevealed = true;
-    document.body.classList.add("timings-ready");
-    syncRangeSeps();
-  }
-  function requestLocation() {
-    if (!navigator.geolocation) { revealTimings(); return; }
-    /* Safety net: never leave the times blank if location hangs. */
-    var safety = setTimeout(revealTimings, 4000);
-    function settle() { clearTimeout(safety); revealTimings(); }
-    function ask() {
-      navigator.geolocation.getCurrentPosition(function (pos) {
-        state.readerLat = pos.coords.latitude;
-        state.readerLon = pos.coords.longitude;
-        state.mode = "reader";
-        renderMasthead(); /* top: today at the reader's place */
-        if (!pickerTouched) {
-          /* Still on the default: move it to the reader's today
-             (which can differ from Chennai's date), so the bottom
-             ranges stay identical to the top. */
-          dateInput.value = todayAtPlace().dateVal;
-        }
-        render(); /* bottom: picker date at the same place */
-        settle(); /* first visible paint is already localised */
-      }, function () {
-        /* denied or unavailable: Chennai fallback, already
-           computed above — reveal it unchanged, no flash */
-        settle();
-      }, { timeout: 10000, maximumAge: 600000 });
-    }
-    if (navigator.permissions && navigator.permissions.query) {
-      navigator.permissions.query({ name: "geolocation" }).then(function (st) {
-        if (st.state === "denied") {
-          /* Permission rejected: do not even ask again. The
-             Chennai fallback computed on load is final, so a
-             refresh shows exactly one set of times. */
-          settle();
-        } else if (st.state === "granted") {
-          ask(); /* hold the reveal until local times are ready */
-        } else {
-          /* Not asked yet: show the Chennai fallback now; it
-             only changes if the reader actively grants access. */
-          settle();
-          ask();
-        }
-      }).catch(function () { ask(); });
-    } else {
-      ask();
-    }
-  }
-
-  renderMasthead();  /* top: today, Chennai fallback, so nothing is empty */
-  render();          /* bottom: today (default picker), Chennai fallback */
-  requestLocation(); /* then switch top + bottom together if allowed */
-  /* Ranges can re-wrap when the viewport changes or fonts arrive:
-     re-apply the same-line diamond rule each time. */
-  window.addEventListener("resize", syncRangeSeps);
-  if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(syncRangeSeps);
-  }
-
-  /* Keep the top blocks on today (they roll over at midnight) and
-     the bottom "now" marker fresh when viewing today. */
-  setInterval(function () {
-    renderMasthead();
-    var p = dateInput.value.split("-").map(Number);
-    var place = resolvePlace(p[0], p[1], p[2]);
-    if (localDateStr(Date.now(), place.offset) === dateInput.value) render();
-  }, 60000);
-})();
-</script>
-<script>
-(function () {
-  /* Always load at the top: a leftover #panchangam hash (or scroll
-     restoration) must not jump the page down on refresh. */
+  /* Always load at the top: scroll restoration must not jump
+     the page down on refresh. */
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   if (location.hash) {
     history.replaceState(null, "", location.pathname + location.search);
@@ -2024,17 +1054,6 @@
   window.scrollTo(0, 0);
   window.addEventListener("load", function () { window.scrollTo(0, 0); });
 
-  /* ↓ பஞ்சாங்கம்: scroll without setting location.hash, so a later
-     refresh stays at the top. */
-  var panLink = document.querySelector(".pan-link");
-  if (panLink) {
-    panLink.addEventListener("click", function (e) {
-      var target = document.getElementById("panchangam");
-      if (!target) return;
-      e.preventDefault();
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
-  }
 })();
 </script>
 <script>
@@ -2042,8 +1061,8 @@
   /* Medium-style scrolling (Elite, 29 Dec 2026) — removable block.
      Progress bar, floating mini-header with the current section,
      story reveal fade-in, floating back-to-top / next-story.
-     Touches nothing else: timings, date picker and the
-     refresh-to-top behaviour above are left exactly as they were. */
+     Touches nothing else: the refresh-to-top behaviour above
+     is left exactly as it was. */
   var bar = document.getElementById("msBar");
   var mini = document.getElementById("msMini");
   var fab = document.getElementById("msFab");
@@ -2067,8 +1086,8 @@
      The lead's label is its own category, from its kicker
      ("அரசியல் · செய்தி 1" -> "அரசியல்"), so each edition labels
      itself. Positions are read live on every update rather than
-     cached, so font/image loads and the dynamically built astro
-     block can never leave the tracker working from stale offsets. */
+     cached, so font/image loads can never leave the tracker
+     working from stale offsets. */
   var sectionEl = document.getElementById("msSection");
   var sections = [];
   function addSection(el, label) {
@@ -2088,7 +1107,6 @@
   var watch = document.querySelector(".watch");
   addSection(watch,
     (watch && watch.getAttribute("aria-label")) || "இன்று கவனிக்க");
-  addSection(document.getElementById("astro"), "ஜோதிடம்");
 
   var mast = document.querySelector(".mast-centre");
 
@@ -2136,7 +1154,7 @@
       sectionEl.textContent = label;
     }
     /* next-story greys out once the last block is reached */
-    var last = document.getElementById("astro");
+    var last = watch;
     if (nextBtn && last) {
       nextBtn.disabled =
         last.getBoundingClientRect().top < window.innerHeight * 0.5;
@@ -2150,7 +1168,7 @@
   window.addEventListener("orientationchange", schedule);
   window.addEventListener("load", schedule);
   if ("ResizeObserver" in window) {
-    /* layout shifts without a scroll (fonts, astro block)
+    /* layout shifts without a scroll (fonts loading)
        still refresh the label from live positions */
     new ResizeObserver(schedule).observe(document.body);
   }
@@ -2161,7 +1179,7 @@
   document.getElementById("msHome").addEventListener("click", toTop);
   nextBtn.addEventListener("click", function () {
     var targets = document.querySelectorAll(
-      "article.lead, article.story, .watch, #astro");
+      "article.lead, article.story, .watch");
     for (var j = 0; j < targets.length; j++) {
       if (targets[j].getBoundingClientRect().top > 90) {
         targets[j].scrollIntoView({ behavior: behaviour, block: "start" });
@@ -2175,7 +1193,7 @@
      default, so nothing can be left hidden */
   if (!reduced && "IntersectionObserver" in window) {
     var blocks = document.querySelectorAll(
-      ".cat-head, article.story, .watch, .astro");
+      ".cat-head, article.story, .watch");
     var wide = window.matchMedia("(min-width: 900px)").matches;
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
