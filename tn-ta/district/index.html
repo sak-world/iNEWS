@@ -177,33 +177,50 @@ h1.masthead{margin:2px 0 0;line-height:1}
 footer{margin-top:30px;border-top:3px double var(--ink);padding-top:12px;color:var(--muted);font-size:.85rem;line-height:1.6;text-align:center}
 
 /* Direction picker sheet — same square boxes and serif
-   headings as the body; centred column on wide screens */
+   headings as the body; centred column on wide screens.
+   On phones it takes the full height so no direction is
+   trimmed by a capped sheet, and each district gets its
+   own label instead of running together in one line. */
 #sheetWrap{position:fixed;inset:0;z-index:70;display:none}
 #sheetWrap.open{display:block}
 #backdrop{position:absolute;inset:0;background:rgba(23,19,12,.45)}
 #sheet{position:absolute;left:0;right:0;bottom:0;margin:0 auto;max-width:760px;
   background:#fff;border-top:3px double var(--ink);
-  max-height:82dvh;display:flex;flex-direction:column;
-  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
-#sheet .head{display:flex;align-items:center;gap:10px;padding:16px 18px 8px}
+  max-height:92dvh;display:flex;flex-direction:column}
+#sheet .head{flex:none;display:flex;align-items:center;gap:10px;padding:16px 18px 8px}
 #sheet .head h2{margin:0;font-family:"Noto Serif Tamil",serif;font-size:1.35rem;font-weight:800;white-space:nowrap;min-width:0}
-@media(max-width:480px){#sheet .head span{display:none}#sheet .head h2{font-size:20px}}
 #sheet .head span{color:var(--muted);font-family:"Noto Sans Tamil",system-ui,sans-serif;font-size:13.5px;font-weight:700;white-space:nowrap}
-#closeSel{margin-left:auto;border:1.5px solid var(--line);background:#fff;border-radius:0;width:40px;height:40px;font-size:17px;flex:none;color:var(--ink)}
+#closeSel{margin-left:auto;border:1.5px solid var(--line);background:#fff;border-radius:0;width:44px;height:44px;font-size:17px;flex:none;color:var(--ink)}
 #closeSel:hover,#closeSel:focus-visible{border-color:var(--red);color:var(--red)}
-#sheet .hint{padding:0 18px 10px;color:var(--muted);font-family:"Noto Sans Tamil",system-ui,sans-serif;font-size:14px;line-height:1.5}
-#directionList{overflow-y:auto;padding:0 18px 16px;display:grid;gap:10px}
-.dir{border:1.5px solid var(--line);background:#fff;text-align:left;border-radius:0;padding:12px 14px;
+#sheet .hint{flex:none;padding:0 18px 12px;color:var(--muted);font-family:"Noto Sans Tamil",system-ui,sans-serif;font-size:14px;line-height:1.55}
+#directionList{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:12px;
+  padding:2px 18px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.dir{flex:none;border:1.5px solid var(--line);background:#fff;text-align:left;border-radius:0;padding:14px 16px;
   display:block;width:100%;min-width:0;color:var(--ink)}
 .dir .drow{display:flex;align-items:center;gap:8px;min-width:0}
-.dir .dname{font-family:"Noto Serif Tamil",serif;font-size:19px;font-weight:800;white-space:nowrap}
+.dir .dname{font-family:"Noto Serif Tamil",serif;font-size:20px;line-height:1.35;font-weight:800;white-space:nowrap}
 .dir .dcount{margin-left:auto;font-family:"Noto Sans Tamil",system-ui,sans-serif;font-size:12.5px;font-weight:700;
-  color:#fff;background:var(--ink);padding:2px 8px;white-space:nowrap;flex:none}
-.dir .dlist{display:block;margin-top:4px;font-family:"Noto Sans Tamil",system-ui,sans-serif;
-  font-size:13.5px;line-height:1.55;color:var(--muted);overflow-wrap:break-word}
+  color:#fff;background:var(--ink);padding:3px 8px;white-space:nowrap;flex:none}
+.dir .dlist{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.dir .dchip{font-family:"Noto Sans Tamil",system-ui,sans-serif;font-size:14px;font-weight:600;
+  line-height:1.45;color:#453e30;background:#faf8f2;border:1px solid var(--line);
+  padding:4px 9px;white-space:nowrap}
 .dir.on{border-color:var(--red);background:#fdf3f3}
 .dir.on .dname{color:var(--red)}
+.dir.on .dchip{background:#fff;border-color:#e3b7ba}
 .dir:active{background:#faf3e3}
+@media(max-width:640px){
+  #sheet{top:0;height:100vh;height:100dvh;max-height:none;max-width:none;border-top:0}
+  #sheet .head{padding:calc(14px + env(safe-area-inset-top,0px)) 16px 6px;gap:8px}
+  #sheet .head h2{font-size:21px;flex:none}
+  #sheet .head span{display:none}
+  #sheet .hint{padding:0 16px 12px;font-size:14.5px}
+  #directionList{gap:12px;padding:2px 16px calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .dir{padding:14px}
+  .dir .dname{font-size:21px}
+  .dir .dchip{font-size:14.5px;padding:4px 9px}
+}
 
 </style>
 </head>
@@ -1212,7 +1229,9 @@ function renderDirectionList(){
     return '<button class="dir'+(d.id===current?" on":"")+'" data-id="'+d.id+'">'
       + '<span class="drow"><span class="dname">'+esc(d.name)+'</span>'
       + '<span class="dcount">'+DATA[d.id].length+' செய்திகள்</span></span>'
-      + '<span class="dlist">'+d.districts.map(esc).join(" · ")+"</span></button>";
+      + '<span class="dlist">'+d.districts.map(function(name){
+          return '<span class="dchip">'+esc(name)+"</span>";
+        }).join("")+"</span></button>";
   }).join("");
   Array.prototype.forEach.call($("directionList").children,function(b){
     b.onclick=function(){ closeSheet(); selectDirection(b.getAttribute("data-id"),true); };
@@ -1246,8 +1265,8 @@ function selectDirection(id, scroll){
 
 
 /* Picker sheet */
-function openSheet(){ renderDirectionList(); $("sheetWrap").classList.add("open"); document.body.style.overflow="hidden"; }
-function closeSheet(){ $("sheetWrap").classList.remove("open"); document.body.style.overflow=""; }
+function openSheet(){ renderDirectionList(); $("sheetWrap").classList.add("open"); document.body.style.overflow="hidden"; $("directionList").scrollTop = 0; $("closeSel").focus({preventScroll:true}); }
+function closeSheet(){ if(!$("sheetWrap").classList.contains("open")) return; $("sheetWrap").classList.remove("open"); document.body.style.overflow=""; $("openSel").focus({preventScroll:true}); }
 $("openSel").onclick = openSheet;
 $("closeSel").onclick = closeSheet;
 $("backdrop").onclick = closeSheet;
