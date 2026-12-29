@@ -1264,7 +1264,15 @@ $("toNext").onclick=function(){
   else window.scrollTo({top:document.body.scrollHeight, behavior:"smooth"});
 };
 
-selectDirection("north",false);
+var initialDirection = "north";
+try {
+  var requestedDirection = new URLSearchParams(window.location.search).get("direction");
+  if(requestedDirection){
+    requestedDirection = requestedDirection.toLowerCase();
+    if(DIR[requestedDirection]) initialDirection = requestedDirection;
+  }
+} catch(e) {}
+selectDirection(initialDirection,false);
 onScroll();
 </script>
 </body>
