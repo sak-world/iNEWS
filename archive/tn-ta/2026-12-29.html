@@ -1116,7 +1116,85 @@
     return fmtTa(h) + extra;
   }
 
-  /* ---------- render ---------- */
+  /* ---------- timing blocks model (Elite, 29 Dec 2026) ----------
+     TOP masthead blocks: TODAY at the reader's place (Chennai
+     fallback), fixed — the date picker never touches them.
+     BOTTOM astro timings: the date-picker date, same place, and
+     they move with « ». Both are written from computeTimings()
+     with the same place, so on the default date (today) the
+     start–end ranges at the top and the bottom are identical. */
+  function computeTimings(y, m, day, place) {
+    var weekday = new Date(Date.UTC(y, m - 1, day)).getUTCDay();
+    var dateVal = y + "-" + pad(m) + "-" + pad(day);
+    var isNila = dateVal === "2026-12-29" && state.mode === "chennai";
+    var times = sunTimes(y, m, day, place.lat, place.lon, place.offset);
+    var riseH = times.rise === null ? 6 : times.rise;
+    var setH = times.set === null ? 18 : times.set;
+    if (setH <= riseH) setH += 24;
+    var seg = (setH - riseH) / 8;
+    /* நல்ல நேரம்: merged good Gowri segments */
+    var gowri = GOWRI_DAY[weekday], goodRanges = [], runStart = null;
+    for (var i = 0; i < 8; i++) {
+      var a = riseH + i * seg, b = a + seg;
+      var good = !!GOWRI_GOOD[gowri[i]];
+      if (good && runStart === null) runStart = a;
+      if ((!good || i === 7) && runStart !== null) {
+        goodRanges.push([runStart, good && i === 7 ? b : a]);
+        runStart = null;
+      }
+    }
+    function segRangeText(segNo) {
+      var s = riseH + (segNo - 1) * seg;
+      return fmtRangeTa(s, s + seg);
+    }
+    return {
+      goodTexts: isNila
+        ? ["காலை 7.55 - 12.10", "மதியம் 1.36 - 3.01", "மாலை 4.26 - 5.51"]
+        : goodRanges.map(function (rg) { return fmtRangeTa(rg[0], rg[1]); }),
+      rahuText: isNila ? "மாலை 3.01 - 4.27" : segRangeText(RAHU_SEG[weekday]),
+      yamaText: isNila ? "காலை 9.20 - 10.46" : segRangeText(YAMA_SEG[weekday]),
+      kuliText: isNila ? "மதியம் 12.11 - 1.36" : segRangeText(KULI_SEG[weekday])
+    };
+  }
+  /* Today at the current place: reader location if allowed, else
+     Chennai. The offset can shift the calendar date (e.g. Newcastle
+     still on the 29th while Chennai is on the 30th), so resolve the
+     place for the guessed date, then re-check the date at that
+     place's offset. */
+  function todayAtPlace() {
+    var guess = state.mode === "reader"
+      ? localDateStr(Date.now(), -new Date().getTimezoneOffset() / 60)
+      : localDateStr(Date.now(), 5.5);
+    for (var k = 0; k < 2; k++) {
+      var p = guess.split("-").map(Number);
+      var place = resolvePlace(p[0], p[1], p[2]);
+      var actual = localDateStr(Date.now(), place.offset);
+      if (actual === guess) {
+        return { dateVal: guess, y: p[0], m: p[1], day: p[2], place: place };
+      }
+      guess = actual;
+    }
+    var q = guess.split("-").map(Number);
+    return { dateVal: guess, y: q[0], m: q[1], day: q[2],
+             place: resolvePlace(q[0], q[1], q[2]) };
+  }
+  /* TOP blocks only. Called on load, when location arrives, and on
+     the minute tick (so they roll to the new day at midnight) —
+     never from the date picker. */
+  function renderMasthead() {
+    var t = todayAtPlace();
+    var tm = computeTimings(t.y, t.m, t.day, t.place);
+    function setMasthead(id, html) {
+      var el = document.getElementById(id);
+      if (el) el.innerHTML = html;
+    }
+    setMasthead("mastGood", tm.goodTexts.join("<br>"));
+    setMasthead("mastRahu", tm.rahuText);
+    setMasthead("mastYama", tm.yamaText);
+    setMasthead("mastKuli", tm.kuliText);
+  }
+
+  /* ---------- render: BOTTOM astro box (date-picker date) ---------- */
   function render() {
     var dateVal = document.getElementById("astroDate").value;
     if (!dateVal) return;
@@ -1160,7 +1238,7 @@
       var nd = new Date(Date.now() + place.offset * 3600000);
       nowLocalH = nd.getUTCHours() + nd.getUTCMinutes() / 60;
     }
-    var chips = "", goodRanges = [], runStart = null;
+    var chips = "";
     for (var i = 0; i < 8; i++) {
       var a = riseH + i * seg, b = a + seg;
       var good = !!GOWRI_GOOD[gowri[i]];
@@ -1168,11 +1246,6 @@
       chips += '<span class="gowri-chip ' + (good ? "good" : "bad") + (isNow ? " now" : "") + '">' +
         "<b>" + GOWRI_NAME[gowri[i]] + "</b>" + fmtHours(a) + "–" + fmtHours(b) +
         (isNow ? '<span class="now-tag">இப்போது</span>' : "") + "</span>";
-      if (good && runStart === null) runStart = a;
-      if ((!good || i === 7) && runStart !== null) {
-        goodRanges.push([runStart, good && i === 7 ? b : a]);
-        runStart = null;
-      }
     }
 
     /* Rasi palan from gochara benefic houses */
@@ -1201,28 +1274,17 @@
     function timeRangeHtml(text) {
       return '<span class="time-range">' + text + "</span>";
     }
-    /* One source of truth for the four timings: the masthead blocks at
-       the top and the timing cards below are both written from these
-       same strings, for the same place and date, in this one render. */
-    function segRangeText(segNo) {
-      var a = riseH + (segNo - 1) * seg;
-      return fmtRangeTa(a, a + seg);
-    }
-    var goodTexts = isNila
-      ? ["காலை 7.55 - 12.10", "மதியம் 1.36 - 3.01", "மாலை 4.26 - 5.51"]
-      : goodRanges.map(function (rg) { return fmtRangeTa(rg[0], rg[1]); });
-    var rahuText = isNila ? "மாலை 3.01 - 4.27" : segRangeText(RAHU_SEG[weekday]);
-    var yamaText = isNila ? "காலை 9.20 - 10.46" : segRangeText(YAMA_SEG[weekday]);
-    var kuliText = isNila ? "மதியம் 12.11 - 1.36" : segRangeText(KULI_SEG[weekday]);
-    var nallaNeram = goodTexts.map(timeRangeHtml).join('<span class="range-sep"> · </span>');
-    function setMasthead(id, html) {
-      var el = document.getElementById(id);
-      if (el) el.innerHTML = html;
-    }
-    setMasthead("mastGood", goodTexts.join("<br>"));
-    setMasthead("mastRahu", rahuText);
-    setMasthead("mastYama", yamaText);
-    setMasthead("mastKuli", kuliText);
+    /* BOTTOM timings follow the date picker, at the same place as
+       the top blocks. The masthead is deliberately NOT written
+       here: it stays fixed to today (renderMasthead), so shifting
+       « » changes this box only. On today, computeTimings() gets
+       the same date and place for both, so the ranges match. */
+    var bottomTimings = computeTimings(y, m, day, place);
+    var rahuText = bottomTimings.rahuText;
+    var yamaText = bottomTimings.yamaText;
+    var kuliText = bottomTimings.kuliText;
+    var nallaNeram = bottomTimings.goodTexts.map(timeRangeHtml)
+      .join('<span class="range-sep"> · </span>');
     function timingCard(label, value, cls, icn) {
       return '<div class="timing-card ' + cls + '"><dt>' + icon(icn) + label + "</dt><dd>" + value + "</dd></div>";
     }
@@ -1321,40 +1383,60 @@
       '<p class="graha-line">' + icon("orbit") + ' <b>கிரக நிலை:</b> ' + grahaLine + "</p></div>";
   }
 
-  /* ---------- controls: « date » only ---------- */
+  /* ---------- controls: « date » only (bottom box) ---------- */
   var dateInput = document.getElementById("astroDate");
-  dateInput.value = "2026-12-29"; /* edition date; Chennai fallback */
-  dateInput.addEventListener("change", render);
+  /* Default the picker to today, so the bottom timings start out
+     identical to the top blocks. Once the reader picks or shifts a
+     date, the picker is theirs and location no longer moves it. */
+  var pickerTouched = false;
+  dateInput.value = todayAtPlace().dateVal;
+  dateInput.addEventListener("change", function () {
+    pickerTouched = true;
+    render();
+  });
   function shiftDate(days) {
+    pickerTouched = true;
     var p = dateInput.value.split("-").map(Number);
     var d = new Date(Date.UTC(p[0], p[1] - 1, p[2] + days));
     dateInput.value = d.getUTCFullYear() + "-" + pad(d.getUTCMonth() + 1) + "-" + pad(d.getUTCDate());
-    render();
+    render(); /* bottom only — masthead stays on today */
   }
   document.getElementById("astroPrev").addEventListener("click", function () { shiftDate(-1); });
   document.getElementById("astroNext").addEventListener("click", function () { shiftDate(1); });
 
   /* ---------- reader location, silently (never sent or stored) ----------
-     No place controls on the page: if the reader allows location, the
-     masthead blocks and the astro box both switch to that place in the
-     same render; if not, both stay on Chennai. */
+     No place controls on the page: if the reader allows location,
+     BOTH the masthead blocks (today) and the astro box (picker
+     date) switch to that place together; if not, both stay on
+     Chennai. Location is the one thing that moves the top blocks
+     besides the day itself rolling over. */
   function requestLocation() {
     if (!navigator.geolocation) return;
     navigator.geolocation.getCurrentPosition(function (pos) {
       state.readerLat = pos.coords.latitude;
       state.readerLon = pos.coords.longitude;
       state.mode = "reader";
-      render();
+      renderMasthead(); /* top: today at the reader's place */
+      if (!pickerTouched) {
+        /* Still on the default: move it to the reader's today
+           (which can differ from Chennai's date), so the bottom
+           ranges stay identical to the top. */
+        dateInput.value = todayAtPlace().dateVal;
+      }
+      render(); /* bottom: picker date at the same place */
     }, function () {
       /* denied or unavailable: Chennai fallback, already rendered */
     }, { timeout: 10000, maximumAge: 600000 });
   }
 
-  render();          /* Chennai (IST) immediately, so nothing is empty */
-  requestLocation(); /* then switch top + astro together if allowed */
+  renderMasthead();  /* top: today, Chennai fallback, so nothing is empty */
+  render();          /* bottom: today (default picker), Chennai fallback */
+  requestLocation(); /* then switch top + bottom together if allowed */
 
-  /* Keep the "now" marker fresh when viewing today. */
+  /* Keep the top blocks on today (they roll over at midnight) and
+     the bottom "now" marker fresh when viewing today. */
   setInterval(function () {
+    renderMasthead();
     var p = dateInput.value.split("-").map(Number);
     var place = resolvePlace(p[0], p[1], p[2]);
     if (localDateStr(Date.now(), place.offset) === dateInput.value) render();
