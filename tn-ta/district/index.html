@@ -54,9 +54,8 @@ button{font:inherit;cursor:pointer;min-height:44px}
 .edition::before,.edition::after{content:"";height:3px;width:44px;background:var(--red)}
 .dateline{text-align:center;color:#5a5a4e;font-size:clamp(14px,4vw,16px);margin:10px 0 0;display:flex;justify-content:center;gap:4px 8px;align-items:center;flex-wrap:wrap}.dateline .grp{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}.dateline svg{flex:none}
 
-/* District selector row — like main edition section header */
+/* Direction selector row — like main edition section header */
 .selrow{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px 12px;margin:26px 0 0;border-bottom:2px solid #e3e6e8;padding-bottom:0;min-width:0}
-.selrow h1.long{font-size:clamp(19px,5.2vw,32px)}
 .selrow h1{margin:0;font-size:clamp(23px,6.4vw,40px);font-weight:900;line-height:1.15;padding-bottom:8px;border-bottom:5px solid var(--blue);margin-bottom:-2px;white-space:nowrap}
 #openSel{margin-left:auto;flex:none;white-space:nowrap;background:#f0f0ef;border:0;border-radius:4px;padding:10px 14px;
   font-size:17px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:8px;margin-bottom:8px}
@@ -70,20 +69,21 @@ button{font:inherit;cursor:pointer;min-height:44px}
   padding:10px 14px;font-size:15px;line-height:1.5;color:#6b5510}
 .sample-note b{color:#8a6d00}
 
-
-
 /* Cards */
 #cards{display:grid;gap:18px;margin:18px 0 0}
 @media (min-width:680px){#cards{grid-template-columns:1fr 1fr}#cards .card.lead{grid-column:1/-1}}
-.card{border:1px solid #e2e4e0;border-radius:14px;padding:16px 16px 14px;background:#fff;
+.card{border:1px solid #e2e4e0;border-radius:14px;padding:16px 16px 14px;background:#fff;min-width:0;
   animation:cardIn .45s ease both}
 @keyframes cardIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .card.lead{border-top:6px solid var(--red);padding-top:14px}
-.card .meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.num{background:var(--ink);color:#fff;font-weight:900;font-size:15px;min-width:26px;height:26px;border-radius:4px;display:grid;place-items:center;padding:0 5px}
+.card .meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+.num{background:var(--ink);color:#fff;font-weight:900;font-size:15px;min-width:26px;height:26px;border-radius:4px;display:grid;place-items:center;padding:0 5px;flex:none}
+.dist-tag{display:inline-flex;align-items:center;gap:5px;background:#b3121a;color:#fff;font-weight:800;
+  font-size:14.5px;padding:3px 11px;border-radius:999px;max-width:100%;overflow-wrap:anywhere}
+.dist-tag svg{flex:none}
 .cat{font-weight:800;font-size:14px;padding:2px 10px;border-radius:999px;background:#eef4fb;color:var(--blue)}
 .tag-sample{margin-left:auto;font-size:12.5px;font-weight:800;color:#8a6d00;background:#fff3cf;border:1px dashed #d9b94a;border-radius:999px;padding:2px 9px;white-space:nowrap}
-.card h3{margin:10px 0 6px;font-size:22px;line-height:1.35;font-weight:900}
+.card h3{margin:10px 0 6px;font-size:22px;line-height:1.35;font-weight:900;overflow-wrap:break-word}
 .card.lead h3{font-size:26px}
 .card p{margin:0;font-size:16.5px;line-height:1.65;color:#2b3138}
 .card ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:6px}
@@ -91,13 +91,9 @@ button{font:inherit;cursor:pointer;min-height:44px}
 .card li::before{content:"";position:absolute;left:2px;top:.52em;width:7px;height:7px;border-radius:50%;background:var(--red)}
 .card.lead li::before{background:var(--green)}
 
-.empty{border:1.5px dashed #cfd4d8;border-radius:14px;padding:26px 18px;text-align:center;margin-top:18px}
-.empty h3{margin:0 0 6px;font-size:21px;font-weight:900}
-.empty p{margin:0 auto;max-width:44ch;font-size:16px;line-height:1.6;color:#444c54}
-
 footer{margin:34px 0 0;border-top:1px solid var(--line);padding-top:14px;color:var(--muted);font-size:14px;line-height:1.6;text-align:center}
 
-/* District picker sheet */
+/* Direction picker sheet */
 #sheetWrap{position:fixed;inset:0;z-index:70;display:none}
 #sheetWrap.open{display:block}
 #backdrop{position:absolute;inset:0;background:rgba(15,18,22,.45)}
@@ -108,15 +104,18 @@ footer{margin:34px 0 0;border-top:1px solid var(--line);padding-top:14px;color:v
 #sheet .head h2{margin:0;font-size:20px;font-weight:900;white-space:nowrap}
 #sheet .head span{color:var(--muted);font-size:13.5px;font-weight:700;white-space:nowrap}
 #closeSel{margin-left:auto;border:0;background:#f0f0ef;border-radius:50%;width:40px;height:40px;font-size:17px;flex:none}
-#sheet .hint{padding:0 18px 10px;color:var(--muted);font-size:14px}
-#districtList{overflow-y:auto;padding:0 12px 16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px}
-@media (min-width:680px){#districtList{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)}}
-.dist{border:0;background:#fff;text-align:left;border-radius:10px;padding:10px 10px;font-size:14.5px;font-weight:700;
-  display:flex;align-items:center;gap:4px;min-height:48px;color:var(--ink);min-width:0}
-.dist .dn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
-.dist small{margin-left:auto;font-size:11px;font-weight:800;color:#8a6d00;background:#fff3cf;border-radius:999px;padding:1px 5px;white-space:nowrap}
-.dist.on{background:#eef4fb;color:var(--blue)}
-.dist:active{background:#f0f0ef}
+#sheet .hint{padding:0 18px 10px;color:var(--muted);font-size:14px;line-height:1.5}
+#directionList{overflow-y:auto;padding:0 12px 16px;display:grid;gap:6px}
+.dir{border:1px solid #e6e8e4;background:#fff;text-align:left;border-radius:12px;padding:12px 14px;
+  display:block;width:100%;min-width:0;color:var(--ink)}
+.dir .drow{display:flex;align-items:center;gap:8px;min-width:0}
+.dir .dname{font-size:19px;font-weight:900;white-space:nowrap}
+.dir .dcount{margin-left:auto;font-size:12.5px;font-weight:800;color:var(--blue);background:#eef4fb;
+  border-radius:999px;padding:2px 10px;white-space:nowrap;flex:none}
+.dir .dlist{display:block;margin-top:4px;font-size:13.5px;line-height:1.55;color:var(--muted);overflow-wrap:break-word}
+.dir.on{background:#eef4fb;border-color:#bcd7f2}
+.dir.on .dname{color:var(--blue)}
+.dir:active{background:#f0f0ef}
 
 /* Floating up / next */
 #floatNav{position:fixed;right:14px;z-index:55;display:flex;flex-direction:column;gap:8px;
@@ -131,20 +130,20 @@ footer{margin:34px 0 0;border-top:1px solid var(--line);padding-top:14px;color:v
 <header id="mini" aria-hidden="true">
   <div class="in">
     <span class="mini-logo"><span class="sq">i</span>NEWS</span>
-    <span id="miniSection">சென்னை</span>
+    <span id="miniSection">வடக்கு</span>
   </div>
 </header>
 
 <main class="wrap">
-  <!-- Top bar: location changes with selector -->
+  <!-- Top bar: direction changes with selector -->
   <div class="topbar">
     <span class="loc">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#b3121a" stroke-width="2"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
-      <span><b id="locName">சென்னை</b> · தமிழ்நாடு</span>
+      <span><b id="locName">வடக்கு</b> · தமிழ்நாடு</span>
     </span>
     <span class="count">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#b3121a" stroke-width="2"><rect x="3" y="5" width="15" height="14" rx="2"/><path d="M18 9h2a1 1 0 0 1 1 1v7a2 2 0 0 1-2 2M7 9h7M7 13h7M7 17h4"/></svg>
-      <span id="countLabel">4 செய்திகள்</span>
+      <span id="countLabel">8 செய்திகள்</span>
     </span>
   </div>
 
@@ -159,33 +158,32 @@ footer{margin:34px 0 0;border-top:1px solid var(--line);padding-top:14px;color:v
     </p>
   </div>
 
-  <!-- Selector row -->
+  <!-- Selector row: direction name + selector button -->
   <div class="selrow" id="selrow">
-    <h1 id="districtTitle">சென்னை</h1>
+    <h1 id="directionTitle">வடக்கு</h1>
     <button id="openSel" aria-haspopup="dialog">மாவட்ட செய்திகள் <span class="chev">⌄</span></button>
   </div>
 
-  <p class="sample-note"><b>மாதிரிப் பக்கம்:</b> இது வடிவமைப்பு மாதிரி மட்டுமே. சென்னை, மதுரை, கோயம்புத்தூர், திருச்சி, சேலம், திருநெல்வேலி — இந்த 6 மாவட்டங்களுக்கு மாதிரி அட்டைகள் உள்ளன. மற்ற 32 மாவட்டங்கள் தேர்வில் உள்ளன; தினசரி பதிப்பில் அவற்றுக்கும் செய்திகள் வரும்.</p>
+  <p class="sample-note"><b>மாதிரிப் பக்கம்:</b> இது வடிவமைப்பு மாதிரி மட்டுமே. 38 மாவட்டங்கள் வடக்கு, தெற்கு, மேற்கு, கிழக்கு, மத்திய என 5 திசைகளாகப் பிரிக்கப்பட்டுள்ளன. ஒவ்வொரு திசைக்கும் 8 மாதிரி அட்டைகள் உள்ளன; ஒவ்வொரு அட்டையிலும் அந்தச் செய்தியின் மாவட்டப் பெயர் குறிப்பிடப்படும்.</p>
 
   <section id="cards" aria-live="polite"></section>
-  <section id="emptyBox"></section>
 
   <footer>
-    iNEWS மாவட்டப் பதிப்பு — மாதிரி வடிவமைப்பு<br>
+    iNEWS மாவட்டப் பதிப்பு — 5 திசைகள் · 38 மாவட்டங்கள்<br>
     தினசரி பதிப்பு: tn-ta/district/ · காப்பகம்: archive/tn-ta/district/ தேதி வாரியாக
   </footer>
 </main>
 
-<!-- District picker -->
-<div id="sheetWrap" role="dialog" aria-modal="true" aria-label="மாவட்டம் தேர்வு">
+<!-- Direction picker -->
+<div id="sheetWrap" role="dialog" aria-modal="true" aria-label="திசை தேர்வு">
   <div id="backdrop"></div>
   <div id="sheet">
     <div class="head">
-      <h2>மாவட்ட செய்திகள்</h2><span>38 மாவட்டங்கள்</span>
+      <h2>மாவட்ட செய்திகள்</h2><span>5 திசைகள்</span>
       <button id="closeSel" aria-label="மூடு">✕</button>
     </div>
-    <div class="hint">மாதிரி அட்டைகள் உள்ள 6 மாவட்டங்களில் “மாதிரி” குறி இருக்கும்.</div>
-    <div id="districtList"></div>
+    <div class="hint">திசையைத் தேர்வு செய்யவும். அந்தத் திசையில் உள்ள மாவட்டங்கள் ஒவ்வொரு திசையின் கீழும் காட்டப்படும்.</div>
+    <div id="directionList"></div>
   </div>
 </div>
 
@@ -195,189 +193,212 @@ footer{margin:34px 0 0;border-top:1px solid var(--line);padding-top:14px;color:v
 </div>
 
 <script>
-var DISTRICTS = [
- ["ariyalur","அரியலூர்"],["chengalpattu","செங்கல்பட்டு"],["chennai","சென்னை"],
- ["coimbatore","கோயம்புத்தூர்"],["cuddalore","கடலூர்"],["dharmapuri","தருமபுரி"],
- ["dindigul","திண்டுக்கல்"],["erode","ஈரோடு"],["kallakurichi","கள்ளக்குறிச்சி"],
- ["kanchipuram","காஞ்சிபுரம்"],["kanyakumari","கன்னியாகுமரி"],["karur","கரூர்"],
- ["krishnagiri","கிருஷ்ணகிரி"],["madurai","மதுரை"],["mayiladuthurai","மயிலாடுத்துறை"],
- ["nagapattinam","நாகப்பட்டினம்"],["namakkal","நாமக்கல்"],["nilgiris","நீலகிரி"],
- ["perambalur","பெரம்பலூர்"],["pudukkottai","புதுக்கோட்டை"],["ramanathapuram","இராமநாதபுரம்"],
- ["ranipet","இராணிப்பேட்டை"],["salem","சேலம்"],["sivaganga","சிவகங்கை"],
- ["tenkasi","தென்காசி"],["thanjavur","தஞ்சாவூர்"],["theni","தேனி"],
- ["thoothukudi","தூத்துக்குடி"],["trichy","திருச்சிராப்பள்ளி"],["tirunelveli","திருநெல்வேலி"],
- ["tirupathur","திருப்பத்தூர்"],["tiruppur","திருப்பூர்"],["tiruvallur","திருவள்ளூர்"],
- ["tiruvannamalai","திருவண்ணாமலை"],["tiruvarur","திருவாரூர்"],["vellore","வேலூர்"],
- ["viluppuram","விழுப்புரம்"],["virudhunagar","விருதுநகர்"]
+/* 38 districts grouped into 5 directions (9 + 9 + 8 + 5 + 7 = 38). */
+var DIRECTIONS = [
+ {id:"north", name:"வடக்கு", districts:["சென்னை","செங்கல்பட்டு","காஞ்சிபுரம்","திருவள்ளூர்","வேலூர்","இராணிப்பேட்டை","திருப்பத்தூர்","திருவண்ணாமலை","விழுப்புரம்"]},
+ {id:"south", name:"தெற்கு", districts:["மதுரை","தேனி","சிவகங்கை","விருதுநகர்","இராமநாதபுரம்","தூத்துக்குடி","தென்காசி","திருநெல்வேலி","கன்னியாகுமரி"]},
+ {id:"west",  name:"மேற்கு", districts:["கிருஷ்ணகிரி","தருமபுரி","சேலம்","நாமக்கல்","ஈரோடு","திருப்பூர்","கோயம்புத்தூர்","நீலகிரி"]},
+ {id:"east",  name:"கிழக்கு", districts:["கடலூர்","மயிலாடுத்துறை","நாகப்பட்டினம்","திருவாரூர்","தஞ்சாவூர்"]},
+ {id:"central", name:"மத்திய", districts:["கள்ளக்குறிச்சி","அரியலூர்","பெரம்பலூர்","கரூர்","திருச்சிராப்பள்ளி","திண்டுக்கல்","புதுக்கோட்டை"]}
 ];
-var NAME = {}; DISTRICTS.forEach(function(d){ NAME[d[0]] = d[1]; });
+var DIR = {}; DIRECTIONS.forEach(function(d){ DIR[d.id] = d; });
 
-/* Sample cards only — clearly labelled மாதிரி on every card. */
+/* Sample cards only — clearly labelled மாதிரி on every card.
+   8 cards per direction; each card carries its district name tag. */
 var SAMPLE = {
- chennai:{ color:"#0b4f8a", line:"மெரினா கடற்கரை · தலைநகரம்", cards:[
-  {cat:"போக்குவரத்து", time:"6.30 AM", place:"சென்னை", head:"மாதிரி: மெட்ரோ ரயில் சேவை நேரம் நீட்டிப்பு — பயணிகளுக்கு அறிவிப்பு",
-   body:"இது மாதிரி அட்டை. தினசரி பதிப்பில் இங்கு சென்னையின் முக்கிய போக்குவரத்து செய்தி, நேரம் மற்றும் பாதிக்கப்படும் வழித்தடங்களுடன் வரும்.",
+ north:[
+  {district:"சென்னை", cat:"போக்குவரத்து", head:"மாதிரி: மெட்ரோ ரயில் சேவை நேரம் நீட்டிப்பு — பயணிகளுக்கு அறிவிப்பு",
+   body:"இது மாதிரி அட்டை. தினசரி பதிப்பில் இங்கு சென்னையின் முக்கிய போக்குவரத்து செய்தி, பாதிக்கப்படும் வழித்தடங்களுடன் வரும்.",
    pts:["முதல் ரயில், கடைசி ரயில் நேரங்கள் தனியாகக் குறிப்பிடப்படும்","மாற்று பேருந்து வழித்தடங்கள் புள்ளிகளாக வரும்"]},
-  {cat:"மாநகராட்சி", time:"8.15 AM", place:"அண்ணா நகர்", head:"மாதிரி: குடிநீர் விநியோகம் — பகுதி வாரியாக நேர அட்டவணை",
+  {district:"சென்னை", cat:"மாநகராட்சி", head:"மாதிரி: குடிநீர் விநியோகம் — பகுதி வாரியாக நேர அட்டவணை",
    body:"இது மாதிரி அட்டை. எந்தப் பகுதிக்கு எந்த நேரத்தில் குடிநீர் வரும் என்பது இங்கு தெளிவாகப் பட்டியலிடப்படும்.",
    pts:["காலை / மாலை நேரங்கள் AM · PM வடிவில்","புகார் எண் அட்டையின் கீழே வரும்"]},
-  {cat:"வானிலை", time:"11.00 AM", place:"சென்னை", head:"மாதிரி: கடலோர பகுதிகளில் மழை வாய்ப்பு — வானிலை மையம் தகவல்",
+  {district:"செங்கல்பட்டு", cat:"போக்குவரத்து", head:"மாதிரி: புறநகர் ரயில் சேவையில் கூடுதல் பெட்டிகள் இணைப்பு",
+   body:"இது மாதிரி அட்டை. கூட்ட நேரத்தில் இயக்கப்படும் கூடுதல் ரயில்கள் மற்றும் நிறுத்தங்கள் இங்கு வரும்.",
+   pts:["அலுவலக நேர ரயில்கள் தனியாகக் குறிப்பிடப்படும்","நடைமேடை மாற்றம் இருந்தால் முதலில் வரும்"]},
+  {district:"காஞ்சிபுரம்", cat:"வணிகம்", head:"மாதிரி: பட்டு நெசவாளர்களுக்கு புதிய விற்பனை வாய்ப்பு அறிமுகம்",
+   body:"இது மாதிரி அட்டை. நெசவாளர் நலத் திட்டங்கள், விற்பனை மையங்கள் ஆகியவை இங்கு வரும்.",
+   pts:["விண்ணப்பிக்கும் முறை படிப்படியாக","கூட்டுறவு சங்க முகவரி · நேரம்"]},
+  {district:"சென்னை", cat:"வானிலை", head:"மாதிரி: கடலோர பகுதிகளில் மழை வாய்ப்பு — வானிலை மையம் தகவல்",
    body:"இது மாதிரி அட்டை. மழை அளவு, காற்றின் வேகம், மீனவர்களுக்கான எச்சரிக்கை ஆகியவை இங்கு வரும்.",
    pts:["அடுத்த 24 மணி நேர முன்னறிவிப்பு","பள்ளி விடுமுறை அறிவிப்பு இருந்தால் முதலில் வரும்"]},
-  {cat:"விளையாட்டு", time:"7.45 PM", place:"சேப்பாக்கம்", head:"மாதிரி: சேப்பாக்கம் மைதானத்தில் போட்டி — டிக்கெட் விவரம்",
+  {district:"வேலூர்", cat:"சுகாதாரம்", head:"மாதிரி: அரசு மருத்துவமனையில் சிறப்பு பரிசோதனை முகாம்",
+   body:"இது மாதிரி அட்டை. முகாம் நாள், பதிவு செய்யும் முறை, தேவையான ஆவணங்கள் இங்கு வரும்.",
+   pts:["முன்பதிவு எண் அட்டையில் வரும்","இலவச பரிசோதனைகளின் பட்டியல்"]},
+  {district:"திருவண்ணாமலை", cat:"கோயில்", head:"மாதிரி: கிரிவலப் பாதையில் பக்தர்களுக்கு கூடுதல் வசதிகள்",
+   body:"இது மாதிரி அட்டை. பௌர்ணமி கிரிவல ஏற்பாடுகள், போக்குவரத்து மாற்றங்கள் இங்கு வரும்.",
+   pts:["சிறப்பு பேருந்துகள் விவரம்","குடிநீர் · மருத்துவ முகாம் இடங்கள்"]},
+  {district:"சென்னை", cat:"விளையாட்டு", head:"மாதிரி: சேப்பாக்கம் மைதானத்தில் போட்டி — டிக்கெட் விவரம்",
    body:"இது மாதிரி அட்டை. போட்டி நேரம், டிக்கெட் விலை, மைதானத்தை அடையும் வழிகள் இங்கு வரும்.",
    pts:["போட்டி தொடங்கும் நேரம் PM வடிவில்","மெட்ரோ · பேருந்து வழிகாட்டி"]}
- ]},
- madurai:{ color:"#8a1f3d", line:"மீனாட்சி அம்மன் கோயில் · தூங்கா நகரம்", cards:[
-  {cat:"கோயில்", time:"5.45 AM", place:"மதுரை", head:"மாதிரி: மீனாட்சி கோயிலில் சிறப்பு தரிசன நேரம் மாற்றம்",
+ ],
+ south:[
+  {district:"மதுரை", cat:"கோயில்", head:"மாதிரி: மீனாட்சி கோயிலில் சிறப்பு தரிசன நேரம் மாற்றம்",
    body:"இது மாதிரி அட்டை. தரிசன நேரம், கட்டணம், கூட்ட நிலவரம் ஆகியவை இங்கு வரும்.",
    pts:["காலை தரிசனம் AM நேரத்துடன்","விழா நாட்களில் தனி அறிவிப்பு"]},
-  {cat:"வணிகம்", time:"9.20 AM", place:"மதுரை", head:"மாதிரி: மல்லிகைப் பூ விலை — இன்றைய சந்தை நிலவரம்",
+  {district:"மதுரை", cat:"வணிகம்", head:"மாதிரி: மல்லிகைப் பூ விலை — இன்றைய சந்தை நிலவரம்",
    body:"இது மாதிரி அட்டை. பூ, காய்கறி விலைகள் சந்தை வாரியாக இங்கு வரும்.",
    pts:["நேற்றைய விலையுடன் ஒப்பீடு","விவசாயிகளுக்கான குறிப்பு"]},
-  {cat:"போக்குவரத்து", time:"1.10 PM", place:"மாட்டுத்தாவணி", head:"மாதிரி: பேருந்து நிலையத்தில் கூடுதல் சிறப்பு பேருந்துகள்",
-   body:"இது மாதிரி அட்டை. விடுமுறை நாட்களில் இயக்கப்படும் கூடுதல் பேருந்துகளின் விவரம் இங்கு வரும்.",
-   pts:["புறப்படும் நேரங்கள் பட்டியலாக","முன்பதிவு விவரம்"]},
-  {cat:"கல்வி", time:"4.30 PM", place:"மதுரை", head:"மாதிரி: பல்கலைக்கழக தேர்வு அட்டவணை வெளியீடு",
-   body:"இது மாதிரி அட்டை. தேர்வு தேதிகள், மையங்கள், மாணவர் அறிவிப்புகள் இங்கு வரும்.",
-   pts:["தேதி வாரியாக அட்டவணை","இணையதள இணைப்பு"]}
- ]},
- coimbatore:{ color:"#0c6b4f", line:"மருதமலை · மேற்குத் தொடர்ச்சி மலை அடிவாரம்", cards:[
-  {cat:"தொழில்", time:"7.00 AM", place:"கோயம்புத்தூர்", head:"மாதிரி: சிறு தொழில் நிறுவனங்களுக்கு புதிய திட்டம் அறிமுகம்",
-   body:"இது மாதிரி அட்டை. திட்ட விவரம், விண்ணப்பிக்கும் முறை, கடைசி தேதி ஆகியவை இங்கு வரும்.",
-   pts:["யார் விண்ணப்பிக்கலாம் என்ற விவரம்","அலுவலக முகவரி · நேரம்"]},
-  {cat:"வானிலை", time:"10.40 AM", place:"கோயம்புத்தூர்", head:"மாதிரி: மலைப் பகுதிகளில் குளிர் அதிகரிப்பு — வெப்பநிலை பதிவு",
-   body:"இது மாதிரி அட்டை. வெப்பநிலை, மழை, பயண எச்சரிக்கை ஆகியவை இங்கு வரும்.",
-   pts:["அதிகபட்ச / குறைந்தபட்ச வெப்பநிலை","மலைப் பாதை நிலவரம்"]},
-  {cat:"சுகாதாரம்", time:"12.30 PM", place:"கோயம்புத்தூர்", head:"மாதிரி: அரசு மருத்துவமனையில் இலவச மருத்துவ முகாம்",
-   body:"இது மாதிரி அட்டை. முகாம் நாள், நேரம், பதிவு செய்யும் முறை இங்கு வரும்.",
-   pts:["காலை 9.00 AM முதல் மதியம் வரை என்ற வடிவில்","எடுத்து வர வேண்டிய ஆவணங்கள்"]},
-  {cat:"விளையாட்டு", time:"6.15 PM", place:"கோயம்புத்தூர்", head:"மாதிரி: மாவட்ட அளவிலான கால்பந்து போட்டி தொடக்கம்",
-   body:"இது மாதிரி அட்டை. அணிகள், போட்டி அட்டவணை, மைதான விவரம் இங்கு வரும்.",
-   pts:["போட்டி நேரங்கள் PM வடிவில்","பார்வையாளர் நுழைவு விவரம்"]}
- ]},
- trichy:{ color:"#7a4a12", line:"மலைக்கோட்டை · காவிரிக் கரை", cards:[
-  {cat:"போக்குவரத்து", time:"6.50 AM", place:"திருச்சி", head:"மாதிரி: காவிரி பாலம் பராமரிப்பு — மாற்று வழி அறிவிப்பு",
-   body:"இது மாதிரி அட்டை. எந்த நேரத்தில் பாலம் மூடப்படும், மாற்று வழி எது என்பது இங்கு வரும்.",
-   pts:["மூடப்படும் நேரம் AM · PM வடிவில்","மாற்று வழித்தட வரைபடக் குறிப்பு"]},
-  {cat:"விவசாயம்", time:"9.05 AM", place:"திருச்சி", head:"மாதிரி: காவிரி நீர் திறப்பு — விவசாயிகளுக்கு அறிவிப்பு",
-   body:"இது மாதிரி அட்டை. நீர் அளவு, பாசனப் பகுதிகள், அட்டவணை ஆகியவை இங்கு வரும்.",
-   pts:["கன அடி அளவு தெளிவாக","கிராமம் வாரியாக நாட்கள்"]},
-  {cat:"கல்வி", time:"2.00 PM", place:"திருச்சி", head:"மாதிரி: அரசு பள்ளிகளில் புதிய வகுப்பறைகள் திறப்பு",
-   body:"இது மாதிரி அட்டை. எத்தனை பள்ளிகள், எந்தப் பகுதிகள் என்ற விவரம் இங்கு வரும்.",
-   pts:["பள்ளிகளின் பட்டியல்","மாணவர் எண்ணிக்கை விவரம்"]},
-  {cat:"சுற்றுலா", time:"5.30 PM", place:"ஸ்ரீரங்கம்", head:"மாதிரி: ஸ்ரீரங்கம் கோயில் விழா — பக்தர்களுக்கு ஏற்பாடுகள்",
-   body:"இது மாதிரி அட்டை. விழா நாட்கள், தரிசன நேரம், போக்குவரத்து ஏற்பாடு இங்கு வரும்.",
-   pts:["சிறப்பு பேருந்துகள் விவரம்","தங்கும் வசதி குறிப்பு"]}
- ]},
- salem:{ color:"#5b3a8a", line:"ஏற்காடு · மாம்பழ நகரம்", cards:[
-  {cat:"விவசாயம்", time:"7.25 AM", place:"சேலம்", head:"மாதிரி: மாம்பழ சீசன் தொடக்கம் — சந்தையில் வரத்து அதிகரிப்பு",
-   body:"இது மாதிரி அட்டை. வகை வாரியாக விலை, வரத்து அளவு ஆகியவை இங்கு வரும்.",
-   pts:["கிலோ விலை வகை வாரியாக","விவசாயி நேரடி விற்பனை இடங்கள்"]},
-  {cat:"போக்குவரத்து", time:"10.10 AM", place:"ஏற்காடு சாலை", head:"மாதிரி: ஏற்காடு மலைச் சாலையில் போக்குவரத்து மாற்றம்",
-   body:"இது மாதிரி அட்டை. வார இறுதி நாட்களில் ஒருவழிப் பாதை நேரங்கள் இங்கு வரும்.",
-   pts:["ஏறும் / இறங்கும் நேரங்கள் தனித்தனியாக","கனரக வாகனத் தடை நேரம்"]},
-  {cat:"வணிகம்", time:"1.45 PM", place:"சேலம்", head:"மாதிரி: ஜவுளி சந்தையில் விற்பனை — வியாபாரிகள் தகவல்",
-   body:"இது மாதிரி அட்டை. சந்தை நிலவரம், விலை மாற்றம் ஆகியவை இங்கு வரும்.",
-   pts:["முக்கிய ரகங்களின் விலை","ஏற்றுமதி நிலவரம்"]},
-  {cat:"மாநகராட்சி", time:"6.00 PM", place:"சேலம்", head:"மாதிரி: ஏரி புனரமைப்பு பணிகள் — மக்கள் கருத்து கேட்பு",
-   body:"இது மாதிரி அட்டை. கூட்டம் நடக்கும் இடம், நேரம், கருத்து தெரிவிக்கும் முறை இங்கு வரும்.",
-   pts:["கூட்ட நேரம் PM வடிவில்","ஆன்லைனில் கருத்து அனுப்பும் வழி"]}
- ]},
- tirunelveli:{ color:"#0f5e6b", line:"தாமிரபரணி நதி · அல்வா நகரம்", cards:[
-  {cat:"விவசாயம்", time:"6.15 AM", place:"திருநெல்வேலி", head:"மாதிரி: தாமிரபரணி நீர்மட்டம் — அணைகளின் இன்றைய நிலவரம்",
+  {district:"திருநெல்வேலி", cat:"விவசாயம்", head:"மாதிரி: தாமிரபரணி நீர்மட்டம் — அணைகளின் இன்றைய நிலவரம்",
    body:"இது மாதிரி அட்டை. அணை வாரியாக நீர்மட்டம், வரத்து, திறப்பு ஆகியவை இங்கு வரும்.",
    pts:["அடி அளவில் நீர்மட்டம்","பாசன அறிவிப்பு இருந்தால் முதலில்"]},
-  {cat:"கோயில்", time:"8.40 AM", place:"திருநெல்வேலி", head:"மாதிரி: நெல்லையப்பர் கோயிலில் திருவிழா ஏற்பாடுகள் தொடக்கம்",
+  {district:"மதுரை", cat:"போக்குவரத்து", head:"மாதிரி: பேருந்து நிலையத்தில் கூடுதல் சிறப்பு பேருந்துகள்",
+   body:"இது மாதிரி அட்டை. விடுமுறை நாட்களில் இயக்கப்படும் கூடுதல் பேருந்துகளின் விவரம் இங்கு வரும்.",
+   pts:["புறப்படும் நேரங்கள் பட்டியலாக","முன்பதிவு விவரம்"]},
+  {district:"திருநெல்வேலி", cat:"கோயில்", head:"மாதிரி: நெல்லையப்பர் கோயிலில் திருவிழா ஏற்பாடுகள் தொடக்கம்",
    body:"இது மாதிரி அட்டை. விழா அட்டவணை, தேரோட்ட நாள், பக்தர் வசதிகள் இங்கு வரும்.",
    pts:["நாள் வாரியாக நிகழ்ச்சிகள்","சிறப்பு தரிசன நேரம்"]},
-  {cat:"கல்வி", time:"11.30 AM", place:"திருநெல்வேலி", head:"மாதிரி: மாணவர்களுக்கு இலவச போட்டித் தேர்வு பயிற்சி",
+  {district:"மதுரை", cat:"கல்வி", head:"மாதிரி: பல்கலைக்கழக தேர்வு அட்டவணை வெளியீடு",
+   body:"இது மாதிரி அட்டை. தேர்வு தேதிகள், மையங்கள், மாணவர் அறிவிப்புகள் இங்கு வரும்.",
+   pts:["தேதி வாரியாக அட்டவணை","இணையதள இணைப்பு"]},
+  {district:"திருநெல்வேலி", cat:"கல்வி", head:"மாதிரி: மாணவர்களுக்கு இலவச போட்டித் தேர்வு பயிற்சி",
    body:"இது மாதிரி அட்டை. பதிவு முறை, வகுப்பு நேரம், இடம் ஆகியவை இங்கு வரும்.",
    pts:["வகுப்பு நேரங்கள் AM · PM வடிவில்","தேவையான ஆவணங்கள்"]},
-  {cat:"வானிலை", time:"4.50 PM", place:"திருநெல்வேலி", head:"மாதிரி: மேற்குத் தொடர்ச்சி மலைப் பகுதியில் மழை பதிவு",
+  {district:"திருநெல்வேலி", cat:"வானிலை", head:"மாதிரி: மேற்குத் தொடர்ச்சி மலைப் பகுதியில் மழை பதிவு",
    body:"இது மாதிரி அட்டை. மழை அளவு பகுதி வாரியாகவும், அடுத்த நாள் முன்னறிவிப்பும் இங்கு வரும்.",
    pts:["மி.மீ. அளவில் மழைப் பதிவு","நதிக்கரை எச்சரிக்கை இருந்தால் தனியாக"]}
- ]}
+ ],
+ west:[
+  {district:"கோயம்புத்தூர்", cat:"தொழில்", head:"மாதிரி: சிறு தொழில் நிறுவனங்களுக்கு புதிய திட்டம் அறிமுகம்",
+   body:"இது மாதிரி அட்டை. திட்ட விவரம், விண்ணப்பிக்கும் முறை, கடைசி தேதி ஆகியவை இங்கு வரும்.",
+   pts:["யார் விண்ணப்பிக்கலாம் என்ற விவரம்","அலுவலக முகவரி · நேரம்"]},
+  {district:"சேலம்", cat:"விவசாயம்", head:"மாதிரி: மாம்பழ சீசன் தொடக்கம் — சந்தையில் வரத்து அதிகரிப்பு",
+   body:"இது மாதிரி அட்டை. வகை வாரியாக விலை, வரத்து அளவு ஆகியவை இங்கு வரும்.",
+   pts:["கிலோ விலை வகை வாரியாக","விவசாயி நேரடி விற்பனை இடங்கள்"]},
+  {district:"கோயம்புத்தூர்", cat:"வானிலை", head:"மாதிரி: மலைப் பகுதிகளில் குளிர் அதிகரிப்பு — வெப்பநிலை பதிவு",
+   body:"இது மாதிரி அட்டை. வெப்பநிலை, மழை, பயண எச்சரிக்கை ஆகியவை இங்கு வரும்.",
+   pts:["அதிகபட்ச / குறைந்தபட்ச வெப்பநிலை","மலைப் பாதை நிலவரம்"]},
+  {district:"சேலம்", cat:"போக்குவரத்து", head:"மாதிரி: ஏற்காடு மலைச் சாலையில் போக்குவரத்து மாற்றம்",
+   body:"இது மாதிரி அட்டை. வார இறுதி நாட்களில் ஒருவழிப் பாதை நேரங்கள் இங்கு வரும்.",
+   pts:["ஏறும் / இறங்கும் நேரங்கள் தனித்தனியாக","கனரக வாகனத் தடை நேரம்"]},
+  {district:"கோயம்புத்தூர்", cat:"சுகாதாரம்", head:"மாதிரி: அரசு மருத்துவமனையில் இலவச மருத்துவ முகாம்",
+   body:"இது மாதிரி அட்டை. முகாம் நாள், நேரம், பதிவு செய்யும் முறை இங்கு வரும்.",
+   pts:["காலை 9.00 AM முதல் மதியம் வரை என்ற வடிவில்","எடுத்து வர வேண்டிய ஆவணங்கள்"]},
+  {district:"சேலம்", cat:"வணிகம்", head:"மாதிரி: ஜவுளி சந்தையில் விற்பனை — வியாபாரிகள் தகவல்",
+   body:"இது மாதிரி அட்டை. சந்தை நிலவரம், விலை மாற்றம் ஆகியவை இங்கு வரும்.",
+   pts:["முக்கிய ரகங்களின் விலை","ஏற்றுமதி நிலவரம்"]},
+  {district:"கோயம்புத்தூர்", cat:"விளையாட்டு", head:"மாதிரி: மாவட்ட அளவிலான கால்பந்து போட்டி தொடக்கம்",
+   body:"இது மாதிரி அட்டை. அணிகள், போட்டி அட்டவணை, மைதான விவரம் இங்கு வரும்.",
+   pts:["போட்டி நேரங்கள் PM வடிவில்","பார்வையாளர் நுழைவு விவரம்"]},
+  {district:"சேலம்", cat:"மாநகராட்சி", head:"மாதிரி: ஏரி புனரமைப்பு பணிகள் — மக்கள் கருத்து கேட்பு",
+   body:"இது மாதிரி அட்டை. கூட்டம் நடக்கும் இடம், நேரம், கருத்து தெரிவிக்கும் முறை இங்கு வரும்.",
+   pts:["கூட்ட நேரம் PM வடிவில்","ஆன்லைனில் கருத்து அனுப்பும் வழி"]}
+ ],
+ east:[
+  {district:"கடலூர்", cat:"வானிலை", head:"மாதிரி: கடலோர பகுதிகளில் கனமழை எச்சரிக்கை — வானிலை மையம்",
+   body:"இது மாதிரி அட்டை. மழை அளவு, காற்றின் வேகம், மீனவர்களுக்கான எச்சரிக்கை இங்கு வரும்.",
+   pts:["அடுத்த 24 மணி நேர முன்னறிவிப்பு","பள்ளி விடுமுறை அறிவிப்பு இருந்தால் முதலில் வரும்"]},
+  {district:"தஞ்சாவூர்", cat:"விவசாயம்", head:"மாதிரி: நெல் கொள்முதல் நிலையங்கள் திறப்பு — விவசாயிகள் அறிவிப்பு",
+   body:"இது மாதிரி அட்டை. கொள்முதல் விலை, நிலையங்களின் பட்டியல், பதிவு முறை இங்கு வரும்.",
+   pts:["குவிண்டால் விலை தெளிவாக","தேவையான ஆவணங்கள் பட்டியலாக"]},
+  {district:"நாகப்பட்டினம்", cat:"மீன்வளம்", head:"மாதிரி: கடலுக்குச் செல்ல மீனவர்களுக்கு எச்சரிக்கை அறிவிப்பு",
+   body:"இது மாதிரி அட்டை. காற்றின் வேகம், அலை உயரம், துறைமுக நிலவரம் இங்கு வரும்.",
+   pts:["எச்சரிக்கை நாட்கள் தனியாகக் குறிப்பிடப்படும்","மீன் விலை நிலவரமும் வரும்"]},
+  {district:"மயிலாடுத்துறை", cat:"விவசாயம்", head:"மாதிரி: காவிரி டெல்டாவில் நெல் நடவுப் பணிகள் தீவிரம்",
+   body:"இது மாதிரி அட்டை. நீர் வரத்து, நாற்றங்கால் நிலவரம், உர விநியோகம் இங்கு வரும்.",
+   pts:["கிராமம் வாரியாக நீர் அட்டவணை","உரம் கிடைக்கும் இடங்கள்"]},
+  {district:"திருவாரூர்", cat:"கோயில்", head:"மாதிரி: தியாகராஜர் கோயில் தேர்த் திருவிழா ஏற்பாடுகள்",
+   body:"இது மாதிரி அட்டை. விழா அட்டவணை, தேரோட்ட நாள், பக்தர் வசதிகள் இங்கு வரும்.",
+   pts:["நாள் வாரியாக நிகழ்ச்சிகள்","சிறப்பு பேருந்துகள் விவரம்"]},
+  {district:"கடலூர்", cat:"மீன்வளம்", head:"மாதிரி: துறைமுகத்தில் மீன் வரத்து அதிகரிப்பு — விலை நிலவரம்",
+   body:"இது மாதிரி அட்டை. மீன் வகை வாரியாக விலை, ஏல நேரம் ஆகியவை இங்கு வரும்.",
+   pts:["கிலோ விலை வகை வாரியாக","ஏலம் தொடங்கும் நேரம் AM வடிவில்"]},
+  {district:"நாகப்பட்டினம்", cat:"சுற்றுலா", head:"மாதிரி: வேளாங்கண்ணி திருவிழா — பக்தர்களுக்கு சிறப்பு ஏற்பாடுகள்",
+   body:"இது மாதிரி அட்டை. விழா நாட்கள், சிறப்பு பேருந்து மற்றும் ரயில் விவரம் இங்கு வரும்.",
+   pts:["சிறப்பு போக்குவரத்து அட்டவணை","தங்கும் வசதி குறிப்பு"]},
+  {district:"தஞ்சாவூர்", cat:"சுற்றுலா", head:"மாதிரி: பெரிய கோயிலில் சுற்றுலாப் பயணிகள் வருகை அதிகரிப்பு",
+   body:"இது மாதிரி அட்டை. தரிசன நேரம், வழிகாட்டி வசதி, நுழைவு விவரம் இங்கு வரும்.",
+   pts:["தரிசன நேரங்கள் AM · PM வடிவில்","புகைப்படம் எடுக்கும் விதிகள்"]}
+ ],
+ central:[
+  {district:"திருச்சிராப்பள்ளி", cat:"போக்குவரத்து", head:"மாதிரி: காவிரி பாலம் பராமரிப்பு — மாற்று வழி அறிவிப்பு",
+   body:"இது மாதிரி அட்டை. எந்த நேரத்தில் பாலம் மூடப்படும், மாற்று வழி எது என்பது இங்கு வரும்.",
+   pts:["மூடப்படும் நேரம் AM · PM வடிவில்","மாற்று வழித்தட வரைபடக் குறிப்பு"]},
+  {district:"திருச்சிராப்பள்ளி", cat:"விவசாயம்", head:"மாதிரி: காவிரி நீர் திறப்பு — விவசாயிகளுக்கு அறிவிப்பு",
+   body:"இது மாதிரி அட்டை. நீர் அளவு, பாசனப் பகுதிகள், அட்டவணை ஆகியவை இங்கு வரும்.",
+   pts:["கன அடி அளவு தெளிவாக","கிராமம் வாரியாக நாட்கள்"]},
+  {district:"அரியலூர்", cat:"விவசாயம்", head:"மாதிரி: மக்காச்சோளம் அறுவடை — சந்தை விலை நிலவரம்",
+   body:"இது மாதிரி அட்டை. விளைபொருள் விலை, கொள்முதல் மையங்கள் ஆகியவை இங்கு வரும்.",
+   pts:["குவிண்டால் விலை தெளிவாக","விவசாயி நேரடி விற்பனை இடங்கள்"]},
+  {district:"பெரம்பலூர்", cat:"வணிகம்", head:"மாதிரி: சின்ன வெங்காயம் விலை — இன்றைய சந்தை நிலவரம்",
+   body:"இது மாதிரி அட்டை. வெங்காயம் வரத்து, விலை மாற்றம் ஆகியவை இங்கு வரும்.",
+   pts:["நேற்றைய விலையுடன் ஒப்பீடு","விவசாயிகளுக்கான குறிப்பு"]},
+  {district:"திருச்சிராப்பள்ளி", cat:"கல்வி", head:"மாதிரி: அரசு பள்ளிகளில் புதிய வகுப்பறைகள் திறப்பு",
+   body:"இது மாதிரி அட்டை. எத்தனை பள்ளிகள், எந்தப் பகுதிகள் என்ற விவரம் இங்கு வரும்.",
+   pts:["பள்ளிகளின் பட்டியல்","மாணவர் எண்ணிக்கை விவரம்"]},
+  {district:"புதுக்கோட்டை", cat:"சுற்றுலா", head:"மாதிரி: வரலாற்றுச் சின்னங்களில் பார்வையாளர் வசதிகள் மேம்பாடு",
+   body:"இது மாதிரி அட்டை. பார்வை நேரம், நுழைவுக் கட்டணம், வழிகாட்டி வசதி இங்கு வரும்.",
+   pts:["பார்வை நேரங்கள் AM · PM வடிவில்","விடுமுறை நாள் அறிவிப்பு"]},
+  {district:"திண்டுக்கல்", cat:"தொழில்", head:"மாதிரி: பூட்டுத் தொழில் நிறுவனங்களுக்கு புதிய ஆதரவுத் திட்டம்",
+   body:"இது மாதிரி அட்டை. திட்ட விவரம், விண்ணப்பிக்கும் முறை, கடைசி தேதி இங்கு வரும்.",
+   pts:["யார் விண்ணப்பிக்கலாம் என்ற விவரம்","அலுவலக முகவரி · நேரம்"]},
+  {district:"திருச்சிராப்பள்ளி", cat:"சுற்றுலா", head:"மாதிரி: ஸ்ரீரங்கம் கோயில் விழா — பக்தர்களுக்கு ஏற்பாடுகள்",
+   body:"இது மாதிரி அட்டை. விழா நாட்கள், தரிசன நேரம், போக்குவரத்து ஏற்பாடு இங்கு வரும்.",
+   pts:["சிறப்பு பேருந்துகள் விவரம்","தங்கும் வசதி குறிப்பு"]}
+ ]
 };
-var SAMPLE_IDS = Object.keys(SAMPLE);
-var current = "chennai";
+var current = "north";
 
 var $ = function(id){ return document.getElementById(id); };
-
 function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+var PIN = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>';
 
-function renderDistrictList(){
-  $("districtList").innerHTML = DISTRICTS.map(function(d){
-    var tag = SAMPLE[d[0]] ? "<small>மாதிரி</small>" : "";
-    return '<button class="dist'+(d[0]===current?" on":"")+'" data-id="'+d[0]+'"><span class="dn">'+esc(d[1])+'</span>'+tag+"</button>";
+function renderDirectionList(){
+  $("directionList").innerHTML = DIRECTIONS.map(function(d){
+    return '<button class="dir'+(d.id===current?" on":"")+'" data-id="'+d.id+'">'
+      + '<span class="drow"><span class="dname">'+esc(d.name)+'</span>'
+      + '<span class="dcount">'+SAMPLE[d.id].length+' செய்திகள்</span></span>'
+      + '<span class="dlist">'+d.districts.map(esc).join(" · ")+"</span></button>";
   }).join("");
-  Array.prototype.forEach.call($("districtList").children,function(b){
-    b.onclick=function(){ closeSheet(); selectDistrict(b.getAttribute("data-id"),true); };
+  Array.prototype.forEach.call($("directionList").children,function(b){
+    b.onclick=function(){ closeSheet(); selectDirection(b.getAttribute("data-id"),true); };
   });
 }
 
-function selectDistrict(id, scroll){
+function selectDirection(id, scroll){
   current = id;
-  var name = NAME[id], data = SAMPLE[id];
-  $("locName").textContent = name;
-  $("districtTitle").textContent = name;
-  $("districtTitle").className = name.length>9 ? "long" : "";
-  $("miniSection").textContent = name;
-  if(data){
-    $("countLabel").textContent = data.cards.length + " செய்திகள்";
-    $("emptyBox").innerHTML = "";
-    $("cards").innerHTML = data.cards.map(function(c,i){
-      return '<article class="card'+(i===0?" lead":"")+'" style="animation-delay:'+(i*80)+'ms" data-cat="'+esc(c.cat)+'">'
-        + '<div class="meta"><span class="num">'+(i+1)+'</span><span class="cat">'+esc(c.cat)+'</span>'
-        + '<span class="tag-sample">மாதிரி · SAMPLE</span></div>'
-        + "<h3>"+esc(c.head)+"</h3><p>"+esc(c.body)+"</p>"
-        + "<ul>"+c.pts.map(function(p){return "<li>"+esc(p)+"</li>";}).join("")+"</ul>"
-        + "</article>";
-    }).join("");
-  } else {
-    $("countLabel").textContent = "0 செய்திகள்";
-    $("cards").innerHTML = "";
-    $("emptyBox").innerHTML =
-      '<div class="empty"><h3>'+esc(name)+' — மாதிரி அட்டைகள் இன்னும் இல்லை</h3>'
-      + "<p>இந்த மாதிரிப் பக்கத்தில் 6 மாவட்டங்களுக்கு மட்டுமே அட்டைகள் உள்ளன. "
-      + "தினசரி பதிப்பில் "+esc(name)+" உட்பட 38 மாவட்டங்களுக்கும் செய்திகள் வரும். "
-      + "மேலே உள்ள “மாவட்ட செய்திகள்” தேர்வில் மாதிரி மாவட்டம் ஒன்றைத் தேர்வு செய்து பார்க்கவும்.</p></div>";
-  }
-  observeCards();
+  var dir = DIR[id], cards = SAMPLE[id];
+  $("locName").textContent = dir.name;
+  $("directionTitle").textContent = dir.name;
+  $("miniSection").textContent = dir.name;
+  $("countLabel").textContent = cards.length + " செய்திகள்";
+  $("cards").innerHTML = cards.map(function(c,i){
+    return '<article class="card'+(i===0?" lead":"")+'" style="animation-delay:'+(i*60)+'ms" data-district="'+esc(c.district)+'">'
+      + '<div class="meta"><span class="num">'+(i+1)+'</span>'
+      + '<span class="dist-tag">'+PIN+esc(c.district)+'</span>'
+      + '<span class="cat">'+esc(c.cat)+'</span>'
+      + '<span class="tag-sample">மாதிரி</span></div>'
+      + "<h3>"+esc(c.head)+"</h3><p>"+esc(c.body)+"</p>"
+      + "<ul>"+c.pts.map(function(p){return "<li>"+esc(p)+"</li>";}).join("")+"</ul>"
+      + "</article>";
+  }).join("");
   if(scroll){
     var y = $("selrow").getBoundingClientRect().top + window.scrollY - 8;
     window.scrollTo({top:y, behavior:"smooth"});
   }
 }
 
-/* Reveal on scroll */
-var io = ("IntersectionObserver" in window) ? new IntersectionObserver(function(entries){
-  entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
-},{threshold:.12}) : null;
-function observeCards(){}
-
 /* Picker sheet */
-function openSheet(){ renderDistrictList(); $("sheetWrap").classList.add("open"); document.body.style.overflow="hidden"; }
+function openSheet(){ renderDirectionList(); $("sheetWrap").classList.add("open"); document.body.style.overflow="hidden"; }
 function closeSheet(){ $("sheetWrap").classList.remove("open"); document.body.style.overflow=""; }
 $("openSel").onclick = openSheet;
 $("closeSel").onclick = closeSheet;
 $("backdrop").onclick = closeSheet;
 document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeSheet(); });
 
-/* Medium-style: progress + mini-header scrollspy */
+/* Medium-style: progress + mini-header scrollspy (direction · district) */
 function onScroll(){
   var h = document.documentElement;
   var max = h.scrollHeight - window.innerHeight;
   $("progress").style.width = (max>0 ? (window.scrollY/max*100) : 0) + "%";
   var mastBottom = $("mast").getBoundingClientRect().bottom;
   $("mini").classList.toggle("show", mastBottom < 0);
-  /* scrollspy: category of the card nearest the top of the viewport */
-  var label = NAME[current], best = null, bestTop = -Infinity;
+  var label = DIR[current].name, best = null, bestTop = -Infinity;
   Array.prototype.forEach.call(document.querySelectorAll(".card"),function(c){
     var t = c.getBoundingClientRect().top;
     if(t <= 120 && t > bestTop){ bestTop = t; best = c; }
   });
-  if(best) label = NAME[current] + " · " + best.getAttribute("data-cat");
+  if(best) label = DIR[current].name + " · " + best.getAttribute("data-district");
   $("miniSection").textContent = label;
 }
 window.addEventListener("scroll",onScroll,{passive:true});
@@ -394,7 +415,7 @@ $("toNext").onclick=function(){
   else window.scrollTo({top:document.body.scrollHeight, behavior:"smooth"});
 };
 
-selectDistrict("chennai",false);
+selectDirection("north",false);
 onScroll();
 </script>
 </body>
