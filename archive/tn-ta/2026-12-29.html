@@ -1024,6 +1024,39 @@
       display:inline-block;vertical-align:-2px;margin-right:7px}
     .timing-cards .timing-card.good dd{display:inline;margin:0}
   }
+
+  /* ===== symbol-alone-line fix, 29 Dec 2026 (Elite) =====
+     Two faults put a symbol on a line of its own:
+     1) .cal-special svg{display:block} was meant for the moon
+        thumbnail but also caught the sparkle icon beside
+        சிறப்பு:, forcing it onto its own line. Scoped to the
+        moon thumbnail now; the sparkle + சிறப்பு: label is one
+        nowrap unit, always on the same line. (.astro-visual svg
+        had the same overreach over the ராசி கட்டம் grid icon.)
+     2) Icon + heading rows used flex-wrap:wrap (astro section
+        headings, category heads): when the heading's full width
+        plus icon exceeded the card, the heading dropped to the
+        next flex line and the icon sat alone — the lamp above
+        the upcoming-events heading. Every icon + heading row in
+        the paper is now nowrap with the heading text allowed to
+        shrink/wrap inside its own box, so the symbol always
+        stays beside its heading. The upcoming heading itself
+        becomes "Upcoming Events" (Elite's fallback): the Tamil
+        does not fit one line on a phone at heading size, the
+        English sits on one line beside the lamp everywhere. */
+  .cal-special svg{display:inline-block}
+  .cal-special .moon-thumb svg{display:block;width:52px;max-width:100%;height:auto}
+  .astro-visual svg{display:inline-block}
+  .astro-visual>svg{display:block;margin:0 auto;max-width:100%;height:auto}
+  .special-label,.graha-label,.foot-label{white-space:nowrap}
+  .special-label .ic,.graha-label .ic,.foot-label .ic{vertical-align:-3px;margin-right:5px}
+  .panchangam>h3,.cal-sec>h3,.cat-head,.astro-head,
+  .five h2,.watch h2,.kicker,.data-head,.astro-head h2,
+  .data-cell h3,.cal-month,.astro-visual h4,.h4-in{flex-wrap:nowrap}
+  .panchangam>h3>span,.cal-sec>h3>span,.cat-head h2,
+  .five h2>span,.watch h2>span,.h4-in>span{min-width:0}
+  .upcoming-card>h3>span{white-space:nowrap}
+  footer .end{white-space:nowrap}
 </style>
 <noscript><style>.mast-timings .pill-times{visibility:visible}</style></noscript>
 </head>
@@ -1057,7 +1090,7 @@
 
   <div class="front-grid">
     <aside class="five" aria-label="Top 5 News">
-      <h2>⭐ Top 5 News</h2>
+      <h2><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg><span>Top 5 News</span></h2>
       <ol><li>மேகதாது அணைக்கு 12 கட்சிகள் ஒருமித்த எதிர்ப்பு; முதல்வர் விஜய் தலைமையில் பிரதமரைச் சந்திக்க அனைத்துக் கட்சிக் குழு. (செய்தி 1)</li><li>இன்று 15 மாவட்டங்களில் மழை வாய்ப்பு; சென்னை நீர்த்தேக்கங்கள் 29.41% மட்டுமே, ஒரு நாள் விட்டு ஒரு நாள் குடிநீர். (செய்தி 13, 23)</li><li>வறட்சி அறிவிப்பு, ஏக்கருக்கு ₹35,000 கோரி தூத்துக்குடி, திருநெல்வேலி, திருச்சியில் விவசாயிகள் போராட்டம். (செய்தி 24, 25)</li><li>அதிமுக பொதுக்குழு 19 தீர்மானங்கள்; தூத்துக்குடியில் திமுக–காங்கிரஸ் மோதல், கூட்டணி பதற்றம் தீவிரம். (செய்தி 4, 6)</li><li>உலக ரேபிட் செஸ்: பிரக்ஞானந்தாவை வீழ்த்தி வி. பிரணவ் சாம்பியன்; ஆனந்துக்குப் பின் இந்தியாவின் இரண்டாவது வெற்றி. (செய்தி 57)</li></ol>
     </aside>
     <article class="lead" id="story-1">
@@ -1085,7 +1118,7 @@
   <section class="cat"><div class="cat-head"><svg class="cat-icon ic" aria-hidden="true"><use href="#i-clapper"/></svg><h2>கலாச்சாரம், சினிமா &amp; விளையாட்டு</h2></div><div class="stories three"><article class="story" id="story-53"><h3><span class="num">53</span><a class="head-link" href="https://www.dailyprabhat.com/guardian-of-the-poor-tamil-nadu-cm-vijay-mk-stalin-congress-mp-manickam-tagore-remember-captain-vijayakanth-on-third-death-anniversary/" target="_blank" rel="noopener">விஜயகாந்த் 3வது நினைவு நாள்: முதல்வர், ஸ்டாலின் அஞ்சலி</a></h3><p>&quot;ஏழைகளின் பாதுகாவலர்&quot; என நினைவுகூர்ந்தனர்; கோயம்பேடு கேப்டன் கோயிலுக்குத் தேமுதிக பேரணி, மதுரையில் நினைவிடக் கோரிக்கை மீண்டும்.</p></article><article class="story" id="story-54"><h3><span class="num">54</span><a class="head-link" href="https://www.bollywoodhungama.com/amp/news/box-office-special-features/all-india-box-office-27-december-sunday-business-jumps-to-rs-85-56-crores-king-grows-to-rs-36-09-crores-eetha-crosses-rs-3-crores-while-tamil-film-irandu-vaanam-creates-sensation/" target="_blank" rel="noopener">&#x27;இரண்டு வானம்&#x27; ஞாயிறு வசூல் ₹7.77 கோடி</a></h3><p>சனிக்கிழமை ₹4.81 கோடியிலிருந்து உயர்வு; மூன்று நாட்களில் ₹20 கோடிக்கு மேல் என அறிக்கைகள். மமிதா பைஜு நன்றி பதிவு.</p></article><article class="story" id="story-55"><h3><span class="num">55</span><a class="head-link" href="https://ianslive.in/simbu-calls-karthik-subbarajs-dorothy-a-beautiful-piece-of-art--20261228074409" target="_blank" rel="noopener">கார்த்திக் சுப்பராஜின் &#x27;டோரதி&#x27;யைப் புகழ்ந்த சிம்பு</a></h3><p>&quot;அழகான கலைப் படைப்பு&quot; என நீண்ட சமூக ஊடகப் பதிவு; இளையராஜா இசை, ஒளிப்பதிவுக்கும் பாராட்டு.</p></article><article class="story" id="story-56"><h3><span class="num">56</span><a class="head-link" href="https://www.pinkvilla.com/entertainment/south/10-south-films-releasing-in-theaters-this-week-fahadh-faasils-asareeri-to-rashmika-mandannas-mysaa-1407175" target="_blank" rel="noopener">ஜன. 1 வெளியீடுகளில் தமிழில் &#x27;அசரீரி&#x27;</a></h3><p>50வது பிறந்தநாளில் வரும் மர்ம அழைப்பால் வாழ்க்கை மாறும் ராஜா மாணிக்கத்தின் கதை.</p></article><article class="story" id="story-57"><h3><span class="num">57</span><a class="head-link" href="https://test.obnews.co/Index/flowNewsDetail/id/19189245.html" target="_blank" rel="noopener">உலக ரேபிட் செஸ் சாம்பியன் வி. பிரணவ்</a></h3><p>இஸ்தான்புல்லில் இறுதிச் சுற்றில் பிரக்ஞானந்தாவை 48 நகர்வுகளில் வீழ்த்தி 10/13 புள்ளிகள், தோல்வியின்றி பட்டம்; கார்ல்சன் இரண்டாமிடம், பிரக்ஞானந்தா எட்டாமிடம்.</p></article><article class="story" id="story-58"><h3><span class="num">58</span><a class="head-link" href="https://cricfacts.com/chennai-singams-vs-falcon-risers-hyderabad-ispl-match-39-result/" target="_blank" rel="noopener">சென்னை சிங்கம்ஸ் ISPL (Indian Street Premier League / இந்திய ஸ்ட்ரீட் பிரீமியர் லீக்) தகுதிச் சுற்று 1க்கு முன்னேற்றம்</a></h3><p>ஹைதராபாத்தை 4 விக்கெட்களால் வீழ்த்தியது; இன்று மாஜி மும்பையுடன் தகுதிச் சுற்று.</p></article><article class="story" id="story-59"><h3><span class="num">59</span><a class="head-link" href="https://spiritofchennai.com/shivalik-sharma-119-baroda-beat-tamil-nadu-vijay-hazare/" target="_blank" rel="noopener">விஜய் ஹசாரே: தமிழ்நாட்டின் வெற்றித் தொடரை முடித்த பரோடா (27 டிச.)</a></h3><p>சிவாலிக் சர்மா 119 ரன்கள்; தமிழ்நாடு 237/8, பரோடா 239/5. இன்று 9.00 AM-க்கு விதர்பாவுடன் இறுதி குழு ஆட்டம்.</p></article><article class="story" id="story-60"><h3><span class="num">60</span><a class="head-link" href="https://www.newkerala.com/news/a/vaikunta-ekadasi-thousands-witness-opening-paramapada-vasal-tns-384.htm" target="_blank" rel="noopener">ஸ்ரீரங்கம் ராப்பத்து நிறைவை நோக்கி: இன்று தீர்த்தவாரி</a></h3><p>நாளை நம்மாழ்வார் மோட்சம்; டிச. 20 பரமபத வாசல் திறப்பைத் தொடர்ந்த வைகுண்ட ஏகாதசி விழா நிறைவு கட்டத்தில்.</p></article></div></section>
 
   <aside class="watch" aria-label="இன்று கவனிக்க">
-    <h2>👀 இன்று கவனிக்க</h2>
+    <h2><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg><span>இன்று கவனிக்க</span></h2>
     <ul><li>முதல்வர் விஜய் திருநெல்வேலி–அம்பாசமுத்திரம் பயணம், திட்டத் திறப்புகள் (செய்தி 27)</li><li>15 மாவட்டங்களில் மழை; சென்னை பகுதி மேகமூட்டம் (செய்தி 23)</li><li>அடையாறு மேம்பாலம் மூடல், போக்குவரத்து மாற்றங்கள் (செய்தி 19)</li><li>மேகதாது: பிரதமரைச் சந்திக்கும் அனைத்துக் கட்சிக் குழுவுக்கான நேரம் உறுதியாகக் காத்திருப்பு (செய்தி 1)</li><li>ஸ்ரீரங்கம் தீர்த்தவாரி இன்று, நம்மாழ்வார் மோட்சம் நாளை (செய்தி 60)</li><li>விஜய் ஹசாரே: தமிழ்நாடு–விதர்பா 9.00 AM; ISPL தகுதிச் சுற்றில் சென்னை சிங்கம்ஸ் (செய்தி 58, 59)</li></ul>
   </aside>
 
@@ -1669,7 +1702,7 @@
       panRow("சூரிய உதயம்", isNila ? "6.30 AM" : fmtTime(times.rise), "sun", "sunrise") +
       panRow("சூரிய அஸ்தமனம்", isNila ? "5.52 PM" : fmtTime(times.set), "sun", "sunset") +
       "</dl>" +
-      '<p class="cal-foot">' + icon("compass") + ' *திதி, நட்சத்திரம் முடியும் நேரம் — ' +
+      '<p class="cal-foot"><span class="foot-label">' + icon("compass") + '*திதி,</span> நட்சத்திரம் முடியும் நேரம் — ' +
       esc(place.label) + " நேரம்.</p></div>";
 
     /* Astro visuals: moon phase, sunrise arc, rasi kattam (all from live state) */
@@ -1682,7 +1715,7 @@
       '<path d="M40 6 A34 34 0 0 ' + outerSweep + ' 40 74 A' + mRx.toFixed(1) + ' 34 0 0 ' + ellipseSweep + ' 40 6Z" fill="#e8c96a"/></svg>';
     var vr = isNila ? "சஷ்டி விரதம்" : vratham(tithiIdx);
     var specialHtml = '<div class="cal-special"><span class="moon-thumb">' + moonThumb + "</span><div>" +
-      "<b>" + icon("sparkle") + " சிறப்பு:</b> " + WEEKDAY[weekday] + " — " + WORSHIP[weekday] + "." +
+      "<b class=\"special-label\">" + icon("sparkle") + "சிறப்பு:</b> " + WEEKDAY[weekday] + " — " + WORSHIP[weekday] + "." +
       (vr !== "விசேஷ விரதம் இல்லை" ? " இன்று <b>" + vr + "</b>." : "") +
       "<br>சந்திரன் " + RASI[moonRasi] + " ராசியில், " + tithiName(tithiIdx) + " (ஒளி " + illum + "%).</div></div>";
 
@@ -1716,13 +1749,13 @@
     document.getElementById("astroBody").innerHTML =
       splitHeader + timingHtml + rowsHtml + specialHtml +
       '<div class="kattam-row">' + kattamHtml +
-      '<div class="cal-sec upcoming-card"><h3>' + icon("lamp") + '<span>வரவிருக்கும் விசேஷங்கள்</span></h3>' +
+      '<div class="cal-sec upcoming-card"><h3>' + icon("lamp") + '<span lang="en">Upcoming Events</span></h3>' +
       '<ul class="cal-list">' + upcoming.join("") + "</ul></div></div>" +
       '<div class="cal-sec"><h3>' + icon("clock") + '<span>கௌரி பஞ்சாங்கம்</span></h3>' +
       '<div class="gowri-strip">' + chips + "</div></div>" +
       '<div class="cal-sec"><h3>' + icon("orbit") + '<span>இன்றைய ராசி</span></h3>' +
       '<table class="rasi-table"><tbody>' + rasiHtml + "</tbody></table>" +
-      '<p class="graha-line">' + icon("orbit") + ' <b>கிரக நிலை:</b> ' + grahaLine + "</p></div>";
+      '<p class="graha-line"><span class="graha-label">' + icon("orbit") + '<b>கிரக நிலை:</b></span> ' + grahaLine + "</p></div>";
     syncRangeSeps();
   }
 
