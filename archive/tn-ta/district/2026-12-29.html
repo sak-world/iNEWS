@@ -88,8 +88,6 @@ button{font:inherit;cursor:pointer;min-height:44px}
 .card.lead li::before{background:var(--green)}
 
 
-.src{margin-top:12px;padding-top:10px;border-top:1px solid #eceee9;font-size:13.5px;color:var(--muted)}
-.src a{color:var(--blue);font-weight:700;text-decoration:none;overflow-wrap:anywhere}
 .speak{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--red);
   background:#fff;color:var(--red);font-weight:800;font-size:14px;border-radius:999px;padding:6px 13px;min-height:40px}
 .speak svg{flex:none}
@@ -1159,7 +1157,6 @@ function selectDirection(id, scroll){
       + "<h3>"+esc(c.head)+"</h3><p>"+esc(c.body)+"</p>"
       + "<ul>"+c.pts.map(function(p){return "<li>"+esc(p)+"</li>";}).join("")+"</ul>"
       + ((id==="north"&&i===0)?'<p class="voice-note" id="voiceNote"></p>':"")
-      + '<div class="src">ஆதாரம்: <a href="'+esc(c.url)+'" target="_blank" rel="noopener">'+esc(c.src)+' ↗</a></div>'
       + "</article>";
   }).join("");
   wireSpeaker();
@@ -1171,22 +1168,102 @@ function selectDirection(id, scroll){
 
 
 /* Speaker trial — FIRST card only (வடக்கு #1): Tamil female newsreader voice.
-   Prefers a ta-IN female voice (e.g. Microsoft Pallavi); if the device has no
-   Tamil voice, that fallback is declared in the card and the available voice
-   is used with lang ta-IN. Tap again to stop. */
+   Fixes from phone test (29 Dec 2026):
+   1. Voice was English: getVoices() is often empty until "voiceschanged"
+      fires (Android Chrome / in-app browsers), so the old code spoke at
+      once with the default English voice. Now voices are warmed up on
+      page load and, on tap, we WAIT for a Tamil voice (poll +
+      voiceschanged, up to ~1.5s) before speaking.
+   2. Card was cut short: one long utterance gets truncated/paused by
+      mobile TTS engines. Now headline + full body + every bullet is
+      split into short sentence chunks and queued in order, so the
+      whole card is read.
+   If the phone truly has no Tamil voice, a note under the card says so
+   and how to add one; playback is still attempted with lang ta-IN. */
 var speaking=false;
+var speakGen=0;
+var resumeTimer=null;
+var cachedVoices=[];
+var FEMALE_RE=/pallavi|vani|female|woman|heera|kalpana|swara|veena|priya|ananya|kavya|meera|divya|shruti|aishwarya|anjali|deepa|sangeeta/i;
+var MALE_RE=/valluvar|\bmale\b|\bman\b|ravi|kumar|arun|vijay|mohan/i;
+function refreshVoices(){
+  if(!("speechSynthesis" in window)) return cachedVoices;
+  try{
+    var vs=window.speechSynthesis.getVoices()||[];
+    if(vs.length) cachedVoices=vs;
+  }catch(e){}
+  return cachedVoices;
+}
+function isTamilVoice(v){
+  var lang=(v.lang||"").toLowerCase().replace("_","-");
+  return lang.indexOf("ta")===0 || /tamil|தமிழ்/i.test(v.name||"");
+}
 function pickTamilVoice(){
-  if(!("speechSynthesis" in window)) return {voice:null,tamil:false,female:false};
-  var vs=window.speechSynthesis.getVoices()||[];
-  var ta=vs.filter(function(v){return /^ta([_-]|$)/i.test(v.lang||"");});
+  var vs=refreshVoices();
+  var ta=vs.filter(isTamilVoice);
   if(!ta.length) return {voice:null,tamil:false,female:false};
-  var femaleNames=/pallavi|female|woman|heera|kalpana|swara|veena|priya|ananya|kavya|meera|divya|shruti|aishwarya/i;
-  var maleNames=/valluvar|male|man\b|ravi|kumar|arun|vijay/i;
-  var f=ta.filter(function(v){return femaleNames.test(v.name)&&!maleNames.test(v.name);});
-  if(f.length) return {voice:f[0],tamil:true,female:true};
-  var notMale=ta.filter(function(v){return !maleNames.test(v.name);});
-  if(notMale.length) return {voice:notMale[0],tamil:true,female:false};
-  return {voice:ta[0],tamil:true,female:false};
+  var best=null,bestScore=-Infinity;
+  ta.forEach(function(v){
+    var lang=(v.lang||"").toLowerCase().replace("_","-");
+    var score=0;
+    if(lang==="ta-in") score+=40; else if(lang.indexOf("ta")===0) score+=25;
+    if(FEMALE_RE.test(v.name||"")) score+=30;
+    else if(MALE_RE.test(v.name||"")) score-=20;
+    if(/google|microsoft/i.test(v.name||"")) score+=5;
+    if(score>bestScore){ bestScore=score; best=v; }
+  });
+  return {voice:best,tamil:true,female:FEMALE_RE.test(best.name||"")};
+}
+/* Wait until a Tamil voice shows up (voices load async on phones);
+   call back anyway after the timeout so the fallback note can show. */
+function ensureVoices(cb){
+  if(pickTamilVoice().tamil){ cb(); return; }
+  var done=false, waited=0;
+  function finish(){ if(done) return; done=true; cb(); }
+  function check(){
+    if(done) return;
+    if(pickTamilVoice().tamil){ finish(); return; }
+    waited+=120;
+    if(waited>=1500){ finish(); return; }
+    setTimeout(check,120);
+  }
+  if("speechSynthesis" in window && window.speechSynthesis.addEventListener){
+    window.speechSynthesis.addEventListener("voiceschanged",function(){
+      refreshVoices();
+      if(pickTamilVoice().tamil) finish();
+    });
+  }
+  check();
+}
+/* Split into short chunks (sentences, then commas/spaces if still long)
+   so no single utterance is long enough for the engine to truncate.
+   Periods inside numbers/abbreviations (ரூ.6,000) are not split points. */
+function chunkText(text){
+  var clean=text.replace(/\s+/g," ").trim();
+  var sentences=clean.match(/.*?[.!?]+(?=\s|$)|.+$/g)||[clean];
+  var chunks=[],cur="";
+  function pushCur(){ if(cur.trim()) chunks.push(cur.trim()); cur=""; }
+  sentences.forEach(function(sent){
+    sent=sent.trim();
+    if(!sent) return;
+    if(sent.length>170){
+      pushCur();
+      var rest=sent;
+      while(rest.length>170){
+        var cut=rest.lastIndexOf(", ",170);
+        if(cut<60) cut=rest.lastIndexOf(" ",170);
+        if(cut<60) cut=170;
+        chunks.push(rest.slice(0,cut+1).trim());
+        rest=rest.slice(cut+1).trim();
+      }
+      if(rest) cur=rest;
+      return;
+    }
+    if(cur && (cur.length+1+sent.length)>170) pushCur();
+    cur=cur?cur+" "+sent:sent;
+  });
+  pushCur();
+  return chunks.length?chunks:[clean];
 }
 function setSpeakUI(on,note){
   speaking=on;
@@ -1195,36 +1272,86 @@ function setSpeakUI(on,note){
   if(l) l.textContent=on?"நிறுத்துங்கள்":"செய்தியைக் கேளுங்கள்";
   if(n&&note!==undefined) n.textContent=note;
 }
-function stopSpeaking(){ if("speechSynthesis" in window) window.speechSynthesis.cancel(); setSpeakUI(false,""); }
+function clearResumeTimer(){ if(resumeTimer){ clearInterval(resumeTimer); resumeTimer=null; } }
+function stopSpeaking(){
+  speakGen++;
+  clearResumeTimer();
+  if("speechSynthesis" in window) window.speechSynthesis.cancel();
+  setSpeakUI(false,"");
+}
 function wireSpeaker(){
   var b=$("speakBtn"); if(!b) return;
-  if("speechSynthesis" in window && window.speechSynthesis.getVoices) window.speechSynthesis.getVoices();
+  refreshVoices();
   b.onclick=function(){
     if(speaking){ stopSpeaking(); return; }
-    var c=DATA.north[0];
-    var text=c.district+" மாவட்டம். "+c.head+". "+c.body+" "+c.pts.join(" ");
     if(!("speechSynthesis" in window)){
       setSpeakUI(false,"இந்தச் சாதனத்தில் குரல் வாசிப்பு வசதி இல்லை.");
       return;
     }
-    var pick=pickTamilVoice();
-    var u=new SpeechSynthesisUtterance(text);
-    u.lang="ta-IN"; u.rate=0.95; u.pitch=1.05;
-    if(pick.voice) u.voice=pick.voice;
-    var note;
-    if(pick.tamil&&pick.female) note="பெண் செய்தி வாசிப்பாளர் குரலில் படிக்கப்படுகிறது…";
-    else if(pick.tamil) note="தமிழ்க் குரலில் படிக்கப்படுகிறது… (இந்தச் சாதனத்தில் பெண் தமிழ்க் குரல் கிடைக்கவில்லை)";
-    else note="இந்தச் சாதனத்தில் தமிழ்க் குரல் இல்லை — கிடைக்கும் குரலில் படிக்க முயற்சிக்கப்படுகிறது.";
-    var keepNote=(pick.tamil&&pick.female)?"":note;
-    u.onend=function(){ setSpeakUI(false,keepNote); };
-    u.onerror=function(){ setSpeakUI(false,keepNote||"குரல் வாசிப்பு தொடங்கவில்லை. மீண்டும் முயற்சிக்கவும்."); };
-    window.speechSynthesis.cancel();
-    setSpeakUI(true,note);
-    window.speechSynthesis.speak(u);
+    var c=DATA.north[0];
+    /* Whole card: district + category, headline, full body, all bullets. */
+    var parts=[c.district+" மாவட்டம், "+c.cat+".", c.head+".", c.body];
+    c.pts.forEach(function(p){ parts.push(p); });
+    var chunks=chunkText(parts.join(" "));
+    var gen=++speakGen;
+    setSpeakUI(true,"தமிழ்க் குரலைத் தேடுகிறது…");
+    ensureVoices(function(){
+      if(gen!==speakGen) return; /* stopped / direction changed while waiting */
+      var pick=pickTamilVoice();
+      var note,keepNote="";
+      if(pick.tamil&&pick.female)
+        note="பெண் செய்தி வாசிப்பாளர் குரலில் முழுச் செய்தியும் படிக்கப்படுகிறது… (குரல்: "+pick.voice.name+")";
+      else if(pick.tamil)
+        note="தமிழ்க் குரலில் முழுச் செய்தியும் படிக்கப்படுகிறது… (குரல்: "+pick.voice.name+")";
+      else{
+        note="இந்தத் தொலைபேசியில் தமிழ்க் குரல் கிடைக்கவில்லை — கிடைக்கும் குரலில் படிக்க முயற்சிக்கப்படுகிறது. "
+          +"Android: Settings → Accessibility → Text-to-speech → Google TTS-இல் தமிழை நிறுவவும். "
+          +"iPhone: Settings → Accessibility → Spoken Content → Voices → Tamil சேர்க்கவும். பின்னர் மீண்டும் முயற்சிக்கவும்.";
+        keepNote=note;
+      }
+      setSpeakUI(true,note);
+      var synth=window.speechSynthesis;
+      var remaining=chunks.length;
+      function chunkDone(){
+        if(gen!==speakGen) return;
+        remaining--;
+        if(remaining<=0){ clearResumeTimer(); setSpeakUI(false,keepNote); }
+      }
+      function queue(){
+        if(gen!==speakGen) return;
+        chunks.forEach(function(chunk){
+          var u=new SpeechSynthesisUtterance(chunk);
+          u.lang=pick.voice?(pick.voice.lang||"ta-IN"):"ta-IN";
+          if(pick.voice) u.voice=pick.voice;
+          u.rate=0.92; u.pitch=1.05; u.volume=1;
+          u.onend=chunkDone;
+          u.onerror=function(e){
+            if(e&&(e.error==="canceled"||e.error==="interrupted")) return;
+            chunkDone();
+          };
+          synth.speak(u);
+        });
+        /* Some engines pause mid-queue; nudge them back. */
+        clearResumeTimer();
+        resumeTimer=setInterval(function(){
+          if(gen!==speakGen){ clearResumeTimer(); return; }
+          if(synth.paused) synth.resume();
+        },4000);
+      }
+      if(synth.speaking||synth.pending){
+        synth.cancel();
+        setTimeout(queue,80);
+      }else{
+        queue();
+      }
+    });
   };
 }
-if("speechSynthesis" in window && window.speechSynthesis.addEventListener){
-  window.speechSynthesis.addEventListener("voiceschanged",function(){ window.speechSynthesis.getVoices(); });
+if("speechSynthesis" in window){
+  refreshVoices();
+  if(window.speechSynthesis.addEventListener){
+    window.speechSynthesis.addEventListener("voiceschanged",refreshVoices);
+  }
 }
 
 /* Picker sheet */
