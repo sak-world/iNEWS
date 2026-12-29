@@ -639,13 +639,15 @@
   }
 
   /* ===== mobile masthead, 29 Dec 2026 (Elite approved mockup) =====
-     Phone width only: desktop/tablet keep the flank layout above.
-     Top line: place left, news count right, one line. Logo centred
-     full width, date in one centred line below it, then just two
-     equal timing blocks side by side (நல்ல நேரம் + ராகு காலம் |
-     எமகண்டம் + குளிகை), font colours kept, no word breaking. */
+     Up to 960px: wider screens keep the flank layout above, whose
+     நல்ல நேரம் two-range line only fits from there up. Top line:
+     place left, news count right, one line. Logo centred full
+     width, date in one centred line below it, then just two
+     timing blocks (நல்ல நேரம் + ராகு காலம் | எமகண்டம் + குளிகை),
+     font colours kept, no word breaking. The blocks stack full
+     width (AM/PM round below) so நல்ல நேரம் fits two lines. */
   .mast-dates-mobile{display:none}
-  @media(max-width:640px){
+  @media(max-width:960px){
     .topline{display:flex;justify-content:space-between;align-items:center;
       gap:10px;font-size:clamp(12px,3.6vw,14px);line-height:1.4;padding-bottom:8px}
     .topline .top-centre{display:none}
@@ -688,10 +690,83 @@
       font-size:clamp(11px,3.7vw,14px);line-height:1.45}
     .mast-flank .flank-pill .ic{width:14px;height:14px;margin-top:3px}
     .mast-flank .flank-pill b{white-space:nowrap;overflow-wrap:normal}
-    /* reader-location ranges can cross a period (காலை … - மதியம் …),
+    /* reader-location ranges can cross noon (AM … → PM …),
        so let a range wrap at its spaces rather than spill or break a word */
     .mast-flank .flank-pill .pill-times{white-space:normal;overflow-wrap:normal;
       font-size:clamp(9px,3.25vw,12.5px)}
+  }
+
+  /* ===== AM/PM standard + compact நல்ல நேரம், 29 Dec 2026 (Elite) =====
+     Every clock time in the paper reads start → end with AM/PM on
+     both ends, Gowri chips included (their time wraps cleanly
+     after the arrow inside the chip). A range never breaks in
+     the middle: ranges wrap whole, joined by a clean " · ".
+     நல்ல நேரம் max two lines on every device: bottom card one
+     line on desktop, two on phone; masthead flank two ranges on
+     line one, the rest on line two. On phone/tablet the two
+     masthead blocks stack full width — same two blocks, same
+     grouping, no background, font colours kept — because two
+     AM/PM ranges cannot share a line in a half-width block at a
+     readable size. Spacing tightened to use the freed line;
+     blocks stay uniform, nothing spills. */
+  .time-range{white-space:nowrap}
+  .range-sep{white-space:nowrap}
+  /* masthead: wider flanks use the space beside the logo, both
+     flanks stretch to the same height, pills share it evenly */
+  .masthead-row{align-items:stretch;padding-bottom:12px;margin-bottom:14px}
+  .mast-flank{max-width:340px;gap:8px}
+  .mast-flank .flank-pill{flex:1 1 0;padding:8px 14px}
+  .mast-flank .pill-times{font-size:clamp(12.5px,1.3vw,14px)}
+  /* astro box: modest tightening throughout, uniform cards */
+  .astro{padding:16px clamp(14px,3vw,26px) 14px}
+  .cal-nav{margin-top:12px}
+  .cal-date{margin-top:14px}
+  .cal-date>div{padding:14px 8px 12px}
+  .timing-cards{gap:8px;margin-top:12px}
+  .timing-card{padding:13px 18px}
+  .timing-card .time-range{display:inline-block}
+  .panchangam{margin-top:20px}
+  .pan-rows{gap:7px}
+  .pan-row{padding:13px 18px}
+  .cal-sec{margin-top:22px}
+  .gowri-chip{padding:8px 6px}
+  .gowri-chip b{font-size:16px}
+  .gowri-time{display:block;font-size:14px;line-height:1.4}
+  @media(max-width:960px){
+    /* two blocks stacked full width, uniform width/padding/type;
+       நல்ல நேரம் label above its two time lines, the single-range
+       timings label + range on one line */
+    .masthead-row{grid-template-columns:minmax(0,1fr);padding-bottom:12px}
+    .mast-flank{gap:0;width:100%;max-width:600px;justify-self:center}
+    .mast-flank .flank-pill{flex:0 0 auto;padding:8px 12px}
+    .mast-flank .flank-pill>span{display:flex;align-items:baseline;
+      gap:10px;flex:1 1 auto;min-width:0}
+    .mast-flank .flank-pill.good>span{flex-direction:column;
+      align-items:flex-start;gap:1px}
+    .mast-flank .flank-pill .pill-times{font-size:clamp(11.5px,3.4vw,13.5px)}
+    .mast-flank .time-range{display:inline-block}
+    .mast-flank .range-sep{display:inline}
+    .mast-flank .range-break{display:block}
+  }
+  @media(min-width:641px) and (max-width:960px){
+    .topline{font-size:15px}
+    .mast-centre .inews-logo{width:min(320px,60vw)}
+    .mast-dates-mobile{font-size:15px}
+  }
+  @media(max-width:640px){
+    .astro{padding:16px 12px 14px}
+    .timing-cards{gap:7px}
+    .timing-card{padding:10px 11px 11px}
+    /* times full card width (no icon indent) and sized so two
+       ranges share a line: நல்ல நேரம் stays within two lines */
+    .timing-card dd{padding-left:0;letter-spacing:-.01em;
+      font-size:clamp(12.5px,4vw,16px);line-height:1.5}
+    .timing-card .time-range{display:inline-block;white-space:nowrap}
+    .timing-card .range-sep{display:inline}
+    .pan-rows .pan-row{padding:10px 12px 11px}
+    .gowri-chip{padding:7px 4px}
+    .gowri-chip b{font-size:15px}
+    .gowri-time{font-size:13.5px}
   }
 </style>
 </head>
@@ -705,8 +780,8 @@
   </div>
   <div class="masthead-row">
     <div class="mast-flank" aria-label="நல்ல நேரம், ராகு காலம்">
-      <p class="flank-pill good"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span><b>நல்ல நேரம்</b><span class="pill-times" id="mastGood">காலை 7.55 - 12.10<br>மதியம் 1.36 - 3.01<br>மாலை 4.26 - 5.51</span></span></p>
-      <p class="flank-pill rahu"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg><span><b>ராகு காலம்</b><span class="pill-times" id="mastRahu">மாலை 3.01 - 4.27</span></span></p>
+      <p class="flank-pill good"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span><b>நல்ல நேரம்</b><span class="pill-times" id="mastGood"><span class="time-range">7.55 AM → 12.10 PM</span><span class="range-sep"> · </span><span class="time-range">1.36 PM → 3.01 PM</span><br class="range-break"><span class="time-range">4.26 PM → 5.51 PM</span></span></span></p>
+      <p class="flank-pill rahu"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg><span><b>ராகு காலம்</b><span class="pill-times" id="mastRahu">3.01 PM → 4.27 PM</span></span></p>
     </div>
     <div class="mast-centre">
   <h1 class="masthead" aria-label="iNEWS — Quick roundup"><svg class="inews-logo" viewBox="0 0 276 92" role="img" aria-label="iNEWS" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="8" width="62" height="62" rx="10" fill="#cf142b"/><circle cx="37" cy="28" r="7" fill="#ffffff"/><rect x="31" y="42" width="12" height="20" rx="3" fill="#ffffff"/><text x="82" y="62" font-family="'Playfair Display',Georgia,serif" font-size="58" font-weight="900" letter-spacing="2" fill="#14181d">NEWS</text><rect x="6" y="82" width="264" height="3" fill="#14181d"/><rect x="6" y="82" width="62" height="3" fill="#cf142b"/></svg></h1>
@@ -714,8 +789,8 @@
   <p class="mast-dates-mobile"><span><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg>29 Dec 2026 Tuesday · மார்கழி 14 பராபவ ஆண்டு</span></p>
     </div>
     <div class="mast-flank" aria-label="எமகண்டம், குளிகை">
-      <p class="flank-pill yama"><svg class="ic" aria-hidden="true"><use href="#i-hourglass"/></svg><span><b>எமகண்டம்</b><span class="pill-times" id="mastYama">காலை 9.20 - 10.46</span></span></p>
-      <p class="flank-pill kuli"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg><span><b>குளிகை</b><span class="pill-times" id="mastKuli">மதியம் 12.11 - 1.36</span></span></p>
+      <p class="flank-pill yama"><svg class="ic" aria-hidden="true"><use href="#i-hourglass"/></svg><span><b>எமகண்டம்</b><span class="pill-times" id="mastYama">9.20 AM → 10.46 AM</span></span></p>
+      <p class="flank-pill kuli"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg><span><b>குளிகை</b><span class="pill-times" id="mastKuli">12.11 PM → 1.36 PM</span></span></p>
     </div>
   </div>
 
@@ -752,11 +827,11 @@
   <section class="cat"><div class="cat-head"><svg class="cat-icon ic" aria-hidden="true"><use href="#i-wheat"/></svg><h2>மாவட்டங்கள், விவசாயம் &amp; வானிலை</h2></div><div class="stories three"><article class="story" id="story-23"><h3><span class="num">23</span><a class="head-link" href="https://www.newkerala.com/news/a/rain-likely-15-tn-districts-dec-29-chennai-896.htm" target="_blank" rel="noopener">இன்று 15 மாவட்டங்களில் மழை வாய்ப்பு</a></h3><p>கடலூர், தஞ்சாவூர், திருவாரூர், மயிலாடுதுறை, நாகப்பட்டினம், புதுக்கோட்டை, சிவகங்கை, ராமநாதபுரம், மதுரை, விருதுநகர், தேனி, தென்காசி, தூத்துக்குடி, திருநெல்வேலி, கன்னியாகுமரி; நீலகிரி, தேனி, கோவையில் காலை மூடுபனி. சென்னை பகுதி மேகமூட்டம்.</p></article><article class="story" id="story-24"><h3><span class="num">24</span><a class="head-link" href="https://allindia.news/news/farmers-demand-drought-declaration-for-thoothukudi-tirunelveli-districts/" target="_blank" rel="noopener">வறட்சி அறிவிப்பு கோரி தூத்துக்குடி, திருநெல்வேலியில் விவசாயிகள் போராட்டம்</a></h3><p>வாடிய பயிர்களுடன் ஆட்சியரகங்களில் மனு; இழப்பீடு, முழுப் பயிர்க் காப்பீடு, கடன் தள்ளுபடி கோரிக்கை. திருநெல்வேலியில் மழை சராசரியைவிட 50% குறைவு, ஏக்கருக்கு ₹35,000 கோரிக்கை.</p></article><article class="story" id="story-25"><h3><span class="num">25</span><a class="head-link" href="https://allindia.news/news/farmers-protest-at-tiruchi-collectorate-demand-drought-declaration/" target="_blank" rel="noopener">திருச்சியையும் வறட்சிப் பட்டியலில் சேர்க்கக் கோரிக்கை</a></h3><p>24 மாவட்டப் பட்டியலில் திருச்சி விடுபட்டதாக விவசாயிகள் சங்கம் மனு; ஏக்கருக்கு ₹35,000, தொழிலாளர்களுக்கு ₹10,000 கோரிக்கை.</p></article><article class="story" id="story-26"><h3><span class="num">26</span><a class="head-link" href="https://raisinawire.com/article/parliamentary-panel-urges-government-to-negotiate-on-behalf-of-tamil-nadu-fisher" target="_blank" rel="noopener">மீனவர்கள்: குறைந்த சிறைத் தண்டனை, படகு பறிமுதல் தவிர்க்கப் பேச்சுவார்த்தை</a></h3><p>இலங்கையுடன் பேசி தமிழ்நாடு மீனவர்களுக்கு நிவாரணம் பெற வெளியுறவு அமைச்சகத்தை நாடாளுமன்ற நிலைக்குழு வலியுறுத்தியது.</p></article><article class="story" id="story-27"><h3><span class="num">27</span><a class="head-link" href="https://www.newkerala.com/news/a/cm-vijay-launch-development-projects-tirunelveli-tuesday-distribute-331.htm" target="_blank" rel="noopener">இன்று திருநெல்வேலி–அம்பாசமுத்திரத்தில் முதல்வர் பயணம்</a></h3><p>அகஸ்தியார்பட்டியில் திட்டத் திறப்பு, அடிக்கல், நலத்திட்ட உதவிகள்; பாபநாசம் வரை சாலைப் பயணம், காரையாறு காணி பழங்குடி குடியிருப்பு வருகை. திருநெல்வேலியில் ட்ரோன் தடை.</p></article><article class="story" id="story-28"><h3><span class="num">28</span><a class="head-link" href="https://english.tripuratv.in/2026/12/28/cpim-accuses-centre-state-of-holding-back-funds-for-madurai-corporation-tripura-tv/" target="_blank" rel="noopener">மதுரை மாநகராட்சி நிதி நெருக்கடி: மத்திய, மாநில அரசுகள் மீது சிபிஐ(எம்) (CPI(M) – Communist Party of India (Marxist) / இந்தியக் கம்மியூனிஸ்ட் கட்சி (மார்க்சிஸ்ட்)) குற்றச்சாட்டு</a></h3><p>வருவாய் ₹946 கோடி, செலவு சுமார் ₹1,020 கோடி; 15வது நிதிக்குழு நிதி விடுவிக்கப்படவில்லை என மேயர் (பொறுப்பு) நாகராஜன்.</p></article><article class="story" id="story-29"><h3><span class="num">29</span><a class="head-link" href="https://kumudambiznews.com/news/region/semmozhi-poonga-convention-centre-to-open-in-two-weeks" target="_blank" rel="noopener">கோவை செம்மொழிப் பூங்கா மாநாட்டு மையம் இரு வாரங்களில் திறப்பு</a></h3><p>₹40 கோடி, 1,000 இருக்கைகள்; முழு மைய வாடகை நாளுக்கு ₹2.99 லட்சம்.</p></article><article class="story" id="story-30"><h3><span class="num">30</span><a class="head-link" href="https://www.nyoooz.com/coimbatore/brief/2026-12-28?editionId=9c64348a-3d9d-4e9e-8fdd-0b0e0bec15d0" target="_blank" rel="noopener">உக்கடம் பேருந்து நிலையம் II: முக்கியக் கட்டுமானம் முடிவு, முடிப்புப் பணிகள் பாக்கி</a></h3><p>இருக்கைகள், நுழைவு வளைவு, கழிப்பறைப் பணிகள் மீதம்; சுங்கம் பைபாஸ் வெளியேறும் போக்குவரத்து ஆய்வில்.</p></article><article class="story" id="story-31"><h3><span class="num">31</span><a class="head-link" href="https://www.theenvironment.in/2026/12/28/uttar-pradesh-tops-7th-national-water-awards-2025-tamil-nadu-leads-jal-jeevan-mission-category/" target="_blank" rel="noopener">ஜல் ஜீவன் மிஷனில் தமிழ்நாடு முதலிடம்</a></h3><p>7வது தேசிய நீர் விருதுகளில் சிறந்த மாநிலம்; மயிலாடுதுறை தென் மண்டல மாவட்ட வெற்றி. குடியரசுத் தலைவர் முர்மு விருது வழங்கினார்.</p></article><article class="story" id="story-32"><h3><span class="num">32</span><a class="head-link" href="https://www.newkerala.com/news/a/tamil-nadu-regulate-gravel-trade-through-tamin-eyes-124.htm" target="_blank" rel="noopener">சரளை வர்த்தகம் டாமின் (TAMIN – Tamil Nadu Minerals Limited / தமிழ்நாடு கனிம நிறுவனம்) வழியாக: ₹420 கோடி வருவாய் எதிர்பார்ப்பு</a></h3><p>செங்கல்பட்டு, காஞ்சிபுரம், திருவள்ளூரில் 28 ஏரிகளில் அகழ்வு; பிப். 2027 முதல் விற்பனை.</p></article><article class="story" id="story-33"><h3><span class="num">33</span><a class="head-link" href="https://www.newkerala.com/news/a/tn-pongal-free-dhoti-saree-scheme-faces-production-delays-871.htm" target="_blank" rel="noopener">பொங்கல் இலவச வேட்டி–சேலை உற்பத்தி பின்தங்கல்</a></h3><p>திருச்செங்கோடு வட்டத்தில் இலக்கு 75.21 லட்சம் வேட்டி, 59.50 லட்சம் சேலை; டிச. 24 நிலவரம் வேட்டி 71.46%, சேலை 58.43% மட்டுமே.</p></article><article class="story" id="story-34"><h3><span class="num">34</span><a class="head-link" href="https://www.divinegoods.in/blogs/news/todays-spiritual-update-28-december-2026-a-margazhi-monday-under-makam-lamps-for-lord-shiva" target="_blank" rel="noopener">விடுமுறைக் கூட்டம்: திருச்செந்தூர், திருவண்ணாமலையில் மணிக்கணக்கில் காத்திருப்பு</a></h3><p>திருச்செந்தூரில் 6 மணி நேரத்துக்கு மேல், திருவண்ணாமலையில் சுமார் 7 மணி நேரம்; ராமேஸ்வரத்தில் 3 கி.மீ. வாகன வரிசை.</p></article></div></section>
   <section class="cat"><div class="cat-head"><svg class="cat-icon ic" aria-hidden="true"><use href="#i-chart"/></svg><h2>பொருளாதாரம், கல்வி &amp; சுகாதாரம்</h2></div><div class="stories three"><article class="story" id="story-35"><h3><span class="num">35</span><a class="head-link" href="https://www.thehindubusinessline.com/gold-rate-today/gold-price-today-in-delhi-mumbai-kolkata-chennai-bengaluru-hyderabad-pune-gold-rates-metro-cities-december-28-2026/article71864440.ece" target="_blank" rel="noopener">சென்னையில் தங்கம் சவரனுக்கு ₹960 குறைவு</a></h3><p>22 கேரட் கிராம் ₹11,545, சவரன் ₹92,360; வெள்ளி கிராம் ₹160.</p></article><article class="story" id="story-36"><h3><span class="num">36</span><a class="head-link" href="https://www.thehindubusinessline.com/money-and-banking/equitas-small-finance-bank-secures-80-million-from-ifc-private-financers/article71864360.ece" target="_blank" rel="noopener">ஈக்விடாஸ் சிறு நிதி வங்கிக்கு $80 மில்லியன் நிதி</a></h3><p>IFC (International Finance Corporation / சர்வதேச நிதிக் கழகம்) யிடமிருந்து $50 மில்லியன், தனியார் நிதியாக $30 மில்லியன் சமமதிப்பு; சிறு தொழில், பெண் தொழில்முனைவோர், விவசாயக் கடன்களுக்கு.</p></article><article class="story" id="story-37"><h3><span class="num">37</span><a class="head-link" href="https://thefearless.in/details/tamil-nadus-investment-momentum-under-scrutiny-five-companies-deliver-a-major-setback-for-vijay-government" target="_blank" rel="noopener">₹97,060 கோடி முதலீட்டு ஒப்புதல்கள் இருந்தும் முதலீட்டு வேகம் கேள்விக்குறி</a></h3><p>தூத்துக்குடி பசுமை ஹைட்ரஜன் நிலம் திருப்பம், கப்பல் கட்டும் திட்டம் தாமதம்; 17 திட்டங்கள், 40,335 வேலைவாய்ப்பு ஒப்புதலுடன் ஒப்பீட்டு அறிக்கை.</p></article><article class="story" id="story-38"><h3><span class="num">38</span><a class="head-link" href="https://vidianews.com/news/14610-tb-wards-to-be-set-up-in-five-government-hospitals-in-tamil-nadu" target="_blank" rel="noopener">5 அரசு மருத்துவமனைகளில் ₹5.30 கோடியில் காசநோய் வார்டுகள்</a></h3><p>ஈரோடு, கன்னியாகுமரி, திருவாரூர், தர்மபுரி, கடலூர் கேப்பர் ஹில்; மத்திய–மாநில பங்கு 60:40.</p></article><article class="story" id="story-39"><h3><span class="num">39</span><a class="head-link" href="https://www.livechennai.com/detailnews.asp?newsid=85975" target="_blank" rel="noopener">பருவகால நோய்களுக்கு நடமாடும் மருத்துவ முகாம்கள்</a></h3><p>மருத்துவர், செவிலியர், ஆய்வகத் தொழில்நுட்பர் குழுக்கள் அதிகப் பாதிப்புப் பகுதிகளுக்கு; டெங்கு, சிக்குன்குனியா, டைபாய்டு, வயிற்றுப்போக்கு கண்காணிப்பு.</p></article><article class="story" id="story-40"><h3><span class="num">40</span><a class="head-link" href="https://www.nyoooz.com/coimbatore/doctors-seek-independent-respiratory-medicine-departments-in-2026-12-28" target="_blank" rel="noopener">சுவாச மருத்துவத் துறையைத் தனித் துறையாக மீட்க மருத்துவர்கள் கோரிக்கை</a></h3><p>22 பேராசிரியர் பணியிட மாற்ற முன்மொழிவு பின்னணியில் தேசிய மருத்துவ ஆணையத்திடம் வலியுறுத்தல்.</p></article><article class="story" id="story-41"><h3><span class="num">41</span><a class="head-link" href="https://www.thehindubusinessline.com/on-campus/iit-madras-class-of-1986-donates-50-crore-at-alumni-reunion/article71865624.ece" target="_blank" rel="noopener">ஐஐடி (IIT – Indian Institute of Technology / இந்தியத் தொழில்நுட்ப நிறுவனம்) மெட்ராஸ் 1986 பிரிவு மாணவர்கள் ₹50 கோடி நன்கொடை</a></h3><p>116 முன்னாள் மாணவர்கள், நிறுவன வரலாற்றில் மிகப் பெரிய மறுசந்திப்பு நன்கொடை.</p></article><article class="story" id="story-42"><h3><span class="num">42</span><a class="head-link" href="https://chennaivision.com/iit-madras-enters-medical-education-mbbs-course-planned-for-2027-with-a-massive-teaching-hospital/" target="_blank" rel="noopener">ஐஐடி மெட்ராஸில் 2027 முதல் MBBS (Bachelor of Medicine, Bachelor of Surgery / மருத்துவ இளநிலைப் பட்டம்) திட்டம்</a></h3><p>1,000–1,300 படுக்கைகள் கொண்ட கற்பித்தல் மருத்துவமனையுடன்; தேசிய மருத்துவ ஆணைய ஒப்புதலைப் பொறுத்தது.</p></article><article class="story" id="story-43"><h3><span class="num">43</span><a class="head-link" href="https://www.livechennai.com/detailnews.asp?catid=2&amp;newsid=85990" target="_blank" rel="noopener">TNPSC (Tamil Nadu Public Service Commission / தமிழ்நாடு அரசுப் பணியாளர் தேர்வாணையம்) குரூப் 4: 6,574 பணியிடங்களுக்கு 15,00,394 பேர்</a></h3><p>ஜன. 10 தேர்வு, 38 மாவட்டங்களில் 314 மையங்கள்; பெண்கள் 9,55,650 பேர்.</p></article><article class="story" id="story-44"><h3><span class="num">44</span><a class="head-link" href="https://www.educationtimes.com/news/tamil-nadu-orders-gps-mapping-of-government-schools-why-headmasters-must-upload-four-photos-and-what-the-data-will-reveal/amp_articleshow/137076496.cms" target="_blank" rel="noopener">அரசு, உதவிபெறும் பள்ளிகளுக்கு GPS (Global Positioning System / உலகளாவிய இருப்பிட அமைப்பு) குறியீடு கட்டாயம் (26 டிச.)</a></h3><p>முதன்மை வாயிலின் அட்ச–தீர்க்க ரேகை, 4 புகைப்படங்கள் UDISE+ (Unified District Information System for Education Plus / ஒருங்கிணைந்த மாவட்டக் கல்வித் தகவல் அமைப்பு) மற்றும் EMIS (Education Management Information System / கல்வி மேலாண்மைத் தகவல் அமைப்பு) ஆகியவற்றில் பதிவேற்றம்.</p></article></div></section>
   <section class="cat"><div class="cat-head"><svg class="cat-icon ic" aria-hidden="true"><use href="#i-scale"/></svg><h2>சட்டம், குற்றம் &amp; விபத்துகள்</h2></div><div class="stories three"><article class="story" id="story-45"><h3><span class="num">45</span><a class="head-link" href="https://english.tripuratv.in/2026/12/28/three-killed-34-injured-as-two-t-n-govt-buses-collide-head-on-near-sriperumbudur-tripura-tv/" target="_blank" rel="noopener">ஸ்ரீபெரும்புதூர் அருகே அரசுப் பேருந்துகள் மோதல்: 3 பேர் உயிரிழப்பு, 34 பேர் காயம்</a></h3><p>பக்தவச்சலம் நகர் சந்திப்பில் நேருக்கு நேர் மோதல்; ஒரு ஓட்டுநரின் அலட்சியம் காரணமாக இருக்கலாம் என முதற்கட்ட விசாரணை.</p></article><article class="story" id="story-46"><h3><span class="num">46</span><a class="head-link" href="https://thechhattisgarh.com/india/salem-attur-accidents-one-dead-injured-ians-1464759" target="_blank" rel="noopener">ஆத்தூர் அருகே இரு விபத்துகள்: பெண் பக்தர் உயிரிழப்பு</a></h3><p>மேல்மருவத்தூர் சென்ற வேன் டயர் வெடித்துக் கவிழ்ந்ததில் இந்திராணி (65) உயிரிழப்பு, 5க்கும் மேற்பட்டோர் காயம்; பேருந்து அறுவடை இயந்திரத்தில் மோதி 2 பேர் காயம்.</p></article><article class="story" id="story-47"><h3><span class="num">47</span><a class="head-link" href="https://newsly-ai.com/article/ayyappa-devotee-from-tiruvallur-killed-10-others-injured-as-van-rams-freight-carrier-in-perambalur-7f3879e1" target="_blank" rel="noopener">பெரம்பலூரில் ஐயப்ப பக்தர் உயிரிழப்பு, 10 பேர் காயம்</a></h3><p>சபரிமலையிலிருந்து திரும்பிய வேன் நிறுத்திய சரக்கு வாகனத்தில் மோதியது; மணிகண்டன் (22) உயிரிழப்பு.</p></article><article class="story" id="story-48"><h3><span class="num">48</span><a class="head-link" href="https://sea.operanewsapp.com/in/en/main/bike-borne-chain-snatchers-drag-woman-on-road-in-chennai?news_id=6c5004811bf58ebaad6a02c82fb6a7cb&amp;news_entry_id=32aebd02261228en_in&amp;open_type=transcoded&amp;request_id=HOME_PAGE_1375be05-bd72-4399-aac9-320a0152cfa2" target="_blank" rel="noopener">தாம்பரத்தில் சங்கிலி பறிப்பு: பெண் 10 அடி இழுத்துச் செல்லப்பட்டார்</a></h3><p>₹500 போலித் தங்கச் சங்கிலியை வீசிவிட்டு 3 பேர் தப்பினர்; CCTV (Closed-Circuit Television / மூடிய சுற்று தொலைக்காட்சி) ஆய்வில் போலீஸ்.</p></article><article class="story" id="story-49"><h3><span class="num">49</span><a class="head-link" href="https://deskbulletin.com/article/ncw-seeks-impartial-probe-coimbatore-murder-case-fbaef362" target="_blank" rel="noopener">கோவை பெண் கொலை: நடுநிலை விசாரணை கோரும் தேசிய மகளிர் ஆணையம்</a></h3><p>7 நாட்களில் நடவடிக்கை அறிக்கை கோரிக்கை; குற்றம் சாட்டப்பட்டவரின் பெற்றோர் போலீஸ் பணியாளர்கள் என்பதால் கவனம்.</p></article><article class="story" id="story-50"><h3><span class="num">50</span><a class="head-link" href="https://www.syn.news/topics/6b32518573721892f3d54f7f" target="_blank" rel="noopener">₹1.15 கோடி முதலீட்டு மோசடி: சென்னையில் பெண் கைது</a></h3><p>24 முதலீட்டாளர்களை ஏமாற்றியதாக அன்சி எலிசபெத் (58) மத்திய குற்றப் பிரிவால் கைது.</p></article><article class="story" id="story-51"><h3><span class="num">51</span><a class="head-link" href="https://www.newsit.live/news/lawyer-held-in-chennai-for-77-lakh-flat-sale-fraud-6b3259e1c4c8adaf9b66a946" target="_blank" rel="noopener">₹77 லட்சம் பிளாட் விற்பனை மோசடி: வழக்கறிஞர் கைது</a></h3><p>கோயம்பேடு போலீஸ் கதிரேசனைக் கைது செய்தது; கோவை, திருப்பூரிலும் வழக்குகள்.</p></article><article class="story" id="story-52"><h3><span class="num">52</span><a class="head-link" href="https://www.livelaw.in/high-court/madras-high-court/madras-high-court-hrce-temple-establish-internal-vigilance-wing-564184" target="_blank" rel="noopener">கோயில் நிதி முறைகேடு தடுக்க HR&amp;CE (Hindu Religious and Charitable Endowments / இந்து சமய அறநிலையத் துறை) உள் கண்காணிப்புப் பிரிவு: உயர் நீதிமன்றம் உத்தரவு</a></h3><p>நான்கு மாதங்களில் அமைக்க வேண்டும்; சமயபுரம் கோயிலில் ₹1.46 கோடி முறைகேடு குற்றச்சாட்டு பின்னணி.</p></article></div></section>
-  <section class="cat"><div class="cat-head"><svg class="cat-icon ic" aria-hidden="true"><use href="#i-clapper"/></svg><h2>கலாச்சாரம், சினிமா &amp; விளையாட்டு</h2></div><div class="stories three"><article class="story" id="story-53"><h3><span class="num">53</span><a class="head-link" href="https://www.dailyprabhat.com/guardian-of-the-poor-tamil-nadu-cm-vijay-mk-stalin-congress-mp-manickam-tagore-remember-captain-vijayakanth-on-third-death-anniversary/" target="_blank" rel="noopener">விஜயகாந்த் 3வது நினைவு நாள்: முதல்வர், ஸ்டாலின் அஞ்சலி</a></h3><p>&quot;ஏழைகளின் பாதுகாவலர்&quot; என நினைவுகூர்ந்தனர்; கோயம்பேடு கேப்டன் கோயிலுக்குத் தேமுதிக பேரணி, மதுரையில் நினைவிடக் கோரிக்கை மீண்டும்.</p></article><article class="story" id="story-54"><h3><span class="num">54</span><a class="head-link" href="https://www.bollywoodhungama.com/amp/news/box-office-special-features/all-india-box-office-27-december-sunday-business-jumps-to-rs-85-56-crores-king-grows-to-rs-36-09-crores-eetha-crosses-rs-3-crores-while-tamil-film-irandu-vaanam-creates-sensation/" target="_blank" rel="noopener">&#x27;இரண்டு வானம்&#x27; ஞாயிறு வசூல் ₹7.77 கோடி</a></h3><p>சனிக்கிழமை ₹4.81 கோடியிலிருந்து உயர்வு; மூன்று நாட்களில் ₹20 கோடிக்கு மேல் என அறிக்கைகள். மமிதா பைஜு நன்றி பதிவு.</p></article><article class="story" id="story-55"><h3><span class="num">55</span><a class="head-link" href="https://ianslive.in/simbu-calls-karthik-subbarajs-dorothy-a-beautiful-piece-of-art--20261228074409" target="_blank" rel="noopener">கார்த்திக் சுப்பராஜின் &#x27;டோரதி&#x27;யைப் புகழ்ந்த சிம்பு</a></h3><p>&quot;அழகான கலைப் படைப்பு&quot; என நீண்ட சமூக ஊடகப் பதிவு; இளையராஜா இசை, ஒளிப்பதிவுக்கும் பாராட்டு.</p></article><article class="story" id="story-56"><h3><span class="num">56</span><a class="head-link" href="https://www.pinkvilla.com/entertainment/south/10-south-films-releasing-in-theaters-this-week-fahadh-faasils-asareeri-to-rashmika-mandannas-mysaa-1407175" target="_blank" rel="noopener">ஜன. 1 வெளியீடுகளில் தமிழில் &#x27;அசரீரி&#x27;</a></h3><p>50வது பிறந்தநாளில் வரும் மர்ம அழைப்பால் வாழ்க்கை மாறும் ராஜா மாணிக்கத்தின் கதை.</p></article><article class="story" id="story-57"><h3><span class="num">57</span><a class="head-link" href="https://test.obnews.co/Index/flowNewsDetail/id/19189245.html" target="_blank" rel="noopener">உலக ரேபிட் செஸ் சாம்பியன் வி. பிரணவ்</a></h3><p>இஸ்தான்புல்லில் இறுதிச் சுற்றில் பிரக்ஞானந்தாவை 48 நகர்வுகளில் வீழ்த்தி 10/13 புள்ளிகள், தோல்வியின்றி பட்டம்; கார்ல்சன் இரண்டாமிடம், பிரக்ஞானந்தா எட்டாமிடம்.</p></article><article class="story" id="story-58"><h3><span class="num">58</span><a class="head-link" href="https://cricfacts.com/chennai-singams-vs-falcon-risers-hyderabad-ispl-match-39-result/" target="_blank" rel="noopener">சென்னை சிங்கம்ஸ் ISPL (Indian Street Premier League / இந்திய ஸ்ட்ரீட் பிரீமியர் லீக்) தகுதிச் சுற்று 1க்கு முன்னேற்றம்</a></h3><p>ஹைதராபாத்தை 4 விக்கெட்களால் வீழ்த்தியது; இன்று மாஜி மும்பையுடன் தகுதிச் சுற்று.</p></article><article class="story" id="story-59"><h3><span class="num">59</span><a class="head-link" href="https://spiritofchennai.com/shivalik-sharma-119-baroda-beat-tamil-nadu-vijay-hazare/" target="_blank" rel="noopener">விஜய் ஹசாரே: தமிழ்நாட்டின் வெற்றித் தொடரை முடித்த பரோடா (27 டிச.)</a></h3><p>சிவாலிக் சர்மா 119 ரன்கள்; தமிழ்நாடு 237/8, பரோடா 239/5. இன்று காலை 9 மணிக்கு விதர்பாவுடன் இறுதி குழு ஆட்டம்.</p></article><article class="story" id="story-60"><h3><span class="num">60</span><a class="head-link" href="https://www.newkerala.com/news/a/vaikunta-ekadasi-thousands-witness-opening-paramapada-vasal-tns-384.htm" target="_blank" rel="noopener">ஸ்ரீரங்கம் ராப்பத்து நிறைவை நோக்கி: இன்று தீர்த்தவாரி</a></h3><p>நாளை நம்மாழ்வார் மோட்சம்; டிச. 20 பரமபத வாசல் திறப்பைத் தொடர்ந்த வைகுண்ட ஏகாதசி விழா நிறைவு கட்டத்தில்.</p></article></div></section>
+  <section class="cat"><div class="cat-head"><svg class="cat-icon ic" aria-hidden="true"><use href="#i-clapper"/></svg><h2>கலாச்சாரம், சினிமா &amp; விளையாட்டு</h2></div><div class="stories three"><article class="story" id="story-53"><h3><span class="num">53</span><a class="head-link" href="https://www.dailyprabhat.com/guardian-of-the-poor-tamil-nadu-cm-vijay-mk-stalin-congress-mp-manickam-tagore-remember-captain-vijayakanth-on-third-death-anniversary/" target="_blank" rel="noopener">விஜயகாந்த் 3வது நினைவு நாள்: முதல்வர், ஸ்டாலின் அஞ்சலி</a></h3><p>&quot;ஏழைகளின் பாதுகாவலர்&quot; என நினைவுகூர்ந்தனர்; கோயம்பேடு கேப்டன் கோயிலுக்குத் தேமுதிக பேரணி, மதுரையில் நினைவிடக் கோரிக்கை மீண்டும்.</p></article><article class="story" id="story-54"><h3><span class="num">54</span><a class="head-link" href="https://www.bollywoodhungama.com/amp/news/box-office-special-features/all-india-box-office-27-december-sunday-business-jumps-to-rs-85-56-crores-king-grows-to-rs-36-09-crores-eetha-crosses-rs-3-crores-while-tamil-film-irandu-vaanam-creates-sensation/" target="_blank" rel="noopener">&#x27;இரண்டு வானம்&#x27; ஞாயிறு வசூல் ₹7.77 கோடி</a></h3><p>சனிக்கிழமை ₹4.81 கோடியிலிருந்து உயர்வு; மூன்று நாட்களில் ₹20 கோடிக்கு மேல் என அறிக்கைகள். மமிதா பைஜு நன்றி பதிவு.</p></article><article class="story" id="story-55"><h3><span class="num">55</span><a class="head-link" href="https://ianslive.in/simbu-calls-karthik-subbarajs-dorothy-a-beautiful-piece-of-art--20261228074409" target="_blank" rel="noopener">கார்த்திக் சுப்பராஜின் &#x27;டோரதி&#x27;யைப் புகழ்ந்த சிம்பு</a></h3><p>&quot;அழகான கலைப் படைப்பு&quot; என நீண்ட சமூக ஊடகப் பதிவு; இளையராஜா இசை, ஒளிப்பதிவுக்கும் பாராட்டு.</p></article><article class="story" id="story-56"><h3><span class="num">56</span><a class="head-link" href="https://www.pinkvilla.com/entertainment/south/10-south-films-releasing-in-theaters-this-week-fahadh-faasils-asareeri-to-rashmika-mandannas-mysaa-1407175" target="_blank" rel="noopener">ஜன. 1 வெளியீடுகளில் தமிழில் &#x27;அசரீரி&#x27;</a></h3><p>50வது பிறந்தநாளில் வரும் மர்ம அழைப்பால் வாழ்க்கை மாறும் ராஜா மாணிக்கத்தின் கதை.</p></article><article class="story" id="story-57"><h3><span class="num">57</span><a class="head-link" href="https://test.obnews.co/Index/flowNewsDetail/id/19189245.html" target="_blank" rel="noopener">உலக ரேபிட் செஸ் சாம்பியன் வி. பிரணவ்</a></h3><p>இஸ்தான்புல்லில் இறுதிச் சுற்றில் பிரக்ஞானந்தாவை 48 நகர்வுகளில் வீழ்த்தி 10/13 புள்ளிகள், தோல்வியின்றி பட்டம்; கார்ல்சன் இரண்டாமிடம், பிரக்ஞானந்தா எட்டாமிடம்.</p></article><article class="story" id="story-58"><h3><span class="num">58</span><a class="head-link" href="https://cricfacts.com/chennai-singams-vs-falcon-risers-hyderabad-ispl-match-39-result/" target="_blank" rel="noopener">சென்னை சிங்கம்ஸ் ISPL (Indian Street Premier League / இந்திய ஸ்ட்ரீட் பிரீமியர் லீக்) தகுதிச் சுற்று 1க்கு முன்னேற்றம்</a></h3><p>ஹைதராபாத்தை 4 விக்கெட்களால் வீழ்த்தியது; இன்று மாஜி மும்பையுடன் தகுதிச் சுற்று.</p></article><article class="story" id="story-59"><h3><span class="num">59</span><a class="head-link" href="https://spiritofchennai.com/shivalik-sharma-119-baroda-beat-tamil-nadu-vijay-hazare/" target="_blank" rel="noopener">விஜய் ஹசாரே: தமிழ்நாட்டின் வெற்றித் தொடரை முடித்த பரோடா (27 டிச.)</a></h3><p>சிவாலிக் சர்மா 119 ரன்கள்; தமிழ்நாடு 237/8, பரோடா 239/5. இன்று 9.00 AM-க்கு விதர்பாவுடன் இறுதி குழு ஆட்டம்.</p></article><article class="story" id="story-60"><h3><span class="num">60</span><a class="head-link" href="https://www.newkerala.com/news/a/vaikunta-ekadasi-thousands-witness-opening-paramapada-vasal-tns-384.htm" target="_blank" rel="noopener">ஸ்ரீரங்கம் ராப்பத்து நிறைவை நோக்கி: இன்று தீர்த்தவாரி</a></h3><p>நாளை நம்மாழ்வார் மோட்சம்; டிச. 20 பரமபத வாசல் திறப்பைத் தொடர்ந்த வைகுண்ட ஏகாதசி விழா நிறைவு கட்டத்தில்.</p></article></div></section>
 
   <aside class="watch" aria-label="இன்று கவனிக்க">
     <h2>👀 இன்று கவனிக்க</h2>
-    <ul><li>முதல்வர் விஜய் திருநெல்வேலி–அம்பாசமுத்திரம் பயணம், திட்டத் திறப்புகள் (செய்தி 27)</li><li>15 மாவட்டங்களில் மழை; சென்னை பகுதி மேகமூட்டம் (செய்தி 23)</li><li>அடையாறு மேம்பாலம் மூடல், போக்குவரத்து மாற்றங்கள் (செய்தி 19)</li><li>மேகதாது: பிரதமரைச் சந்திக்கும் அனைத்துக் கட்சிக் குழுவுக்கான நேரம் உறுதியாகக் காத்திருப்பு (செய்தி 1)</li><li>ஸ்ரீரங்கம் தீர்த்தவாரி இன்று, நம்மாழ்வார் மோட்சம் நாளை (செய்தி 60)</li><li>விஜய் ஹசாரே: தமிழ்நாடு–விதர்பா காலை 9 மணி; ISPL தகுதிச் சுற்றில் சென்னை சிங்கம்ஸ் (செய்தி 58, 59)</li></ul>
+    <ul><li>முதல்வர் விஜய் திருநெல்வேலி–அம்பாசமுத்திரம் பயணம், திட்டத் திறப்புகள் (செய்தி 27)</li><li>15 மாவட்டங்களில் மழை; சென்னை பகுதி மேகமூட்டம் (செய்தி 23)</li><li>அடையாறு மேம்பாலம் மூடல், போக்குவரத்து மாற்றங்கள் (செய்தி 19)</li><li>மேகதாது: பிரதமரைச் சந்திக்கும் அனைத்துக் கட்சிக் குழுவுக்கான நேரம் உறுதியாகக் காத்திருப்பு (செய்தி 1)</li><li>ஸ்ரீரங்கம் தீர்த்தவாரி இன்று, நம்மாழ்வார் மோட்சம் நாளை (செய்தி 60)</li><li>விஜய் ஹசாரே: தமிழ்நாடு–விதர்பா 9.00 AM; ISPL தகுதிச் சுற்றில் சென்னை சிங்கம்ஸ் (செய்தி 58, 59)</li></ul>
   </aside>
 
   <h2 class="data-head"><svg class="ic" aria-hidden="true"><use href="#i-orbit"/></svg>ஜோதிடம்</h2>
@@ -1021,14 +1096,27 @@
   }
 
   /* ---------- formatting ---------- */
-  function fmtHours(h) {
-    if (h === null || h === undefined || isNaN(h)) return "—";
+  /* AM/PM standard (Elite, 29 Dec 2026): every clock time in the
+     paper is "9.26 AM" style, and every range shows start → end
+     with AM/PM on both ends, e.g. "9.26 AM → 12.08 PM". Rounding
+     happens first, so 11.999 reads 12.00 PM, never 12.00 AM. */
+  function clockParts(h) {
     var mins = Math.round(((h % 24) + 24) % 24 * 60) % 1440;
-    return pad(Math.floor(mins / 60)) + ":" + pad(mins % 60);
+    var hh24 = Math.floor(mins / 60);
+    var hh = hh24 % 12; if (hh === 0) hh = 12;
+    return { clock: hh + "." + pad(mins % 60), mer: hh24 < 12 ? "AM" : "PM" };
   }
-  function fmtMsLocal(ms, offset) {
+  function fmtTime(h) {
+    if (h === null || h === undefined || isNaN(h)) return "—";
+    var p = clockParts(h);
+    return p.clock + " " + p.mer;
+  }
+  function fmtRange(a, b) { return fmtTime(a) + " → " + fmtTime(b); }
+  function fmtMsTime(ms, offset, dateVal) {
     var d = new Date(ms + offset * 3600000);
-    return pad(d.getUTCHours()) + ":" + pad(d.getUTCMinutes());
+    var h = d.getUTCHours() + d.getUTCMinutes() / 60;
+    var extra = localDateStr(ms, offset) !== dateVal ? " (அடுத்த நாள்)" : "";
+    return fmtTime(h) + extra;
   }
   function localDateStr(ms, offset) {
     var d = new Date(ms + offset * 3600000);
@@ -1091,30 +1179,6 @@
     var yearName = YEAR_NAMES[((startYear - 2026 + 39) % 60 + 60) % 60];
     return { month: TAMIL_MONTH[monthIdx], day: tamilDay, yearName: yearName };
   }
-  /* Dinamalar-style time: காலை 7.31 / மதியம் 3.00 / இரவு 8.03 */
-  function periodTa(h) {
-    h = ((h % 24) + 24) % 24;
-    if (h >= 4 && h < 12) return "காலை";
-    if (h >= 12 && h < 16) return "மதியம்";
-    if (h >= 16 && h < 19) return "மாலை";
-    return "இரவு";
-  }
-  function clockTa(h) {
-    var mins = Math.round(((h % 24) + 24) % 24 * 60) % 1440;
-    var hh = Math.floor(mins / 60) % 12; if (hh === 0) hh = 12;
-    return hh + "." + pad(mins % 60);
-  }
-  function fmtTa(h) { return periodTa(h) + " " + clockTa(h); }
-  function fmtRangeTa(a, b) {
-    if (periodTa(a) === periodTa(b)) return periodTa(a) + " " + clockTa(a) + " - " + clockTa(b);
-    return fmtTa(a) + " - " + fmtTa(b);
-  }
-  function fmtMsTa(ms, offset, dateVal) {
-    var d = new Date(ms + offset * 3600000);
-    var h = d.getUTCHours() + d.getUTCMinutes() / 60;
-    var extra = localDateStr(ms, offset) !== dateVal ? " (அடுத்த நாள்)" : "";
-    return fmtTa(h) + extra;
-  }
 
   /* ---------- timing blocks model (Elite, 29 Dec 2026) ----------
      TOP masthead blocks: TODAY at the reader's place (Chennai
@@ -1145,15 +1209,15 @@
     }
     function segRangeText(segNo) {
       var s = riseH + (segNo - 1) * seg;
-      return fmtRangeTa(s, s + seg);
+      return fmtRange(s, s + seg);
     }
     return {
       goodTexts: isNila
-        ? ["காலை 7.55 - 12.10", "மதியம் 1.36 - 3.01", "மாலை 4.26 - 5.51"]
-        : goodRanges.map(function (rg) { return fmtRangeTa(rg[0], rg[1]); }),
-      rahuText: isNila ? "மாலை 3.01 - 4.27" : segRangeText(RAHU_SEG[weekday]),
-      yamaText: isNila ? "காலை 9.20 - 10.46" : segRangeText(YAMA_SEG[weekday]),
-      kuliText: isNila ? "மதியம் 12.11 - 1.36" : segRangeText(KULI_SEG[weekday])
+        ? ["7.55 AM → 12.10 PM", "1.36 PM → 3.01 PM", "4.26 PM → 5.51 PM"]
+        : goodRanges.map(function (rg) { return fmtRange(rg[0], rg[1]); }),
+      rahuText: isNila ? "3.01 PM → 4.27 PM" : segRangeText(RAHU_SEG[weekday]),
+      yamaText: isNila ? "9.20 AM → 10.46 AM" : segRangeText(YAMA_SEG[weekday]),
+      kuliText: isNila ? "12.11 PM → 1.36 PM" : segRangeText(KULI_SEG[weekday])
     };
   }
   /* Today at the current place: reader location if allowed, else
@@ -1181,6 +1245,21 @@
   /* TOP blocks only. Called on load, when location arrives, and on
      the minute tick (so they roll to the new day at midnight) —
      never from the date picker. */
+  /* நல்ல நேரம் ranges: whole ranges joined by " · ", never split
+     mid-range. Masthead breaks after the second range (two ranges
+     on line one, the rest on line two; the stacked phone/tablet
+     blocks are full width, so the same two lines fit there). The
+     bottom card
+     wraps naturally: one line on desktop, max two on phone. */
+  function goodRangesHtml(texts, breakAfterTwo) {
+    return texts.map(function (t, i) {
+      var last = i === texts.length - 1;
+      var brk = breakAfterTwo && i === 1 && texts.length > 2;
+      return '<span class="time-range">' + t + "</span>" +
+        (brk ? '<br class="range-break">' :
+         last ? "" : '<span class="range-sep"> · </span>');
+    }).join("");
+  }
   function renderMasthead() {
     var t = todayAtPlace();
     var tm = computeTimings(t.y, t.m, t.day, t.place);
@@ -1188,7 +1267,7 @@
       var el = document.getElementById(id);
       if (el) el.innerHTML = html;
     }
-    setMasthead("mastGood", tm.goodTexts.join("<br>"));
+    setMasthead("mastGood", goodRangesHtml(tm.goodTexts, true));
     setMasthead("mastRahu", tm.rahuText);
     setMasthead("mastYama", tm.yamaText);
     setMasthead("mastKuli", tm.kuliText);
@@ -1220,17 +1299,6 @@
     var karana = nextCrossing(function (ms) { return sidereal(ms).elong; }, sunriseMs, 6);
     var tithiIdx = ((tithi.idx % 30) + 30) % 30;
 
-    function until(cross, nextName) {
-      if (!cross.endMs) return "";
-      var extra = localDateStr(cross.endMs, place.offset) !== dateVal ? " (அடுத்த நாள்)" : "";
-      return ' <span class="until">' + fmtMsLocal(cross.endMs, place.offset) + extra +
-             " வரை, பின் " + esc(nextName) + "</span>";
-    }
-    function segRange(segNo) {
-      var a = riseH + (segNo - 1) * seg, b = a + seg;
-      return fmtHours(a) + "–" + fmtHours(b);
-    }
-
     /* Gowri + nalla neram (merged good segments) */
     var gowri = GOWRI_DAY[weekday];
     var nowLocalH = null;
@@ -1244,7 +1312,9 @@
       var good = !!GOWRI_GOOD[gowri[i]];
       var isNow = nowLocalH !== null && nowLocalH >= a && nowLocalH < b;
       chips += '<span class="gowri-chip ' + (good ? "good" : "bad") + (isNow ? " now" : "") + '">' +
-        "<b>" + GOWRI_NAME[gowri[i]] + "</b>" + fmtHours(a) + "–" + fmtHours(b) +
+        "<b>" + GOWRI_NAME[gowri[i]] + '</b><span class="gowri-time">' +
+        '<span class="time-range">' + fmtTime(a) + " →</span> " +
+        '<span class="time-range">' + fmtTime(b) + "</span></span>" +
         (isNow ? '<span class="now-tag">இப்போது</span>' : "") + "</span>";
     }
 
@@ -1283,8 +1353,7 @@
     var rahuText = bottomTimings.rahuText;
     var yamaText = bottomTimings.yamaText;
     var kuliText = bottomTimings.kuliText;
-    var nallaNeram = bottomTimings.goodTexts.map(timeRangeHtml)
-      .join('<span class="range-sep"> · </span>');
+    var nallaNeram = goodRangesHtml(bottomTimings.goodTexts, false);
     function timingCard(label, value, cls, icn) {
       return '<div class="timing-card ' + cls + '"><dt>' + icon(icn) + label + "</dt><dd>" + value + "</dd></div>";
     }
@@ -1313,19 +1382,19 @@
     var rowsHtml =
       '<div class="panchangam" id="panchangam"><h3>' + icon("compass") + '<span>பஞ்சாங்கம்</span></h3><dl class="pan-rows">' +
       panRow("திதி", isNila ? "கிருஷ்ண பட்ச சஷ்டி" : tithiName(tithiIdx), "", "moon") +
-      panRow("திதி நேரம்", isNila ? "சஷ்டி மதியம் 1.25 வரை, பின் சப்தமி" : tithiShort + " " + fmtMsTa(tithi.endMs, place.offset, dateVal), "", "clock") +
-      panRow("நட்சத்திரம்", isNila ? "பூரம் மதியம் 3.43 வரை, பின் உத்திரம்" : nakName + " " + fmtMsTa(nak.endMs, place.offset, dateVal), "", "sparkle") +
-      panRow("யோகம்", isNila ? 'ஆயுஷ்மான் <span class="until">மதியம் 3.31 வரை</span>' : YOGA[((yoga.idx % 27) + 27) % 27] +
-        ' <span class="until">' + fmtMsTa(yoga.endMs, place.offset, dateVal) + " வரை</span>", "", "lotus") +
-      panRow("கரணம்", isNila ? 'வணிஜம் <span class="until">மதியம் 1.25 வரை</span>' : karanaName(karana.idx) +
-        ' <span class="until">' + fmtMsTa(karana.endMs, place.offset, dateVal) + " வரை</span>", "", "gear") +
-      panRow("சந்திராஷ்டமம்", isNila ? "மகரம் இரவு 9.37 வரை, பின் கும்பம்" : RASI[chandraRasi], "chandra", "alert") +
+      panRow("திதி நேரம்", isNila ? "சஷ்டி 1.25 PM வரை, பின் சப்தமி" : tithiShort + " " + fmtMsTime(tithi.endMs, place.offset, dateVal), "", "clock") +
+      panRow("நட்சத்திரம்", isNila ? "பூரம் 3.43 PM வரை, பின் உத்திரம்" : nakName + " " + fmtMsTime(nak.endMs, place.offset, dateVal), "", "sparkle") +
+      panRow("யோகம்", isNila ? 'ஆயுஷ்மான் <span class="until">3.31 PM வரை</span>' : YOGA[((yoga.idx % 27) + 27) % 27] +
+        ' <span class="until">' + fmtMsTime(yoga.endMs, place.offset, dateVal) + " வரை</span>", "", "lotus") +
+      panRow("கரணம்", isNila ? 'வணிஜம் <span class="until">1.25 PM வரை</span>' : karanaName(karana.idx) +
+        ' <span class="until">' + fmtMsTime(karana.endMs, place.offset, dateVal) + " வரை</span>", "", "gear") +
+      panRow("சந்திராஷ்டமம்", isNila ? "மகரம் 9.37 PM வரை, பின் கும்பம்" : RASI[chandraRasi], "chandra", "alert") +
       panRow("சூலம்", SOOLAM[weekday][0], "", "compass") +
       panRow("பரிகாரம்", SOOLAM[weekday][1], "", "leaf") +
       panRow("விசேஷம்", isNila ? "சஷ்டி விரதம்" : vrathamToday,
         (isNila || vrathamToday !== "விசேஷ விரதம் இல்லை") ? "special" : "", "lamp") +
-      panRow("சூரிய உதயம்", isNila ? "காலை 6.30" : fmtTa(times.rise), "sun", "sunrise") +
-      panRow("சூரிய அஸ்தமனம்", isNila ? "மாலை 5.52" : fmtTa(times.set), "sun", "sunset") +
+      panRow("சூரிய உதயம்", isNila ? "6.30 AM" : fmtTime(times.rise), "sun", "sunrise") +
+      panRow("சூரிய அஸ்தமனம்", isNila ? "5.52 PM" : fmtTime(times.set), "sun", "sunset") +
       "</dl>" +
       '<p class="cal-foot">' + icon("compass") + ' *திதி, நட்சத்திரம் முடியும் நேரம் — ' +
       esc(place.label) + " நேரம்.</p></div>";
