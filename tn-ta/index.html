@@ -512,6 +512,42 @@
     .data-cell h3{font-size:13.5px;gap:5px}
     .data-cell h3 .ic{width:18px;height:18px}
   }
+
+  /* ===== layout fixes 29 Dec 2026 (Elite screenshots) ===== */
+  /* complete borders on every data box and every story box, all four sides */
+  .data-strip{gap:10px}
+  .data-cell,.data-cell:first-child,.data-cell+.data-cell{
+    border:1.5px solid #d9d4c7;background:#fff}
+  .stories{gap:10px}
+  article.story{border:1.5px solid #d9d4c7;background:#fff;padding:14px}
+  article.lead{border:1.5px solid #d9d4c7;background:#fff;padding:14px;min-width:0}
+  @media(min-width:700px){
+    article.story{padding:14px}
+    article.story:nth-child(even){border-left:1.5px solid #d9d4c7;padding-left:14px}
+  }
+  @media(min-width:1020px){
+    .stories.three article.story:nth-child(even),
+    .stories.three article.story:not(:nth-child(3n+1)){
+      border-left:1.5px solid #d9d4c7;padding-left:14px}
+  }
+  /* modest, uniform lead sizes; no hyphen/anywhere breaks in Tamil headings */
+  .lead-banner{padding:16px 14px 14px}
+  .lead-banner .banner-title{
+    font-size:clamp(1.35rem,4.5vw,2rem);line-height:1.3;margin-bottom:12px;
+    overflow-wrap:break-word;hyphens:none;text-shadow:none}
+  .lead-banner li{
+    font-size:clamp(.95rem,3.8vw,1.08rem);line-height:1.55;font-weight:700;
+    margin-bottom:9px;overflow-wrap:break-word;hyphens:none;text-shadow:none}
+  .lead h2{font-size:clamp(1.2rem,4vw,1.6rem);line-height:1.35;
+    overflow-wrap:break-word;hyphens:none}
+  .lead p,article.story p{hyphens:none}
+  @media(max-width:640px){
+    .lead-banner .banner-title{font-size:22px}
+    .lead-banner li{font-size:15px}
+    .lead h2{font-size:19px}
+    article.story{padding:12px 13px}
+    article.lead{padding:12px 13px}
+  }
 </style>
 </head>
 <body>
@@ -525,7 +561,6 @@
   <h1 class="masthead">தமிழ்நாடு காலை இதழ்</h1>
   <div class="edition-line">
     <span><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg><span><strong>செவ்வாய், 29 டிசம்பர் 2026</strong> · மார்கழி 14, பராபவ ஆண்டு</span></span>
-    <span class="edition-badge">காலை 5 மணி IST</span>
     <span><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg>தமிழ்நாடு</span>
   </div>
   <p class="standfirst">காலை 5 மணி IST இதழ். பெரும்பாலான செய்திகள் 28 டிசம்பர்; 72 மணி நேரத்திற்குள் உள்ள சில முக்கிய செய்திகள் தேதியுடன். 🔥: இன்று உறுதிப்படுத்தப்பட்ட சமூக ஊடக trending செய்தி இல்லை, எனவே 🔥 இல்லை.</p>
@@ -569,12 +604,11 @@
     <ul><li>முதல்வர் விஜய் திருநெல்வேலி–அம்பாசமுத்திரம் பயணம், திட்டத் திறப்புகள் (செய்தி 27)</li><li>15 மாவட்டங்களில் மழை; சென்னை பகுதி மேகமூட்டம் (செய்தி 23)</li><li>அடையாறு மேம்பாலம் மூடல், போக்குவரத்து மாற்றங்கள் (செய்தி 19)</li><li>மேகதாது: பிரதமரைச் சந்திக்கும் அனைத்துக் கட்சிக் குழுவுக்கான நேரம் உறுதியாகக் காத்திருப்பு (செய்தி 1)</li><li>ஸ்ரீரங்கம் தீர்த்தவாரி இன்று, நம்மாழ்வார் மோட்சம் நாளை (செய்தி 60)</li><li>விஜய் ஹசாரே: தமிழ்நாடு–விதர்பா காலை 9 மணி; ISPL தகுதிச் சுற்றில் சென்னை சிங்கம்ஸ் (செய்தி 58, 59)</li></ul>
   </aside>
 
-  <h2 class="data-head"><svg class="ic" aria-hidden="true"><use href="#i-orbit"/></svg>ஜோதிடம் — சென்னை (NILA, திருக்கணிதம்)</h2>
+  <h2 class="data-head"><svg class="ic" aria-hidden="true"><use href="#i-orbit"/></svg>ஜோதிடம்</h2>
   <!-- ASTRO BOX (dynamic daily calendar, computed in the browser) -->
   <section class="astro" lang="ta" aria-label="தினசரி காலண்டர் ஜோதிடம் பஞ்சாங்கம்">
     <div class="astro-head">
       <h2><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg>தினசரி காலண்டர்</h2>
-      <span class="method-badge"><svg class="ic" aria-hidden="true"><use href="#i-compass"/></svg>திருக்கணிதம் · NILA</span>
       <button type="button" class="today-btn" id="astroToday"><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg>இன்று</button>
     </div>
     <p class="astro-place" id="astroPlaceLine"></p>
@@ -589,28 +623,15 @@
       <span class="place-label"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>இடம்</span>
       <span class="place-toggle" role="group" aria-label="இடம் தேர்வு">
         <button type="button" id="placeChennai" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="#i-temple"/></svg>சென்னை</button>
-        <button type="button" id="placeNewcastle" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-building"/></svg>நியூகாசில்</button>
-        <button type="button" id="placeCustom" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg>தனிப்பயன்</button>
         <button type="button" id="placeReader" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>உங்கள் இடம்</button>
       </span>
     </div>
-    <span class="custom-fields" id="customFields">
-      <label>அட்சரேகை (lat)
-        <input type="number" id="customLat" step="0.0001" min="-90" max="90" value="13.0827">
-      </label>
-      <label>தீர்க்கரேகை (lon)
-        <input type="number" id="customLon" step="0.0001" min="-180" max="180" value="80.2707">
-      </label>
-      <label>UTC வித்தியாசம் (மணி)
-        <input type="number" id="customOffset" step="0.25" min="-12" max="14" value="5.5">
-      </label>
-    </span>
 
     <p class="astro-note" id="geoNote"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg> உங்கள் இடத்திற்கான நேரங்களைக் காட்ட உலாவி இட அனுமதி கேட்கும் — எடுத்துக்காட்டாக மதுரையில் இருந்தால் மதுரை நேரங்களே தானாக வரும். அனுமதி இல்லையெனில் சென்னை (IST) நேரங்கள் காட்டப்படும். இடம் இந்த உலாவியில் மட்டுமே பயன்படுத்தப்படும்; எங்கும் அனுப்பப்படவோ சேமிக்கப்படவோ மாட்டாது. <span id="geoStatus" role="status"></span></p>
 
     <div id="astroBody"></div>
 
-    <p class="astro-note"><b>கணிப்பு முறை:</b> திருக்கணிதம் (வானியல் அடிப்படை) · NILA — சூரிய–சந்திர நிலைகள் லாஹிரி அயனாம்சத்துடன் உங்கள் உலாவியிலேயே கணக்கிடப்படுகின்றன. வாக்கியம் முறை அச்சு காலண்டர்களில் திதி, நட்சத்திரம் முடியும் நேரங்களும் ராகு காலம் போன்ற பிரிவுகளும் வேறுபடலாம்; அது முறை வேறுபாடு, பிழை அல்ல. தோராயக் கணிப்பு என்பதால் நேரங்கள் சில நிமிடங்கள் மாறலாம்.</p>
+    <p class="astro-note">சூரிய–சந்திர நிலைகள் உங்கள் உலாவியிலேயே கணக்கிடப்படுகின்றன. அச்சு காலண்டர்களில் திதி, நட்சத்திரம் முடியும் நேரங்களும் ராகு காலம் போன்ற பிரிவுகளும் வேறுபடலாம்; அது முறை வேறுபாடு, பிழை அல்ல. தோராயக் கணிப்பு என்பதால் நேரங்கள் சில நிமிடங்கள் மாறலாம்.</p>
   </section>
 
   <footer>
@@ -815,7 +836,6 @@
 
   /* ---------- place / date state ---------- */
   var PRESETS = [
-    { name: "நியூகாசில்", lat: 54.9783, lon: -1.6178 },
     { name: "சென்னை", lat: 13.0827, lon: 80.2707 },
     { name: "மதுரை", lat: 9.9252, lon: 78.1198 },
     { name: "லண்டன்", lat: 51.5074, lon: -0.1278 }
@@ -855,19 +875,7 @@
       return { lat: state.readerLat, lon: state.readerLon, offset: off, label: label,
                tz: "UTC" + (off >= 0 ? "+" : "") + off };
     }
-    if (state.mode === "custom") {
-      var lat = parseFloat(document.getElementById("customLat").value);
-      var lon = parseFloat(document.getElementById("customLon").value);
-      var coff = parseFloat(document.getElementById("customOffset").value);
-      if (isNaN(lat)) lat = 13.0827;
-      if (isNaN(lon)) lon = 80.2707;
-      if (isNaN(coff)) coff = 5.5;
-      return { lat: lat, lon: lon, offset: coff, label: "தனிப்பயன் இடம் (" + lat.toFixed(2) + ", " + lon.toFixed(2) + ")",
-               tz: "UTC" + (coff >= 0 ? "+" : "") + coff };
-    }
-    var uoff = ukOffset(y, m, day);
-    return { lat: 54.9783, lon: -1.6178, offset: uoff,
-             label: "நியூகாசில் அபான் டைன்", tz: uoff ? "BST (UTC+1)" : "GMT (UTC+0)" };
+    return { lat: 13.0827, lon: 80.2707, offset: 5.5, label: "சென்னை", tz: "IST (UTC+5:30)" };
   }
 
   /* ---------- formatting ---------- */
@@ -1103,7 +1111,7 @@
       panRow("சூரிய உதயம்", isNila ? "காலை 6.30" : fmtTa(times.rise), "sun", "sunrise") +
       panRow("சூரிய அஸ்தமனம்", isNila ? "மாலை 5.52" : fmtTa(times.set), "sun", "sunset") +
       "</dl>" +
-      '<p class="cal-foot">' + icon("compass") + ' *திதி, நட்சத்திரம் முடியும் நேரம் திருக்கணிதம் (NILA) முறையில் கணிக்கப்பட்டது — ' +
+      '<p class="cal-foot">' + icon("compass") + ' *திதி, நட்சத்திரம் முடியும் நேரம் — ' +
       esc(place.label) + " நேரம்.</p></div>";
 
     /* Astro visuals: moon phase, sunrise arc, rasi kattam (all from live state) */
@@ -1195,9 +1203,7 @@
   dateInput.value = "2026-12-29"; /* edition date; Chennai default */
 
   var buttons = {
-    newcastle: document.getElementById("placeNewcastle"),
     chennai: document.getElementById("placeChennai"),
-    custom: document.getElementById("placeCustom"),
     reader: document.getElementById("placeReader")
   };
   function setMode(mode, manual) {
@@ -1206,22 +1212,12 @@
     Object.keys(buttons).forEach(function (k) {
       buttons[k].setAttribute("aria-pressed", k === mode ? "true" : "false");
     });
-    document.getElementById("customFields").className =
-      "custom-fields" + (mode === "custom" ? " open" : "");
     if (manual && mode !== "reader") document.getElementById("geoStatus").textContent = "";
     render();
   }
-  buttons.newcastle.addEventListener("click", function () { setMode("newcastle", true); });
   buttons.chennai.addEventListener("click", function () { setMode("chennai", true); });
-  buttons.custom.addEventListener("click", function () { setMode("custom", true); });
   buttons.reader.addEventListener("click", function () { requestLocation(true); });
   dateInput.addEventListener("change", render);
-  ["customLat", "customLon", "customOffset"].forEach(function (id) {
-    document.getElementById(id).addEventListener("input", function () {
-      state.userOverrode = true;
-      if (state.mode === "custom") render();
-    });
-  });
   document.getElementById("astroToday").addEventListener("click", function () {
     dateInput.value = todayInChennai();
     render();
@@ -1246,10 +1242,6 @@
       if (!manual && state.userOverrode) return; /* manual choice wins */
       state.readerLat = pos.coords.latitude;
       state.readerLon = pos.coords.longitude;
-      document.getElementById("customLat").value = state.readerLat.toFixed(4);
-      document.getElementById("customLon").value = state.readerLon.toFixed(4);
-      var p = dateInput.value.split("-").map(Number);
-      document.getElementById("customOffset").value = readerOffset(p[0], p[1], p[2]);
       status.textContent = "உங்கள் இடத்திற்கான நேரங்கள் காட்டப்படுகின்றன.";
       setMode("reader", manual);
     }, function () {
