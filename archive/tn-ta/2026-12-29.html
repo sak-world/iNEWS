@@ -846,15 +846,14 @@
     .ms-reveal.ms-in{animation:none}
   }
 
-  /* ===== district wiring, 29 Dec 2026 (Elite) =====
-     District row immediately after the Top 5 News box as one
-     full-width line (phone: Top 5 → district row → lead;
-     desktop: Top 5 beside the lead, district row spanning
-     the full width under both, so சென்னை and the selector
-     never wrap/stack). சென்னை keeps the blue underline;
-     மாவட்ட செய்திகள் ⌄ is a curved-corner pill selector
-     opening the five direction choices, each linking to the
-     relative district/ page. Second link in the footer. */
+  /* ===== district banner, 29 Dec 2026 (Elite) =====
+     Panchangam-style banner after the Top 5 News box (phone:
+     Top 5 → district banner → lead; desktop: Top 5 beside the
+     lead, banner spanning the full width under both). Tapping
+     the banner opens the five direction choices in flow below
+     it — no absolute positioning, so nothing can overlap or
+     spill on a phone. Each choice links to the relative
+     district/ page. Second link in the footer. */
   .front-grid{grid-template-areas:"five" "district" "lead"}
   @media(min-width:860px){
     .front-grid{grid-template-areas:"five lead" "district district"}
@@ -862,37 +861,36 @@
   .front-left{display:contents}
   .front-left>.five{grid-area:five;width:100%}
   .front-grid>article.lead{grid-area:lead}
-  .district-row{grid-area:district;display:flex;align-items:center;
-    flex-wrap:nowrap;justify-content:space-between;
-    gap:10px 18px;margin:0;width:100%;max-width:100%;
+  .district-banner{grid-area:district;width:100%;max-width:820px;
+    margin:0 auto;min-width:0;
     font-family:"Noto Sans Tamil","Segoe UI",system-ui,sans-serif}
-  .district-title{margin:0;min-width:0;font-weight:800;color:#14181d;
-    font-size:clamp(28px,6vw,40px);line-height:1.3;white-space:nowrap}
-  .district-title a{color:inherit;text-decoration:none;display:inline-block;
-    padding-bottom:7px;border-bottom:6px solid #0b6bcb}
-  .district-title a:hover,.district-title a:focus-visible{color:#0b6bcb}
-  .district-select{position:relative;margin-left:auto;min-width:0;max-width:100%;
-    flex:0 1 auto}
-  .district-select summary{list-style:none;cursor:pointer;
-    display:flex;align-items:center;gap:12px;min-height:52px;
-    width:100%;max-width:100%;box-sizing:border-box;
-    background:#f0f0ee;border:1px solid #e3e3e0;border-radius:999px;
-    padding:11px 22px;color:#14181d;font-weight:600;white-space:nowrap;
-    font-size:clamp(17px,4.5vw,20px);line-height:1.35}
-  .district-select summary::-webkit-details-marker{display:none}
-  .district-select summary:hover{background:#e9e9e6}
-  .district-select summary:focus-visible{outline:2px solid #0b6bcb;outline-offset:2px}
-  .district-select .chev{font-size:.85em;line-height:1;transition:transform .2s ease}
-  .district-select[open] .chev{transform:rotate(180deg)}
-  .district-menu{position:absolute;right:0;top:calc(100% + 8px);z-index:40;
-    min-width:min(252px,calc(100vw - 32px));max-width:calc(100vw - 32px);
-    background:#fff;border:1px solid #dfe3e8;border-radius:20px;
-    box-shadow:0 10px 30px rgba(20,30,45,.16);padding:6px}
+  .district-banner-head{list-style:none;cursor:pointer;
+    display:flex;align-items:center;justify-content:space-between;
+    gap:16px;width:100%;max-width:100%;min-width:0;box-sizing:border-box;
+    background:linear-gradient(135deg,#1d1547 0%,#150f36 55%,#100b2a 100%);
+    border-radius:18px;padding:18px 22px;
+    box-shadow:0 6px 18px rgba(21,15,54,.22)}
+  .district-banner-head::-webkit-details-marker{display:none}
+  .district-banner-head:hover{filter:brightness(1.12)}
+  .district-banner-head:focus-visible{outline:3px solid #f2c14e;outline-offset:3px}
+  .district-banner-title{display:block;font-family:"Noto Serif Tamil",serif;
+    font-weight:800;font-size:clamp(21px,5.8vw,35px);line-height:1.25;
+    color:#f2c14e;overflow-wrap:break-word}
+  .district-banner .pan-banner-arrow{transition:transform .25s ease}
+  .district-banner[open] .pan-banner-arrow{transform:rotate(90deg)}
+  .district-menu{display:grid;gap:4px;margin-top:8px;width:100%;
+    max-width:100%;min-width:0;box-sizing:border-box;
+    grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));
+    background:linear-gradient(135deg,#1d1547 0%,#150f36 55%,#100b2a 100%);
+    border-radius:18px;padding:8px;
+    box-shadow:0 6px 18px rgba(21,15,54,.22)}
   .district-menu a{display:flex;align-items:center;justify-content:space-between;
-    gap:16px;min-height:46px;padding:10px 14px;border-radius:14px;
-    color:#14181d;text-decoration:none;font-size:17px;font-weight:700}
-  .district-menu a:hover,.district-menu a:focus-visible{background:#eef4fb;color:#0b6bcb}
-  .district-menu a small{color:#5b6470;font-size:13.5px;font-weight:500;white-space:nowrap}
+    gap:16px;min-height:48px;padding:10px 14px;border-radius:12px;min-width:0;
+    color:#ece8fa;text-decoration:none;font-size:17px;font-weight:700}
+  .district-menu a:hover,.district-menu a:focus-visible{
+    background:rgba(242,193,78,.16);color:#f2c14e}
+  .district-menu a:focus-visible{outline:2px solid #f2c14e;outline-offset:-2px}
+  .district-menu a small{color:#b9b2dd;font-size:13.5px;font-weight:500;white-space:nowrap}
   .footer-district{margin:12px 0 6px}
   .footer-district a{display:inline-flex;align-items:center;gap:7px;
     font-family:"Noto Sans Tamil","Segoe UI",system-ui,sans-serif;
@@ -903,12 +901,12 @@
   .footer-district .ic{color:#0b6bcb}
   @media(max-width:640px){
     .front-left{gap:16px}
-    .district-row{gap:8px 10px}
-    .district-title{font-size:28px}
-    .district-title a{padding-bottom:5px;border-bottom-width:5px}
-    .district-select summary{min-height:48px;padding:10px 14px;font-size:16.5px;gap:8px}
+    .district-banner-head{gap:12px;border-radius:16px;padding:15px 17px}
+    .district-banner .pan-banner-sub{font-size:12px;letter-spacing:0}
+    .district-menu{border-radius:16px}
   }
-  @media(prefers-reduced-motion:reduce){.district-select .chev{transition:none}}
+  @media(prefers-reduced-motion:reduce){
+    .district-banner .pan-banner-arrow{transition:none}}
   @media print{.ms-progress,.ms-mini,.ms-fab{display:none!important}}
 
   /* ===== Panchangam banner, 29 Dec 2026 (Elite) =====
@@ -994,19 +992,19 @@
       <h2><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg><span>Top 5 News</span></h2>
       <ol><li>மேகதாது அணைக்கு 12 கட்சிகள் ஒருமித்த எதிர்ப்பு; முதல்வர் விஜய் தலைமையில் பிரதமரைச் சந்திக்க அனைத்துக் கட்சிக் குழு. (செய்தி 1)</li><li>இன்று 15 மாவட்டங்களில் மழை வாய்ப்பு; சென்னை நீர்த்தேக்கங்கள் 29.41% மட்டுமே, ஒரு நாள் விட்டு ஒரு நாள் குடிநீர். (செய்தி 13, 23)</li><li>வறட்சி அறிவிப்பு, ஏக்கருக்கு ₹35,000 கோரி தூத்துக்குடி, திருநெல்வேலி, திருச்சியில் விவசாயிகள் போராட்டம். (செய்தி 24, 25)</li><li>அதிமுக பொதுக்குழு 19 தீர்மானங்கள்; தூத்துக்குடியில் திமுக–காங்கிரஸ் மோதல், கூட்டணி பதற்றம் தீவிரம். (செய்தி 4, 6)</li><li>உலக ரேபிட் செஸ்: பிரக்ஞானந்தாவை வீழ்த்தி வி. பிரணவ் சாம்பியன்; ஆனந்துக்குப் பின் இந்தியாவின் இரண்டாவது வெற்றி. (செய்தி 57)</li></ol>
     </aside>
-    <div class="district-row">
-      <h2 class="district-title"><a href="district/?direction=north" aria-label="சென்னை மாவட்ட செய்திகள்">சென்னை</a></h2>
-      <details class="district-select">
-        <summary aria-label="மாவட்ட செய்திகள் — திசை தேர்வு">மாவட்ட செய்திகள் <span class="chev" aria-hidden="true">⌄</span></summary>
-        <nav class="district-menu" aria-label="மாவட்ட செய்திகள் திசைகள்">
-          <a href="district/?direction=north">வடக்கு <small>சென்னை</small></a>
-          <a href="district/?direction=south">தெற்கு <small>மதுரை</small></a>
-          <a href="district/?direction=west">மேற்கு <small>கோயம்புத்தூர்</small></a>
-          <a href="district/?direction=east">கிழக்கு <small>தஞ்சாவூர்</small></a>
-          <a href="district/?direction=central">மத்திய <small>திருச்சிராப்பள்ளி</small></a>
-        </nav>
-      </details>
-    </div>
+    <details class="district-banner">
+      <summary class="district-banner-head" aria-label="மாவட்ட செய்திகள் — திசை தேர்வு">
+        <span class="pan-banner-text"><span class="district-banner-title">மாவட்ட செய்திகள்</span><span class="pan-banner-sub">வடக்கு·தெற்கு·மேற்கு·கிழக்கு·மத்திய</span></span>
+        <span class="pan-banner-arrow" aria-hidden="true"><svg viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path class="chev-a" d="M6 4l8 8-8 8"/><path class="chev-b" d="M17 4l8 8-8 8"/></svg></span>
+      </summary>
+      <nav class="district-menu" aria-label="மாவட்ட செய்திகள் திசைகள்">
+        <a href="district/?direction=north">வடக்கு <small>சென்னை</small></a>
+        <a href="district/?direction=south">தெற்கு <small>மதுரை</small></a>
+        <a href="district/?direction=west">மேற்கு <small>கோயம்புத்தூர்</small></a>
+        <a href="district/?direction=east">கிழக்கு <small>தஞ்சாவூர்</small></a>
+        <a href="district/?direction=central">மத்திய <small>திருச்சிராப்பள்ளி</small></a>
+      </nav>
+    </details>
     </div>
     <article class="lead" id="story-1">
       <p class="kicker"><svg class="ic" aria-hidden="true"><use href="#i-megaphone"/></svg>அரசியல் · செய்தி 1</p>
