@@ -200,6 +200,16 @@ h1.masthead{margin:2px 0 0;line-height:1}
   padding:7px 14px;font-family:"Noto Sans Tamil",system-ui,sans-serif;
   font-size:14px;font-weight:700;color:var(--ink);min-height:40px}
 .lw-jump:hover,.lw-jump:focus-visible{border-color:var(--red);color:var(--red)}
+a.lw-jump{display:inline-flex;align-items:center;text-decoration:none}
+.lw-src{color:var(--muted);font-family:"Noto Sans Tamil",system-ui,sans-serif;
+  font-size:13.5px;font-weight:600}
+.lw-clock{color:var(--muted);font-weight:600;white-space:nowrap}
+.lw-empty{position:relative;padding:10px 2px 12px 26px;color:var(--muted);
+  font-family:"Noto Sans Tamil",system-ui,sans-serif;font-size:14.5px;font-weight:600}
+.lw-retry{margin-left:10px;background:#fff;border:1.5px solid var(--line);border-radius:0;
+  padding:5px 12px;font-family:"Noto Sans Tamil",system-ui,sans-serif;
+  font-size:13.5px;font-weight:700;color:var(--ink);min-height:36px}
+.lw-retry:hover,.lw-retry:focus-visible{border-color:var(--red);color:var(--red)}
 .card.lw-flash{outline:2px solid #cf142b;outline-offset:-2px}
 @media(max-width:640px){
   .lw-head{padding:8px 12px 5px;gap:2px 8px}
@@ -354,15 +364,16 @@ footer .end .ic{width:14px;height:14px;vertical-align:-2px}
   </div>
 
 
-  <!-- Live Wire: latest 6 of the selected direction,
+  <!-- Live Wire: latest 6 from the collector API feed
+       (../livewire.json), real published timestamps,
        tap an item to expand it -->
   <section id="livewire" aria-label="உடனடிச் செய்திகள்">
     <div class="lw-head">
       <span class="lw-live"><i aria-hidden="true"></i>நேரடி</span>
       <h2>உடனடிச் செய்திகள்</h2>
-      <span class="lw-sub" id="lwSub">வடக்கு · சமீபத்திய 6 · மாதிரி நேரம்</span>
+      <span class="lw-sub" id="lwSub">தமிழ்நாடு · சமீபத்திய 6</span>
     </div>
-    <ol class="lw-list" id="lwList"></ol>
+    <ol class="lw-list" id="lwList"><li class="lw-empty">நேரடிச் செய்திகள் ஏற்றப்படுகிறது…</li></ol>
   </section>
 
   <section id="cards" aria-live="polite"></section>
@@ -1324,7 +1335,7 @@ var DATA = {
 var current = "north";
 
 var $ = function(id){ return document.getElementById(id); };
-function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;"); }
 var PIN = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>';
 
 function renderDirectionList(){
@@ -1341,26 +1352,22 @@ function renderDirectionList(){
   });
 }
 
-/* Live Wire: the selected direction's latest 6 stories on a
-   vertical timeline. A story's age comes from its published
-   timestamp when the collector supplies one (c.published, ISO)
-   or c.minsAgo. Until the collector feed is wired in, sample
-   ages anchored to this build's moment are shown and labelled
-   மாதிரி நேரம் on the panel; they age from the anchor and are
-   never reset by switching direction. */
-var WIRE_SNAPSHOT_MINS = [4, 16, 37, 58, 84, 122];
-var WIRE_ANCHOR = Date.parse("2026-12-30T08:45:00Z");
+/* Live Wire: latest 6 from the collector API feed at
+   ../livewire.json (published beside the main edition),
+   newest first, with each story's real published timestamp.
+   Never the edition's already-published stories and never
+   sample times: if the feed cannot be loaded, the panel
+   says so and offers a retry. The feed is re-fetched every
+   5 minutes so new collector items appear without a reload. */
 var WIRE_CAT_COLOURS = ["#a31621","#0b6bcb","#1e7a46","#b25f00","#6b3fa0","#0e7c86","#9c2b6e"];
+var WIRE_SOURCES = {
+  "GoogleNewsTamil":"Google News", "GoogleNewsTN":"Google News",
+  "HinduTN":"The Hindu", "DinamalarGN":"தினமலர்",
+  "HinduTamilGN":"இந்து தமிழ்", "News18TamilGN":"News18 Tamil"
+};
 var wireOpen = -1;
+var wireItems = null; /* null = loading, [] = unavailable */
 
-function wireMinsAgo(c, i){
-  if (c.published) {
-    var t = Date.parse(c.published);
-    if (!isNaN(t)) return Math.max(0, Math.floor((Date.now() - t) / 60000));
-  }
-  var base = (typeof c.minsAgo === "number") ? c.minsAgo : WIRE_SNAPSHOT_MINS[i];
-  return base + Math.max(0, Math.floor((Date.now() - WIRE_ANCHOR) / 60000));
-}
 function agoLabel(mins){
   if (mins < 1) return "இப்போதுதான்";
   if (mins < 60) return mins + " நிமிடங்களுக்கு முன்";
@@ -1368,31 +1375,77 @@ function agoLabel(mins){
   if (h < 24) return h + " மணி" + (m ? " " + m + " நிமிடங்களுக்கு" : " நேரத்திற்கு") + " முன்";
   return Math.floor(h / 24) + " நாள்களுக்கு முன்";
 }
+function wireMinsAgo(item){
+  return Math.max(0, Math.floor((Date.now() - item.ts) / 60000));
+}
+/* Real clock time of publication, IST (the edition's timezone) */
+function istClock(ts){
+  try {
+    var d = new Date(ts);
+    var time = new Intl.DateTimeFormat("en-IN", {
+      timeZone: "Asia/Kolkata", hour: "numeric", minute: "2-digit", hour12: true
+    }).format(d).toUpperCase();
+    var dayFmt = new Intl.DateTimeFormat("en-IN", {
+      timeZone: "Asia/Kolkata", day: "numeric", month: "short"
+    });
+    var sameDay = dayFmt.format(d) === dayFmt.format(new Date());
+    return (sameDay ? "" : dayFmt.format(d) + ", ") + time + " IST";
+  } catch (e) { return ""; }
+}
 function catColour(cat){
   var n = 0;
   for (var i = 0; i < cat.length; i++) n = (n * 31 + cat.charCodeAt(i)) >>> 0;
   return WIRE_CAT_COLOURS[n % WIRE_CAT_COLOURS.length];
 }
+/* Google News titles end " - Publisher": show the publisher as
+   the source and keep the headline clean. */
+function wireItem(raw){
+  if (!raw || !raw.title || !raw.published) return null;
+  var ts = Date.parse(raw.published);
+  if (isNaN(ts)) return null;
+  var title = String(raw.title).trim(), source = WIRE_SOURCES[raw.source] || raw.source || "";
+  var m = title.match(/^(.*\S)\s+-\s+([^-.!?]{2,60})$/);
+  if (m) { title = m[1]; source = m[2].trim(); }
+  var link = (typeof raw.link === "string" && /^https?:\/\//i.test(raw.link)) ? raw.link : "";
+  return { title: title, source: source, link: link, ts: ts, id: raw.id || title };
+}
 
-function renderLiveWire(id){
-  var dir = DIR[id], items = DATA[id].slice(0, 6);
-  $("lwSub").textContent = dir.name + " · சமீபத்திய " + items.length + " · மாதிரி நேரம்";
-  $("lwList").innerHTML = items.map(function(c, i){
+function renderLiveWire(){
+  if (wireItems === null) {
+    $("lwSub").textContent = "தமிழ்நாடு · சமீபத்திய 6";
+    $("lwList").innerHTML = '<li class="lw-empty">நேரடிச் செய்திகள் ஏற்றப்படுகிறது…</li>';
+    return;
+  }
+  if (!wireItems.length) {
+    $("lwSub").textContent = "தமிழ்நாடு · சமீபத்திய 6";
+    $("lwList").innerHTML = '<li class="lw-empty">நேரடிச் செய்திகள் இப்போது கிடைக்கவில்லை.'
+      + '<button type="button" class="lw-retry" id="lwRetry">மீண்டும் முயற்சி</button></li>';
+    $("lwRetry").onclick = function(){ wireItems = null; renderLiveWire(); loadLiveWire(); };
+    return;
+  }
+  $("lwSub").textContent = "தமிழ்நாடு · சமீபத்திய " + wireItems.length;
+  $("lwList").innerHTML = wireItems.map(function(c, i){
     var open = (i === wireOpen);
     return '<li class="lw-item' + (open ? " open" : "") + '">'
       + '<span class="lw-node" aria-hidden="true"></span>'
       + '<button type="button" class="lw-btn" data-wire="' + i + '" aria-expanded="' + open + '">'
       + '<span class="lw-meta"><span class="lw-ago" data-ago="' + i + '">'
-      + agoLabel(wireMinsAgo(c, i)) + "</span>"
-      + '<span class="lw-cat"><i style="background:' + catColour(c.cat) + '"></i>'
-      + esc(c.cat) + "</span>"
-      + '<span class="lw-dist">' + PIN + " " + esc(c.district) + "</span></span>"
-      + '<span class="lw-head-line">' + esc(c.head) + "</span>"
+      + agoLabel(wireMinsAgo(c)) + "</span>"
+      + '<span class="lw-clock">' + esc(istClock(c.ts)) + "</span>"
+      + (c.source
+        ? '<span class="lw-cat"><i style="background:' + catColour(c.source) + '"></i>'
+          + esc(c.source) + "</span>"
+        : "")
+      + "</span>"
+      + '<span class="lw-head-line">' + esc(c.title) + "</span>"
       + '<span class="lw-chev" aria-hidden="true">⌄</span></button>'
       + (open
-        ? '<div class="lw-body"><p>' + esc(c.body) + "</p>"
-          + "<ul>" + c.pts.map(function(p){ return "<li>" + esc(p) + "</li>"; }).join("") + "</ul>"
-          + '<button type="button" class="lw-jump" data-jump="' + i + '">முழுச் செய்திக்குச் செல் ↓</button></div>'
+        ? '<div class="lw-body">'
+          + (c.source ? '<p class="lw-src">' + esc(c.source) + " · " + esc(istClock(c.ts)) + "</p>" : "")
+          + (c.link
+            ? '<a class="lw-jump" href="' + esc(c.link) + '" target="_blank" rel="noopener noreferrer">மூலச் செய்தியைப் படிக்க →</a>'
+            : "")
+          + "</div>"
         : "")
       + "</li>";
   }).join("");
@@ -1400,25 +1453,38 @@ function renderLiveWire(id){
     b.onclick = function(){
       var i = parseInt(b.getAttribute("data-wire"), 10);
       wireOpen = (wireOpen === i) ? -1 : i;
-      renderLiveWire(current);
-    };
-  });
-  Array.prototype.forEach.call($("lwList").querySelectorAll(".lw-jump"), function(b){
-    b.onclick = function(){
-      var card = document.querySelectorAll(".card")[parseInt(b.getAttribute("data-jump"), 10)];
-      if (!card) return;
-      card.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
-      card.classList.add("lw-flash");
-      setTimeout(function(){ card.classList.remove("lw-flash"); }, 1600);
+      renderLiveWire();
     };
   });
 }
+
+function loadLiveWire(){
+  fetch("../livewire.json?t=" + Date.now(), { cache: "no-store" })
+    .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function(data){
+      var raw = Array.isArray(data) ? data : (data.items || data.stories || []);
+      var seen = {}, items = [];
+      raw.forEach(function(x){
+        var item = wireItem(x);
+        if (item && !seen[item.id]) { seen[item.id] = 1; items.push(item); }
+      });
+      items.sort(function(a, b){ return b.ts - a.ts; });
+      wireItems = items.slice(0, 6);
+      if (wireOpen >= wireItems.length) wireOpen = -1;
+      renderLiveWire();
+    })
+    .catch(function(){
+      if (!wireItems || !wireItems.length) { wireItems = []; renderLiveWire(); }
+    });
+}
+loadLiveWire();
+setInterval(loadLiveWire, 5 * 60000);
 /* keep the time-ago labels honest while the page stays open */
 setInterval(function(){
-  var items = DATA[current].slice(0, 6);
+  if (!wireItems) return;
   Array.prototype.forEach.call($("lwList").querySelectorAll("[data-ago]"), function(el){
     var i = parseInt(el.getAttribute("data-ago"), 10);
-    if (items[i]) el.textContent = agoLabel(wireMinsAgo(items[i], i));
+    if (wireItems[i]) el.textContent = agoLabel(wireMinsAgo(wireItems[i]));
   });
 }, 60000);
 
@@ -1429,8 +1495,6 @@ function selectDirection(id, scroll){
   $("directionTitle").textContent = dir.name;
   $("msSection").textContent = dir.name;
   $("countLabel").textContent = cards.length + " செய்திகள்";
-  wireOpen = -1;
-  renderLiveWire(id);
   $("cards").innerHTML = cards.map(function(c,i){
     return '<article class="card'+(i===0?" lead":"")+'" data-district="'+esc(c.district)+'" data-idx="'+i+'">'
       + '<div class="meta"><span class="num">'+(i+1)+'</span>'
