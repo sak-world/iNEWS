@@ -998,59 +998,85 @@
   .cal-today:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 
   /* ===== Live Wire, 30 Dec 2026 (Elite) =====
-     Compact vertical breaking timeline: latest 6 feed items, below the
-     Panchangam banner, above Top 5. Tap an item to expand. */
+     Same box as the district edition: red top rule, red
+     நேரடி pill + உடனடிச் செய்திகள் header (no count, time
+     or place in the header), red-dot timeline, latest 6
+     Tamil Nadu-relevant feed items, tap an item to expand. */
   .live-wire{width:100%;max-width:820px;margin:18px auto 0;min-width:0;
+    border:1.5px solid #d9d4c7;border-top:3px solid #cf142b;background:#fff;
     font-family:"Noto Sans Tamil","Segoe UI",system-ui,sans-serif}
-  .lw-head{display:flex;align-items:center;gap:10px;margin:0 0 10px;min-width:0}
-  .lw-pulse{flex:0 0 auto;width:11px;height:11px;border-radius:50%;
-    background:#cf142b;box-shadow:0 0 0 0 rgba(207,20,43,.45);
-    animation:lw-pulse 1.8s ease-out infinite}
-  @keyframes lw-pulse{70%{box-shadow:0 0 0 9px rgba(207,20,43,0)}
-    100%{box-shadow:0 0 0 0 rgba(207,20,43,0)}}
-  .lw-head h2{font-family:"Noto Serif Tamil",serif;font-weight:800;
-    font-size:clamp(1.15rem,3.6vw,1.45rem);line-height:1.3;margin:0;color:#cf142b}
-  .lw-head h2 span{color:var(--ink);font-family:"Playfair Display",Georgia,serif;
-    font-size:.82em;letter-spacing:.04em}
-  .lw-note{margin-left:auto;flex:0 0 auto;font-size:12px;color:var(--muted)}
-  .lw-list{list-style:none;margin:0;padding:0;position:relative}
-  .lw-list::before{content:"";position:absolute;left:6px;top:14px;bottom:14px;
-    border-left:2px solid #e3d9c2}
-  .lw-item{position:relative;padding:0 0 8px 28px;min-width:0}
-  .lw-item:last-child{padding-bottom:0}
-  .lw-item::before{content:"";position:absolute;left:0;top:14px;width:14px;
-    height:14px;border-radius:50%;background:#cf142b;
-    box-shadow:0 0 0 3px #fff}
-  .lw-item details{border:1.5px solid #d9d4c7;border-radius:12px;background:#fff}
-  .lw-item summary{list-style:none;cursor:pointer;padding:9px 13px;min-width:0;
-    -webkit-tap-highlight-color:transparent}
-  .lw-item summary::-webkit-details-marker{display:none}
-  .lw-item summary:focus-visible{outline:2px solid var(--red);outline-offset:2px;
-    border-radius:12px}
-  .lw-meta{display:flex;align-items:center;gap:8px;min-width:0}
-  .lw-ago{color:#cf142b;font-weight:800;font-size:13px;white-space:nowrap}
-  .lw-cat{font-size:11.5px;font-weight:700;color:#5b6470;background:#f4f1e8;
-    border-radius:999px;padding:1px 8px;white-space:nowrap;
-    overflow:hidden;text-overflow:ellipsis}
-  .lw-chev{margin-left:auto;flex:0 0 auto;color:var(--muted);font-size:13px;
-    transition:transform .2s ease}
-  .lw-item details[open] .lw-chev{transform:rotate(180deg)}
-  .lw-title{display:block;margin-top:2px;font-weight:700;font-size:15.5px;
-    line-height:1.45;color:var(--ink);overflow-wrap:break-word}
-  .lw-body{padding:0 13px 11px;font-size:14.5px;line-height:1.6;color:#332c1e}
-  .lw-body p{margin:0}
-  .lw-ref{margin-top:6px;font-size:12.5px;font-weight:700;color:var(--red)}
-  .lw-ref a{color:inherit;text-decoration:none}
-  .lw-ref a:hover{text-decoration:underline}
+  .lw-head{display:flex;align-items:center;flex-wrap:wrap;gap:3px 10px;
+    padding:8px 14px 6px;min-width:0}
+  .lw-live{flex:none;display:inline-flex;align-items:center;gap:6px;
+    background:#cf142b;color:#fff;font-weight:800;font-size:12.5px;
+    letter-spacing:.04em;padding:3px 9px;border-radius:999px}
+  .lw-live i{width:7px;height:7px;border-radius:50%;background:#fff;flex:none;
+    animation:lw-pulse 1.6s ease-in-out infinite}
+  @keyframes lw-pulse{0%,100%{opacity:1}50%{opacity:.25}}
+  .lw-head h2{margin:0;font-family:"Noto Serif Tamil",serif;font-weight:800;
+    font-size:18px;line-height:1.3;white-space:nowrap;min-width:0;color:var(--ink)}
+  .lw-list{list-style:none;margin:0;padding:1px 14px 5px;position:relative}
+  .lw-list::before{content:"";position:absolute;left:19px;top:12px;bottom:16px;
+    border-left:2px solid #e8dcc4}
+  .lw-item{position:relative;padding-left:26px;animation:lw-in .45s ease both}
+  .lw-item:nth-child(2){animation-delay:.07s}
+  .lw-item:nth-child(3){animation-delay:.14s}
+  .lw-item:nth-child(4){animation-delay:.21s}
+  .lw-item:nth-child(5){animation-delay:.28s}
+  .lw-item:nth-child(6){animation-delay:.35s}
+  @keyframes lw-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .lw-item+.lw-item{border-top:1px solid #efe8d8}
+  .lw-node{position:absolute;left:0;top:13px;width:11px;height:11px;border-radius:50%;
+    background:#cf142b;border:2.5px solid #fff;box-shadow:0 0 0 1.5px #e3b7ba;z-index:1}
+  .lw-item:first-child .lw-node{animation:lw-ring 1.8s ease-out infinite}
+  @keyframes lw-ring{0%{box-shadow:0 0 0 1.5px #e3b7ba,0 0 0 0 rgba(207,20,43,.35)}
+    100%{box-shadow:0 0 0 1.5px #e3b7ba,0 0 0 9px rgba(207,20,43,0)}}
+  .lw-btn{display:block;width:100%;text-align:left;background:none;border:0;
+    padding:7px 24px 7px 2px;position:relative;color:var(--ink);min-height:44px;
+    font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .lw-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;
+    font-size:12.5px;line-height:1.35}
+  .lw-ago{color:#cf142b;font-weight:800;white-space:nowrap}
+  .lw-clock{color:var(--muted);font-weight:600;white-space:nowrap}
+  .lw-cat{display:inline-flex;align-items:center;gap:5px;font-weight:700;
+    color:#453e30;border:1px solid #d9d4c7;background:#faf8f2;padding:1px 8px;
+    white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+  .lw-cat i{width:7px;height:7px;border-radius:50%;flex:none}
+  .lw-head-line{display:block;font-family:"Noto Serif Tamil",serif;font-weight:700;
+    font-size:16px;line-height:1.38;margin-top:2px;overflow-wrap:break-word;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .lw-chev{position:absolute;right:2px;top:50%;transform:translateY(-50%);
+    color:#cf142b;font-size:15px;transition:transform .25s ease}
+  .lw-item.open .lw-chev{transform:translateY(-50%) rotate(180deg)}
+  .lw-btn:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+  .lw-body{padding:0 2px 10px;animation:lw-in .3s ease both}
+  .lw-src{margin:0;color:var(--muted);font-size:13.5px;font-weight:600}
+  a.lw-jump{display:flex;align-items:center;justify-content:center;
+    margin-top:10px;background:#fff;border:1.5px solid #cf142b;border-radius:0;
+    padding:7px 14px;font-size:14px;font-weight:700;color:#a31621;
+    min-height:40px;text-decoration:none}
+  a.lw-jump:hover,a.lw-jump:focus-visible{background:#cf142b;color:#fff}
+  .lw-empty{position:relative;padding:10px 2px 12px 26px;color:var(--muted);
+    font-size:14.5px;font-weight:600}
+  .lw-retry{margin-left:10px;background:#fff;border:1.5px solid #d9d4c7;
+    border-radius:0;padding:5px 12px;font:inherit;font-size:13.5px;
+    font-weight:700;color:var(--ink);min-height:36px;cursor:pointer}
+  .lw-retry:hover,.lw-retry:focus-visible{border-color:var(--red);color:var(--red)}
   @media(max-width:640px){
     .live-wire{margin-top:14px}
-    .lw-title{font-size:15px}
-    .lw-item{padding-left:24px}
+    .lw-head{padding:8px 12px 5px;gap:2px 8px}
+    .lw-head h2{font-size:17px}
+    .lw-list{padding:1px 12px 4px}
+    .lw-list::before{left:17px}
+    .lw-head-line{font-size:15.5px}
+    .lw-btn{padding:6px 22px 6px 2px}
+    .lw-meta{font-size:12px}
   }
   @media(prefers-reduced-motion:reduce){
-    .lw-pulse{animation:none}
+    .lw-live i,.lw-item,.lw-item:first-child .lw-node,.lw-body{animation:none}
     .lw-chev{transition:none}
   }
+  @media print{.live-wire{border-top-color:#000}.lw-chev,a.lw-jump{display:none}}
 </style>
 </head>
 <body>
@@ -1093,150 +1119,395 @@
   </div>
 
 
-  <!-- Live Wire (Elite, 30 Dec 2026): latest 6 from the API/RSS
-       collector feed, newest first, real published timestamps --
-       not today's published edition stories. The page fetches
-       livewire.json (written by inews/collector/livewire.py next
-       to this page) on load and every 5 minutes; the items baked
-       in below are the same feed's latest 6 at build time, shown
-       until/if that fetch succeeds (e.g. Space preview). -->
-  <section class="live-wire" aria-label="நேரடி அப்டேட் — Live Wire">
+  <!-- Live Wire (Elite, 30 Dec 2026): same box as the district
+       edition — நேரடி pill + உடனடிச் செய்திகள், no count, time
+       or place in the header. Latest 6 Tamil Nadu-relevant items
+       from the collector feed (same relevance filter as district),
+       newest first, real published timestamps. The feed is fetched
+       live on load and every minute (cache-busted, so no browser
+       refresh is needed), and again the moment the page comes back
+       into view; the items baked in below are the feed's latest at
+       build time, shown until the first fetch lands. -->
+  <section class="live-wire" id="livewire" aria-label="உடனடிச் செய்திகள்">
     <div class="lw-head">
-      <span class="lw-pulse" aria-hidden="true"></span>
-      <h2>நேரடி அப்டேட் <span>· Live Wire</span></h2>
-      <span class="lw-note" id="lwNote">சமீபத்திய 6 · 2:27 PM IST வரை</span>
+      <span class="lw-live"><i aria-hidden="true"></i>நேரடி</span>
+      <h2>உடனடிச் செய்திகள்</h2>
     </div>
     <ol class="lw-list" id="lwList">
-      <li class="lw-item"><details>
-        <summary><span class="lw-meta"><span class="lw-ago" data-ts="1798621020">சற்று முன்</span><span class="lw-cat">News18 Tamil</span><span class="lw-chev" aria-hidden="true">▾</span></span>
-        <span class="lw-title">உலகின் மிக நீளமான கால்வாய் எது தெரியுமா? 2,500 ஆண்டுகள் பழமையான பிரம்மாண்டம்!</span></summary>
-        <div class="lw-body"><p>மூலம்: News18 Tamil · வெளியீடு 2:27 PM IST</p><p class="lw-ref"><a href="https://news.google.com/rss/articles/CBMi0AFBVV95cUxNR0NoamY3UkxWTkVjdGNYc0FDTi00Q1E4eXNBcWxjN0taN0xzek5NeHd6LXBrUVNIbGRlTGFrV3ZidFFQUHpqNWJPamYzc2EybXdNY0ZwZllfcWZUeGdsS1lOQWJ4cDQ2ZXVEcmdTUV9vZVhIdGt5NW5WYVRtRUdtMmpPYmduODBLV2xydlRhcUJNSmFOTERzcFN4N0U0SnhhOTM4a3RuWU00OGlVd242T2ZlOW5RMkszYV9yckF2VDcxcWRha0tvYW0xNTNtU0U3?oc=5" target="_blank" rel="noopener">மூலச் செய்தியைப் படிக்க ↗</a></p></div>
-      </details></li>
-      <li class="lw-item"><details>
-        <summary><span class="lw-meta"><span class="lw-ago" data-ts="1798620883">சற்று முன்</span><span class="lw-cat">The Wave Andaman</span><span class="lw-chev" aria-hidden="true">▾</span></span>
-        <span class="lw-title">RTI Disclosure Reveals Roles of Tamil Nadu CM’s Advisers</span></summary>
-        <div class="lw-body"><p>மூலம்: The Wave Andaman · வெளியீடு 2:24 PM IST</p><p class="lw-ref"><a href="https://news.google.com/rss/articles/CBMiiAFBVV95cUxQOERKVTl2N3RBOEFsN2I5WUtXZGZRX0IzRGNzZEtJRjY5V0QtVjE5cXV1cG9NaTZWbnowblpFWXd2X0JvOUJmWU1UbzJ5WTVsbWtfWndFenpxYkMwVTRyUm1ZYkpGTXJvanphT1VEYmphQURWXzIyUjMyelVfMXNQSVp5WktKMklO?oc=5" target="_blank" rel="noopener">மூலச் செய்தியைப் படிக்க ↗</a></p></div>
-      </details></li>
-      <li class="lw-item"><details>
-        <summary><span class="lw-meta"><span class="lw-ago" data-ts="1798620434">சற்று முன்</span><span class="lw-cat">India Today</span><span class="lw-chev" aria-hidden="true">▾</span></span>
-        <span class="lw-title">Cyber police or TVK IT wing? Stalin on takedown of Rahul Gandhi advisor&#x27;s post</span></summary>
-        <div class="lw-body"><p>மூலம்: India Today · வெளியீடு 2:17 PM IST</p><p class="lw-ref"><a href="https://news.google.com/rss/articles/CBMi_gFBVV95cUxPcWpaVHlNUTRFN0Vka0xlZTBldmM5U3NDMTRZNzZlc1NnTVZ0Y05XYUxUOWlybW9pdUZOSVhkcVBCUzU0Y1JDdC1vT0gtZllzVkUtS2dUNERlMkZYVDJmSHZuX3k5M1c0VDBZekhpdXg1S2hlVERzWlpweUtfbFBjUTNPeVpRMk01eXZGY1BsamZFdEI4RFFUNUdyRzJsalZPMWRMWVhJMjdsVlRwUzAwbnlidjhTa3hSOEthb2NUZnBha0hXRjlxU3NOZlB3M0NFVHJlUjZyQ00wSjk0MjBPTUpNZWR5b2U0VVFubm5yUEVCbGppVXhNeGRjZnVvd9IB_gFBVV95cUxPcWpaVHlNUTRFN0Vka0xlZTBldmM5U3NDMTRZNzZlc1NnTVZ0Y05XYUxUOWlybW9pdUZOSVhkcVBCUzU0Y1JDdC1vT0gtZllzVkUtS2dUNERlMkZYVDJmSHZuX3k5M1c0VDBZekhpdXg1S2hlVERzWlpweUtfbFBjUTNPeVpRMk01eXZGY1BsamZFdEI4RFFUNUdyRzJsalZPMWRMWVhJMjdsVlRwUzAwbnlidjhTa3hSOEthb2NUZnBha0hXRjlxU3NOZlB3M0NFVHJlUjZyQ00wSjk0MjBPTUpNZWR5b2U0VVFubm5yUEVCbGppVXhNeGRjZnVvdw?oc=5" target="_blank" rel="noopener">மூலச் செய்தியைப் படிக்க ↗</a></p></div>
-      </details></li>
-      <li class="lw-item"><details>
-        <summary><span class="lw-meta"><span class="lw-ago" data-ts="1798620254">சற்று முன்</span><span class="lw-cat">The Chenab Times</span><span class="lw-chev" aria-hidden="true">▾</span></span>
-        <span class="lw-title">Tamil Nadu Challenges Madras HC Order on Christian Quota in SC</span></summary>
-        <div class="lw-body"><p>மூலம்: The Chenab Times · வெளியீடு 2:14 PM IST</p><p class="lw-ref"><a href="https://news.google.com/rss/articles/CBMisgFBVV95cUxQOEMyRXg2OG9CaS1zc2R5cGlacnpfTUFlWjBNSHBZZWxrLXBiUzhwdVFXS3dZNXpTU3Q4bVdaSTZGYUduTDRibjA2dDlFZmdrcHpjT081RXVENkh4NXFYYnpqVkRrQ2ZPb004WEozY2NreUtpTS1kUEFMemZsU3ZnOEl6VURubWtYcjQyNC1WZTEtYjdWdG5PaC1SR0E1SzQ1cnVMZGhmVGtQdnU0bHZXdk5n?oc=5" target="_blank" rel="noopener">மூலச் செய்தியைப் படிக்க ↗</a></p></div>
-      </details></li>
-      <li class="lw-item"><details>
-        <summary><span class="lw-meta"><span class="lw-ago" data-ts="1798620180">சற்று முன்</span><span class="lw-cat">News18 Tamil</span><span class="lw-chev" aria-hidden="true">▾</span></span>
-        <span class="lw-title">மதுரைக்குள் நுழைய அன்று இதுதான் வழி... விட்டவாசல் மண்டபத்தின் சுவாரசிய வரலாறு</span></summary>
-        <div class="lw-body"><p>மூலம்: News18 Tamil · வெளியீடு 2:13 PM IST</p><p class="lw-ref"><a href="https://news.google.com/rss/articles/CBMi2AFBVV95cUxQMUw4VnMtWUNCbXRhNnhLMUg0WkRydjFpQS01Qzc3ZXRCVHFfaGRhTVpqMUx6M2pwd1dsTWFOa1lOek9pWDFyaXFncmVvcjIyc1NQaHhYblpOOEUxWGE2TFAxOUdCSlBfOEM4TVFNSlBuVTEweHpYTlFaNjRWb0F6MjIzVUd6Mk43VzNhakpPbEZ6MU5HczZ3QnhwOFRaa3Btd1NmQUhfTE44R0NYM3M3WXZBQ3luS1ZqUDNiUUpZa255THloX2x2RjdXQWFhdWlrQVhGc181d0o?oc=5" target="_blank" rel="noopener">மூலச் செய்தியைப் படிக்க ↗</a></p></div>
-      </details></li>
-      <li class="lw-item"><details>
-        <summary><span class="lw-meta"><span class="lw-ago" data-ts="1798619880">சற்று முன்</span><span class="lw-cat">News18 Tamil</span><span class="lw-chev" aria-hidden="true">▾</span></span>
-        <span class="lw-title">7 மாதங்களுக்கு பின் ஜான் ஆரோக்கியசாமி நியமன அரசாணை வெளியீடு.. உதயநிதி ஸ்டாலின் கடும் விமர்சனம்!</span></summary>
-        <div class="lw-body"><p>மூலம்: News18 Tamil · வெளியீடு 2:08 PM IST</p><p class="lw-ref"><a href="https://news.google.com/rss/articles/CBMi5AFBVV95cUxQcVNsUjVsSkNaLTVWWkZNR0t2cWE4QjhseHlRYUpRdU8yd2N4eUQ5SXhwRXBRSGVQS19FNDFWS0Z0UWVGN25GR19ydEF1amxNbFE5LVZXUm9OY1NaLUtSdEVKc3d5d0hXQlBHSDBsdVcwMWFEOXpmUXlwSV94RWJXcEhwcks2SXdJaC1fenBtUVNuVllsYUlFaHR1T1NFZS1DYkh4Z1ZCd0xteDJsdWpNWVN6SjJhRGRfaDA4aTdsXzctZEZ5X2xuTkRFQXA5bHpVeUN2R2dUZEVnR2E2U1ZOOTF3MlE?oc=5" target="_blank" rel="noopener">மூலச் செய்தியைப் படிக்க ↗</a></p></div>
-      </details></li>
+      <li class="lw-item open"><span class="lw-node" aria-hidden="true"></span><button type="button" class="lw-btn" data-wire="0" aria-expanded="true"><span class="lw-meta"><span class="lw-ago" data-ago="0">7 நிமிடங்களுக்கு முன்</span><span class="lw-clock">5:36 PM IST</span><span class="lw-cat"><i style="background:#9c2b6e"></i>The Realty Today</span></span><span class="lw-head-line">Tamil Nadu Drought Raises Water Infrastructure Concerns</span><span class="lw-chev" aria-hidden="true">⌄</span></button>
+        <div class="lw-body"><p class="lw-src">The Realty Today · 5:36 PM IST</p><a class="lw-jump" href="https://news.google.com/rss/articles/CBMi1wFBVV95cUxPNHA3LVhFbzVLVlFJOVRTUXBfOEp1TUsxcFFvb2hJRFBxSEdkSDdnZzMxVUdaNGNjbzA1aDNBdkJHMGo2UFhiYUVzQWRFdm5VTmlpU0RpbXYyZ3h1QjdhUnZsU3Jsd01tT0tFenJFcVMteUZYcGhET1VsOHV0THJLYkFaUkhpc05HaGp4WVNxVUpNZHp0TXkyYXdQZmhmVlhUNFNxVkFCNVhrck9OSjkwX3J3NGRRVy1KRGJweTJacm1GTDc3XzVVMmdqV3plTlNuMlVQaTdvNA?oc=5" target="_blank" rel="noopener noreferrer">மூலச் செய்தியைப் படிக்க →</a></div></li>
+      <li class="lw-item"><span class="lw-node" aria-hidden="true"></span><button type="button" class="lw-btn" data-wire="1" aria-expanded="false"><span class="lw-meta"><span class="lw-ago" data-ago="1">12 நிமிடங்களுக்கு முன்</span><span class="lw-clock">5:31 PM IST</span><span class="lw-cat"><i style="background:#0b6bcb"></i>Hindu Tamil Thisai</span></span><span class="lw-head-line">தமிழகத்தில் பொது விநியோக திட்டத்துக்காக லாரிகளை பணியமர்த்தும் டெண்டருக்கு இடைக்கால தடை</span><span class="lw-chev" aria-hidden="true">⌄</span></button></li>
+      <li class="lw-item"><span class="lw-node" aria-hidden="true"></span><button type="button" class="lw-btn" data-wire="2" aria-expanded="false"><span class="lw-meta"><span class="lw-ago" data-ago="2">23 நிமிடங்களுக்கு முன்</span><span class="lw-clock">5:20 PM IST</span><span class="lw-cat"><i style="background:#0e7c86"></i>Hindustan Times</span></span><span class="lw-head-line">Tamil Nadu moves top court after HC strikes down quota for Christian communities | India News</span><span class="lw-chev" aria-hidden="true">⌄</span></button></li>
+      <li class="lw-item"><span class="lw-node" aria-hidden="true"></span><button type="button" class="lw-btn" data-wire="3" aria-expanded="false"><span class="lw-meta"><span class="lw-ago" data-ago="3">23 நிமிடங்களுக்கு முன்</span><span class="lw-clock">5:20 PM IST</span><span class="lw-cat"><i style="background:#9c2b6e"></i>LawChakra</span></span><span class="lw-head-line">Christian BC Quota: Tamil Nadu Moves Supreme Court Against Madras High Court Verdict</span><span class="lw-chev" aria-hidden="true">⌄</span></button></li>
+      <li class="lw-item"><span class="lw-node" aria-hidden="true"></span><button type="button" class="lw-btn" data-wire="4" aria-expanded="false"><span class="lw-meta"><span class="lw-ago" data-ago="4">39 நிமிடங்களுக்கு முன்</span><span class="lw-clock">5:04 PM IST</span><span class="lw-cat"><i style="background:#0e7c86"></i>Hindustan Times</span></span><span class="lw-head-line">After Maharashtra, Tamil Nadu declares drought: The tag and how it helps states | HT Explainers</span><span class="lw-chev" aria-hidden="true">⌄</span></button></li>
+      <li class="lw-item"><span class="lw-node" aria-hidden="true"></span><button type="button" class="lw-btn" data-wire="5" aria-expanded="false"><span class="lw-meta"><span class="lw-ago" data-ago="5">41 நிமிடங்களுக்கு முன்</span><span class="lw-clock">5:03 PM IST</span><span class="lw-cat"><i style="background:#0e7c86"></i>News18 Tamil</span></span><span class="lw-head-line">வடம் பிடிக்கத் தயாராகும் பக்தர்கள்... மதுரையில் அஷ்டமி சப்பரத் திருவிழா கோலாகலம்</span><span class="lw-chev" aria-hidden="true">⌄</span></button></li>
     </ol>
   </section>
   <script>
-  /* Live Wire: fetch the collector's livewire.json (relative to
-     this page), render its latest 6 newest-first with time-ago
-     from each item's real published time; tick every 30s and
-     re-fetch every 5 min. Fetch failure keeps the baked items. */
+  /* Live Wire — district-edition component on the main edition.
+     Sources, freshest first: the collector feed in the iNEWS repo
+     (raw, updated by every collector push), the published GitHub
+     Pages copy, the copy beside this page, and finally the Space's
+     baked snapshot. Every fetch is cache-busted (?t=…) with
+     cache:"no-store" — the published copies carry 5–10 minute CDN
+     cache headers, and without the buster an open page kept
+     re-reading the same cached file and fell hours behind.
+     Polls every 60 seconds and refetches immediately when the tab
+     becomes visible again, regains focus, or comes back online
+     (phone timers pause while the page is backgrounded), so new
+     items appear without a browser refresh. Re-renders only when
+     the items actually change, keeping the expanded item open. */
   (function(){
     var list = document.getElementById('lwList');
-    var note = document.getElementById('lwNote');
     if (!list) return;
-    var FEED_NAMES = {GoogleNewsTamil:'Google News',GoogleNewsTN:'Google News',
-      HinduTN:'The Hindu',HinduNational:'The Hindu',IndianExpress:'Indian Express',
-      BBCTamil:'BBC Tamil',DinamalarGN:'Dinamalar',HinduTamilGN:'Hindu Tamil',
-      News18TamilGN:'News18 Tamil'};
-    function ago(mins){
-      if (mins < 1) return 'இப்போதுதான்';
-      if (mins < 60) return mins + ' நிமிடங்களுக்கு முன்';
-      if (mins < 1440){
-        var h = Math.floor(mins/60), m = mins % 60;
-        if (!m) return h + ' மணி நேரத்திற்கு முன்';
-        return h + ' மணி ' + m + ' நிமிடங்களுக்கு முன்';
-      }
-      return Math.floor(mins/1440) + ' நாட்களுக்கு முன்';
-    }
-    function istTime(t){
-      try {
-        return new Date(t).toLocaleTimeString('en-IN',
-          {timeZone:'Asia/Kolkata',hour:'numeric',minute:'2-digit',hour12:true})
-          .toUpperCase() + ' IST';
-      } catch(e){ return ''; }
-    }
-    function splitTitle(item){
-      var m = /^(.*\S)\s+-\s+([^-]{2,40})$/.exec(item.title || '');
-      if (m) return {title:m[1], source:m[2]};
-      return {title:item.title || '',
-              source:FEED_NAMES[item.source] || item.source || ''};
-    }
-    function el(tag, cls, text){
-      var n = document.createElement(tag);
-      if (cls) n.className = cls;
-      if (text != null) n.textContent = text;
-      return n;
-    }
-    function render(items){
-      list.textContent = '';
-      items.forEach(function(item){
-        var t = Date.parse(item.published);
-        var parts = splitTitle(item);
-        var li = el('li','lw-item'), det = el('details'), sum = el('summary');
-        var meta = el('span','lw-meta');
-        var agoEl = el('span','lw-ago', ago(Math.max(0, Math.floor((Date.now()-t)/60000))));
-        agoEl.setAttribute('data-ts', Math.floor(t/1000));
-        meta.appendChild(agoEl);
-        meta.appendChild(el('span','lw-cat', parts.source));
-        var chev = el('span','lw-chev','▾'); chev.setAttribute('aria-hidden','true');
-        meta.appendChild(chev);
-        sum.appendChild(meta);
-        sum.appendChild(el('span','lw-title', parts.title));
-        det.appendChild(sum);
-        var body = el('div','lw-body');
-        body.appendChild(el('p', null,
-          'மூலம்: ' + parts.source + ' · வெளியீடு ' + istTime(t)));
-        if (item.link) {
-          var ref = el('p','lw-ref');
-          var a = el('a', null, 'மூலச் செய்தியைப் படிக்க ↗');
-          a.href = item.link; a.target = '_blank'; a.rel = 'noopener';
-          ref.appendChild(a); body.appendChild(ref);
-        }
-        det.appendChild(body); li.appendChild(det); list.appendChild(li);
+var WIRE_CAT_COLOURS = ["#a31621","#0b6bcb","#1e7a46","#b25f00","#6b3fa0","#0e7c86","#9c2b6e"];
+var WIRE_SOURCES = {
+  "GoogleNewsTamil":"Google News", "GoogleNewsTN":"Google News",
+  "HinduTN":"The Hindu", "DinamalarGN":"தினமலர்",
+  "HinduTamilGN":"இந்து தமிழ்", "News18TamilGN":"News18 Tamil", "BBCTamil":"BBC Tamil",
+  "HinduNational":"The Hindu", "IndianExpress":"Indian Express"
+};
+
+/* --- Live Wire relevance filter --- */
+function wireEscRe(s){ return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+function wireTaRe(words){ return new RegExp(words.map(wireEscRe).join("|")); }
+function wireEnRe(words){
+  return new RegExp("\\b(?:" + words.map(wireEscRe).join("|") + ")\\b", "i");
+}
+var WIRE_TN_SOURCES = {
+  "GoogleNewsTN":1, "HinduTN":1, "DinamalarGN":1,
+  "HinduTamilGN":1, "News18TamilGN":1
+};
+var WIRE_TN_SOURCE_RE = /^(Dinamalar|Dinakaran|DailyThanthi|Maalaimalar|HinduTamil|News18Tamil|Polimer|ThanthiTV|PuthiyaThalaimurai)/;
+var WIRE_DISTRICTS_TA = ["சென்னை", "செங்கல்பட்டு", "காஞ்சிபுரம்", "திருவள்ளூர்", "வேலூர்", "இராணிப்பேட்டை", "திருப்பத்தூர்", "திருவண்ணாமலை", "விழுப்புரம்", "மதுரை", "தேனி", "சிவகங்கை", "விருதுநகர்", "இராமநாதபுரம்", "தூத்துக்குடி", "தென்காசி", "திருநெல்வேலி", "கன்னியாகுமரி", "கிருஷ்ணகிரி", "தருமபுரி", "சேலம்", "நாமக்கல்", "ஈரோடு", "திருப்பூர்", "கோயம்புத்தூர்", "நீலகிரி", "கடலூர்", "மயிலாடுத்துறை", "நாகப்பட்டினம்", "திருவாரூர்", "தஞ்சாவூர்", "கள்ளக்குறிச்சி", "அரியலூர்", "பெரம்பலூர்", "கரூர்", "திருச்சிராப்பள்ளி", "திண்டுக்கல்", "புதுக்கோட்டை"];
+var WIRE_STRONG_TA = wireTaRe(WIRE_DISTRICTS_TA.concat([
+  /* TN towns / common short forms */
+  "திருச்சி","கோவை","நெல்லை","தஞ்சை","கும்பகோணம்","சிதம்பரம்","வேளாங்கண்ணி",
+  "இராமேஸ்வரம்","பழனி","கொடைக்கானல்","ஊட்டி","ஏற்காடு","ஒசூர்","சிவகாசி",
+  "ஸ்ரீபெரும்புதூர்","தாம்பரம்","ஆவடி","அம்பத்தூர்","பொள்ளாச்சி","மேட்டுப்பாளையம்",
+  "அரக்கோணம்","காட்பாடி","ஆம்பூர்","வாணியம்பாடி","திண்டிவனம்","நெய்வேலி",
+  "சீர்காழி","மன்னார்குடி","பட்டுக்கோட்டை","காரைக்குடி","பரமக்குடி","சாத்தூர்",
+  "கோவில்பட்டி","திருச்செந்தூர்","நாகர்கோவில்","அம்பாசமுத்திரம்","சங்கரன்கோவில்",
+  "பத்தமடை","பெரியகுளம்","கம்பம்","ஆண்டிப்பட்டி","உசிலம்பட்டி","திருமங்கலம்",
+  "நிலக்கோட்டை","ஒட்டன்சத்திரம்","காங்கேயம்","தாராபுரம்","பல்லடம்","அவினாசி",
+  "சத்தியமங்கலம்","கோபிசெட்டிபாளையம்","பெருந்துறை","ராசிபுரம்","திருச்செங்கோடு",
+  "குமாரபாளையம்","ஆத்தூர்","மேட்டூர்","ஓமலூர்","சங்ககிரி","அரூர்","பாலக்கோடு",
+  "பென்னாகரம்","ஒகேனக்கல்",
+  /* state, institutions, TN parties */
+  "தமிழ்நாடு","தமிழக","மெட்ராஸ் உயர் நீதிமன்றம்","சென்னை உயர் நீதிமன்றம்",
+  "சட்டப்பேரவை","சென்னை மெட்ரோ",
+  "திமுக","அதிமுக","தவெக","நாம் தமிழர்","விசிக","பாமக","தேமுதிக","அமமுக"
+]));
+var WIRE_STRONG_EN = wireEnRe([
+  "Tamil Nadu","Tamilnadu","Madras High Court","Madras HC","Chennai Metro",
+  "TNSTC","TANGEDCO","CMRL","DMK","AIADMK","TVK","NTK","VCK","PMK","DMDK","AMMK",
+  "Chennai","Madras","Chengalpattu","Kanchipuram","Tiruvallur","Vellore",
+  "Ranipet","Tirupattur","Tiruvannamalai","Villupuram","Madurai","Theni",
+  "Sivaganga","Virudhunagar","Ramanathapuram","Thoothukudi","Tuticorin",
+  "Tenkasi","Tirunelveli","Kanniyakumari","Kanyakumari","Krishnagiri",
+  "Dharmapuri","Namakkal","Erode","Tiruppur","Coimbatore","Kovai","Nilgiris",
+  "Cuddalore","Mayiladuthurai","Nagapattinam","Tiruvarur","Thanjavur",
+  "Kallakurichi","Ariyalur","Perambalur","Karur","Tiruchirappalli","Trichy",
+  "Dindigul","Pudukkottai","Kumbakonam","Chidambaram","Velankanni",
+  "Rameswaram","Palani","Kodaikanal","Ooty","Yercaud","Hosur","Sivakasi",
+  "Sriperumbudur","Tambaram","Avadi","Ambattur","Pollachi","Mettupalayam",
+  "Arakkonam","Katpadi","Ambur","Vaniyambadi","Tindivanam","Neyveli",
+  "Sirkazhi","Mannargudi","Pattukkottai","Karaikudi","Paramakudi","Sattur",
+  "Kovilpatti","Tiruchendur","Nagercoil","Ambasamudram","Sankarankovil",
+  "Pathamadai","Periyakulam","Cumbum","Andipatti","Usilampatti",
+  "Thirumangalam","Nilakottai","Oddanchatram","Kangeyam","Dharapuram",
+  "Palladam","Avinashi","Sathyamangalam","Gobichettipalayam","Perundurai",
+  "Rasipuram","Tiruchengode","Kumarapalayam","Attur","Mettur","Omalur",
+  "Sankagiri","Harur","Palacode","Pennagaram","Hogenakkal","Nellai","Thanjai"
+]);
+/* Weak signals count only from a TN-oriented feed: TN leaders,
+   the (TN) Chief Minister, district administration. */
+var WIRE_WEAK_TA = wireTaRe([
+  "ஸ்டாலின்","உதயநிதி","எடப்பாடி","பழனிசாமி","சீமான்","அண்ணாமலை",
+  "திருமாவளவன்","வைகோ","ராமதாஸ்","அன்புமணி","சசிகலா","தினகரன்",
+  "கனிமொழி","துரைமுருகன்","செந்தில் பாலாஜி","பொன்முடி","முதல்வர்",
+  "மாவட்ட","ஆட்சியர்","வட்டாட்சியர்","மாநகராட்சி","நகராட்சி","ஊராட்சி",
+  "அமைச்சரவை","சென்னை சூப்பர் கிங்ஸ்"
+]);
+var WIRE_WEAK_EN = wireEnRe([
+  "Stalin","Udhayanidhi","Edappadi","Palaniswami","Seeman","Annamalai",
+  "Thirumavalavan","Vaiko","Ramadoss","Anbumani","Sasikala","Dhinakaran",
+  "Kanimozhi","Salem","CSK","CM Vijay","Chief Minister Vijay"
+]);
+/* Another state/country named with no strong TN signal is
+   not district news, however the feed labelled it. */
+var WIRE_OTHER_TA = wireTaRe([
+  "கேரள","கர்நாடக","ஆந்திர","தெலங்கானா","புதுச்சேரி","டெல்லி","மும்பை",
+  "கொல்கத்தா","மேற்கு வங்க","உத்தரப் பிரதேச","பீகார்","குஜராத்","மகாராஷ்டிர",
+  "ராஜஸ்தான்","மத்தியப் பிரதேச","பஞ்சாப்","ஹரியானா","அசாம்","ஒடிசா",
+  "ஜார்க்கண்ட்","சத்தீஸ்கர்","உத்தராகண்ட்","ஹிமாசல","காஷ்மீர்","கோவா",
+  "மணிப்பூர்","திரிபுரா","மேகாலயா","நாகாலாந்து","அருணாசல","மிசோரம்",
+  "சிக்கிம்","இலங்கை","பாகிஸ்தான்","வங்கதேசம்","நேபாளம்","மம்தா","யோகி",
+  "கேஜ்ரிவால்","சித்தராமையா","ரேவந்த்","பினராயி","நிதீஷ்","சந்திரபாபு"
+]);
+var WIRE_OTHER_EN = wireEnRe([
+  "Kerala","Karnataka","Andhra Pradesh","Telangana","Puducherry","Delhi",
+  "Mumbai","Kolkata","West Bengal","Uttar Pradesh","Bihar","Gujarat",
+  "Maharashtra","Rajasthan","Madhya Pradesh","Punjab","Haryana","Assam",
+  "Odisha","Jharkhand","Chhattisgarh","Uttarakhand","Himachal","Kashmir",
+  "Goa","Manipur","Tripura","Meghalaya","Nagaland","Arunachal","Mizoram",
+  "Sikkim","Sri Lanka","Pakistan","Bangladesh","Nepal","Chandigarh",
+  "Hyderabad","Bengaluru","Bangalore","Thiruvananthapuram","Kochi","Pune",
+  "Ahmedabad","Jaipur","Lucknow","Patna","Guwahati","Bhubaneswar","Raipur",
+  "Ranchi","Dehradun","Shimla","Panaji","Imphal","Agartala","Shillong",
+  "Kohima","Aizawl","Gangtok","Itanagar","Vijayawada","Visakhapatnam",
+  "Mysuru","Mangaluru","Kozhikode","Thrissur"
+]);
+/* Blocked outright, even with a TN word in the headline:
+   trivia/evergreen features, astrology, entertainment
+   promos, recipes, finance advice, commodity prices. */
+var WIRE_BLOCK = [
+  /தெரியுமா/, /ஆச்சரியத்?\s*தகவல்/, /பேருக்குத்\s*தெரியாத/,
+  /உலகின்\s*மிக/, /உலகிலேயே\s*மிக/, /சுவாரசிய[^.]{0,30}வரலாறு/,
+  /வரலாற்றுக்\s*கதை/, /did\s*you\s*know/i,
+  /world'?s\s+(longest|largest|oldest|tallest|biggest)/i, /\bthrowback\b/i,
+  /வாஸ்து/, /பல்லி[^.]{0,40}பலன்/, /palli\s+vilum/i, /ஜோதிட/,
+  /ராசி\s*பலன்/, /ராசிபலன்/, /\bhoroscope\b/i, /\bastrology\b/i,
+  /\bnumerology\b/i, /எண்\s*கணிதம்/, /கனவில்[^.]{0,30}வந்தால்/,
+  /டீசர்/, /\bteaser\b/i, /box\s*office/i, /வசூலில்/, /வசூல்\s*சாதனை/,
+  /கலெக்சன்/, /first\s*look/i, /பர்ஸ்ட்\s*லுக்/, /\bOTT\b/, /ஓடிடி/,
+  /திரை\s*விமர்சனம்/, /பட\s*விமர்சனம்/, /movie\s*review/i,
+  /ரெசிபி/, /\brecipe\b/i, /சமையல்\s*குறிப்பு/, /சிபில்/, /\bCIBIL\b/i,
+  /(தங்கம்|வெள்ளி)\s*விலை/, /gold\s*(price|rate)/i, /silver\s*(price|rate)/i,
+  /(பெட்ரோல்|டீசல்)\s*விலை/, /(petrol|diesel)\s*price/i,
+  /உடல்\s*எடை\s*குறைக்க/, /weight\s*loss/i
+];
+function wireBlocked(title){
+  for (var i = 0; i < WIRE_BLOCK.length; i++) {
+    if (WIRE_BLOCK[i].test(title)) return true;
+  }
+  /* film trailer, but not a lorry-trailer accident */
+  if (/(டிரைலர்|trailer)/i.test(title) &&
+      !/(லாரி|மோதி|விபத்து|truck|lorry|accident|crash)/i.test(title)) {
+    return true;
+  }
+  return false;
+}
+function wireRelevant(title, sourceCode){
+  if (!title || title.length < 12) return false;
+  if (wireBlocked(title)) return false;
+  var strong = WIRE_STRONG_TA.test(title) || WIRE_STRONG_EN.test(title);
+  if (!strong && (WIRE_OTHER_TA.test(title) || WIRE_OTHER_EN.test(title))) {
+    return false;
+  }
+  if (strong) return true;
+  var tnFeed = !!(WIRE_TN_SOURCES[sourceCode] ||
+                  WIRE_TN_SOURCE_RE.test(sourceCode || ""));
+  return tnFeed && (WIRE_WEAK_TA.test(title) || WIRE_WEAK_EN.test(title));
+}
+/* Near-duplicate suppression: the same story from two
+   publishers must not take two of the six slots. */
+function wireTokens(title){
+  var raw = title.toLowerCase().match(/[a-z0-9]+|[\u0B80-\u0BFF]+/g) || [];
+  var stop = {the:1,a:1,an:1,of:1,in:1,on:1,for:1,to:1,and:1,at:1,by:1,
+    with:1,from:1,over:1,after:1,before:1,tamil:1,nadu:1,
+    "தமிழ்நாடு":1,"தமிழக":1,"தமிழகத்தில்":1};
+  var expand = {hc:["high","court"], sc:["supreme","court"],
+    cm:["chief","minister"], tn:[]};
+  var set = {};
+  raw.forEach(function(w){
+    var words = expand[w] || [w];
+    words.forEach(function(x){
+      if (x.length > 2 && !stop[x]) set[x] = 1;
+    });
+  });
+  return set;
+}
+function wireNearDuplicate(tokens, keptTokens){
+  var keys = Object.keys(tokens);
+  if (keys.length < 4) return false;
+  for (var i = 0; i < keptTokens.length; i++) {
+    var other = keptTokens[i], overlap = 0;
+    keys.forEach(function(k){ if (other[k]) overlap++; });
+    var smaller = Math.min(keys.length, Object.keys(other).length);
+    if (overlap >= 4 && smaller && overlap / smaller >= 0.6) return true;
+  }
+  return false;
+}
+
+function agoLabel(mins){
+  if (mins < 1) return "இப்போதுதான்";
+  if (mins < 60) return mins + " நிமிடங்களுக்கு முன்";
+  var h = Math.floor(mins / 60), m = mins % 60;
+  if (h < 24) return h + " மணி" + (m ? " " + m + " நிமிடங்களுக்கு" : " நேரத்திற்கு") + " முன்";
+  return Math.floor(h / 24) + " நாள்களுக்கு முன்";
+}
+function wireMinsAgo(item){
+  return Math.max(0, Math.floor((Date.now() - item.ts) / 60000));
+}
+/* Real clock time of publication, IST (the edition's timezone) */
+function istClock(ts){
+  try {
+    var d = new Date(ts);
+    var time = new Intl.DateTimeFormat("en-IN", {
+      timeZone: "Asia/Kolkata", hour: "numeric", minute: "2-digit", hour12: true
+    }).format(d).toUpperCase();
+    var dayFmt = new Intl.DateTimeFormat("en-IN", {
+      timeZone: "Asia/Kolkata", day: "numeric", month: "short"
+    });
+    var sameDay = dayFmt.format(d) === dayFmt.format(new Date());
+    return (sameDay ? "" : dayFmt.format(d) + ", ") + time + " IST";
+  } catch (e) { return ""; }
+}
+function catColour(cat){
+  var n = 0;
+  for (var i = 0; i < cat.length; i++) n = (n * 31 + cat.charCodeAt(i)) >>> 0;
+  return WIRE_CAT_COLOURS[n % WIRE_CAT_COLOURS.length];
+}
+/* Google News titles end " - Publisher": show the publisher as
+   the source and keep the headline clean. */
+function wireItem(raw){
+  if (!raw || !raw.title || !raw.published) return null;
+  var ts = Date.parse(raw.published);
+  if (isNaN(ts)) return null;
+  if (ts > Date.now() + 30 * 60000) return null; /* future-dated */
+  var title = String(raw.title).trim(), source = WIRE_SOURCES[raw.source] || raw.source || "";
+  var m = title.match(/^(.*\S)\s+-\s+([^-.!?]{2,60})$/);
+  if (m) { title = m[1]; source = m[2].trim(); }
+  if (!wireRelevant(title, raw.source)) return null;
+  var link = (typeof raw.link === "string" && /^https?:\/\//i.test(raw.link)) ? raw.link : "";
+  return { title: title, source: source, link: link, ts: ts, id: raw.id || title };
+}
+
+
+    var wireItems = [{"title": "Tamil Nadu Drought Raises Water Infrastructure Concerns", "source": "The Realty Today", "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPNHA3LVhFbzVLVlFJOVRTUXBfOEp1TUsxcFFvb2hJRFBxSEdkSDdnZzMxVUdaNGNjbzA1aDNBdkJHMGo2UFhiYUVzQWRFdm5VTmlpU0RpbXYyZ3h1QjdhUnZsU3Jsd01tT0tFenJFcVMteUZYcGhET1VsOHV0THJLYkFaUkhpc05HaGp4WVNxVUpNZHp0TXkyYXdQZmhmVlhUNFNxVkFCNVhrck9OSjkwX3J3NGRRVy1KRGJweTJacm1GTDc3XzVVMmdqV3plTlNuMlVQaTdvNA?oc=5", "ts": 1798632383000, "id": "b7a235b86cf07b1482f996120001e00c"}, {"title": "தமிழகத்தில் பொது விநியோக திட்டத்துக்காக லாரிகளை பணியமர்த்தும் டெண்டருக்கு இடைக்கால தடை", "source": "Hindu Tamil Thisai", "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNMUxDcTh2VmxrcS10enhkODZ0QkRWZ0l3NFN2SGZ5THZrcFdUUHdkaUZIY1RUYXRKY1N4a3dlMEtpVGo0NkJrSWlOanM5aTZLMlh4Tk5Mb0lhRUlEamlWaU1FQVh2UGJOa3dINlRpNF9ZMHkxMFJBRklhcnJhbUtmampJUWdxUHN5Uk81R2xfTjE4VUs5ejJRWFNyN2k3emF3cmtMQ2x1aktkbVNBeC1GcXNMSXRLUdIBwwFBVV95cUxNZWtXYzdqLVlibkk1eGx2VkdXMmNPbnJ4cmNiUzU1ckZrbmFQZ0pfVmhxcDY3dkRscGNfbE9ZTUFMVDEtTW1sMjNDN3M4VmFmNU1ETEg1VGlWUmM1QlB2dUg3MmpaSXNXYjJUSzlybVhxak5KV1ltTHZwbi1tQ3FkQmxGUi1BNlRPV3NqZTRIeWQ2MnY2VmtoYzVoaktRRXFHOWpRUE9BdlpNREtSaV9UdjROWFlUMG9HMHRjMFBWQWwtQ3c?oc=5", "ts": 1798632090000, "id": "511dba87c6e54b2a31c3220f8d8bc307"}, {"title": "Tamil Nadu moves top court after HC strikes down quota for Christian communities | India News", "source": "Hindustan Times", "link": "https://news.google.com/rss/articles/CBMikwJBVV95cUxOUlRUU21ZbGdZSlpvdjlYYjNldnRreDFvRnhGa29MMG1JV0pqX2Vna3FhZXdxZ2JiODlBYkF4dmR6Yk96NTg1ZU5hR0lGRnVJQ2NTa0RacUJDdC12MS1tVVpua0ZjVEZKNmV5eEpTYlpZblNHVkQyc1BIZUx6QXhtUm1OZ1c4Y2FvTWdLSm9yLVI1ajRWeGxJbEtwcVVFNk9QQW5fdjJzYmZoWHZILW1SVEh3TVd1NmI5Mk0zN181U213TmVqRmFaWjhwbFR0SDlYWTJybEhCblQwX0FsMTVDV2RNTTloREJtTVhNWnZUTGlKQ1ZRMU5rYTlnNHZWb3VZUzhGdlEtb3J1WVdfM3BzRE5JZ9IBmAJBVV95cUxNWVZZbDd5RUxBcmNFM2RqdWlNRzYzMmNCT1dNa0FKYjZ3c1Q1em9UV2tGWW1hS3ZGazM0WGNQLWJ0dG8zdGd6UjVReUZyWGJvcW5QelBScVlJS3haOEc0Wm9Md1pVaGtiT0ptTTVTNzBSWVpIUjg0Z1M2MDRPN2RZTFZwcEVVVzhIWkQtdjk1MjJTNG5HYWlUQW45NEVBc0tVclRWem8xcEpoSFNZV3k1U0h0eWw5WTNDRnNBZGtKM0tNVklGaXAxaTVJZkdGOEt6YmxvM0x2MEVyV3ZkVGpTM1RxOXo5TC1oVHpOcTRCQmxUYkNrYVYtQWNQNUJVd1puUnVnZ29nME5YbmJTaGpMTktFUDJhdUR3?oc=5", "ts": 1798631433000, "id": "2f395b15fd0586e0c74d3ad8d84e0f9f"}, {"title": "Christian BC Quota: Tamil Nadu Moves Supreme Court Against Madras High Court Verdict", "source": "LawChakra", "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBBam1ESmRzeVItUkY4bko3U29TWVVwbU1FaGIwbXlwMjlSSVIxMnZ0V2d3Y1AyWFFWczFNOU5KNVF3WE8xY21rRTNsbUZiUVRGTFU0bUdfaGhtVEdlV2ptdmtOQTNXT0hLVi1oM0VB?oc=5", "ts": 1798631411000, "id": "d3f050fa061845d3c36d83a7298d9789"}, {"title": "After Maharashtra, Tamil Nadu declares drought: The tag and how it helps states | HT Explainers", "source": "Hindustan Times", "link": "https://news.google.com/rss/articles/CBMiowJBVV95cUxOeXN4XzRyeWptZi1PS1BpbjZ6bVBvdklsYlZEcnZOenhFN050RTVsMkdTNjNiSWYzQ0stdF9VbTRONFpQWElqNGJUMXZfTkFaenlIUk5tdXF6N0lZY1ZxM2M5ZzJEUExhV1p0dmdGZ2xCaTBoV1BjNHB1eWVYZlZWWFg2Rm1YZ0U5Y3VyMW5XRUhOQlpVYnZ0SHQzR015ZXVXaVA4T0RWSGZ0cGdOT2Mzemdtc09qS2JhX0ZaMjM2a0IzSkFMc1I0WjhRUWIwcnN2YXl2ZTZjb3oydmN4bUhIV3VaQkRLVEZ1QUlPd3F3QnEtT2xKRkZxODJYTWd6dHllZ0pBWTd0T2p3MjdkNm1HemhwbHAzOFVrRDc0M3AxRjc3VVXSAagCQVVfeXFMUHllUE1tSzNTWmpXdG51V3JIWWVpN05sWDI2alVKOEJ1ekpOS0JUdFZmMWhPcXVqZW1ucTNmODlUWUk5V2ZJMWhpLU1qOE12M0U4akk1LTgzVVRQN0VuVXNxSldHcG94YUFfRFFGRkhnSEIzdlhiUUN5cHRqdlBzMDV4WUliMXFabmNIZ1BBX2dDeDBUWS0zTng4bDIxOEI1LTllV1lDRFB3OVdycVpxeUpHeXdRTlZVTzVnRk15UjFxRzg2VWdQN2N1bl9qM3gtUEMxY2xkYm9PdEhpUXJqdjdIbDhvMG9SNGMtNFllRG9YZDhac0lqLV85Zld6ckFUdElCNjJ2Q1dEYzZqdHZUUXNvVGdoWWpveWlHNzRMOFRJV2pTbzFjZUQ?oc=5", "ts": 1798630472000, "id": "532d4dd1f202f92444c6eb35a0debf5f"}, {"title": "வடம் பிடிக்கத் தயாராகும் பக்தர்கள்... மதுரையில் அஷ்டமி சப்பரத் திருவிழா கோலாகலம்", "source": "News18 Tamil", "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQZHI4QVY4NWFJa240NnE2RTRjaVVXYzROTkdkLVVTMTUwR2x3eGhsck91SFV5Uzd4eDJPME1ob0dGanRCeHU1LUI1djZaVm0yLXZjMHdjZEVxYnJ5ZUlMcnRqcTN0NXZJRDJMNHhQOW9ZVTc5UUdEZU9xUFhkd3Y2MlJSVkJmSmNrNlo4Zkd2SUoxVzRwbWlqTUQtanV1YnJCRzB5WWJaUUx1YVFwVkV5N2ZobUZSa1AwT1dhZGcwelFtZ0loY1NsbE9hbk9MN203M3BCdXMzV0NCZw?oc=5", "ts": 1798630380000, "id": "61c8a976b7376b790ef1ac8aa70101ac"}];
+    var wireOpenId = wireItems.length ? wireItems[0].id : null;
+    var wireSig = '';
+    var lastFetch = 0;
+    var fetching = false;
+
+    function esc(s){
+      return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+        return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
       });
-      if (note && items.length)
-        note.textContent = 'சமீபத்திய ' + items.length + ' · ' +
-          istTime(Date.parse(items[0].published)) + ' வரை';
     }
-    function tick(){
-      var els = list.querySelectorAll('.lw-ago[data-ts]');
-      for (var i = 0; i < els.length; i++){
-        var mins = Math.floor((Date.now()/1000 -
-          parseInt(els[i].getAttribute('data-ts'), 10)) / 60);
-        els[i].textContent = ago(Math.max(0, mins));
+    function signature(items){
+      return items.map(function(x){ return x.id + '@' + x.ts; }).join('|');
+    }
+    function renderLiveWire(){
+      if (!wireItems.length) {
+        list.innerHTML = '<li class="lw-empty">'
+          + 'தமிழ்நாடு தொடர்பான சமீபத்திய செய்திகள் இப்போது இல்லை.'
+          + '<button type="button" class="lw-retry" id="lwRetry">மீண்டும் முயற்சி</button></li>';
+        document.getElementById('lwRetry').onclick = function(){ refresh(true); };
+        return;
       }
+      list.innerHTML = wireItems.map(function(c, i){
+        var open = (c.id === wireOpenId);
+        return '<li class="lw-item' + (open ? ' open' : '') + '">'
+          + '<span class="lw-node" aria-hidden="true"></span>'
+          + '<button type="button" class="lw-btn" data-wire="' + i + '" aria-expanded="' + open + '">'
+          + '<span class="lw-meta"><span class="lw-ago" data-ago="' + i + '">'
+          + agoLabel(wireMinsAgo(c)) + '</span>'
+          + '<span class="lw-clock">' + esc(istClock(c.ts)) + '</span>'
+          + (c.source
+            ? '<span class="lw-cat"><i style="background:' + catColour(c.source) + '"></i>'
+              + esc(c.source) + '</span>'
+            : '')
+          + '</span>'
+          + '<span class="lw-head-line">' + esc(c.title) + '</span>'
+          + '<span class="lw-chev" aria-hidden="true">⌄</span></button>'
+          + (open
+            ? '<div class="lw-body">'
+              + (c.source ? '<p class="lw-src">' + esc(c.source) + ' · ' + esc(istClock(c.ts)) + '</p>' : '')
+              + (c.link
+                ? '<a class="lw-jump" href="' + esc(c.link) + '" target="_blank" rel="noopener noreferrer">மூலச் செய்தியைப் படிக்க →</a>'
+                : '')
+              + '</div>'
+            : '')
+          + '</li>';
+      }).join('');
+      Array.prototype.forEach.call(list.querySelectorAll('.lw-btn'), function(b){
+        b.onclick = function(){
+          var item = wireItems[parseInt(b.getAttribute('data-wire'), 10)];
+          wireOpenId = (item && wireOpenId === item.id) ? null : (item && item.id);
+          renderLiveWire();
+        };
+      });
     }
-    function load(urls){
-      if (!urls.length) return;
-      fetch(urls[0], {cache:'no-store'}).then(function(r){
+    function tickAgo(){
+      Array.prototype.forEach.call(list.querySelectorAll('[data-ago]'), function(el){
+        var i = parseInt(el.getAttribute('data-ago'), 10);
+        if (wireItems[i]) el.textContent = agoLabel(wireMinsAgo(wireItems[i]));
+      });
+    }
+    function pickItems(data){
+      var raw = Array.isArray(data) ? data : (data.items || data.stories || []);
+      var seen = {}, items = [];
+      raw.forEach(function(x){
+        var item = wireItem(x); /* relevance filter inside */
+        if (!item) return;
+        var key = item.title.toLowerCase().replace(/\s+/g, ' ');
+        if (seen[item.id] || seen[key]) return;
+        seen[item.id] = 1; seen[key] = 1; items.push(item);
+      });
+      items.sort(function(a, b){ return b.ts - a.ts; });
+      var kept = [], keptTokens = [];
+      items.forEach(function(item){
+        if (kept.length >= 6) return;
+        var tokens = wireTokens(item.title);
+        if (wireNearDuplicate(tokens, keptTokens)) return;
+        kept.push(item); keptTokens.push(tokens);
+      });
+      return kept;
+    }
+    var SOURCES = [
+      'https://raw.githubusercontent.com/sak-world/iNEWS/main/tn-ta/livewire.json',
+      'https://sak-world.github.io/iNEWS/tn-ta/livewire.json',
+      'livewire.json',
+      'data:application/json;base64,WwogewogICJzb3VyY2UiOiAiR29vZ2xlTmV3c1ROIiwKICAidGl0bGUiOiAiVGFtaWwgTmFkdSBEcm91Z2h0IFJhaXNlcyBXYXRlciBJbmZyYXN0cnVjdHVyZSBDb25jZXJucyAtIFRoZSBSZWFsdHkgVG9kYXkiLAogICJsaW5rIjogImh0dHBzOi8vbmV3cy5nb29nbGUuY29tL3Jzcy9hcnRpY2xlcy9DQk1pMXdGQlZWOTVjVXhQTkhBM0xWaEZielZMVmxGSk9WUlRVWEJmT0VwMVRVc3hjRkZ2YjJoSlJGQnhTRWRrU0Rkblp6TXhWVWRhTkdOamJ6QTFhRE5CZGtKSE1HbzJVRmhpWVVWelFXUkZkbTVWVG1scFUwUnBiWFl5WjNoMVFqZGhVblpzVTNKc2QwMXRUMHRGZW5KRmNWTXRlVVpZY0doRVQxVnNPSFYwVEhKTFlrRmFVa2hwYzA1SGFHcDRXVk54VlVwTlpIcDBUWGt5WVhkUVptaG1WbGhVTkZOeFZrRkNOVmhyY2s5T1Nqa3dYM0ozTkdSUlZ5MUtSR0p3ZVRKYWNtMUdURGMzWHpWVk1tZHFWM3BsVGxOdU1sVlFhVGR2TkE/b2M9NSIsCiAgInB1Ymxpc2hlZCI6ICJXZWQsIDMwIERlYyAyMDI2IDEyOjA2OjIzIEdNVCIsCiAgImlkIjogImI3YTIzNWI4NmNmMDdiMTQ4MmY5OTYxMjAwMDFlMDBjIgogfSwKIHsKICAic291cmNlIjogIkhpbmR1VGFtaWxHTiIsCiAgInRpdGxlIjogIuCupOCuruCuv+CutOCuleCupOCvjeCupOCuv+CusuCvjSDgrqrgr4rgrqTgr4Eg4K614K6/4K6o4K6/4K6v4K+L4K6VIOCupOCuv+Cun+CvjeCun+CupOCvjeCupOCvgeCuleCvjeCuleCuvuCulSDgrrLgrr7grrDgrr/grpXgrrPgr4gg4K6q4K6j4K6/4K6v4K6u4K6w4K+N4K6k4K+N4K6k4K+B4K6u4K+NIOCun+CvhuCuo+CvjeCun+CusOCvgeCuleCvjeCuleCvgSDgrofgrp/gr4jgrpXgr43grpXgrr7grrIg4K6k4K6f4K+IIC0gSGluZHUgVGFtaWwgVGhpc2FpIiwKICAibGluayI6ICJodHRwczovL25ld3MuZ29vZ2xlLmNvbS9yc3MvYXJ0aWNsZXMvQ0JNaXRnRkJWVjk1Y1V4Tk1VeERjVGgyVm14cmNTMTBlbmhrT0RaMFFrUldaMGwzTkZOMlNHWjVUSFpyY0ZkVVVIZGthVVpJWTFSVVlYUktZMU40YTNkbE1FdHBWR28wTmtKclNXbE9hbk01YVRaTE1saDRUazVNYjBsaFJVbEVhbWxXYVUxRlFWaDJVR0pPYTNkSU5sUnBORjlaTUhreE1GSkJSa2xoY25KaGJVdG1hbXBKVVdkeFVITjVVazgxUjJ4ZlRqRTRWVXM1ZWpKUldGTnlOMmszZW1GM2NtdE1RMngxYWt0a2JWTkJlQzFHY1hOTVNYUkxVZElCd3dGQlZWOTVjVXhOWld0WFl6ZHFMVmxpYmtrMWVHeDJWa2RYTW1OUGJuSjRjbU5pVXpVMWNrWnJibUZRWjBwZlZtaHhjRFkzZGtSc2NHTmZiRTlaVFVGTVZERXRUVzFzTWpORE4zTTRWbUZtTlUxRVRFZzFWR2xXVW1NMVFsQjJkVWczTW1wYVNYTlhZakpVU3pseWJWaHhhazVLVjFsdFRIWndiaTF0UTNGa1FteEdVaTFCTmxSUFYzTnFaVFJJZVdRMk1uWTJWbXRvWXpWb2FrdFJSWEZIT1dwUlVFOUJkbHBOUkV0U2FWOVVkalJPV0ZsVU1HOUhNSFJqTUZCV1FXd3RRM2M/b2M9NSIsCiAgInB1Ymxpc2hlZCI6ICJXZWQsIDMwIERlYyAyMDI2IDEyOjAxOjMwIEdNVCIsCiAgImlkIjogIjUxMWRiYTg3YzZlNTRiMmEzMWMzMjIwZjhkOGJjMzA3IgogfSwKIHsKICAic291cmNlIjogIk5ld3MxOFRhbWlsR04iLAogICJ0aXRsZSI6ICJcIldUQyDgroPgrqrgr4jgrqngrrLgr40uLiDgrofgrrLgrpngr43grpXgr4gg4K6F4K6j4K6/4K6v4K6/4K6p4K+NIOCuteCvhuCuseCvjeCuseCuv+Cur+CuvuCusuCvjSDgrofgrqjgr43grqTgrr/grq/grr7grrXgr4HgrpXgr43grpXgr4Eg4K6V4K6/4K6f4K+I4K6V4K+N4K6V4K+B4K6u4K+NIOCuteCuvuCur+CvjeCuquCvjeCuquCvgS4uIOCuteCuv+CuquCusOCuruCvjSDgro7grqngr43grqk/XCIgLSBOZXdzMTggVGFtaWwiLAogICJsaW5rIjogImh0dHBzOi8vbmV3cy5nb29nbGUuY29tL3Jzcy9hcnRpY2xlcy9DQk1pN2dGQlZWOTVjVXhPYVZaWlZtWTNPWGRVVEZKd2VqTTRObWsyTkZGSWR6TTBPWFJCT1V0cVVFVk9UbTlNYVdOaGMycG9la3hRZUdGNVdHSkpRMDVXTUVOTlIyZHljR3A0YVdocFJrNDFjVlZaT0RaZk9WaHViWEUyU0UxRUxUVkdTMDh0Y0ZkaVRFcHhWMmRaV1V0TFZGaFZUMUZ5TUZScWMwMXpOME5CWTFoTU5EUm5WWGRDV25CU1ZIRm5YMUkxT1ZJNFRteFhRVXhGYjA0MFFtbExkVWh2ZG1nelFVbDBRVjlMY2w4NFkxZFZSMlJMVmxNMGMxbzRSRW93U1VaU1VGQTVVblkzYlhSR2FsRnJWREZTVW14M1ptWkJRMlJmUW1veVozTlJia3BwZG1WclZsbGFMVVYyWDI1clNFNVI/b2M9NSIsCiAgInB1Ymxpc2hlZCI6ICJXZWQsIDMwIERlYyAyMDI2IDExOjUzOjAwIEdNVCIsCiAgImlkIjogIjM5NWM2NDc5ZjJlOGUxY2FlZWFmNjNkYzY3MjdlNzgzIgogfSwKIHsKICAic291cmNlIjogIkdvb2dsZU5ld3NUTiIsCiAgInRpdGxlIjogIlRhbWlsIE5hZHUgbW92ZXMgdG9wIGNvdXJ0IGFmdGVyIEhDIHN0cmlrZXMgZG93biBxdW90YSBmb3IgQ2hyaXN0aWFuIGNvbW11bml0aWVzIHwgSW5kaWEgTmV3cyAtIEhpbmR1c3RhbiBUaW1lcyIsCiAgImxpbmsiOiAiaHR0cHM6Ly9uZXdzLmdvb2dsZS5jb20vcnNzL2FydGljbGVzL0NCTWlrd0pCVlY5NWNVeE9VbFJVVTIxWmJHZFpTbHB2ZGpsWVlqTmxkblJyZURGdlJuaEdhMjlNTUcxSlYwcHFYMlZuYTNGaFpYZHhaMkppT0RsQllrRjRkbVI2WWs5Nk5UZzFaVTVoUjBsR1JuVkpRMk5UYTBSYWNVSkRkQzEyTVMxdFZWcHVhMFpqVkVaS05tVjVlRXBUWWxwWmJsTkhWa1F5YzFCSVpVeDZRWGh0VW0xT1oxYzRZMkZ2VFdkTFNtOXlMVkkxYWpSV2VHeEpiRXR3Y1ZWRk5rOVFRVzVmZGpKelltWm9XSFpJTFcxU1ZFaDNUVmQxTm1JNU1rMHpOMTgxVTIxM1RtVnFSbUZhV2pod2JGUjBTRGxZV1RKeWJFaENibFF3WDBGc01UVkRWMlJOVFRsb1JFSnRUVmhOV25aVVRHbEtRMVpSTVU1cllUbG5OSFpXYjNWWlV6aEdkbEV0YjNKMVdWZGZNM0J6UkU1Slo5SUJtQUpCVlY5NWNVeE5XVlpaYkRkNVJVeEJjbU5GTTJScWRXbE5Sell6TW1OQ1QxZE5hMEZLWWpaM2MxUTFlbTlVVjJ0R1dXMWhTM1pHYXpNMFdHTlFMV0owZEc4emRHZDZValZSZVVaeVdHSnZjVzVRZWxCU2NWbEpTM2hhT0VjMFdtOU1kMXBWYUd0aVQwcHRUVFZUTnpCU1dWcElVamcwWjFNMk1EUlBOMlJaVEZad2NFVlZWemhJV2tRdGRqazFNakpUTkc1SFlXbFVRVzQ1TkVWQmMwdFZjbFJXZW04eGNFcG9TRk5aVjNrMVUwaDBlV3c1V1RORFJuTkJaR3RLTTB0TlZrbEdhWEF4YVRWSlprZEdPRXQ2WW14dk0weDJNRVZ5VjNaa1ZHcFRNMVJ4T1hvNVRDMW9WSHBPY1RSQ1FteFVZa05yWVZZdFFXTlFOVUpWZDFwdVVuVm5aMjluTUU1WWJtSlRhR3BNVGt0RlVESmhkVVIzP29jPTUiLAogICJwdWJsaXNoZWQiOiAiV2VkLCAzMCBEZWMgMjAyNiAxMTo1MDozMyBHTVQiLAogICJpZCI6ICIyZjM5NWIxNWZkMDU4NmUwYzc0ZDNhZDhkODRlMGY5ZiIKIH0sCiB7CiAgInNvdXJjZSI6ICJHb29nbGVOZXdzVE4iLAogICJ0aXRsZSI6ICJDaHJpc3RpYW4gQkMgUXVvdGE6IFRhbWlsIE5hZHUgTW92ZXMgU3VwcmVtZSBDb3VydCBBZ2FpbnN0IE1hZHJhcyBIaWdoIENvdXJ0IFZlcmRpY3QgLSBMYXdDaGFrcmEiLAogICJsaW5rIjogImh0dHBzOi8vbmV3cy5nb29nbGUuY29tL3Jzcy9hcnRpY2xlcy9DQk1pYmtGVlgzbHhURkJCYW0xRVNtUnplVkl0VWtZNGJrbzNVMjlUV1ZWd2JVMUZhR0l3Ylhsd01qbFNTVkl4TW5aMFYyZDNZMUF5V0ZGV2N6Rk5PVTVLTlZGM1dFOHhZMjFyUlROc2JVWmlVVlJHVEZVMGJVZGZhR2h0VkVkbFYycHRkbXRPUVROWFQwaExWaTFvTTBWQj9vYz01IiwKICAicHVibGlzaGVkIjogIldlZCwgMzAgRGVjIDIwMjYgMTE6NTA6MTEgR01UIiwKICAiaWQiOiAiZDNmMDUwZmEwNjE4NDVkM2MzNmQ4M2E3Mjk4ZDk3ODkiCiB9LAogewogICJzb3VyY2UiOiAiTmV3czE4VGFtaWxHTiIsCiAgInRpdGxlIjogIuCuquCvgeCupOCvjeCupOCuvuCuo+CvjeCun+CvgeCuleCvjeCuleCvgSDgrprgr4rgrqjgr43grqQg4K6K4K6w4K+NIOCuquCvi+CuseCvgOCumeCvjeCuleCus+Cuvi4/IC0g4K6H4K6w4K6j4K+N4K6f4K+BIOCumuCuv+CuseCuquCvjeCuquCvgSDgrrDgrq/grr/grrLgr43grpXgrrPgr4gg4K6F4K6x4K6/4K614K6/4K6k4K+N4K6kIOCupOCvhuCuseCvjeCuleCvgSDgrrDgrq/grr/grrLgr43grrXgr4cgLSBOZXdzMTggVGFtaWwiLAogICJsaW5rIjogImh0dHBzOi8vbmV3cy5nb29nbGUuY29tL3Jzcy9hcnRpY2xlcy9DQk1pOGdGQlZWOTVjVXhQTldGR2MxTnBSbWRKZW1vMlZFeEJja2hEVDFjeU4zcFpaV1I1VFdwcFZYcDJNMTl1YlRGeWFVZEVkV2hLV1RKNllrdHFhMmN5VUZOTVgxQlRUR2RvWVdKV1VsQmhiakJLVlhwZkxUUnpSRXhOUXkxdVoxOWFaRFZLVW5sRlUzWmlkVTh4YjFoeGFtRmZlREZXU1V0bGRHZFVTa2hPYUdOS2IxQnZSV1phYVc5c09GTmlNVTA0Um05U1duQmhZbDlPUkhRMldFNDBUMDlEWVVsUmNYUXpZV0pTZVVwaFZ6RnhhbEJ1ZFRSbmRUQnlkakZLZWtOVFozSnNlakJPYVdkaGVtVlVMVXN6VVV4d1V6ZzBiMHRUZUZaQk9XMUJlRmxxWkhCdmVIaDZNWEJpVUZWaFZsTlBVVzl5Wnc/b2M9NSIsCiAgInB1Ymxpc2hlZCI6ICJXZWQsIDMwIERlYyAyMDI2IDExOjQ1OjAwIEdNVCIsCiAgImlkIjogIjZkMjYyZTE4NDk0NDQ0MDJjZjQ0ZTcwMTQyYTc2MjRkIgogfSwKIHsKICAic291cmNlIjogIk5ld3MxOFRhbWlsR04iLAogICJ0aXRsZSI6ICJJcmFuZHUgVmFhbmFtIHwg4oCY4K6c4K6p4K6o4K6+4K6v4K6V4K6p4K+N4oCZIOCuquCun+CupOCvjeCupOCuv+CusuCvjSDgrq7grr/grrjgr43grrjgrr7grqngrqTgr4EuLi4g4oCY4K6H4K6w4K6j4K+N4K6f4K+BIOCuteCuvuCuqeCuruCvjeKAmSDgrqrgrp/grqTgr43grqTgrr/grrLgr40g4K6V4K+N4K6z4K6/4K6V4K+NIOCuhuCuqeCupOCvgSDgro7grqrgr43grqrgrp/grr8/IC0gTmV3czE4IFRhbWlsIiwKICAibGluayI6ICJodHRwczovL25ld3MuZ29vZ2xlLmNvbS9yc3MvYXJ0aWNsZXMvQ0JNaXpnRkJWVjk1Y1V4T2VrdFVUWGxoUjI1c2FUaHJOM1JQYUVSc1UyOUNWVkZzTFZCdWNIZHRlRjlmZWt0SFkzRkpPVEprUm1JMlduUlpia1ZJWjJKbVEyeElUblZ1YW14UlRWbFJaV1JPV1dWWWRFTkxXSGhJU0RaMFgxRlVaVmczVFVkclRFZGxUR3MyZFZKbVprcHdhbEppVVc1TlREY3hSVWhzTFhaSk5pMUZkV3RWWjFKZlJTMXVUamhxU0RZeU5tbzRNR0V3VVc1RkxWaHdTVlZYZFd4aGFuRmhabTlGVEdoNGNHNVFRVGRxVVVoSlprUTNNRkJxVDI5RVVFSnZVbmgxU0VScGMyZ3pkMU5rUWsxWFVRP29jPTUiLAogICJwdWJsaXNoZWQiOiAiV2VkLCAzMCBEZWMgMjAyNiAxMTozODowMCBHTVQiLAogICJpZCI6ICI3MDkyYjMzNGFhMTBkNTMwZDFkM2JkYWM2YjJkNzE4YiIKIH0sCiB7CiAgInNvdXJjZSI6ICJOZXdzMThUYW1pbEdOIiwKICAidGl0bGUiOiAi4K6V4K+B4K6z4K6/4K6w4K+N4K6V4K6+4K6y4K6k4K+N4K6k4K6/4K6y4K+NIOCupOCuv+CuqeCuruCvgeCuruCvjSDgrpXgr4DgrrDgr4gg4K6a4K6+4K6q4K+N4K6q4K6/4K6f4K+B4K614K6k4K+BIOCuqOCusuCvjeCusuCupOCuvj8g4K6V4K+G4K6f4K+N4K6f4K6k4K6+PyDgroXgrrXgrprgrr/grq/grq7gr40g4K6k4K+G4K6w4K6/4K6e4K+N4K6a4K+B4K6V4K+N4K6V4K+L4K6Z4K+N4K6VISAtIE5ld3MxOCBUYW1pbCIsCiAgImxpbmsiOiAiaHR0cHM6Ly9uZXdzLmdvb2dsZS5jb20vcnNzL2FydGljbGVzL0NCTWl2d0ZCVlY5NWNVeE9NazlxVkhrNVVWRnVXSE4zVG5NeWVYbGhlVWsxVkhOSU1EUlJibFE0Y1ZodmRXcExlbkEyTTI5UFJXSXlRME5rYXpoNFZXbG9jVFpNVDE5TVRuVjJaalJEWnpkcGJEWlBZbXBrUW5nemFVTkZOMk5rYmkxR1R6VTRiRWRDTkdoRk1HZEVRV1ZpWVVsdmVYTktabkJKYkZWT2RXcHFXVkpCYjNSa1lteGZSak53ZDFOa1ltVm9TMnBWYVMxSE9FdG5MVzFXTVZocmRXcDVVMmhyU0RsWWNqVlBXbTlETTJGcmRpMDRVMFI2Vm14ak4zWTVaemRDVVE/b2M9NSIsCiAgInB1Ymxpc2hlZCI6ICJXZWQsIDMwIERlYyAyMDI2IDExOjM4OjAwIEdNVCIsCiAgImlkIjogIjhmMzQ4Mjg1NDFlMGZhYWM3ZWFmZTAwODMxYzc1YWEwIgogfSwKIHsKICAic291cmNlIjogIkdvb2dsZU5ld3NUTiIsCiAgInRpdGxlIjogIkFmdGVyIE1haGFyYXNodHJhLCBUYW1pbCBOYWR1IGRlY2xhcmVzIGRyb3VnaHQ6IFRoZSB0YWcgYW5kIGhvdyBpdCBoZWxwcyBzdGF0ZXMgfCBIVCBFeHBsYWluZXJzIC0gSGluZHVzdGFuIFRpbWVzIiwKICAibGluayI6ICJodHRwczovL25ld3MuZ29vZ2xlLmNvbS9yc3MvYXJ0aWNsZXMvQ0JNaW93SkJWVjk1Y1V4T2VYTjRYelJ5ZVdwdFppMVBTMUJwYmpaNmJWQnZka2xzWWxaRWNuWk9lbmhGTjA1MFJUVnNNa2RUTmpOaVNXWXpRMHN0ZEY5VmJUUk9ORnBRV0VscU5HSlVNWFpmVGtGYWVubElVazV0ZFhGNk4wbFpZMVp4TTJNNVp6SkVVRXhoVjFwMGRtZEdaMnhDYVRCb1YxQmpOSEIxZVdWWVpsWldXRmcyUm0xWVowVTVZM1Z5TVc1WFJVaE9RbHBWWW5aMFNIUXpSMDE1WlhWWGFWQTRUMFJXU0daMGNHZE9UMk16ZW1kdGMwOXFTMkpoWDBaYU1qTTJhMEl6U2tGTWMxSTBXamhSVVdJd2NuTjJZWGwyWlRaamIzb3lkbU40YlVoSVYzVmFRa1JMVkVaMVFVbFBkM0YzUW5FdFQyeEtSa1p4T0RKWVRXZDZkSGxsWjBwQldUZDBUMnAzTWpka05tMUhlbWh3YkhBek9GVnJSRGMwTTNBeFJqYzNWVlhTQWFnQ1FWVmZlWEZNVUhsbFVFMXRTek5UV21wWGRHNTFWM0pJV1dWcE4wNXNXREkyYWxWS09FSjFla3BPUzBKVWRGWm1NV2hQY1hWcVpXMXVjVE5tT0RsVVdVazVWMlpKTVdocExVMXFPRTEyTTBVNGFrazFMVGd6VlZSUU4wVnVWWE54U2xkSGNHOTRZVUZmUkZGR1JraG5TRUl6ZGxoaVVVTjVjSFJxZGxCek1EVjRXVWxpTVhGYWJtTklaMUJCWDJkRGVEQlVXUzB6VG5nNGJESXhPRUkxTFRsbFYxbERSRkIzT1ZkeWNWcHhlVXBIZVhkUlRsWlZUelZuUmsxNVVqRnhSemcyVldkUU4yTjFibDlxTTNndFVFTXhZMnhrWW05UGRFaHBVWEpxZGpkSWJEaHZNRzlTTkdNdE5GbGxSRzlZWkRoYWMwbHFMVjg1WmxkNmNrRlVkRWxDTmpKMlExZEVZelpxZEhaVVVYTnZWR2RvV1dwdmVXbEhOelJNT0ZSSlYycFRiekZqWlVRP29jPTUiLAogICJwdWJsaXNoZWQiOiAiV2VkLCAzMCBEZWMgMjAyNiAxMTozNDozMiBHTVQiLAogICJpZCI6ICI1MzJkNGRkMWYyMDJmOTI0NDRjNmViMzVhMGRlYmY1ZiIKIH0sCiB7CiAgInNvdXJjZSI6ICJOZXdzMThUYW1pbEdOIiwKICAidGl0bGUiOiAi4K614K6f4K6u4K+NIOCuquCuv+Cun+Cuv+CuleCvjeCuleCupOCvjSDgrqTgrq/grr7grrDgrr7grpXgr4Hgrq7gr40g4K6q4K6V4K+N4K6k4K6w4K+N4K6V4K6z4K+NLi4uIOCuruCupOCvgeCusOCviOCur+Cuv+CusuCvjSDgroXgrrfgr43grp/grq7grr8g4K6a4K6q4K+N4K6q4K6w4K6k4K+NIOCupOCuv+CusOCvgeCuteCuv+CutOCuviDgrpXgr4vgrrLgrr7grpXgrrLgrq7gr40gLSBOZXdzMTggVGFtaWwiLAogICJsaW5rIjogImh0dHBzOi8vbmV3cy5nb29nbGUuY29tL3Jzcy9hcnRpY2xlcy9DQk1pMmdGQlZWOTVjVXhRWkhJNFFWWTROV0ZKYTI0ME5uRTJSVFJqYVZWWFl6Uk9Ua2RrTFZWVE1UVXdSMngzZUdoc2NrOTFTRlY1VXpkNGVESlBNRTFvYjBkR2FuUkNlSFUxTFVJMWRqWmFWbTB5TFhaak1IZGpaRVZ4WW5KNVpVbE1jblJxY1ROME5YWkpSREpNTkhoUU9XOVpWVGM1VVVkRVpVOXhVRmhrZDNZMk1sSlNWa0ptU21Ock5sbzRaa2QyU1VveFZ6UndiV2xxVFVRdGFuVjFZbkpDUnpCNVdXSmFVVXgxWVZGd1ZrVjVOMlpvYlVaU2ExQXdUMWRoWkdjd2VsRnRaMGxvWTFOc2JFOWhiazlNTjIwM00zQkNkWE16VjBOQ1p3P29jPTUiLAogICJwdWJsaXNoZWQiOiAiV2VkLCAzMCBEZWMgMjAyNiAxMTozMzowMCBHTVQiLAogICJpZCI6ICI2MWM4YTk3NmI3Mzc2Yjc5MGVmMWFjOGFhNzAxMDFhYyIKIH0sCiB7CiAgInNvdXJjZSI6ICJOZXdzMThUYW1pbEdOIiwKICAidGl0bGUiOiAi4K6q4K+K4K6Z4K+N4K6V4K6y4K+NIOCuquCuo+CvjeCun+Cuv+CuleCviCDgrq7gr4Hgrqngr43grqngrr/grp/gr43grp/gr4Eg4K6q4K+K4K6k4K+B4K6u4K6V4K+N4K6V4K6z4K+B4K6V4K+N4K6V4K+BIOCuteCutOCumeCvjeCuleCuquCvjeCuquCun+CvgeCuruCvjSDgrprgr4fgrrLgrpXgr4jgrrPgrr/grrLgr40g4K6V4K+B4K6z4K6x4K+B4K6q4K6f4K6/IC0g4K6f4K6/4K6f4K6/4K614K6/IOCupOCuv+CuqeCuleCusOCuqeCvjSAtIE5ld3MxOCBUYW1pbCIsCiAgImxpbmsiOiAiaHR0cHM6Ly9uZXdzLmdvb2dsZS5jb20vcnNzL2FydGljbGVzL0NCTWkyZ0ZCVlY5NWNVeFBTa0pZVGxCM1VYSmtkVFZSZUdKaFdtRnNPRUZ1U1RoeE1ITm5VVTUzYzNBM2JUSkZRVXBUVXpsWGRrTTJaMHBoVjJGbVdXOUxTVkJ5TmtocU5WTXRiRk5yVTNNd1F6WmxVM2RLVlU0MVFuRjFaRVJFTUVoalVuazVNRWRyTlZoVUxWbGlaVzFqT1U5NFUybFlWVGw1VUhoMVYxWnFPVzFtTUhkcFFtMUZTa3BQZFhka05VVTFOVEJIVUdrNVRVbFlTVmxpTmt4b2FVcHlTblpuTW1zdFQwWnllVm8xTm1kb2FubHFTbGRyYVRsM2NuQTNkMDFrUVhkZlUyUlJRbnBzVFZFeFIyZG1WVjh4VWprdE16ZHdaVFJxUVE/b2M9NSIsCiAgInB1Ymxpc2hlZCI6ICJXZWQsIDMwIERlYyAyMDI2IDExOjI3OjAwIEdNVCIsCiAgImlkIjogIjY3OTY4M2JlODgzZTBhNDFkODJkZTJhNGFjY2JmYmYxIgogfSwKIHsKICAic291cmNlIjogIk5ld3MxOFRhbWlsR04iLAogICJ0aXRsZSI6ICLgrpLgrrDgr4cg4K6J4K6f4K6y4K6/4K6y4K+NIOCuh+CusOCuo+CvjeCun+CvgSDgrqTgrrLgr4jgrpXgrrPgr40uLiEg4K614K6/4K6a4K6/4K6k4K+N4K6k4K6/4K6wIOCuleCuqeCvjeCuseCvgeCuleCvjeCuleCvgeCun+CvjeCun+Cuv+Cur+CviCDgrrXgrr/grq/grqrgr43grqrgr4Hgrp/grqngr40g4K6q4K6+4K6w4K+N4K614K+I4K6v4K6/4K6f4K+B4K6u4K+NIOCuruCuleCvjeCuleCus+CvjS4uISAtIE5ld3MxOCBUYW1pbCIsCiAgImxpbmsiOiAiaHR0cHM6Ly9uZXdzLmdvb2dsZS5jb20vcnNzL2FydGljbGVzL0NCTWl0d0ZCVlY5NWNVeFFRa3N4ZFZCdk1tWXpUVXg2TWtSQ1duQkNXRXBDVW1WWU5IWnhUelZuWldGR2NHVndja2c0TWpOM1oydG1UbGR1UlVKVFEzZHRVRWxhZDNNMGFuRjJZamR0ZHpoMFNVRkpNR1V0ZGxGWVN6WmtTREI1Y1dWYU5tVXRaVUZoZG5OZlpIVlBZMnQxTFVORFVuQnFObmx1U1ZoVGRGVTNNVk51VFZCb1lrVktVekV4WkZKM1dWODNOVGRKTUY5dGNVWnRZVXB3YWxaYVVrRkJlV1JhTVU5WGJTMUxXVWxYWDJnME0yZFhSRGhzZFZrP29jPTUiLAogICJwdWJsaXNoZWQiOiAiV2VkLCAzMCBEZWMgMjAyNiAxMToxODowMCBHTVQiLAogICJpZCI6ICJhZTNmNjBlYTljOWJlODcwNjdjZWJiNDQzZTAyOGY4MiIKIH0sCiB7CiAgInNvdXJjZSI6ICJHb29nbGVOZXdzVE4iLAogICJ0aXRsZSI6ICJUYW1pbCBOYWR1IEdvdmVybm1lbnQgTW92ZXMgU3VwcmVtZSBDb3VydCBBZ2FpbnN0IE1hZHJhcyBIaWdoIENvdXJ0IE9yZGVyIFNjcmFwcGluZyBCQyBSZXNlcnZhdGlvbiBmb3IgQ2hyaXN0aWFuIENvbnZlcnRzIC0gQ2F0aG9saWMgQ29ubmVjdCIsCiAgImxpbmsiOiAiaHR0cHM6Ly9uZXdzLmdvb2dsZS5jb20vcnNzL2FydGljbGVzL0NCTWk2QUZCVlY5NWNVeE5UVEZ5UkU5TllsOWhMWFpJTlVWNlNXVXRRbTl6YlhSdGVHb3RXV2RoYVZvM1dsWm1SMnd5WVZGb1EwSmhXVWxSYm1ReVdIWlphV3RZVmtkVVIxZFZNRWROUTBGb1FqbG1XVFZOVkU5MVlYTlJTSEEyYWpoeGJIaFNiMDFVT1dKRFRESXljSEEwUWtVeGRXcFFibUpMU0dWMlYzUmhUVlU1VFY5WllWbEpWa1JyVVV0SGFFNDNWM3BTZVZKb1NUaDVVMWMxVEdsZlIxZHhhbkZqVEhkT1kyOU1NVjkwUm1ocFIwTm1VR3RqTVdST1Rqa3hkR3czUWxsYU5qVlJTMGRET1dOdFlVZFVWbGxCTWxSQlpFbHFRMFJKU1U1alJGWk9lVWd6UlMxaFZIWmY/b2M9NSIsCiAgInB1Ymxpc2hlZCI6ICJXZWQsIDMwIERlYyAyMDI2IDExOjA0OjE5IEdNVCIsCiAgImlkIjogImQ1MTJmMTc0NjU4ZGYxZTdhM2RiYTE3MGM1YjJlYTk5IgogfSwKIHsKICAic291cmNlIjogIk5ld3MxOFRhbWlsR04iLAogICJ0aXRsZSI6ICLgrqrgr4HgrqTgr4Hgrprgr43grprgr4fgrrDgrr/grq/grr/grrLgr40g4K6q4K+B4K6k4K+N4K6k4K6+4K6j4K+N4K6f4K+BIOCuleCviuCuo+CvjeCun+CuvuCun+CvjeCun+CuruCvjS4uLiDgrpLgrq/grr/grp/gr40g4K6f4K614K+B4K6p4K+B4K6V4K+N4K6V4K+B4K6z4K+NIOCuqOCvgeCutOCviOCuryDgrrXgrr7grpXgrqngrpngr43grpXgrrPgr4HgrpXgr43grpXgr4HgrqTgr40g4K6k4K6f4K+ILi4hIC0gTmV3czE4IFRhbWlsIiwKICAibGluayI6ICJodHRwczovL25ld3MuZ29vZ2xlLmNvbS9yc3MvYXJ0aWNsZXMvQ0JNaW5nSkJWVjk1Y1V4UFZsUk1ZbVEwVUdKcGFrOXpNbWh2YVhSNmRYTXlTblpRYmpaa1ZrbEJkR3BNZW5wYWFVVjZNVzlpVmtWS1VIUTBSR3B0VkU1VFJWQmtNalp1UmxWcE1YSmZRV1Z5VlRobVYzUk9ORkpCV25Ka1pHTTFiWFZuVDFJNE9ERlhTMDEwTTBrM1JVdEtWV1JWTm05Sk5XZFVXVkJuTTJSWFJUaFdhRTV0WDBoQmVqaEJkalZpWnpCdmRVbDFXakJTTmpKdWFFSmZZbVJpVW01ZmQxUXRRMlZLVlcwelZWZFVSemwwTkVWTE9EbG5ValJOWkVkTGJYVlRRa2gzU1haa1kwbENWMjVGTVdSaWN5MDJVRFpKVVVKRWRrZGxhbEphZFY5NU4xaEtaMDkzUTFkdU9GbGFjbEZVZFRWcVFVSTFUR2xzVDNWM1VWOWtUREJEVjFCNlpWSk1ZVmxXT0RodFdpMHpaR3M0ZWxScVdrVTVWRmRYY0ROUj9vYz01IiwKICAicHVibGlzaGVkIjogIldlZCwgMzAgRGVjIDIwMjYgMTE6MDM6MDAgR01UIiwKICAiaWQiOiAiNTJkZDBiZDUyMTJiOWY4NjIwYWViODE1ZTNiZmMwNDIiCiB9LAogewogICJzb3VyY2UiOiAiR29vZ2xlTmV3c1ROIiwKICAidGl0bGUiOiAiJ0l0IFdhcyBBIENvbGxlY3RpdmUgRWZmb3J0JzogVGFtaWwgTmFkdSBXb21lbiBCYXNrZXRiYWxsIFNraXBwZXIgRGhhcnNoaW5pIE9uIFRoZWlyIE1haWRlbiBOYXRpb25hbCBUaXRsZSAtIEVUViBCaGFyYXQiLAogICJsaW5rIjogImh0dHBzOi8vbmV3cy5nb29nbGUuY29tL3Jzcy9hcnRpY2xlcy9DQk1pNmdGQlZWOTVjVXhRWHpKcVp6bGpSbUpYTUdOaldrMVBjV1ZtYkZJek5HbGpaV05xYzJaQ1ltODNiR1pZU0ZGaWJtTnhjWGwzZW00M2VIUmZTVlpPVm1vMFQzTjJYM2d0T0dSNlVUVkhaM1I2ZEdFNVptNDVReloyVW5OTFRUQmhkMUJZUTBkaVdIQk1YMVpCY0hKdk5tUTRSMnR0ZDJSblVIWnROVlY1VHpKb1JFNWZSbU4yWlZsS1RXMHlSa1ZZUlVaU05XSkpSMnBsUVdwVGJVbEhRVGw0YjFSa1JXZFljalJmWDNKWGFFUlJVazR4Ym05T1gwWk9hSE5IVFV3elJGODJhRUZqZGtGNFpuWldia3N3YkhoUWNIaGtXVFJwZFRSVWNrTklaVzg1T1U5cVVEbE5jemN6YTBIU0FlOEJRVlZmZVhGTVRtRm1NWE5hYWs5WFZraGFPVXQwWTBKNmFFSllNRTlRUlRsbmFreDFkM0l0UzJRd05TMWxkbEoxVEVWeVZIbHlTR1JPU1Y5WFVVTkJja2x4T0dacFpTMUdVSHBLVjJ0ek5FdHRNaTFoUWxKR1RXUnpYelk1VTFsbFdEaEdRazAzY0ZsRlQwVjVaalZLYTBGS1dGTTVhRkppZDA1NVZpMUROR3R4TFVaa1ExRkhibkJOWVRNMWVXdHZOM2hFZDFoMGNHTllYM2RDZWxab1JsVkxiWGxMYVhORVMwZHhXRlF4T0ZVeU1tWmFPSFJDWkVoeldVazRZMUV6TkhsMU4xTmZUSE0yY25oUmFFOVBSMUppYlZkVlpEQTVVVGxqV1hCTVdWRjFZME5xZDI1VVZrRlNYMWxNV0RRP29jPTUiLAogICJwdWJsaXNoZWQiOiAiV2VkLCAzMCBEZWMgMjAyNiAxMDo1ODowOSBHTVQiLAogICJpZCI6ICI2YzA1MzQxZTYxODMyODg4MzNmNzJlMWEzMzQ1ZTM2MiIKIH0sCiB7CiAgInNvdXJjZSI6ICJOZXdzMThUYW1pbEdOIiwKICAidGl0bGUiOiAi4oCc4K614K+H4K6k4K6p4K+I4K6v4K6/4K6y4K+NIOCuteCuv+CuteCumuCuvuCur+Cuv+CuleCus+CvjTsg4K6J4K6j4K6w4K+N4K614K+B4K6V4K6z4K+IIOCuruCupOCuv+CupOCvjeCupOCvgSDgrqTgrr/grrDgr4HgrrXgrr/grrTgrr7grrXgr4gg4K6w4K6k4K+N4K6k4K+BIOCumuCvhuCur+CvjeCuteCvgOCusOCvjeCuleCus+CuviBDTSDgrprgrr7grrDgr40/4oCdIOKAkyDgrq7gr4Eu4K6VLiDgrrjgr43grp/grr7grrLgrr/grqngr40g4K6V4K+H4K6z4K+N4K614K6/IC0gTmV3czE4IFRhbWlsIiwKICAibGluayI6ICJodHRwczovL25ld3MuZ29vZ2xlLmNvbS9yc3MvYXJ0aWNsZXMvQ0JNaXlBRkJWVjk1Y1V4TlVqaExSVlpTWmxWVFkxVnVjVWMyV0RsdVF6ZFNjRW81WlZoMmVISlliMlZFVTFvelpUVk1aVUprVVdGM1RWSlZVRjlNTkVORFZXUmxORGhwUldwemJYRmtTMGxWU2tSMVUweERjbEJaYVhCTFprOXpOekZQUXpnNVREbERUR3BIU2kxSmQxRlhSMlZyYWt4Q1EzVTVjbGRrU3pNMWFsbHVVVEJ3VDJOME1tUmFkV1Y1T0hWV2VFSllZaTF5WDNFNFgyOVJlSGhrYzBSWExWWnRUVVJPUkhsMGNGTXlhMDlLU2s1b1ZITmFTRXB2Y0ZoR1kySXRTVWxNTFhGa1RHNDVlQT9vYz01IiwKICAicHVibGlzaGVkIjogIldlZCwgMzAgRGVjIDIwMjYgMTA6NTc6MDAgR01UIiwKICAiaWQiOiAiYWQ1NjY5OTcwZjM4ZjQwZjlkYTAxMzE4OTdkMGFjYjgiCiB9LAogewogICJzb3VyY2UiOiAiR29vZ2xlTmV3c1ROIiwKICAidGl0bGUiOiAiVGFtaWwgTmFkdSBnZXRzIOKCuTEwNiBjcm9yZSBDZW50cmUgc3VwcG9ydCBmb3IgZ3JlZW4gaHlkcm9nZW4gcHJvamVjdHMgLSBCdXNpbmVzc0xpbmUiLAogICJsaW5rIjogImh0dHBzOi8vbmV3cy5nb29nbGUuY29tL3Jzcy9hcnRpY2xlcy9DQk1peWdGQlZWOTVjVXhPU1c5Q1VVVjFNV056Y3psSU4zVlhZVVZsVTIxQmIwRmhXaTFLVmkwNVZ6ZzRiRlpMUVVZNWNtVmtRazFWWTNKeU5HVk5XVFpYU3pnNGNYazFXV2g0UzBKaVVXVTRhVk42YlZCZmFsRjZNbTltU21ReGVEaHZZVFpKYkc1Q2FtTnVSV1pPV2tsVU5GSm5WemxtWHpGemVHRnpRa0poT1VRdExWUkZZbHBoYlV0ZlN6QTJSM1Z5VVZwaVZsTlRZVmR3WjFKdU9HWkZUa2xJYjNjM2VGZE1VVzFoZDNGNlEwaHdhR28wVkZFd2VEZzRZbWxvYlVKaVZrMXdlRlZUVjNvMFJVeDMwZ0hRQVVGVlgzbHhURTlLZVhkQ2RXazFiMWhvTXpKRVdGZENNa1JwUzFjMGFHaG9WemhhZGxkcWFVeEJNMFoxYWw5a2VGVllTMmhyYVhaVVduVjBObWhwYW5KVk56UlVkRFp4WlhsR2JVTnBlVGxHWXkxV05uWktiMnBuZDNsME1qVXRibU5EVHpKcU1VNHpSVFE1VlROU05sQjVOREJ5TlZkVFJIcEpkVXhhVW1FeWF6WlFkblpETFZSTFFXaEdPVEpxZEdOcFpHTk1NblJ5WjAwMU5HUk1NVk16YWpkamRtdEJTMnhxWlRCM2JFSlRVWGM1VFZvNVQydE5lWEp1T0RZMlRuQTBXVk5sTTJVd1RUSnVUMDlMUlRNP29jPTUiLAogICJwdWJsaXNoZWQiOiAiV2VkLCAzMCBEZWMgMjAyNiAxMDo1NjowNSBHTVQiLAogICJpZCI6ICIwZDg0YjVhMzc1MjM4MDUzODUyYTUzZmQ3Y2I0NWRkNyIKIH0sCiB7CiAgInNvdXJjZSI6ICJIaW5kdVRhbWlsR04iLAogICJ0aXRsZSI6ICLgrpXgrr/grrHgrr/grrjgr43grqTgrrUg4K6u4K6k4K6k4K+N4oCL4K6k4K+B4K6V4K+N4K6V4K+BIOCuruCuvuCuseCuv+Cur+Cvi+CusOCuv+CuqeCvjSDgrofgrp/grpLgrqTgr4HgrpXgr43grpXgr4Dgrp/gr4Eg4K6w4K6k4K+N4K6k4K+B4K6V4K+N4K6V4K+BIOCujuCupOCuv+CusOCuvuCulSDgrongrprgr43grpog4K6o4K+A4K6k4K6/4K6u4K6p4K+N4K6x4K6k4K+N4K6k4K6/4K6y4K+NIOCupOCuruCuv+CutOCulSDgroXgrrDgrprgr4Eg4K6u4K+H4K6y4K+N4K6u4K+B4K6x4K+I4K6v4K+A4K6f4K+BIC0gSGluZHUgVGFtaWwgVGhpc2FpIiwKICAibGluayI6ICJodHRwczovL25ld3MuZ29vZ2xlLmNvbS9yc3MvYXJ0aWNsZXMvQ0JNaTdnRkJWVjk1Y1V4UE5XOVdObHB4YnkxYVlURlNaVzlUVjNoT2FrUmxNbGRUTFVGdlVIcGZWa010Y3prMVZVTnZaVXBYV2pKM1ZGTlBTMXB3TmpBeVdVVXpXbU5aWDJodk9UQXpUbk55VG1Rd2VtOXlUbWx1TUUxd1lXTmhjWFZsWjJwbVExbHpkVEkxUm5KaVZua3pWR2RqYkRWNE56ZzRjbWN3ZEhkVlowVkljR3M1V1dZMVRUTmtiekJmZW1aVFdUTmFlWGM1UlZsUU5tdFdUMkpsVFc1amVrSnZiR3QxZURsMU56azFXVlZVYjJoNk1WaHRkbUZrY0hOTWN6a3diV1JmUlRSVFVtRmhNMmhwYWw5NWFISlJTbEV3TWs4MlZHUTRlbFYwWHpnM1pYVkpWRTlWZDFsdFoyaGhaRlZCMGdIN0FVRlZYM2x4VEUxQ1RGOUlhVGsxVDFsM1ZDMDNTakZHV1VZMUxYcEVaVko2ZDBaa2VISndZbEp4UlVWQmJITTRWRnBGVFVzMlgyOVZkVUpLVDJvdE0xaG9SelJmWm1sRWNHSnBZVEJJVTFWaFZWTjZjME5JVVY5VWRqTk1Va3hwVTNaWWNYSkdTR2hyTTNKT2RWUXRXVVJSVWtaR2RUSjRPVmxVYm1kVWJVNUNaVE0yVEVReE1EQXlRMnBIZWtOdWIwOVFiak5TYTJ0clVXZEpXSE5OV2xabllUVXdjVFJQZGpBMFJtcE1kREZhV0d4eFYzZDNWRXB6TWsxMmVFOTNWWEZxTUVaellXZGhabXhCUldSblZUaFVXa3MyZW01a1EzQlNTV2RRYVV0RVlXOUVlbk5MY1UwNVRFNUxkekptTUd0VVFuSXpPWE4yVjBoUj9vYz01IiwKICAicHVibGlzaGVkIjogIldlZCwgMzAgRGVjIDIwMjYgMTA6NDk6NTcgR01UIiwKICAiaWQiOiAiMWYwNzE0ZjY5MGMyNTJmN2U4NmYwNTgxMzljYzc1ODAiCiB9LAogewogICJzb3VyY2UiOiAiR29vZ2xlTmV3c1ROIiwKICAidGl0bGUiOiAiVGFtaWwgTmFkdSBjYXBzIGNhc2ggY2FycmllZCBieSBnb3Zlcm5tZW50IHN0YWZmIGF0IFJzIDEwLDAwMDsgaGlnaGVyIGFtb3VudHMgbXVzdCBiZSBkZWNsYXJlZCAtIFRoZSBOZXcgSW5kaWFuIEV4cHJlc3MiLAogICJsaW5rIjogImh0dHBzOi8vbmV3cy5nb29nbGUuY29tL3Jzcy9hcnRpY2xlcy9DQk1pNndGQlZWOTVjVXhRUTFBMWMySkhMWHBEYjNONVVuWkJia0ZKZFV3elZFUmxjR3BMYld0QlNHUmFXVGxtV2s4ellsVmlNa2szUlY5bGMzZG5VR3QxYUZWYVNGQktVMVo1YTJOVlQwSlJRVTFpU0hwNlIxWmZaRWQyY1VaU1RtZHJaMUJIZVhOS1kyTnllalUxVkhoclJFRldkMjFqZFdGQ1RWWmpVV2xpUWtOWU9GWlVVWE01YlhaRk0wdDNXRzAzZW1GYUxYTmFiVU5wV2pjMlVtUnRZM0oyV1ZWQ1lYRkVNRVI0VEdkaWNVOVBTbEU0TURGdlUwa3hjSEYyVVhNNFpHeGtWbkpEZWt0bGIzWnhUMHRSZEU1UVZHaEJiMnBrZUVkTU5qVTNZbkZDYkhkWVVrbHNYMWxRWVVVdzBnSDRBVUZWWDNseFRGQktSakpsYnkxbWVubDZNbVV4TjB4c2IyWkJVREJuTlU5TU9GQTVlVlkzY3pCS01HMTFOMHQxVjFSQ1ZsRjNSVTVtZEcwd1VrdDFOMHBqTVRGcFVrdFRjV0pmY2pocFJWZEdialZIV21JNVNqbHBZV05NUmpSSVl6a3pZV3BwUWtSMVgySnJPRVIwTmt0RVVqRnlVRWhtUzNRd2Fqa3lORTFxWW1oWlowWjJXREF5YnpWTmNqSXhhbXR4T1Vab1JWRmZXRTFMWTFCbWJWOXlRbHBPYXpKd1lubFBjVnBZUlZOUmVWZGlNbFZPZGs1RllucFROVkZZYlZGV1R6azNVVmRxVlRVNU5scFFWMDEwTFMxNGIyRTBia1ZFVlZkdWJYTkhOVjgwTFd0VVgwd3RRbWw2TlRCRWJGRnpjazEzVTBwVz9vYz01IiwKICAicHVibGlzaGVkIjogIldlZCwgMzAgRGVjIDIwMjYgMTA6NDg6MTEgR01UIiwKICAiaWQiOiAiZGVlMTJkMGJmMGE0OTYyOWEzMzYyMDFjNmY5MjFlNjYiCiB9LAogewogICJzb3VyY2UiOiAiR29vZ2xlTmV3c1ROIiwKICAidGl0bGUiOiAiUmFpbiBmb3JlY2FzdCB0YXJnZXRzIHRocmVlIHNvdXRoZXJuIFRhbWlsIE5hZHUgZGlzdHJpY3RzIG9uIERlY2VtYmVyIDMwIOKAlCBDaGVubmFpIC0gTllPT09aIiwKICAibGluayI6ICJodHRwczovL25ld3MuZ29vZ2xlLmNvbS9yc3MvYXJ0aWNsZXMvQ0JNaXBBRkJWVjk1Y1V4UWJGOXVjR055VWxOS1MySjViRGhTUkhRNGJrOVNSemxKYlhSTVV6SmxPV05sV0hSSFZIQjJkWFJWUVZGVVFrcGxVMGRuZVhVdFlrMVFkMUp0WTJSNGQzSjNiRmRYUVZZNVFqaElWa1JLUVdKNU9XNU5RUzFIZDNGRE9UVmhSblZJUzNSc2FrOXpWVTVRTW5jMFFVSkxjR3gyWVVrMlRsRjFNVVl3UVZveWNHa3hZbDgyWWt4SWN6VmljbVkwVHpjMlJqRm5TVGxLTFZndE5XOVJXQT9vYz01IiwKICAicHVibGlzaGVkIjogIldlZCwgMzAgRGVjIDIwMjYgMTA6NDc6MzcgR01UIiwKICAiaWQiOiAiMGI5YjBkNDE0ZDc2MmUyZDQ2NWYzZDVkYmMxOTg0MmYiCiB9Cl0K'
+    ];
+    function loadFrom(i, anyLoaded){
+      if (i >= SOURCES.length) {
+        fetching = false;
+        /* A live source answered but nothing was relevant: say so,
+           like district. Total failure keeps what is on screen. */
+        if (anyLoaded && wireItems.length) { wireItems = []; wireSig = ''; renderLiveWire(); }
+        return;
+      }
+      var url = SOURCES[i] + '?t=' + Date.now();
+      fetch(url, {cache: 'no-store'}).then(function(r){
         if (!r.ok) throw new Error(r.status);
         return r.json();
       }).then(function(data){
-        var items = (Array.isArray(data) ? data : data.items || [])
-          .filter(function(x){ return x && x.title && !isNaN(Date.parse(x.published)); })
-          .sort(function(a,b){ return Date.parse(b.published) - Date.parse(a.published); })
-          .slice(0, 6);
-        if (items.length) render(items);
-      }).catch(function(){ load(urls.slice(1)); });
+        var kept = pickItems(data);
+        if (!kept.length) { loadFrom(i + 1, true); return; }
+        fetching = false;
+        var sig = signature(kept);
+        if (sig !== wireSig) {
+          wireSig = sig;
+          wireItems = kept;
+          if (!kept.some(function(x){ return x.id === wireOpenId; }))
+            wireOpenId = kept[0].id;
+          renderLiveWire();
+        } else {
+          tickAgo();
+        }
+      }).catch(function(){ loadFrom(i + 1, anyLoaded); });
     }
-    function refresh(){ load(['livewire.json', 'assets/livewire.json']); }
-    tick(); refresh();
-    setInterval(tick, 30000);
-    setInterval(refresh, 5 * 60 * 1000);
+    function refresh(force){
+      var now = Date.now();
+      if (fetching) return;
+      if (!force && now - lastFetch < 20000) return;
+      lastFetch = now;
+      fetching = true;
+      loadFrom(0, false);
+    }
+    wireSig = signature(wireItems);
+    renderLiveWire();
+    refresh(true);
+    setInterval(function(){ refresh(false); }, 60000);
+    setInterval(tickAgo, 30000);
+    document.addEventListener('visibilitychange', function(){
+      if (!document.hidden) { tickAgo(); refresh(false); }
+    });
+    window.addEventListener('focus', function(){ refresh(false); });
+    window.addEventListener('online', function(){ refresh(true); });
   })();
   </script>
 
