@@ -141,12 +141,12 @@ h1.masthead{margin:2px 0 0;line-height:1}
 
 
 /* Live Wire — compact vertical breaking timeline between the
-   direction selector and the cards: red-dot rail, latest 3 of
+   direction selector and the cards: red-dot rail, latest 6 of
    the selected direction, time-ago + category, tap to expand.
    Same square hairline boxes and serif as the story cards. */
 #livewire{border:1.5px solid var(--line);border-top:3px solid #cf142b;
   background:#fff;margin:0 0 14px;min-width:0}
-.lw-head{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;padding:10px 14px 8px;min-width:0}
+.lw-head{display:flex;align-items:center;flex-wrap:wrap;gap:3px 10px;padding:8px 14px 6px;min-width:0}
 .lw-live{flex:none;display:inline-flex;align-items:center;gap:6px;background:#cf142b;
   color:#fff;font-family:"Noto Sans Tamil",system-ui,sans-serif;font-weight:800;
   font-size:12.5px;letter-spacing:.04em;padding:3px 9px;border-radius:999px}
@@ -154,27 +154,30 @@ h1.masthead{margin:2px 0 0;line-height:1}
   animation:lw-pulse 1.6s ease-in-out infinite}
 @keyframes lw-pulse{0%,100%{opacity:1}50%{opacity:.25}}
 .lw-head h2{margin:0;font-family:"Noto Serif Tamil",serif;font-weight:800;
-  font-size:19px;line-height:1.3;white-space:nowrap;min-width:0}
+  font-size:18px;line-height:1.3;white-space:nowrap;min-width:0}
 .lw-sub{margin-left:auto;text-align:right;color:var(--muted);
   font-family:"Noto Sans Tamil",system-ui,sans-serif;font-size:13px;font-weight:600;
   white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
-.lw-list{list-style:none;margin:0;padding:2px 14px 8px;position:relative}
-.lw-list::before{content:"";position:absolute;left:20px;top:14px;bottom:22px;
+.lw-list{list-style:none;margin:0;padding:1px 14px 5px;position:relative}
+.lw-list::before{content:"";position:absolute;left:19px;top:12px;bottom:16px;
   border-left:2px solid #e8dcc4}
-.lw-item{position:relative;padding-left:30px;animation:lw-in .45s ease both}
+.lw-item{position:relative;padding-left:26px;animation:lw-in .45s ease both}
 .lw-item:nth-child(2){animation-delay:.07s}
 .lw-item:nth-child(3){animation-delay:.14s}
+.lw-item:nth-child(4){animation-delay:.21s}
+.lw-item:nth-child(5){animation-delay:.28s}
+.lw-item:nth-child(6){animation-delay:.35s}
 @keyframes lw-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .lw-item+.lw-item{border-top:1px solid #efe8d8}
-.lw-node{position:absolute;left:0;top:16px;width:13px;height:13px;border-radius:50%;
+.lw-node{position:absolute;left:0;top:13px;width:11px;height:11px;border-radius:50%;
   background:#cf142b;border:2.5px solid #fff;box-shadow:0 0 0 1.5px #e3b7ba;z-index:1}
 .lw-item:first-child .lw-node{animation:lw-ring 1.8s ease-out infinite}
 @keyframes lw-ring{0%{box-shadow:0 0 0 1.5px #e3b7ba,0 0 0 0 rgba(207,20,43,.35)}
   100%{box-shadow:0 0 0 1.5px #e3b7ba,0 0 0 9px rgba(207,20,43,0)}}
 .lw-btn{display:block;width:100%;text-align:left;background:none;border:0;
-  padding:9px 26px 9px 2px;position:relative;color:var(--ink);min-height:44px}
+  padding:7px 24px 7px 2px;position:relative;color:var(--ink);min-height:44px}
 .lw-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;
-  font-family:"Noto Sans Tamil",system-ui,sans-serif;font-size:13px;line-height:1.4}
+  font-family:"Noto Sans Tamil",system-ui,sans-serif;font-size:12.5px;line-height:1.35}
 .lw-ago{color:#cf142b;font-weight:800;white-space:nowrap}
 .lw-cat{display:inline-flex;align-items:center;gap:5px;font-weight:700;color:#453e30;
   border:1px solid var(--line);background:#faf8f2;padding:1px 8px;white-space:nowrap}
@@ -182,14 +185,14 @@ h1.masthead{margin:2px 0 0;line-height:1}
 .lw-dist{color:var(--muted);font-weight:600;white-space:nowrap}
 .lw-dist svg{vertical-align:-2px}
 .lw-head-line{display:block;font-family:"Noto Serif Tamil",serif;font-weight:700;
-  font-size:17px;line-height:1.42;margin-top:3px;overflow-wrap:break-word;
+  font-size:16px;line-height:1.38;margin-top:2px;overflow-wrap:break-word;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .lw-chev{position:absolute;right:2px;top:50%;transform:translateY(-50%);
   color:#cf142b;font-size:15px;transition:transform .25s ease}
 .lw-item.open .lw-chev{transform:translateY(-50%) rotate(180deg)}
 .lw-btn:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
-.lw-body{padding:0 2px 12px;animation:lw-in .3s ease both}
-.lw-body p{margin:0;font-size:15px;line-height:1.62}
+.lw-body{padding:0 2px 10px;animation:lw-in .3s ease both}
+.lw-body p{margin:0;font-size:14.5px;line-height:1.58}
 .lw-body ul{margin:7px 0 0;padding-left:1.15rem}
 .lw-body li{font-size:14.5px;line-height:1.5;margin-bottom:4px}
 .lw-body li::marker{color:var(--red)}
@@ -199,13 +202,14 @@ h1.masthead{margin:2px 0 0;line-height:1}
 .lw-jump:hover,.lw-jump:focus-visible{border-color:var(--red);color:var(--red)}
 .card.lw-flash{outline:2px solid #cf142b;outline-offset:-2px}
 @media(max-width:640px){
-  .lw-head{padding:9px 12px 7px;gap:2px 8px}
-  .lw-head h2{font-size:17.5px}
+  .lw-head{padding:8px 12px 5px;gap:2px 8px}
+  .lw-head h2{font-size:17px}
   .lw-sub{order:3;flex:1 1 100%;text-align:left;font-size:12.5px}
-  .lw-list{padding:2px 12px 6px}
-  .lw-list::before{left:18px}
-  .lw-head-line{font-size:16px}
-  .lw-meta{font-size:12.5px}
+  .lw-list{padding:1px 12px 4px}
+  .lw-list::before{left:17px}
+  .lw-head-line{font-size:15.5px}
+  .lw-btn{padding:6px 22px 6px 2px}
+  .lw-meta{font-size:12px}
 }
 @media print{#livewire{border-top-color:#000}.lw-chev,.lw-jump{display:none}}
 
@@ -350,13 +354,13 @@ footer .end .ic{width:14px;height:14px;vertical-align:-2px}
   </div>
 
 
-  <!-- Live Wire: latest 3 of the selected direction,
+  <!-- Live Wire: latest 6 of the selected direction,
        tap an item to expand it -->
   <section id="livewire" aria-label="உடனடிச் செய்திகள்">
     <div class="lw-head">
       <span class="lw-live"><i aria-hidden="true"></i>நேரடி</span>
       <h2>உடனடிச் செய்திகள்</h2>
-      <span class="lw-sub" id="lwSub">வடக்கு · சமீபத்திய 3 · மாதிரி நேரம்</span>
+      <span class="lw-sub" id="lwSub">வடக்கு · சமீபத்திய 6 · மாதிரி நேரம்</span>
     </div>
     <ol class="lw-list" id="lwList"></ol>
   </section>
@@ -1337,14 +1341,14 @@ function renderDirectionList(){
   });
 }
 
-/* Live Wire: the selected direction's latest 3 stories on a
+/* Live Wire: the selected direction's latest 6 stories on a
    vertical timeline. A story's age comes from its published
    timestamp when the collector supplies one (c.published, ISO)
    or c.minsAgo. Until the collector feed is wired in, sample
    ages anchored to this build's moment are shown and labelled
    மாதிரி நேரம் on the panel; they age from the anchor and are
    never reset by switching direction. */
-var WIRE_SNAPSHOT_MINS = [4, 16, 37];
+var WIRE_SNAPSHOT_MINS = [4, 16, 37, 58, 84, 122];
 var WIRE_ANCHOR = Date.parse("2026-12-30T08:45:00Z");
 var WIRE_CAT_COLOURS = ["#a31621","#0b6bcb","#1e7a46","#b25f00","#6b3fa0","#0e7c86","#9c2b6e"];
 var wireOpen = -1;
@@ -1371,7 +1375,7 @@ function catColour(cat){
 }
 
 function renderLiveWire(id){
-  var dir = DIR[id], items = DATA[id].slice(0, 3);
+  var dir = DIR[id], items = DATA[id].slice(0, 6);
   $("lwSub").textContent = dir.name + " · சமீபத்திய " + items.length + " · மாதிரி நேரம்";
   $("lwList").innerHTML = items.map(function(c, i){
     var open = (i === wireOpen);
@@ -1411,7 +1415,7 @@ function renderLiveWire(id){
 }
 /* keep the time-ago labels honest while the page stays open */
 setInterval(function(){
-  var items = DATA[current].slice(0, 3);
+  var items = DATA[current].slice(0, 6);
   Array.prototype.forEach.call($("lwList").querySelectorAll("[data-ago]"), function(el){
     var i = parseInt(el.getAttribute("data-ago"), 10);
     if (items[i]) el.textContent = agoLabel(wireMinsAgo(items[i], i));
