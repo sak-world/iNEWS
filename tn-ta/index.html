@@ -998,7 +998,7 @@
   .cal-today:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 
   /* ===== Live Wire, 30 Dec 2026 (Elite) =====
-     Compact vertical breaking timeline: 6 items, below the
+     Compact vertical breaking timeline: latest 6 feed items, below the
      Panchangam banner, above Top 5. Tap an item to expand. */
   .live-wire{width:100%;max-width:820px;margin:18px auto 0;min-width:0;
     font-family:"Noto Sans Tamil","Segoe UI",system-ui,sans-serif}
@@ -1040,6 +1040,8 @@
   .lw-body{padding:0 13px 11px;font-size:14.5px;line-height:1.6;color:#332c1e}
   .lw-body p{margin:0}
   .lw-ref{margin-top:6px;font-size:12.5px;font-weight:700;color:var(--red)}
+  .lw-ref a{color:inherit;text-decoration:none}
+  .lw-ref a:hover{text-decoration:underline}
   @media(max-width:640px){
     .live-wire{margin-top:14px}
     .lw-title{font-size:15px}
@@ -1091,70 +1093,150 @@
   </div>
 
 
-  <!-- Live Wire (Elite, 30 Dec 2026): 6-item compact vertical
-       timeline below the Panchangam banner, above Top 5.
-       Headlines from today's edition; times are sample
-       time-ago labels until the collector feed is wired in. -->
+  <!-- Live Wire (Elite, 30 Dec 2026): latest 6 from the API/RSS
+       collector feed, newest first, real published timestamps --
+       not today's published edition stories. The page fetches
+       livewire.json (written by inews/collector/livewire.py next
+       to this page) on load and every 5 minutes; the items baked
+       in below are the same feed's latest 6 at build time, shown
+       until/if that fetch succeeds (e.g. Space preview). -->
   <section class="live-wire" aria-label="நேரடி அப்டேட் — Live Wire">
     <div class="lw-head">
       <span class="lw-pulse" aria-hidden="true"></span>
       <h2>நேரடி அப்டேட் <span>· Live Wire</span></h2>
-      <span class="lw-note">மாதிரி நேரங்கள்</span>
+      <span class="lw-note" id="lwNote">சமீபத்திய 6 · 2:27 PM IST வரை</span>
     </div>
-    <ol class="lw-list">
+    <ol class="lw-list" id="lwList">
       <li class="lw-item"><details>
-        <summary><span class="lw-meta"><span class="lw-ago" data-mins="4">4 நிமிடங்களுக்கு முன்</span><span class="lw-cat">வறட்சி</span><span class="lw-chev" aria-hidden="true">▾</span></span>
-        <span class="lw-title">தமிழ்நாட்டின் 38 மாவட்டங்களும் வறட்சி பாதிப்பு: ₹6,000 கோடி நிவாரணத் தொகுப்பு</span></summary>
-        <div class="lw-body"><p>38 மாவட்டங்களும் வறட்சி பாதிப்பு; ₹6,000 கோடி தொகுப்பு குறித்து எதிர்க்கட்சிகள் கேள்வி எழுப்பியுள்ளன.</p><p class="lw-ref">செய்தி 1 · இன்றைய பதிப்பில் முழு விவரம்</p></div>
+        <summary><span class="lw-meta"><span class="lw-ago" data-ts="1798621020">சற்று முன்</span><span class="lw-cat">News18 Tamil</span><span class="lw-chev" aria-hidden="true">▾</span></span>
+        <span class="lw-title">உலகின் மிக நீளமான கால்வாய் எது தெரியுமா? 2,500 ஆண்டுகள் பழமையான பிரம்மாண்டம்!</span></summary>
+        <div class="lw-body"><p>மூலம்: News18 Tamil · வெளியீடு 2:27 PM IST</p><p class="lw-ref"><a href="https://news.google.com/rss/articles/CBMi0AFBVV95cUxNR0NoamY3UkxWTkVjdGNYc0FDTi00Q1E4eXNBcWxjN0taN0xzek5NeHd6LXBrUVNIbGRlTGFrV3ZidFFQUHpqNWJPamYzc2EybXdNY0ZwZllfcWZUeGdsS1lOQWJ4cDQ2ZXVEcmdTUV9vZVhIdGt5NW5WYVRtRUdtMmpPYmduODBLV2xydlRhcUJNSmFOTERzcFN4N0U0SnhhOTM4a3RuWU00OGlVd242T2ZlOW5RMkszYV9yckF2VDcxcWRha0tvYW0xNTNtU0U3?oc=5" target="_blank" rel="noopener">மூலச் செய்தியைப் படிக்க ↗</a></p></div>
       </details></li>
       <li class="lw-item"><details>
-        <summary><span class="lw-meta"><span class="lw-ago" data-mins="12">12 நிமிடங்களுக்கு முன்</span><span class="lw-cat">சென்னை</span><span class="lw-chev" aria-hidden="true">▾</span></span>
-        <span class="lw-title">சென்னை நீர்த்தேக்கங்களில் 30.8% நீர் மட்டுமே; ஏப்ரல் வரை மட்டுமே போதும்</span></summary>
-        <div class="lw-body"><p>பூண்டி, புழல், சோழவரம், செம்பரம்பாக்கம், கண்ணன்கோட்டை ஐந்து நீர்த்தேக்கங்களில் 11,757 மில்லியன் கன அடி கொள்ளளவுக்கு எதிராக 3,619 மில்லியன் கன அடி மட்டுமே உள்ளது என அதிகாரிகள் தெரிவித்தனர்.</p><p class="lw-ref">செய்தி 15 · இன்றைய பதிப்பில் முழு விவரம்</p></div>
+        <summary><span class="lw-meta"><span class="lw-ago" data-ts="1798620883">சற்று முன்</span><span class="lw-cat">The Wave Andaman</span><span class="lw-chev" aria-hidden="true">▾</span></span>
+        <span class="lw-title">RTI Disclosure Reveals Roles of Tamil Nadu CM’s Advisers</span></summary>
+        <div class="lw-body"><p>மூலம்: The Wave Andaman · வெளியீடு 2:24 PM IST</p><p class="lw-ref"><a href="https://news.google.com/rss/articles/CBMiiAFBVV95cUxQOERKVTl2N3RBOEFsN2I5WUtXZGZRX0IzRGNzZEtJRjY5V0QtVjE5cXV1cG9NaTZWbnowblpFWXd2X0JvOUJmWU1UbzJ5WTVsbWtfWndFenpxYkMwVTRyUm1ZYkpGTXJvanphT1VEYmphQURWXzIyUjMyelVfMXNQSVp5WktKMklO?oc=5" target="_blank" rel="noopener">மூலச் செய்தியைப் படிக்க ↗</a></p></div>
       </details></li>
       <li class="lw-item"><details>
-        <summary><span class="lw-meta"><span class="lw-ago" data-mins="24">24 நிமிடங்களுக்கு முன்</span><span class="lw-cat">வானிலை</span><span class="lw-chev" aria-hidden="true">▾</span></span>
-        <span class="lw-title">இன்று தென்காசி, திருநெல்வேலி, கன்னியாகுமரியில் மிதமான மழை</span></summary>
-        <div class="lw-body"><p>சென்னை மண்டல வானிலை மைய முன்னறிவிப்பின்படி மூன்று மாவட்டங்களில் ஓரிரு இடங்களில் மிதமான மழையும், பிற பகுதிகள், புதுச்சேரி, காரைக்காலில் ஆங்காங்கே லேசான மழையும் பெய்யும்.</p><p class="lw-ref">செய்தி 23 · இன்றைய பதிப்பில் முழு விவரம்</p></div>
+        <summary><span class="lw-meta"><span class="lw-ago" data-ts="1798620434">சற்று முன்</span><span class="lw-cat">India Today</span><span class="lw-chev" aria-hidden="true">▾</span></span>
+        <span class="lw-title">Cyber police or TVK IT wing? Stalin on takedown of Rahul Gandhi advisor&#x27;s post</span></summary>
+        <div class="lw-body"><p>மூலம்: India Today · வெளியீடு 2:17 PM IST</p><p class="lw-ref"><a href="https://news.google.com/rss/articles/CBMi_gFBVV95cUxPcWpaVHlNUTRFN0Vka0xlZTBldmM5U3NDMTRZNzZlc1NnTVZ0Y05XYUxUOWlybW9pdUZOSVhkcVBCUzU0Y1JDdC1vT0gtZllzVkUtS2dUNERlMkZYVDJmSHZuX3k5M1c0VDBZekhpdXg1S2hlVERzWlpweUtfbFBjUTNPeVpRMk01eXZGY1BsamZFdEI4RFFUNUdyRzJsalZPMWRMWVhJMjdsVlRwUzAwbnlidjhTa3hSOEthb2NUZnBha0hXRjlxU3NOZlB3M0NFVHJlUjZyQ00wSjk0MjBPTUpNZWR5b2U0VVFubm5yUEVCbGppVXhNeGRjZnVvd9IB_gFBVV95cUxPcWpaVHlNUTRFN0Vka0xlZTBldmM5U3NDMTRZNzZlc1NnTVZ0Y05XYUxUOWlybW9pdUZOSVhkcVBCUzU0Y1JDdC1vT0gtZllzVkUtS2dUNERlMkZYVDJmSHZuX3k5M1c0VDBZekhpdXg1S2hlVERzWlpweUtfbFBjUTNPeVpRMk01eXZGY1BsamZFdEI4RFFUNUdyRzJsalZPMWRMWVhJMjdsVlRwUzAwbnlidjhTa3hSOEthb2NUZnBha0hXRjlxU3NOZlB3M0NFVHJlUjZyQ00wSjk0MjBPTUpNZWR5b2U0VVFubm5yUEVCbGppVXhNeGRjZnVvdw?oc=5" target="_blank" rel="noopener">மூலச் செய்தியைப் படிக்க ↗</a></p></div>
       </details></li>
       <li class="lw-item"><details>
-        <summary><span class="lw-meta"><span class="lw-ago" data-mins="41">41 நிமிடங்களுக்கு முன்</span><span class="lw-cat">அரசியல்</span><span class="lw-chev" aria-hidden="true">▾</span></span>
-        <span class="lw-title">பழனிசாமி பதவி விலக வேண்டும் அல்லது கட்சியை ஒன்றிணைக்க வேண்டும்: வேலுமணி</span></summary>
-        <div class="lw-body"><p>தேர்தல் தோல்விகளுக்குப் பொறுப்பேற்று அதிமுக பொதுச் செயலாளர் எடப்பாடி பழனிசாமி பதவி விலக வேண்டும், அல்லது வெளியேறியவர்களைத் திரும்ப அழைத்து ஒற்றுமையை மீட்க வேண்டும் என முன்னாள் அமைச்சர் எஸ்.பி. வேலுமணி விரிவான அறிக்கையில் கூறினார்.</p><p class="lw-ref">செய்தி 5 · இன்றைய பதிப்பில் முழு விவரம்</p></div>
+        <summary><span class="lw-meta"><span class="lw-ago" data-ts="1798620254">சற்று முன்</span><span class="lw-cat">The Chenab Times</span><span class="lw-chev" aria-hidden="true">▾</span></span>
+        <span class="lw-title">Tamil Nadu Challenges Madras HC Order on Christian Quota in SC</span></summary>
+        <div class="lw-body"><p>மூலம்: The Chenab Times · வெளியீடு 2:14 PM IST</p><p class="lw-ref"><a href="https://news.google.com/rss/articles/CBMisgFBVV95cUxQOEMyRXg2OG9CaS1zc2R5cGlacnpfTUFlWjBNSHBZZWxrLXBiUzhwdVFXS3dZNXpTU3Q4bVdaSTZGYUduTDRibjA2dDlFZmdrcHpjT081RXVENkh4NXFYYnpqVkRrQ2ZPb004WEozY2NreUtpTS1kUEFMemZsU3ZnOEl6VURubWtYcjQyNC1WZTEtYjdWdG5PaC1SR0E1SzQ1cnVMZGhmVGtQdnU0bHZXdk5n?oc=5" target="_blank" rel="noopener">மூலச் செய்தியைப் படிக்க ↗</a></p></div>
       </details></li>
       <li class="lw-item"><details>
-        <summary><span class="lw-meta"><span class="lw-ago" data-mins="63">1 மணி நேரத்திற்கு முன்</span><span class="lw-cat">விளையாட்டு</span><span class="lw-chev" aria-hidden="true">▾</span></span>
-        <span class="lw-title">உலக பிளிட்ஸ் சதுரங்கம்: கார்ல்சனை வீழ்த்திய பிரக்ஞானந்தா; இன்று இறுதிச் சுற்றுகள்</span></summary>
-        <div class="lw-body"><p>இஸ்தான்புல்லில் பிரக்ஞானந்தா நடப்புச் சாம்பியன் மேக்னஸ் கார்ல்சனைக் கருப்புக் காய்களுடன் வீழ்த்தினார்; 13 சுற்றுகளுக்குப் பிறகு 9 புள்ளிகளுடன் ஆறாம் இடம்.</p><p class="lw-ref">செய்தி 59 · இன்றைய பதிப்பில் முழு விவரம்</p></div>
+        <summary><span class="lw-meta"><span class="lw-ago" data-ts="1798620180">சற்று முன்</span><span class="lw-cat">News18 Tamil</span><span class="lw-chev" aria-hidden="true">▾</span></span>
+        <span class="lw-title">மதுரைக்குள் நுழைய அன்று இதுதான் வழி... விட்டவாசல் மண்டபத்தின் சுவாரசிய வரலாறு</span></summary>
+        <div class="lw-body"><p>மூலம்: News18 Tamil · வெளியீடு 2:13 PM IST</p><p class="lw-ref"><a href="https://news.google.com/rss/articles/CBMi2AFBVV95cUxQMUw4VnMtWUNCbXRhNnhLMUg0WkRydjFpQS01Qzc3ZXRCVHFfaGRhTVpqMUx6M2pwd1dsTWFOa1lOek9pWDFyaXFncmVvcjIyc1NQaHhYblpOOEUxWGE2TFAxOUdCSlBfOEM4TVFNSlBuVTEweHpYTlFaNjRWb0F6MjIzVUd6Mk43VzNhakpPbEZ6MU5HczZ3QnhwOFRaa3Btd1NmQUhfTE44R0NYM3M3WXZBQ3luS1ZqUDNiUUpZa255THloX2x2RjdXQWFhdWlrQVhGc181d0o?oc=5" target="_blank" rel="noopener">மூலச் செய்தியைப் படிக்க ↗</a></p></div>
       </details></li>
       <li class="lw-item"><details>
-        <summary><span class="lw-meta"><span class="lw-ago" data-mins="95">1 மணி 35 நிமிடங்களுக்கு முன்</span><span class="lw-cat">சினிமா</span><span class="lw-chev" aria-hidden="true">▾</span></span>
-        <span class="lw-title">'இரண்டு வானம்' ஐந்து நாளில் உலகளவில் ₹54 கோடி</span></summary>
-        <div class="lw-body"><p>விஷ்ணு விஷால், மமிதா பைஜு நடித்த படம் இந்தியாவில் ₹43.30 கோடி நிகர வசூல் பெற்றுள்ளதாக சாக்னில்க் மதிப்பிடுகிறது; ஐந்தாவது நாளில் மட்டும் ₹12.10 கோடி.</p><p class="lw-ref">செய்தி 55 · இன்றைய பதிப்பில் முழு விவரம்</p></div>
+        <summary><span class="lw-meta"><span class="lw-ago" data-ts="1798619880">சற்று முன்</span><span class="lw-cat">News18 Tamil</span><span class="lw-chev" aria-hidden="true">▾</span></span>
+        <span class="lw-title">7 மாதங்களுக்கு பின் ஜான் ஆரோக்கியசாமி நியமன அரசாணை வெளியீடு.. உதயநிதி ஸ்டாலின் கடும் விமர்சனம்!</span></summary>
+        <div class="lw-body"><p>மூலம்: News18 Tamil · வெளியீடு 2:08 PM IST</p><p class="lw-ref"><a href="https://news.google.com/rss/articles/CBMi5AFBVV95cUxQcVNsUjVsSkNaLTVWWkZNR0t2cWE4QjhseHlRYUpRdU8yd2N4eUQ5SXhwRXBRSGVQS19FNDFWS0Z0UWVGN25GR19ydEF1amxNbFE5LVZXUm9OY1NaLUtSdEVKc3d5d0hXQlBHSDBsdVcwMWFEOXpmUXlwSV94RWJXcEhwcks2SXdJaC1fenBtUVNuVllsYUlFaHR1T1NFZS1DYkh4Z1ZCd0xteDJsdWpNWVN6SjJhRGRfaDA4aTdsXzctZEZ5X2xuTkRFQXA5bHpVeUN2R2dUZEVnR2E2U1ZOOTF3MlE?oc=5" target="_blank" rel="noopener">மூலச் செய்தியைப் படிக்க ↗</a></p></div>
       </details></li>
     </ol>
   </section>
   <script>
-  /* Live Wire Tamil time-ago: renders from data-mins and
-     ticks up each minute while the page stays open. */
+  /* Live Wire: fetch the collector's livewire.json (relative to
+     this page), render its latest 6 newest-first with time-ago
+     from each item's real published time; tick every 30s and
+     re-fetch every 5 min. Fetch failure keeps the baked items. */
   (function(){
-    var start = Date.now();
+    var list = document.getElementById('lwList');
+    var note = document.getElementById('lwNote');
+    if (!list) return;
+    var FEED_NAMES = {GoogleNewsTamil:'Google News',GoogleNewsTN:'Google News',
+      HinduTN:'The Hindu',HinduNational:'The Hindu',IndianExpress:'Indian Express',
+      BBCTamil:'BBC Tamil',DinamalarGN:'Dinamalar',HinduTamilGN:'Hindu Tamil',
+      News18TamilGN:'News18 Tamil'};
     function ago(mins){
       if (mins < 1) return 'இப்போதுதான்';
       if (mins < 60) return mins + ' நிமிடங்களுக்கு முன்';
-      var h = Math.floor(mins/60), m = mins % 60;
-      if (!m) return h + ' மணி நேரத்திற்கு முன்';
-      return h + ' மணி ' + m + ' நிமிடங்களுக்கு முன்';
+      if (mins < 1440){
+        var h = Math.floor(mins/60), m = mins % 60;
+        if (!m) return h + ' மணி நேரத்திற்கு முன்';
+        return h + ' மணி ' + m + ' நிமிடங்களுக்கு முன்';
+      }
+      return Math.floor(mins/1440) + ' நாட்களுக்கு முன்';
+    }
+    function istTime(t){
+      try {
+        return new Date(t).toLocaleTimeString('en-IN',
+          {timeZone:'Asia/Kolkata',hour:'numeric',minute:'2-digit',hour12:true})
+          .toUpperCase() + ' IST';
+      } catch(e){ return ''; }
+    }
+    function splitTitle(item){
+      var m = /^(.*\S)\s+-\s+([^-]{2,40})$/.exec(item.title || '');
+      if (m) return {title:m[1], source:m[2]};
+      return {title:item.title || '',
+              source:FEED_NAMES[item.source] || item.source || ''};
+    }
+    function el(tag, cls, text){
+      var n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (text != null) n.textContent = text;
+      return n;
+    }
+    function render(items){
+      list.textContent = '';
+      items.forEach(function(item){
+        var t = Date.parse(item.published);
+        var parts = splitTitle(item);
+        var li = el('li','lw-item'), det = el('details'), sum = el('summary');
+        var meta = el('span','lw-meta');
+        var agoEl = el('span','lw-ago', ago(Math.max(0, Math.floor((Date.now()-t)/60000))));
+        agoEl.setAttribute('data-ts', Math.floor(t/1000));
+        meta.appendChild(agoEl);
+        meta.appendChild(el('span','lw-cat', parts.source));
+        var chev = el('span','lw-chev','▾'); chev.setAttribute('aria-hidden','true');
+        meta.appendChild(chev);
+        sum.appendChild(meta);
+        sum.appendChild(el('span','lw-title', parts.title));
+        det.appendChild(sum);
+        var body = el('div','lw-body');
+        body.appendChild(el('p', null,
+          'மூலம்: ' + parts.source + ' · வெளியீடு ' + istTime(t)));
+        if (item.link) {
+          var ref = el('p','lw-ref');
+          var a = el('a', null, 'மூலச் செய்தியைப் படிக்க ↗');
+          a.href = item.link; a.target = '_blank'; a.rel = 'noopener';
+          ref.appendChild(a); body.appendChild(ref);
+        }
+        det.appendChild(body); li.appendChild(det); list.appendChild(li);
+      });
+      if (note && items.length)
+        note.textContent = 'சமீபத்திய ' + items.length + ' · ' +
+          istTime(Date.parse(items[0].published)) + ' வரை';
     }
     function tick(){
-      var extra = Math.floor((Date.now() - start) / 60000);
-      var els = document.querySelectorAll('.lw-ago[data-mins]');
+      var els = list.querySelectorAll('.lw-ago[data-ts]');
       for (var i = 0; i < els.length; i++){
-        els[i].textContent = ago(parseInt(els[i].getAttribute('data-mins'), 10) + extra);
+        var mins = Math.floor((Date.now()/1000 -
+          parseInt(els[i].getAttribute('data-ts'), 10)) / 60);
+        els[i].textContent = ago(Math.max(0, mins));
       }
     }
-    tick();
+    function load(urls){
+      if (!urls.length) return;
+      fetch(urls[0], {cache:'no-store'}).then(function(r){
+        if (!r.ok) throw new Error(r.status);
+        return r.json();
+      }).then(function(data){
+        var items = (Array.isArray(data) ? data : data.items || [])
+          .filter(function(x){ return x && x.title && !isNaN(Date.parse(x.published)); })
+          .sort(function(a,b){ return Date.parse(b.published) - Date.parse(a.published); })
+          .slice(0, 6);
+        if (items.length) render(items);
+      }).catch(function(){ load(urls.slice(1)); });
+    }
+    function refresh(){ load(['livewire.json', 'assets/livewire.json']); }
+    tick(); refresh();
     setInterval(tick, 30000);
+    setInterval(refresh, 5 * 60 * 1000);
   })();
   </script>
 
