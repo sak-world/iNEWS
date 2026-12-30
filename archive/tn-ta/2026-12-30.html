@@ -1,0 +1,1303 @@
+<!doctype html>
+<html lang="ta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>iNEWS — Quick roundup · புதன், 30 டிசம்பர் 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Noto+Serif+Tamil:wght@500;700;800;900&family=Noto+Sans+Tamil:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  :root{
+    --paper:#ffffff; --paper2:#fffaf0; --ink:#17130c; --muted:#5d5546;
+    --red:#a31621; --rule:#17130c; --hair:#c9bda0;
+  }
+  html{-webkit-text-size-adjust:100%; background:#ffffff}
+  body{
+    margin:0; background:#ffffff; color:var(--ink);
+    font-family:"Source Serif 4", Georgia, "Times New Roman", serif;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  .sheet{
+    max-width:1180px; margin:0 auto; background:#ffffff;
+    padding:18px clamp(16px,4vw,48px) 34px;
+  }
+  a{color:var(--red); text-underline-offset:2px}
+  /* ---------- masthead ---------- */
+  .topline{
+    display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted);
+    border-bottom:1px solid var(--hair); padding-bottom:8px;
+  }
+  .topline b{color:var(--red)}
+  h1.masthead{
+    font-family:"Playfair Display", Georgia, serif; font-weight:900;
+    font-size:clamp(2.1rem,7.2vw,4.6rem); line-height:1.02; text-align:center;
+    margin:14px 0 2px; letter-spacing:.01em;
+  }
+  .tamil-sub{
+    font-family:"Noto Serif Tamil", serif; font-weight:700; text-align:center;
+    font-size:clamp(1.05rem,3.4vw,1.5rem); color:var(--red); margin:2px 0 10px;
+  }
+  .edition-line{
+    border-top:3px double var(--rule); border-bottom:3px double var(--rule);
+    padding:7px 4px; display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;
+    font-size:.85rem; letter-spacing:.04em;
+  }
+  .edition-line .demo{
+    background:var(--red); color:#fff8ea; font-weight:700; letter-spacing:.14em;
+    padding:2px 10px; text-transform:uppercase; font-size:.78rem;
+  }
+  .standfirst{
+    text-align:center; font-style:italic; color:var(--muted);
+    max-width:44rem; margin:12px auto 0; font-size:1rem; line-height:1.5;
+  }
+  /* ---------- front box ---------- */
+  .front-grid{display:grid; grid-template-columns:1fr; gap:22px; margin-top:22px}
+  @media(min-width:860px){ .front-grid{grid-template-columns:300px 1fr} }
+  .five{
+    border:2px solid var(--ink); outline:1px solid var(--ink); outline-offset:3px;
+    background:var(--paper2); padding:14px 16px 8px; align-self:start;
+  }
+  .five h2{
+    font-family:"Playfair Display",serif; font-size:1.25rem; margin:0 0 8px;
+    border-bottom:1px solid var(--hair); padding-bottom:6px;
+  }
+  .five ol{margin:0; padding-left:1.3rem}
+  .five li{margin:0 0 10px; line-height:1.45; font-size:.98rem}
+  .five .ref{color:var(--red); font-weight:700; white-space:nowrap}
+  .legend{font-size:.82rem; color:var(--muted); border-top:1px solid var(--hair); padding-top:8px; margin-top:2px; line-height:1.45}
+  /* ---------- lead ---------- */
+  .kicker{
+    color:var(--red); font-weight:700; letter-spacing:.16em; text-transform:uppercase;
+    font-size:.78rem; margin:0 0 6px;
+  }
+  .lead h2{
+    font-family:"Playfair Display",serif; font-weight:900;
+    font-size:clamp(1.9rem,5.4vw,3.2rem); line-height:1.08; margin:0 0 10px;
+  }
+  .deck{font-size:1.12rem; line-height:1.55; font-style:italic; color:#332c1e; margin:0 0 12px}
+  .lead p{line-height:1.65; font-size:1.02rem; margin:0 0 10px; text-align:justify; hyphens:auto}
+  .lead .cols p:first-of-type::first-letter{
+    font-family:"Playfair Display",serif; font-weight:900; color:var(--red);
+    float:left; font-size:3.6em; line-height:.82; padding:4px 10px 0 0;
+  }
+  @media(min-width:860px){ .lead .cols{column-count:2; column-gap:28px; column-rule:1px solid var(--hair)} }
+  /* ---------- lead attention banner (major stories) ---------- */
+  .lead-banner{
+    background:#fff; border:1.5px solid #d9d4c7;
+    padding:clamp(18px,4vw,34px) clamp(14px,4vw,40px) clamp(16px,3.5vw,28px);
+    margin:0 0 18px; text-align:center;
+    font-family:"Noto Sans Tamil","Segoe UI",system-ui,sans-serif;
+  }
+  .lead-banner .banner-title{
+    margin:0 0 clamp(14px,3vw,22px); color:#e30613; font-weight:800;
+    font-size:clamp(2.5rem,10vw,4.6rem); line-height:1.18; letter-spacing:-.01em;
+    text-shadow:1px 1px 0 rgba(0,0,0,.14), 2px 3px 4px rgba(0,0,0,.10);
+    overflow-wrap:anywhere;
+  }
+  .lead-banner ul{list-style:none; margin:0; padding:0}
+  .lead-banner li{
+    max-width:36rem; margin:0 auto 14px; color:#111; font-weight:800;
+    font-size:clamp(1.18rem,4.6vw,1.65rem); line-height:1.5;
+    text-shadow:1px 1px 0 rgba(0,0,0,.20), 2px 2px 3px rgba(0,0,0,.12);
+    overflow-wrap:anywhere;
+  }
+  .lead-banner li:last-child{margin-bottom:2px}
+  .lead-banner li::before{
+    content:""; display:inline-block; width:.58em; height:.58em;
+    background:#009b77; margin-right:.55em; vertical-align:.08em;
+  }
+  /* ---------- sections ---------- */
+  section.cat{margin-top:30px}
+  .cat-head{
+    display:flex; align-items:center; gap:8px 14px; margin-bottom:16px; flex-wrap:wrap;
+  }
+  .cat-head h2{
+    font-family:"Playfair Display",serif; font-weight:900; text-transform:uppercase;
+    letter-spacing:.06em; font-size:clamp(1.25rem,3.6vw,1.7rem); margin:0;
+  }
+  .cat-head .ta{font-family:"Noto Serif Tamil",serif; color:var(--red); font-size:.95rem}
+  .lead .num{font-size:1.05rem; vertical-align:middle; padding:3px 8px}
+  .cat-head::after{content:""; flex:1; border-top:3px double var(--rule)}
+  .stories{display:grid; grid-template-columns:1fr; gap:0}
+  @media(min-width:700px){ .stories{grid-template-columns:1fr 1fr} }
+  @media(min-width:1020px){ .stories.three{grid-template-columns:1fr 1fr 1fr} }
+  article.story{
+    padding:14px 18px 14px 0; border-top:1px solid var(--hair);
+  }
+  @media(min-width:700px){
+    article.story{padding-right:22px}
+    article.story:nth-child(even){border-left:1px solid var(--hair); padding-left:22px}
+  }
+  @media(min-width:1020px){
+    .stories.three article.story:nth-child(even){border-left:none; padding-left:0}
+    .stories.three article.story:not(:nth-child(3n+1)){border-left:1px solid var(--hair); padding-left:22px}
+  }
+  .num{
+    display:inline-block; background:var(--ink); color:var(--paper);
+    font-weight:700; font-size:.8rem; min-width:1.7em; text-align:center;
+    padding:2px 5px; margin-right:8px; vertical-align:2px;
+  }
+  article.story h3{
+    font-family:"Playfair Display",serif; font-weight:700;
+    font-size:1.28rem; line-height:1.22; margin:0 0 7px;
+  }
+  article.story p{line-height:1.58; margin:0 0 8px; font-size:.99rem; text-align:justify; hyphens:auto}
+  article.story ul{margin:0 0 8px; padding-left:1.15rem}
+  article.story li{line-height:1.5; margin-bottom:5px; font-size:.95rem}
+  article.story li::marker{color:var(--red)}
+  .src{font-size:.82rem; color:var(--muted); margin-top:6px}
+  .src a{padding:6px 0; display:inline-block; min-height:32px}
+  .fire{white-space:nowrap}
+  /* ---------- watch + footer ---------- */
+  .watch{
+    margin-top:32px; border:2px solid var(--ink); background:var(--paper2);
+    padding:16px 20px 10px;
+  }
+  .watch h2{font-family:"Playfair Display",serif; margin:0 0 8px; font-size:1.4rem}
+  .watch ul{margin:0; padding-left:1.2rem}
+  .watch li{line-height:1.55; margin-bottom:7px}
+  .watch .ref{color:var(--red); font-weight:700}
+  footer{
+    margin-top:30px; border-top:3px double var(--rule); padding-top:12px;
+    font-size:.85rem; color:var(--muted); line-height:1.6; text-align:center;
+  }
+  footer .end{font-family:"Playfair Display",serif; color:var(--ink); letter-spacing:.2em; text-transform:uppercase; font-size:.8rem}
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  /* split date header */
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  /* phone: label on its own row, times full-width below, one range per line */
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  /* special note box */
+  
+  
+  
+  /* section headings with blue underline */
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+  
+  .data-strip{display:grid;grid-template-columns:1fr;gap:0;margin-top:20px;border:2px solid var(--ink);background:var(--paper2)}
+  @media(min-width:700px){.data-strip{grid-template-columns:1.2fr 1fr 1.2fr}}
+  .data-cell{padding:12px 16px 10px;border-top:1px solid var(--hair)}
+  .data-cell:first-child{border-top:none}
+  @media(min-width:700px){.data-cell{border-top:none}.data-cell+.data-cell{border-left:1px solid var(--hair)}}
+  .data-cell h3{font-family:"Noto Serif Tamil",serif;font-size:.95rem;margin:0 0 4px;color:var(--red);display:flex;align-items:center;gap:7px}
+  .data-cell .big{font-family:"Playfair Display",serif;font-weight:900;font-size:1.55rem;line-height:1.15;margin:2px 0}
+  .data-cell p{margin:2px 0;font-size:.9rem;line-height:1.5;color:#332c1e}
+  .data-cell svg.spark{display:block;width:100%;max-width:220px;height:auto;margin-top:4px}
+  
+  .data-note{grid-column:1/-1;border-top:1px solid var(--hair);padding:7px 16px;font-size:.82rem;color:var(--muted);line-height:1.5;font-family:"Noto Serif Tamil",serif}
+  .cat-icon{flex:0 0 auto;width:30px;height:30px;color:var(--red)}
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  /* phone: newspaper type scaled down so headings sit comfortably on a handset */
+  @media(max-width:640px){
+    .sheet{padding:14px 16px 28px}
+    h1.masthead{font-size:30px;line-height:1.12}
+    .tamil-sub{font-size:18px}
+    .standfirst{font-size:15px;line-height:1.5}
+    .five h2,.watch h2{font-size:20px}
+    .five li{font-size:15px;line-height:1.5}
+    .lead-banner{padding:16px 14px 14px;margin-bottom:14px}
+    .lead-banner .banner-title{font-size:36px;line-height:1.2;margin-bottom:12px}
+    .lead-banner li{font-size:16.5px;line-height:1.55;margin-bottom:10px}
+    .lead h2{font-size:27px;line-height:1.16;margin-bottom:8px}
+    .lead .num{font-size:15px;padding:2px 7px}
+    .deck{font-size:17px;line-height:1.5}
+    .lead p{font-size:16px;line-height:1.6;text-align:left}
+    .lead .cols p:first-of-type::first-letter{font-size:2.5em;line-height:.9;padding:2px 6px 0 0}
+    .cat-head h2{font-size:20px}
+    article.story h3{font-size:20px;line-height:1.25}
+    article.story p{font-size:15.5px;line-height:1.58;text-align:left}
+    article.story li{font-size:15px}
+    .data-cell .big{font-size:20px}
+  }
+  /* ---------- box containment: uniform edges, nothing spills ---------- */
+  *,*::before,*::after{box-sizing:border-box}
+  html,body{max-width:100%;overflow-x:clip}
+  .sheet{width:100%}
+  img,svg,table,figure{max-width:100%}
+  .standfirst{max-width:min(44rem,100%)}
+  .topline,.edition-line,.cat-head{width:100%;max-width:100%}
+  .topline>*,.edition-line>*{min-width:0;overflow-wrap:break-word}
+  h1.masthead,.tamil-sub,.lead h2,article.story h3,.cat-head h2{overflow-wrap:break-word}
+  .data-strip,.five,.lead-banner,.watch{width:100%;max-width:100%}
+  .lead-banner li{max-width:min(36rem,100%)}
+  .cat-head::after{flex:1 1 24px;min-width:0}
+  .src a{overflow-wrap:anywhere}
+  .five li,.watch li{overflow-wrap:break-word}
+  /* grids: minmax(0,…) so a wide child can never widen its column past the page */
+  .front-grid{grid-template-columns:minmax(0,1fr)}
+  @media(min-width:860px){.front-grid{grid-template-columns:300px minmax(0,1fr)}}
+  .stories{grid-template-columns:minmax(0,1fr)}
+  @media(min-width:700px){.stories{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(min-width:1020px){.stories.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  .data-strip{grid-template-columns:minmax(0,1fr)}
+  @media(min-width:700px){.data-strip{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1.2fr)}}
+  .front-grid>*,.stories>*,.data-strip>*{min-width:0;max-width:100%}
+  article.story,.data-cell{min-width:0;overflow-wrap:break-word}
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  @media(max-width:640px){
+    .five{outline:none}
+    .edition-line{gap:6px 10px}
+    
+    
+    
+    
+    
+  }
+
+  /* ---------- icons: one consistent inline-SVG stroke set ---------- */
+  .ic{width:18px;height:18px;flex:0 0 auto;display:inline-block;vertical-align:-3px;
+    fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .topline>span,.edition-line>span{display:inline-flex;align-items:center;gap:6px}
+  .topline .ic,.edition-line .ic{color:var(--red);width:16px;height:16px}
+  .five h2,.watch h2{display:flex;align-items:center;gap:9px}
+  .five h2 .ic{color:#9a6200;fill:#f5b942;width:22px;height:22px}
+  .watch h2 .ic{color:var(--red);width:24px;height:24px}
+  .kicker{display:flex;align-items:center;gap:7px}
+  .kicker .ic{width:17px;height:17px}
+  .fire .ic,.legend .ic{width:17px;height:17px;color:#c2410c;fill:#f6a03c}
+  .data-cell h3 .ic{width:22px;height:22px}
+  .cat-icon{width:28px;height:28px}
+  footer .ic{width:16px;height:16px;color:var(--red)}
+  footer .end .ic{width:14px;height:14px;vertical-align:-2px}
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  @media(max-width:640px){
+    .cat-icon{width:24px;height:24px}
+    
+    
+  }
+  @media print{ body{background:#fff} .sheet{box-shadow:none; max-width:none} }
+
+  /* ===== 29 Dec 2026 Tamil edition: pure white, uniform boxes ===== */
+  :root{--paper:#ffffff;--paper2:#ffffff}
+  body{font-family:"Noto Serif Tamil","Source Serif 4",Georgia,serif;background:#fff}
+  .sheet{background:#fff}
+  h1.masthead{font-family:"Noto Serif Tamil",serif;font-weight:900;font-size:clamp(2.3rem,7.5vw,4.4rem);line-height:1.15}
+  .topline,.edition-line{font-family:"Noto Sans Tamil",system-ui,sans-serif;text-transform:none;letter-spacing:0;font-size:.92rem}
+  .edition-line .edition-badge{background:var(--red);color:#fff}
+  .standfirst{font-style:normal;font-family:"Noto Sans Tamil",system-ui,sans-serif;font-size:.98rem}
+  .five,.watch,.lead-banner,.data-cell{border:1.5px solid #d9d4c7;background:#fff;outline:none;box-shadow:none}
+  .five h2,.watch h2{font-family:"Noto Serif Tamil",serif;font-size:1.35rem}
+  .five li,.watch li{font-family:"Noto Sans Tamil",system-ui,sans-serif}
+  .lead h2{font-family:"Noto Serif Tamil",serif;font-size:clamp(1.55rem,4.6vw,2.3rem);line-height:1.3}
+  .lead p,.lead li{font-size:1.02rem;line-height:1.7;text-align:left}
+  .lead ul{margin:0 0 10px;padding-left:1.2rem}
+  .lead li{margin-bottom:7px}
+  .lead li::marker{color:var(--red)}
+  .lead-banner .banner-title{font-size:clamp(2.1rem,7vw,3.6rem)}
+  
+  
+  .data-strip{border:none;background:#fff;gap:10px;margin-top:0;
+    grid-template-columns:repeat(2,minmax(0,1fr))}
+  @media(min-width:700px){.data-strip{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  .data-cell{padding:12px 14px 11px;min-width:0}
+  .data-cell+.data-cell{border-left:1.5px solid #d9d4c7}
+  .data-cell h3{font-family:"Noto Sans Tamil",system-ui,sans-serif;font-size:.92rem;min-width:0;overflow-wrap:anywhere}
+  .data-cell .big{font-family:"Noto Sans Tamil",system-ui,sans-serif;font-weight:800;font-size:1.35rem;overflow-wrap:anywhere}
+  .data-cell p{font-family:"Noto Sans Tamil",system-ui,sans-serif}
+  .cat-head h2{font-family:"Noto Serif Tamil",serif;font-weight:800;text-transform:none;letter-spacing:0;
+    font-size:clamp(1.3rem,3.4vw,1.6rem)}
+  article.story h3{font-family:"Noto Serif Tamil",serif;font-size:1.16rem;line-height:1.4}
+  article.story p{text-align:left;font-size:.99rem;line-height:1.65}
+  .src{font-family:"Noto Sans Tamil",system-ui,sans-serif}
+  .src a{display:inline-flex;align-items:center;gap:5px;min-height:32px}
+  .src .ic{width:15px;height:15px}
+  @media(max-width:640px){
+    h1.masthead{font-size:34px}
+    .lead-banner .banner-title{font-size:33px}
+    .lead h2{font-size:24px}
+    article.story h3{font-size:19px}
+    .data-cell .big{font-size:19px}
+    .data-cell{padding:10px 11px}
+    .data-cell h3{font-size:13.5px;gap:5px}
+    .data-cell h3 .ic{width:18px;height:18px}
+  }
+
+  /* ===== layout fixes 29 Dec 2026 (Elite screenshots) ===== */
+  /* complete borders on every data box and every story box, all four sides */
+  .data-strip{gap:10px}
+  .data-cell,.data-cell:first-child,.data-cell+.data-cell{
+    border:1.5px solid #d9d4c7;background:#fff}
+  .stories{gap:10px}
+  article.story{border:1.5px solid #d9d4c7;background:#fff;padding:14px}
+  article.lead{border:1.5px solid #d9d4c7;background:#fff;padding:14px;min-width:0}
+  @media(min-width:700px){
+    article.story{padding:14px}
+    article.story:nth-child(even){border-left:1.5px solid #d9d4c7;padding-left:14px}
+  }
+  @media(min-width:1020px){
+    .stories.three article.story:nth-child(even),
+    .stories.three article.story:not(:nth-child(3n+1)){
+      border-left:1.5px solid #d9d4c7;padding-left:14px}
+  }
+  /* modest, uniform lead sizes; no hyphen/anywhere breaks in Tamil headings */
+  .lead-banner{padding:16px 14px 14px}
+  .lead-banner .banner-title{
+    font-size:clamp(1.35rem,4.5vw,2rem);line-height:1.3;margin-bottom:12px;
+    overflow-wrap:break-word;hyphens:none;text-shadow:none}
+  .lead-banner li{
+    font-size:clamp(.95rem,3.8vw,1.08rem);line-height:1.55;font-weight:700;
+    margin-bottom:9px;overflow-wrap:break-word;hyphens:none;text-shadow:none}
+  .lead h2{font-size:clamp(1.2rem,4vw,1.6rem);line-height:1.35;
+    overflow-wrap:break-word;hyphens:none}
+  .lead p,article.story p{hyphens:none}
+  @media(max-width:640px){
+    .lead-banner .banner-title{font-size:22px}
+    .lead-banner li{font-size:15px}
+    .lead h2{font-size:19px}
+    article.story{padding:12px 13px}
+    article.lead{padding:12px 13px}
+  }
+
+  /* ===== layout round 2, 29 Dec 2026 (Elite) ===== */
+  /* iNEWS masthead logo */
+  h1.masthead{margin:16px 0 0;line-height:1}
+  .inews-logo{display:block;margin:0 auto;width:min(300px,74vw);height:auto}
+  .tagline{text-align:center;font-family:"Noto Sans Tamil",system-ui,sans-serif;
+    font-size:13px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;
+    color:#5b6470;margin:6px 0 12px;padding-left:.3em}
+  .tagline::before,.tagline::after{content:"";display:inline-block;vertical-align:middle;
+    width:34px;border-top:2px solid #cf142b;margin:0 12px}
+  
+  .masthead-row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+    gap:10px 14px;align-items:start;margin-top:14px;width:100%}
+  .mast-centre{min-width:0;text-align:center}
+  .mast-centre h1.masthead{margin:2px 0 0}
+  .mast-centre .inews-logo{width:min(300px,34vw)}
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  /* one centred top line: calendar icon + date · place, same style throughout */
+  .mast-date{display:flex;justify-content:center;align-items:center;gap:6px;
+    text-align:center;white-space:nowrap;
+    font-family:"Noto Sans Tamil",system-ui,sans-serif;letter-spacing:-.01em;
+    font-size:clamp(7px,2.15vw,.92rem);font-weight:400;line-height:1.4;color:var(--muted);
+    margin:0 0 8px}
+  .mast-date .ic{color:var(--red);width:1.15em;height:1.15em}
+  .mast-date>span{flex:0 0 auto}
+  .topline{justify-content:flex-end}
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  @media(max-width:640px){
+    .masthead-row{gap:8px}
+    .mast-centre .inews-logo{width:min(112px,30vw)}
+    
+    
+    
+    
+    
+    
+    .mast-centre .tagline{font-size:10px;letter-spacing:.1em;padding-left:.1em}
+    .mast-centre .tagline::before,.mast-centre .tagline::after{width:7px;margin:0 4px}
+    .tagline{font-size:11.5px;letter-spacing:.24em}
+    .tagline::before,.tagline::after{width:22px;margin:0 8px}
+  }
+
+  /* ===== top line + masthead bottom rule, 29 Dec 2026 (Elite) ===== */
+  /* one very-top line, three parts, same font and colour throughout */
+  .topline{
+    display:grid;grid-template-columns:auto minmax(0,1fr) auto;
+    align-items:center;gap:6px 14px;justify-content:normal;flex-wrap:nowrap;
+    font-family:"Noto Sans Tamil",system-ui,sans-serif;
+    font-size:.92rem;font-weight:400;letter-spacing:0;text-transform:none;
+    color:var(--muted);line-height:1.4;
+    border-bottom:1px solid var(--hair);padding-bottom:8px;
+  }
+  .topline>span{display:inline-flex;align-items:center;gap:6px;min-width:0}
+  .topline .top-left{justify-self:start;white-space:nowrap}
+  .topline .top-centre{justify-self:center;text-align:center;justify-content:center}
+  .topline .top-centre>span{min-width:0;overflow-wrap:break-word}
+  .topline .top-right{justify-self:end;white-space:nowrap}
+  .topline b{color:inherit;font-weight:400}
+  .topline .ic{color:var(--red);width:16px;height:16px;flex:0 0 auto}
+  /* bottom rule under the masthead, same hairline as the top line */
+  .masthead-row{border-bottom:1px solid var(--hair);padding-bottom:14px;margin-bottom:16px}
+  @media(max-width:640px){
+    /* phone: same left–centre–right order, smaller type; the side parts
+       wrap onto two lines so the centred date gets room to wrap cleanly */
+    .topline{gap:4px 7px;font-size:10.5px;line-height:1.45;padding-bottom:7px;
+      align-items:start}
+    .topline>span{gap:4px;align-items:flex-start}
+    .topline .top-left{white-space:normal;max-width:78px}
+    .topline .top-right{white-space:normal;max-width:76px;text-align:right}
+    .topline .top-left>span,.topline .top-right>span{min-width:0}
+    .topline .nw{white-space:nowrap}
+    .topline .top-centre{justify-content:center}
+    .topline .ic{width:12px;height:12px;margin-top:2px}
+  }
+
+  
+  .mast-dates-mobile{display:none}
+  @media(max-width:960px){
+    .topline{display:flex;justify-content:space-between;align-items:center;
+      gap:10px;font-size:clamp(12px,3.6vw,14px);line-height:1.4;padding-bottom:8px}
+    .topline .top-centre{display:none}
+    .topline .top-left,.topline .top-right{white-space:nowrap;max-width:none}
+    .topline .top-right{text-align:right}
+    .topline>span{align-items:center;gap:5px}
+    .topline .ic{width:15px;height:15px;margin-top:0}
+    .masthead-row{grid-template-columns:repeat(2,minmax(0,1fr));
+      align-items:stretch;gap:8px;margin-top:12px;padding-bottom:14px}
+    
+    
+    .mast-centre{grid-column:1/-1;order:-1}
+    .mast-centre .inews-logo{width:min(270px,76vw)}
+    .mast-centre .tagline{font-size:12px;letter-spacing:.28em;padding-left:.28em;
+      margin:6px 0 8px}
+    .mast-centre .tagline::before,.mast-centre .tagline::after{width:28px;margin:0 10px}
+    .mast-dates-mobile{display:block;margin:0 0 6px;text-align:center;
+      font-family:"Noto Sans Tamil",system-ui,sans-serif;
+      font-size:clamp(10.5px,3.3vw,13.5px);font-weight:400;line-height:1.45;
+      color:var(--muted)}
+    .mast-dates-mobile>span{display:block;white-space:nowrap}
+    .mast-dates-mobile .ic{color:var(--red);width:1.1em;height:1.1em;
+      vertical-align:-2px;margin-right:6px}
+    
+    
+    
+    
+    /* reader-location ranges can cross noon (AM … → PM …),
+       so let a range wrap at its spaces rather than spill or break a word */
+    
+  }
+
+  
+  
+  
+  /* masthead: wider flanks use the space beside the logo, both
+     flanks stretch to the same height, pills share it evenly */
+  .masthead-row{align-items:stretch;padding-bottom:12px;margin-bottom:14px}
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  @media(max-width:960px){
+    
+    .masthead-row{grid-template-columns:minmax(0,1fr);padding-bottom:12px}
+    
+    
+    
+    
+    
+    
+    
+    
+  }
+  @media(min-width:641px) and (max-width:960px){
+    .topline{font-size:15px}
+    .mast-centre .inews-logo{width:min(320px,60vw)}
+    .mast-dates-mobile{font-size:15px}
+  }
+  
+
+  
+  .masthead-row{display:block;padding-bottom:10px;margin-bottom:12px}
+  .mast-centre{margin-bottom:10px}
+  .mast-centre .inews-logo{width:min(280px,34vw)}
+  .mast-centre .tagline{margin:4px 0 0}
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  @media(max-width:960px){
+    /* one card, four stacked rows under the logo */
+    .mast-centre{margin-bottom:8px}
+    .mast-centre .inews-logo{width:min(270px,76vw)}
+    .mast-centre .tagline{margin:6px 0 8px}
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+  }
+  @media(max-width:640px){
+    /* label and times flow as one line of text, ranges wrapping
+       whole underneath — same packing as the top card */
+    
+    
+    
+    
+    
+    
+  }
+
+  
+  
+  
+  /* top card: four stacked rows on every device */
+  
+  
+  
+  
+  
+  
+  
+  
+  /* bottom card: identical rows */
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+  
+  
+  .cat-head,
+  .five h2,.watch h2,.kicker,
+  .data-cell h3{flex-wrap:nowrap}
+  .cat-head h2,
+  .five h2>span,.watch h2>span{min-width:0}
+  
+  footer .end{white-space:nowrap}
+
+  /* ===== Medium-style scrolling, 29 Dec 2026 (Elite) =====
+     1) reading progress bar, 2) floating mini-header once the
+     masthead scrolls away, 3) story reveal fade-in, 4) floating
+     back-to-top / next-story buttons. Self-contained: remove this
+     block plus the .ms-* markup and script to take it all off. */
+  .ms-progress{position:fixed;top:0;left:0;width:100%;height:3px;
+    z-index:60;pointer-events:none}
+  .ms-progress i{display:block;height:100%;background:#cf142b;
+    transform:scaleX(0);transform-origin:0 50%}
+  .ms-mini{position:fixed;top:0;left:0;right:0;z-index:59;
+    background:rgba(255,255,255,.96);backdrop-filter:blur(8px);
+    -webkit-backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--hair);
+    transform:translateY(-110%);visibility:hidden;
+    transition:transform .32s ease,visibility 0s .32s}
+  .ms-mini.ms-show{transform:none;visibility:visible;
+    transition:transform .32s ease}
+  .ms-mini-in{max-width:1180px;margin:0 auto;height:46px;
+    padding:0 clamp(16px,4vw,48px);
+    display:flex;align-items:center;gap:14px;min-width:0}
+  .ms-logo{flex:0 0 auto;display:flex;align-items:center;gap:7px;
+    border:0;background:none;padding:4px 2px;cursor:pointer}
+  .ms-logo .ms-i{width:24px;height:24px;border-radius:5px;
+    background:#cf142b;color:#fff;display:grid;place-items:center;
+    font-family:"Playfair Display",Georgia,serif;font-weight:900;
+    font-size:16px;line-height:1}
+  .ms-logo b{font-family:"Playfair Display",Georgia,serif;
+    font-weight:900;letter-spacing:.06em;font-size:17px;color:#14181d}
+  .ms-date{color:var(--muted);font-size:13.5px;white-space:nowrap;
+    overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .ms-section{margin-left:auto;max-width:42%;white-space:nowrap;
+    overflow:hidden;text-overflow:ellipsis;text-align:right;
+    font-family:"Noto Serif Tamil",serif;font-weight:700;
+    font-size:14.5px;color:var(--red)}
+  .ms-fab{position:fixed;z-index:59;overflow:hidden;
+    right:max(14px,calc((100vw - 1180px)/2 + 14px));
+    bottom:calc(14px + max(env(safe-area-inset-bottom,0px),
+      var(--bottom-padding,0px)));
+    display:flex;flex-direction:column;background:#fff;
+    border:1px solid var(--hair);border-radius:999px;
+    box-shadow:0 6px 20px rgba(23,19,12,.14)}
+  .ms-fab button{width:46px;height:46px;border:0;background:none;
+    color:var(--ink);display:grid;place-items:center;cursor:pointer}
+  .ms-fab button+button{border-top:1px solid #eee5d2}
+  .ms-fab button:active{background:#faf3e3}
+  .ms-fab button[disabled]{opacity:.28;cursor:default}
+  .ms-fab svg{width:20px;height:20px;fill:none;stroke:currentColor;
+    stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  .ms-logo:focus-visible,.ms-fab button:focus-visible{
+    outline:2px solid var(--red);outline-offset:-2px}
+  /* reveal: blocks are visible by default and only animate as
+     they enter (script triggers just before entry), so content
+     can never be left hidden if observation does not run */
+  .ms-reveal.ms-in{animation:ms-rise .55s ease both}
+  @keyframes ms-rise{from{opacity:0;transform:translateY(16px)}
+    to{opacity:1;transform:none}}
+  /* jumps land clear of the mini-header */
+  article.story,article.lead,.watch,section.cat{
+    scroll-margin-top:60px}
+  @media(max-width:640px){
+    .ms-date{display:none}
+    .ms-section{max-width:58%}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .ms-mini{transition:none}
+    .ms-reveal.ms-in{animation:none}
+  }
+
+  /* ===== district banner, 29 Dec 2026 (Elite) =====
+     Panchangam-style banner after the Top 5 News box (phone:
+     Top 5 → district banner → lead; desktop: Top 5 beside the
+     lead, banner spanning the full width under both). Tapping
+     the banner opens the five direction choices in flow below
+     it — no absolute positioning, so nothing can overlap or
+     spill on a phone. Each choice links to the relative
+     district/ page. Second link in the footer. */
+  .front-grid{grid-template-areas:"five" "district" "lead"}
+  @media(min-width:860px){
+    .front-grid{grid-template-areas:"five lead" "district district"}
+  }
+  .front-left{display:contents}
+  .front-left>.five{grid-area:five;width:100%}
+  .front-grid>article.lead{grid-area:lead}
+  .district-banner{grid-area:district;width:100%;max-width:820px;
+    margin:0 auto;min-width:0;
+    font-family:"Noto Sans Tamil","Segoe UI",system-ui,sans-serif}
+  .district-banner-head{list-style:none;cursor:pointer;
+    display:flex;align-items:center;justify-content:space-between;
+    gap:16px;width:100%;max-width:100%;min-width:0;box-sizing:border-box;
+    background:linear-gradient(135deg,#1d1547 0%,#150f36 55%,#100b2a 100%);
+    border-radius:18px;padding:18px 22px;
+    box-shadow:0 6px 18px rgba(21,15,54,.22)}
+  .district-banner-head::-webkit-details-marker{display:none}
+  .district-banner-head:hover{filter:brightness(1.12)}
+  .district-banner-head:focus-visible{outline:3px solid #f2c14e;outline-offset:3px}
+  .district-banner-title{display:block;font-family:"Noto Serif Tamil",serif;
+    font-weight:800;font-size:clamp(21px,5.8vw,35px);line-height:1.25;
+    color:#f2c14e;overflow-wrap:break-word}
+  .district-banner .pan-banner-arrow{transition:transform .25s ease}
+  .district-banner[open] .pan-banner-arrow{transform:rotate(90deg)}
+  .district-menu{display:grid;gap:4px;margin-top:8px;width:100%;
+    max-width:100%;min-width:0;box-sizing:border-box;
+    grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));
+    background:linear-gradient(135deg,#1d1547 0%,#150f36 55%,#100b2a 100%);
+    border-radius:18px;padding:8px;
+    box-shadow:0 6px 18px rgba(21,15,54,.22)}
+  .district-menu a{display:flex;align-items:center;justify-content:space-between;
+    gap:16px;min-height:48px;padding:10px 14px;border-radius:12px;min-width:0;
+    color:#ece8fa;text-decoration:none;font-size:17px;font-weight:700}
+  .district-menu a:hover,.district-menu a:focus-visible{
+    background:rgba(242,193,78,.16);color:#f2c14e}
+  .district-menu a:focus-visible{outline:2px solid #f2c14e;outline-offset:-2px}
+  .district-menu a small{color:#b9b2dd;font-size:13.5px;font-weight:500;white-space:nowrap}
+  .footer-district{margin:12px 0 6px}
+  .footer-district a{display:inline-flex;align-items:center;gap:7px;
+    font-family:"Noto Sans Tamil","Segoe UI",system-ui,sans-serif;
+    font-weight:800;font-size:16px;color:#0b6bcb;text-decoration:none;
+    border:1.5px solid #bcd6ef;border-radius:999px;padding:8px 18px;
+    min-height:42px;background:#fff}
+  .footer-district a:hover,.footer-district a:focus-visible{background:#eef4fb}
+  .footer-district .ic{color:#0b6bcb}
+  @media(max-width:640px){
+    .front-left{gap:16px}
+    .district-banner-head{gap:12px;border-radius:16px;padding:15px 17px}
+    .district-banner .pan-banner-sub{font-size:12px;letter-spacing:0}
+    .district-menu{border-radius:16px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .district-banner .pan-banner-arrow{transition:none}}
+  @media print{.ms-progress,.ms-mini,.ms-fab{display:none!important}}
+
+  /* ===== Panchangam banner, 29 Dec 2026 (Elite) =====
+     Replaces the top timing card: no timings on the main edition,
+     the whole banner links to the panchangam/ page. */
+  .pan-banner{display:flex;align-items:center;justify-content:space-between;
+    gap:16px;width:100%;max-width:820px;margin:0 auto;min-width:0;
+    background:linear-gradient(135deg,#1d1547 0%,#150f36 55%,#100b2a 100%);
+    border-radius:18px;padding:18px 22px;text-decoration:none;
+    font-family:"Noto Sans Tamil","Segoe UI",system-ui,sans-serif;
+    box-shadow:0 6px 18px rgba(21,15,54,.22)}
+  .pan-banner:hover,.pan-banner:focus-visible{filter:brightness(1.12)}
+  .pan-banner:focus-visible{outline:3px solid #f2c14e;outline-offset:3px}
+  .pan-banner-text{display:block;min-width:0}
+  .pan-banner-title{display:block;font-family:"Noto Serif Tamil",serif;
+    font-weight:800;font-size:clamp(26px,5.2vw,38px);line-height:1.25;
+    color:#f2c14e;overflow-wrap:anywhere}
+  .pan-banner-sub{display:block;margin-top:3px;font-size:clamp(13px,2.6vw,15.5px);
+    font-weight:600;letter-spacing:.04em;line-height:1.45;color:#ece8fa;
+    overflow-wrap:anywhere}
+  .pan-banner-arrow{flex:0 0 auto;display:flex;align-items:center;
+    justify-content:center;width:58px;height:58px;border-radius:50%;
+    background:#cf142b;color:#fff}
+  .pan-banner-arrow svg{width:30px;height:24px;animation:pan-forward 1.15s ease-in-out infinite}
+  .pan-banner-arrow .chev-a{animation:pan-chev 1.15s ease-in-out infinite}
+  .pan-banner-arrow .chev-b{animation:pan-chev 1.15s ease-in-out .18s infinite}
+  @keyframes pan-forward{0%,100%{transform:translateX(-2px)}50%{transform:translateX(3px)}}
+  @keyframes pan-chev{0%,100%{opacity:.45}50%{opacity:1}}
+  @media(max-width:640px){
+    .pan-banner{gap:12px;border-radius:16px;padding:15px 17px}
+    .pan-banner-arrow{width:50px;height:50px}
+    .pan-banner-arrow svg{width:26px;height:21px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .pan-banner-arrow svg,.pan-banner-arrow .chev-a,
+    .pan-banner-arrow .chev-b{animation:none}
+  }
+
+  /* ===== archive date picker (Elite, 29 Dec 2026) =====
+     The top calendar icon (and its date) is a button opening a
+     native date picker: 29 Dec 2026 to today. Visually identical
+     to the plain date line it replaces. */
+  .cal-btn{display:inline-flex;align-items:center;gap:6px;min-width:0;
+    margin:0;padding:4px 2px;border:0;background:none;cursor:pointer;
+    font:inherit;color:inherit;letter-spacing:inherit;text-align:center;
+    -webkit-tap-highlight-color:transparent}
+  .cal-btn .ic{flex:0 0 auto}
+  .mast-dates-mobile .cal-btn .ic{margin-right:0}
+  .cal-btn:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+  /* the date input itself stays out of sight; the button opens
+     its picker via showPicker() */
+  .cal-input{position:fixed;top:8px;left:50%;width:24px;height:24px;
+    margin:0;padding:0;border:0;opacity:0;pointer-events:none}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21.5S5 15.6 5 9.8A7 7 0 0 1 19 9.8C19 15.6 12 21.5 12 21.5Z"/><circle cx="12" cy="9.8" r="2.6"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol><symbol id="i-news" viewBox="0 0 24 24"><rect x="3.5" y="5" width="14" height="14" rx="1.5"/><path d="M17.5 9.5h1a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-1M7 9h7M7 12.5h7M7 16h4.5"/></symbol><symbol id="i-coffee" viewBox="0 0 24 24"><path d="M5 9.5h11V14a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5Z"/><path d="M16 10.5h1.2a2.8 2.8 0 0 1 0 5.6H16M8.2 3.8c0 1.1-1 1.3-1 2.4M12.2 3.8c0 1.1-1 1.3-1 2.4"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8L3.5 9.6l5.9-.8Z"/></symbol><symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3s5.5 4.6 5.5 9.3a5.5 5.5 0 0 1-11 0c0-2.5 1.5-4.1 2.9-5.7.3 1.2 1 2.1 2 2.6C11.2 7.2 11.4 5 12 3Z"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5Z"/></symbol><symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h8M18 7h2M4 17h2M12 17h8"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.2l2.4 2.4 4.6-5"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4L2.8 20h18.4Z"/><path d="M12 10v4.5M12 17.2v.3"/></symbol><symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M7 3.5h10M7 20.5h10M8 3.5c0 4.8 8 4.8 8 8.5s-8 3.7-8 8.5M16 3.5c0 4.8-8 4.8-8 8.5s8 3.7 8 8.5"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M18.4 5.6l-1.8 1.8M7.4 16.6l-1.8 1.8"/></symbol><symbol id="i-sunrise" viewBox="0 0 24 24"><path d="M12 8.5V3.5M9.5 6L12 3.5 14.5 6"/><path d="M6.5 17a5.5 5.5 0 0 1 11 0M3 20.5h18M4.8 10.8l1.7 1.7M19.2 10.8l-1.7 1.7"/></symbol><symbol id="i-sunset" viewBox="0 0 24 24"><path d="M12 3.5v5M9.5 6L12 8.5 14.5 6"/><path d="M6.5 17a5.5 5.5 0 0 1 11 0M3 20.5h18M4.8 10.8l1.7 1.7M19.2 10.8l-1.7 1.7"/></symbol><symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M11 3l1.6 5.4L18 10l-5.4 1.6L11 17l-1.6-5.4L4 10l5.4-1.6Z"/><circle cx="18.5" cy="17.5" r="1.1"/></symbol><symbol id="i-lotus" viewBox="0 0 24 24"><path d="M12 17.5c-2.4-1.9-3.4-4.6-3.4-7.7 1.7.7 2.9 1.9 3.4 3.6.5-1.7 1.7-2.9 3.4-3.6 0 3.1-1 5.8-3.4 7.7Z"/><path d="M3.5 14.5c2.2 3.4 5.1 5 8.5 5s6.3-1.6 8.5-5c-2.9-.3-5.3.6-7 2.4M3.5 14.5c2.9-.3 5.3.6 7 2.4"/></symbol><symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></symbol><symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19C5 11 11 5 20 4c-.6 9-5 15-13 15M5 19c2-5 6-9 11-11"/></symbol><symbol id="i-lamp" viewBox="0 0 24 24"><path d="M4 15h16c-.8 3-3.8 5-8 5s-7.2-2-8-5Z"/><path d="M12 11.5c1.2-1.8 1.2-3.8 0-5.8-1.2 2-1.2 4 0 5.8ZM8 21.5h8"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.2C10 4.6 7.5 4.2 4 4.2v14c3.5 0 6 .4 8 2 2-1.6 4.5-2 8-2v-14c-3.5 0-6 .4-8 2Z"/><path d="M12 6.2v14"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></symbol><symbol id="i-megaphone" viewBox="0 0 24 24"><path d="M3.5 10.5v3L15 19V5L3.5 10.5Z"/><path d="M7 13.8V19a1.8 1.8 0 0 0 3.6 0v-3.4M18.5 9.2a4.2 4.2 0 0 1 0 5.6"/></symbol><symbol id="i-temple" viewBox="0 0 24 24"><path d="M12 2.5 15 8H9Z"/><path d="M8 8h8l1.2 5H6.8Z"/><path d="M6 13h12l1.4 8H4.6Z"/><path d="M10.2 21v-3.4a1.8 1.8 0 0 1 3.6 0V21"/></symbol><symbol id="i-building" viewBox="0 0 24 24"><path d="M5 21V8l7-5 7 5v13"/><path d="M3.5 21h17M9.5 21v-6h5v6"/></symbol><symbol id="i-landmark" viewBox="0 0 24 24"><path d="M3 21h18M5 21v-9M9.5 21v-9M14.5 21v-9M19 21v-9M2.5 12 12 4l9.5 8Z"/></symbol><symbol id="i-clapper" viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="11" rx="1.5"/><path d="M3.5 9 5 4.5h15.5L19 9M8 4.8 10 9M13 4.8 15 9"/></symbol><symbol id="i-rain" viewBox="0 0 24 24"><path d="M7 15a4.5 4.5 0 1 1 .8-8.93A5.5 5.5 0 0 1 18.5 8 3.8 3.8 0 0 1 17.5 15Z"/><path d="M8 18l-1 2.4M12.5 18l-1 2.4M17 18l-1 2.4"/></symbol><symbol id="i-gold" viewBox="0 0 24 24"><path d="M6 17.5h12L16.4 12H7.6Z"/><path d="M9.5 12 11 7h2l1.5 5M4 21h16"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 20.5h18"/><path d="M5 16l4-5 3.5 3L18 7"/><path d="M14.5 7H18v3.5"/></symbol><symbol id="i-orbit" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(-20 12 12)"/></symbol><symbol id="i-fuel" viewBox="0 0 24 24"><path d="M5 21V6a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v15"/><path d="M3.5 21h13M15 10l2.5 2.5V18a2 2 0 0 0 4 0v-6.5L19 9"/><path d="M8 8h4v4H8z"/></symbol><symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3.5s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11Z"/></symbol><symbol id="i-train" viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="13" rx="3"/><path d="M5 11h14M9 20l-2.5 2M15 20l2.5 2"/><circle cx="9" cy="14" r=".6"/><circle cx="15" cy="14" r=".6"/></symbol><symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4v16M6 20h12M12 6H5m7 0h7"/><path d="M5 6l-2.5 6a3.6 3.6 0 0 0 5 0Z"/><path d="M19 6l-2.5 6a3.6 3.6 0 0 0 5 0Z"/></symbol><symbol id="i-wheat" viewBox="0 0 24 24"><path d="M12 21v-9"/><path d="M12 12c-3 0-5-2-5-5 3 0 5 2 5 5Zm0 0c3 0 5-2 5-5-3 0-5 2-5 5Zm0-5c-2.6-.6-4-2.6-4-5.5C10.6 2 12 4 12 7Zm0 0c2.6-.6 4-2.6 4-5.5C13.4 2 12 4 12 7Z"/></symbol><symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0Z"/><path d="M7 5H4a3 3 0 0 0 3 4M17 5h3a3 3 0 0 1-3 4M12 14v4M8.5 21h7M10 18h4l.7 3H9.3Z"/></symbol><symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5S4 15.3 4 9.6A4.4 4.4 0 0 1 12 6a4.4 4.4 0 0 1 8 3.6c0 5.7-8 10.9-8 10.9Z"/><path d="M4 12h4l1.5-3 2.5 5 1.5-2H20"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 1 0-6-6l-1.5 1.5M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 1 0 6 6L12.5 17.5"/></symbol></defs></svg>
+<!-- Medium-style scrolling (Elite, 29 Dec 2026): progress bar,
+     floating mini-header, floating back-to-top / next-story.
+     Removable together with its CSS and script blocks. -->
+<div class="ms-progress" aria-hidden="true"><i id="msBar"></i></div>
+<div class="ms-mini" id="msMini">
+  <div class="ms-mini-in">
+    <button type="button" class="ms-logo" id="msHome" aria-label="iNEWS — மேலே செல்"><span class="ms-i" aria-hidden="true">i</span><b>NEWS</b></button>
+    <span class="ms-date" id="msDate"></span>
+    <span class="ms-section" id="msSection"></span>
+  </div>
+</div>
+<div class="ms-fab" id="msFab">
+  <button type="button" id="msTop" aria-label="மேலே செல்" title="மேலே"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button>
+  <button type="button" id="msNext" aria-label="அடுத்த செய்தி" title="அடுத்த செய்தி"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
+</div>
+<div class="sheet">
+  <div class="topline">
+    <span class="top-left"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span><span class="nw">சென்னை ·</span> <span class="nw">தமிழ்நாடு</span></span></span>
+    <span class="top-centre"><button type="button" class="cal-btn" aria-label="பழைய இதழ் தேர்வு செய் — Choose an archive edition" title="பழைய இதழ் · Archive"><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg><span>30 Dec 2026, Wednesday | 30 டிச. 2026, புதன் | மார்கழி 15 பராபவ ஆண்டு</span></button></span>
+    <span class="top-right"><svg class="ic" aria-hidden="true"><use href="#i-news"/></svg><span><b><span class="nw">60</span> <span class="nw">செய்திகள்</span></b></span></span>
+  </div>
+  <div class="masthead-row">
+    <div class="mast-centre">
+  <h1 class="masthead" aria-label="iNEWS — Quick roundup"><svg class="inews-logo" viewBox="0 0 276 92" role="img" aria-label="iNEWS" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="8" width="62" height="62" rx="10" fill="#cf142b"/><circle cx="37" cy="28" r="7" fill="#ffffff"/><rect x="31" y="42" width="12" height="20" rx="3" fill="#ffffff"/><text x="82" y="62" font-family="'Playfair Display',Georgia,serif" font-size="58" font-weight="900" letter-spacing="2" fill="#14181d">NEWS</text><rect x="6" y="82" width="264" height="3" fill="#14181d"/><rect x="6" y="82" width="62" height="3" fill="#cf142b"/></svg></h1>
+  <p class="tagline">Quick roundup</p>
+  <p class="mast-dates-mobile"><span><button type="button" class="cal-btn" aria-label="பழைய இதழ் தேர்வு செய் — Choose an archive edition" title="பழைய இதழ் · Archive"><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg><span>30 Dec 2026 Wednesday · மார்கழி 15 பராபவ ஆண்டு</span></button></span></p>
+    </div>
+    <a class="pan-banner" href="../../tn-ta/panchangam/" aria-label="பஞ்சாங்கம் — நேரங்கள் · ஜோதிடம் · விசேஷ நாட்கள் பார்க்க">
+      <span class="pan-banner-text"><span class="pan-banner-title">பஞ்சாங்கம்</span><span class="pan-banner-sub">நேரங்கள் · ஜோதிடம் · விசேஷ நாட்கள்</span></span>
+      <span class="pan-banner-arrow" aria-hidden="true"><svg viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path class="chev-a" d="M6 4l8 8-8 8"/><path class="chev-b" d="M17 4l8 8-8 8"/></svg></span>
+    </a>
+  </div>
+
+  <div class="data-strip" aria-label="சென்னை தரவுகள்">
+    <div class="data-cell"><h3><svg class="ic" aria-hidden="true"><use href="#i-rain"/></svg>வானிலை இன்று</h3><p class="big">30°C/25°C</p><p>லேசான தூறல் வாய்ப்பு</p></div><div class="data-cell"><h3><svg class="ic" aria-hidden="true"><use href="#i-gold"/></svg>தங்கம் 22 கேரட் (29 டிச.)</h3><p class="big">கிராம் ₹11,655</p><p>சவரன் ₹93,240 (₹880 உயர்வு)</p></div><div class="data-cell"><h3><svg class="ic" aria-hidden="true"><use href="#i-coin"/></svg>வெள்ளி</h3><p class="big">கிராம் ₹165</p></div><div class="data-cell"><h3><svg class="ic" aria-hidden="true"><use href="#i-fuel"/></svg>பெட்ரோல் (29 டிச.)</h3><p class="big">₹107.76/லிட்டர்</p></div><div class="data-cell"><h3><svg class="ic" aria-hidden="true"><use href="#i-fuel"/></svg>டீசல்</h3><p class="big">₹99.55/லிட்டர்</p></div><div class="data-cell"><h3><svg class="ic" aria-hidden="true"><use href="#i-drop"/></svg>நீர்த்தேக்கங்கள்</h3><p class="big">30.8%</p><p>சென்னை (செய்தி 15)</p></div>
+  </div>
+
+
+  <div class="front-grid">
+    <div class="front-left">
+    <aside class="five" aria-label="Top 5 News">
+      <h2><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg><span>Top 5 News</span></h2>
+      <ol><li>38 மாவட்டங்களும் வறட்சி பாதிப்பு; ₹6,000 கோடி தொகுப்பு, எதிர்க்கட்சிகள் கேள்வி. (செய்தி 1, 6, 7)</li><li>அம்பாசமுத்திரத்தில் ₹418.64 கோடி திட்டங்கள் திறப்பு; காணி குடியிருப்புக்கு ₹3.35 கோடி சாலை. (செய்தி 2, 3)</li><li>வேலுமணி: பழனிசாமி பதவி விலக வேண்டும் அல்லது கட்சியை ஒன்றிணைக்க வேண்டும். (செய்தி 5)</li><li>சென்னை நீர்த்தேக்கங்கள் 30.8% மட்டுமே; இன்று மூன்று தென் மாவட்டங்களில் மிதமான மழை. (செய்தி 15, 23)</li><li>உலக பிளிட்ஸ்: கார்ல்சனை வீழ்த்திய பிரக்ஞானந்தா; 'இரண்டு வானம்' ஐந்து நாளில் ₹54 கோடி. (செய்தி 55, 59)</li></ol>
+    </aside>
+    <details class="district-banner">
+      <summary class="district-banner-head" aria-label="மாவட்ட செய்திகள் — திசை தேர்வு">
+        <span class="pan-banner-text"><span class="district-banner-title">மாவட்ட செய்திகள்</span><span class="pan-banner-sub">வடக்கு·தெற்கு·மேற்கு·கிழக்கு·மத்திய</span></span>
+        <span class="pan-banner-arrow" aria-hidden="true"><svg viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path class="chev-a" d="M6 4l8 8-8 8"/><path class="chev-b" d="M17 4l8 8-8 8"/></svg></span>
+      </summary>
+      <nav class="district-menu" aria-label="மாவட்ட செய்திகள் திசைகள்">
+        <a href="district/2026-12-30.html?direction=north">வடக்கு <small>சென்னை</small></a>
+        <a href="district/2026-12-30.html?direction=south">தெற்கு <small>மதுரை</small></a>
+        <a href="district/2026-12-30.html?direction=west">மேற்கு <small>கோயம்புத்தூர்</small></a>
+        <a href="district/2026-12-30.html?direction=east">கிழக்கு <small>தஞ்சாவூர்</small></a>
+        <a href="district/2026-12-30.html?direction=central">மத்திய <small>திருச்சிராப்பள்ளி</small></a>
+      </nav>
+    </details>
+    </div>
+    <article class="lead" id="story-1">
+      <p class="kicker"><svg class="ic" aria-hidden="true"><use href="#i-megaphone"/></svg>அரசியல் · செய்தி 1</p>
+      <div class="lead-banner" aria-label="38 மாவட்டங்களும் வறட்சி பாதிப்பு — முக்கிய அம்சங்கள்">
+        <p class="banner-title">38 மாவட்டங்களும் வறட்சி பாதிப்பு</p>
+        <ul>
+          <li>₹6,000 கோடி நிவாரணத் தொகுப்பு அறிவிப்பு</li>
+          <li>பயிர் இழப்பீடு, குடிநீருக்கு ₹3,000 கோடி</li>
+          <li>ஏக்கருக்கு ₹35,000 எப்போது? — உதயநிதி கேள்வி</li>
+        </ul>
+      </div>
+      <h2><span class="num">1</span>தமிழ்நாட்டின் 38 மாவட்டங்களும் வறட்சி பாதிப்பு: ₹6,000 கோடி நிவாரணத் தொகுப்பு</h2>
+      <p>வடகிழக்குப் பருவமழை பற்றாக்குறையால் ஏற்கெனவே அறிவிக்கப்பட்ட 24 மாவட்டங்களுடன் மேலும் 14 மாவட்டங்கள் சேர்க்கப்பட்டு, அனைத்து 38 மாவட்டங்களும் வறட்சி பாதித்தவையாக அரசு அறிவித்தது. முதலமைச்சர் சி. ஜோசப் விஜய் ₹6,000 கோடி ஒதுக்க உத்தரவிட்டார்.</p>
+      <ul><li>பயிர் இழப்பீடு, குடிநீர்ப் பணிகளுக்கு ₹3,000 கோடி; ஊரக வேலைவாய்ப்புக்கு ₹3,000 கோடி.</li><li>புதிதாகச் சேர்ந்தவை: சென்னை, கோயம்புத்தூர், திண்டுக்கல், ராமநாதபுரம், சிவகங்கை, தென்காசி, நீலகிரி, தேனி, திருச்சிராப்பள்ளி, திருநெல்வேலி, திருப்பத்தூர், தூத்துக்குடி, வேலூர், விருதுநகர்.</li><li>துறைகள் 10 நாட்களுக்குள் நிதித் தேவை முன்மொழிவுகளை மாநில நிவாரண ஆணையரிடம் சமர்ப்பிக்க வேண்டும். 2017 ஜனவரிக்குப் பிறகு முதல் முறையாக அனைத்து மாவட்டங்களும் வறட்சி பாதிப்பு.</li></ul>
+    </article>
+  </div>
+  <section class="cat"><div class="cat-head"><svg class="cat-icon ic" aria-hidden="true"><use href="#i-landmark"/></svg><h2>அரசியல்</h2></div><div class="stories three"><article class="story" id="story-2"><h3><span class="num">2</span>அம்பாசமுத்திரத்தில் ₹418.64 கோடி திட்டங்கள் திறப்பு; 55,109 பேருக்கு ₹171.37 கோடி உதவி</h3><p>திருநெல்வேலி மாவட்டம் அம்பாசமுத்திரத்தில் முதலமைச்சர் விஜய் 14 முடிவுற்ற திட்டங்களைத் திறந்து, ₹52.84 கோடியில் 44 புதிய திட்டங்களுக்கு அடிக்கல் நாட்டினார்.</p><ul><li>₹374.74 கோடியில் பாதாளச் சாக்கடை இரண்டாம் கட்ட விரிவாக்கம்; ₹23.43 கோடியில் நாளொன்றுக்கு 50 லட்சம் லிட்டர் குடிநீர் உள்கட்டமைப்பு.</li><li>இலவச வீட்டு மனைப் பட்டா, முதியோர் ஓய்வூதியம், மகளிர் சுயஉதவிக் குழுக் கடன் உள்ளிட்ட உதவிகள் வழங்கப்பட்டன.</li></ul></article><article class="story" id="story-3"><h3><span class="num">3</span>காணி பழங்குடியினர் குடியிருப்புக்கு ₹3.35 கோடி சாலை; பள்ளி தரம் உயரும்</h3><p>சின்ன மயிலார் காணி பழங்குடியினர் குடியிருப்புக்குச் சென்ற முதலமைச்சர், சொரிமுத்து அய்யனார் கோயில் சோதனைச் சாவடியிலிருந்து புதிய தார்ச் சாலை அமைக்கப்படும் என அறிவித்தார். 77 பயனாளிகளுக்கு ₹84.81 லட்சம் உதவி வழங்கப்பட்டது.</p><ul><li>வனப் பொருட்களைப் பதப்படுத்த உலர் தளம், சிறிய சேமிப்புக் கிடங்கு அமையும்.</li><li>பாபநாசம் மேலணை அரசு பழங்குடியினர் உண்டி உறைவிட உயர்நிலைப் பள்ளி மேல்நிலைப் பள்ளியாகத் தரம் உயர்த்தப்படும்.</li></ul></article><article class="story" id="story-4"><h3><span class="num">4</span>அம்பாசமுத்திரம் இடைத்தேர்தல்: அதிமுக கூட்டணியில் போட்டியிடுவோம் — பாஜக</h3><p>அம்பாசமுத்திரம் சட்டமன்ற இடைத்தேர்தலில் அனைத்திந்திய அண்ணா திராவிட முன்னேற்றக் கழகக் கூட்டணியில் பாரதிய ஜனதா கட்சி போட்டியிடும் என அக்கட்சியின் தமிழ்நாடு இணைப் பொறுப்பாளர் நிர்மல் குமார் சுரானா தூத்துக்குடி விமான நிலையத்தில் கூறினார்.</p><ul><li>எசக்கி சுப்பையா பதவி விலகித் தமிழக வெற்றிக் கழகத்தில் இணைந்ததால் தொகுதி காலியானது; இடைத்தேர்தல் அட்டவணை இன்னும் வெளியாகவில்லை.</li><li>திராவிட முன்னேற்றக் கழகம் போட்டி குறித்து இன்னும் அறிவிக்கவில்லை.</li></ul></article><article class="story" id="story-5"><h3><span class="num">5</span>பழனிசாமி பதவி விலக வேண்டும் அல்லது கட்சியை ஒன்றிணைக்க வேண்டும்: வேலுமணி</h3><p>தேர்தல் தோல்விகளுக்குப் பொறுப்பேற்று அதிமுக பொதுச் செயலாளர் எடப்பாடி பழனிசாமி பதவி விலக வேண்டும், அல்லது வெளியேறியவர்களைத் திரும்ப அழைத்து ஒற்றுமையை மீட்க வேண்டும் என முன்னாள் அமைச்சர் எஸ்.பி. வேலுமணி விரிவான அறிக்கையில் கூறினார்.</p><ul><li>2026 சட்டமன்றத் தேர்தலில் 47 இடங்கள் மட்டுமே; 19 தொகுதிகளில் வைப்புத் தொகை இழப்பு, 81 தொகுதிகளில் மூன்றாம் இடம் எனச் சுட்டிக்காட்டினார்.</li><li>அடிப்படை உறுப்பினர்களின் இரகசிய வாக்கெடுப்பில் தலைமையைத் தேர்ந்தெடுக்கவும், மூத்த தலைவர்கள் ஒருங்கிணைப்புக் குழு அமைக்கவும் கோரினார்.</li></ul></article><article class="story" id="story-6"><h3><span class="num">6</span>ஏக்கருக்கு ₹35,000 வறட்சி நிவாரணம் எப்போது? உதயநிதி கேள்வி</h3><p>அனைத்து மாவட்டங்களையும் வறட்சி பாதிப்பு என அறிவித்ததை வரவேற்ற எதிர்க்கட்சித் தலைவர் உதயநிதி ஸ்டாலின், ஏக்கருக்கு ₹35,000, வேளாண் தொழிலாளர்களுக்கு ₹10,000, பொங்கல் சிறப்பு உதவி ₹5,000 மற்றும் முழு வேளாண் கடன் தள்ளுபடி எப்போது என முதலமைச்சரிடம் கேட்டார்.</p><ul><li>காவிரி டெல்டாவுக்கு மட்டும் திமுக ₹4,000 கோடி கோரிய நிலையில் ஒதுக்கீடு போதாது என்றார்.</li></ul></article><article class="story" id="story-7"><h3><span class="num">7</span>₹6,000 கோடி வறட்சித் தொகுப்பு விவசாயிகளை ஏமாற்றும் அறிவிப்பு: பழனிசாமி</h3><p>அறிவிக்கப்பட்ட தொகையில் ₹3,000 கோடி மட்டுமே வறட்சி நிவாரணம், குடிநீருக்கு; மீதி ஊரக வேலைவாய்ப்புக்கு என்பதால் தொகுப்பு தவறான தோற்றத்தை ஏற்படுத்துவதாக அதிமுக பொதுச் செயலாளர் பழனிசாமி குற்றம்சாட்டினார்.</p><ul><li>பயிர் இழப்பு மதிப்பீட்டு அடிப்படை, மாவட்ட வாரியான ஒதுக்கீடு, இழப்பீட்டு விவரங்களை வெளியிடக் கோரினார்.</li><li>ஒன்றிய அரசிடம் நிதி உதவி கோரிக் கடிதம் எழுதியுள்ளாரா என்றும் கேட்டார்.</li></ul></article><article class="story" id="story-8"><h3><span class="num">8</span>அமைச்சர் விக்னேஷின் ₹1,000–3,000 கோடி லஞ்ச முன்வரவு: விசாரணை கோரும் திமுக</h3><p>மதுவிலக்கு, ஆயத்தீர்வை அமைச்சர் கே. விக்னேஷுக்கு அடையாளம் தெரியாதவர்கள் ₹1,000 கோடி முதல் ₹3,000 கோடி வரை லஞ்சம் முன்வந்ததாகக் கூறியது குறித்து ஊழல் தடுப்பு, கண்காணிப்பு இயக்ககம் விசாரிக்க வேண்டும் என திமுக புகார் அளித்தது.</p><ul><li>முதற்கட்ட விசாரணை, முதல் தகவல் அறிக்கை, 1988 ஊழல் தடுப்புச் சட்ட விசாரணை கோரப்பட்டது.</li><li>லஞ்சம் முன்வந்தவர்களை அமைச்சர் ஏன் பெயரிடவில்லை என திமுக சட்டப் பிரிவு இணைச் செயலாளர் ஐ. பரந்தாமன் கேட்டார்.</li></ul></article><article class="story" id="story-9"><h3><span class="num">9</span>வெற்றித் தமிழ்நாடு திருவிழாவை ரத்து செய்ய மதுரை மாநகராட்சி மன்றம் கோரிக்கை</h3><p>ஜனவரி 12–14 மதுரையில் திட்டமிடப்பட்ட மூன்று நாள் விழாவை, மாநிலம் வறட்சியில் தவிக்கும் நிலையில் ரத்து செய்ய வேண்டும் என மாநகராட்சி மன்ற உறுப்பினர்கள் கோரினர். கர்நாடக முதலமைச்சர் வந்தால் கருப்புக் கொடி காட்டுவோம் எனவும் எச்சரித்தனர்.</p><ul><li>பொறுப்பு மேயர் டி. நாகராஜன் தலைமையில் 52வது மன்றக் கூட்டத்தில் 91 தீர்மானங்கள் நிறைவேறின.</li><li>மதுரையில் 2027 மார்ச்–ஏப்ரல் வரை குடிநீரில் சிக்கல் இருக்காது என ஆணையர் கௌரவ் குமார் கூறினார்.</li></ul></article><article class="story" id="story-10"><h3><span class="num">10</span>மேகதாது ஆய்வு அனுமதியை உடனடியாகத் திரும்பப் பெற வேண்டும்: அன்புமணி</h3><p>காவிரி வனவிலங்கு சரணாலயத்தில் மேகதாது தொடர்பாகக் கர்நாடகா துளையிட்டு ஆய்வு செய்ய ஒன்றிய அரசு அளித்த அனுமதியைத் திரும்பப் பெற வேண்டும் என பாட்டாளி மக்கள் கட்சித் தலைவர் அன்புமணி ராமதாஸ் கோரினார்.</p><ul><li>30 மீட்டர் ஆழம், ஆறு அங்குல விட்டம் கொண்ட 20 துளைகளுக்குப் பரிந்துரைக்கப்பட்டதைச் சுட்டிக்காட்டினார்.</li><li>திட்டத்திற்கு மேலும் எந்த அனுமதியும் வழங்கக் கூடாது என்றார்.</li></ul></article><article class="story" id="story-11"><h3><span class="num">11</span>கியூபா மீதான அமெரிக்க நடவடிக்கையைக் கண்டித்து சென்னையில் இடதுசாரிகள் போராட்டம்</h3><p>அண்ணா சாலையில் உள்ள அமெரிக்கத் துணைத் தூதரகம் முன் 200க்கும் மேற்பட்டோர் போராட்டம் நடத்தினர்; வாஷிங்டன் கொள்கையை இந்தியா கண்டிக்க வேண்டும் எனத் தலைவர்கள் வலியுறுத்தினர்.</p><ul><li>இராணுவ நடவடிக்கைக்குப் பதிலாகப் பேச்சுவார்த்தை வேண்டும் என்றனர்; காவல்துறையினர் தடுப்புகள் அமைத்தனர்.</li></ul></article><article class="story" id="story-12"><h3><span class="num">12</span>இன்ஸ்டாகிராம் பதிவுகள் கட்டுப்பாடு: அரசு மீது அண்ணாமலை குற்றச்சாட்டு (28 டிச.)</h3><p>தனது சில இன்ஸ்டாகிராம் பதிவுகள் இந்தியாவில் கட்டுப்படுத்தப்பட்டதைத் தொடர்ந்து, விமர்சனங்களை ஒடுக்குவதாக வீ தி லீடர்ஸ் அறக்கட்டளை நிறுவனர் கே. அண்ணாமலை அரசைக் குற்றம்சாட்டினார்.</p><ul><li>கட்டுப்பாடு குறித்த அறிவிப்பின் திரைப்படத்தைப் பகிர்ந்த அவர், எரியும் பிரச்சினைகளில் முதலமைச்சர் கவனம் செலுத்த வேண்டும் என்றார்.</li></ul></article></div></section>
+  <section class="cat"><div class="cat-head"><svg class="cat-icon ic" aria-hidden="true"><use href="#i-train"/></svg><h2>சென்னை &amp; உள்கட்டமைப்பு</h2></div><div class="stories three"><article class="story" id="story-13"><h3><span class="num">13</span>சுங்குவார்சத்திரம்–பரந்தூர் மெட்ரோ நீட்டிப்பு தள்ளிவைப்பு</h3><p>பரந்தூர் விமான நிலையத் திட்டம் கைவிடப்பட்டதைத் தொடர்ந்து, மெட்ரோ இரண்டாம் கட்ட நான்காவது வழித்தடத்தின் சுங்குவார்சத்திரம்–பரந்தூர் பகுதியைப் பின்னர் எடுத்துக்கொள்ள மாநில அரசு ஒன்றிய அரசிடம் கேட்டுள்ளது; முதலில் பூந்தமல்லி–சுங்குவார்சத்திரம்.</p><ul><li>இரண்டாம் கட்ட மொத்த மதிப்பீடு ₹63,246 கோடி; ஒன்றிய அரசு இதுவரை ₹17,845.91 கோடி வழங்கியுள்ளது.</li><li>நவம்பர் நிலவரம்: நான்காவது வழித்தடம் 74.19%, ஐந்தாவது 59.15%, மூன்றாவது 49.93% நிறைவு.</li></ul></article><article class="story" id="story-14"><h3><span class="num">14</span>அடையாறு மேம்பாலம் மூடல் ஒத்திகை; போக்குவரத்து மாற்றம்</h3><p>மெட்ரோ தடுப்புச் சுவர் பணிக்காக அடையாறு மேம்பாலம் ஒத்திகை முறையில் மூடப்பட்டது; கிண்டி, சாந்தோம், திருவான்மியூர் வாகனங்கள் மாற்றுப் பாதைகளில் திருப்பிவிடப்பட்டன.</p><ul><li>கிண்டி–சாந்தோம்: மத்திய கைலாஷ், சேவைச் சாலை, எல்.பி. சாலை சந்திப்பு, திரு.வி.க. பாலம் வழியாக.</li><li>இது ஒரு நாள் ஒத்திகை மட்டுமே.</li></ul></article><article class="story" id="story-15"><h3><span class="num">15</span>சென்னை நீர்த்தேக்கங்களில் 30.8% நீர் மட்டுமே; ஏப்ரல் வரை மட்டுமே போதும்</h3><p>பூண்டி, புழல், சோழவரம், செம்பரம்பாக்கம், கண்ணன்கோட்டை ஐந்து நீர்த்தேக்கங்களில் 11,757 மில்லியன் கன அடி கொள்ளளவுக்கு எதிராக 3,619 மில்லியன் கன அடி மட்டுமே உள்ளது என அதிகாரிகள் தெரிவித்தனர்.</p><ul><li>பூண்டியில் 147/3,231 மில்லியன் கன அடி; செம்பரம்பாக்கத்துக்கு வினாடிக்கு 150 கன அடி விடுவிப்பு இன்னும் ஒரு வாரம் மட்டுமே தொடர முடியும்.</li></ul></article><article class="story" id="story-16"><h3><span class="num">16</span>புத்தாண்டு பாதுகாப்புக்கு சென்னையில் 19,000 காவலர்கள்; பட்டாசுக்குத் தடை</h3><p>டிசம்பர் 31, ஜனவரி 1 அன்று 19,000 காவலர்களும் சுமார் 1,500 ஊர்க்காவல் படையினரும் பணியில் ஈடுபடுவர் என காவல் ஆணையர் ஏ. அமல்ராஜ் அறிவித்தார்.</p><ul><li>விடுதிகள், கிளப்புகளில் நிகழ்ச்சிகள் ஜனவரி 1 இரவு 1 மணிக்குள் முடிய வேண்டும்; அனுமதிக் கொள்ளளவில் 80%க்கு மேல் கூடாது.</li><li>டிசம்பர் 31 இரவு 9 மணி முதல் 425 இடங்களில் வாகனச் சோதனை; மெரினா உள்ளிட்ட கடற்கரைகளில் கடலில் இறங்கத் தடை.</li></ul></article><article class="story" id="story-17"><h3><span class="num">17</span>கிழக்குக் கடற்கரைச் சாலை விடுதிகளில் இரவு 12.30க்குப் பிறகு புத்தாண்டு நிகழ்ச்சிக்குத் தடை</h3><p>கிழக்குக் கடற்கரைச் சாலை விடுதிகள், உல்லாச விடுதிகளில் நிகழ்ச்சிகள் நள்ளிரவு 12.30க்குப் பிறகு நடத்தக் கூடாது; விருந்தினர் அடையாள விவரங்கள், கண்காணிப்புக் கேமராக்கள் கட்டாயம்.</p><ul><li>மாலை 6 மணிக்குப் பிறகு நீச்சல் குளம், இரவில் கடல் குளியல் தடை; 600க்கும் மேற்பட்ட காவலர்கள் ரோந்து.</li></ul></article><article class="story" id="story-18"><h3><span class="num">18</span>கிளாம்பாக்கத்திலிருந்து புத்தாண்டு சிறப்புப் பேருந்துகள்; ஜனவரி 3 அன்று 1,305 திரும்பும் பேருந்துகள்</h3><p>மதுரை, திருநெல்வேலி, திருச்சி, கோயம்புத்தூர் உள்ளிட்ட இடங்களுக்குச் சிறப்புப் பேருந்துகள் இயக்கப்படும்; டிசம்பர் 31 அன்று 865 பேருந்துகள் எனப் போக்குவரத்துக் கழகம் தெரிவித்தது.</p><ul><li>சொந்த ஊர்களிலிருந்து சென்னை, பெங்களூரு திரும்ப ஜனவரி 3 அன்று 1,305 சிறப்புப் பேருந்துகள்.</li></ul></article><article class="story" id="story-19"><h3><span class="num">19</span>டிசம்பர் 31: சென்னை எழும்பூர்–மதுரை சிறப்பு வந்தே பாரத் ரயில்</h3><p>எழும்பூரிலிருந்து காலை 6 மணிக்குப் புறப்பட்டு மதியம் 12.10க்கு மதுரை; மதுரையிலிருந்து பிற்பகல் 3.30க்குப் புறப்பட்டு இரவு 9.45க்கு எழும்பூர் என தெற்கு ரயில்வே அறிவித்தது.</p><ul><li>நிறுத்தங்கள்: தாம்பரம், திருச்சிராப்பள்ளி, திண்டுக்கல். எட்டு பெட்டிகள்; முன்பதிவு தொடங்கிவிட்டது.</li></ul></article><article class="story" id="story-20"><h3><span class="num">20</span>இன்று அய்யப்பன்தாங்கல் பகுதியில் காலை 10–பிற்பகல் 3 மணி மின்தடை</h3><p>பராமரிப்புப் பணிகளுக்காக மவுண்ட் பூந்தமல்லி சாலை, ஜே.ஜே. நகர், அம்மன் நகர், இந்திரா நகர் உள்ளிட்ட பகுதிகளில் மின்சாரம் நிறுத்தப்படும்.</p><ul><li>சாய் நகர், விநாயகபுரம், சொர்ணபுரி நகர், செந்தூர்புரம், பாவேந்தர் நகரும் பாதிப்பு; பணி முன்னதாக முடிந்தால் மின்சாரம் முன்கூட்டியே வரும்.</li></ul></article><article class="story" id="story-21"><h3><span class="num">21</span>பெரம்பூர்–வியாசர்பாடியில் ₹46.6 கோடியில் நடைபாதை மேம்பாடு</h3><p>பெருநகர சென்னை மாநகராட்சி 10 தொகுப்புகளாக ஒப்பந்தப் புள்ளிகளை அழைத்துள்ளது; ஒப்பந்தம் வழங்கப்பட்ட பிறகு மூன்று மாதங்களில் பணி முடிக்க வேண்டும்.</p><ul><li>தொடு உணர்வு ஓடுகள், இருக்கைகள், விளக்குகள், வேப்பங்கன்றுகள், கழிவுத் தொட்டிகள் அமையும். (28 டிச. அறிக்கை)</li></ul></article><article class="story" id="story-22"><h3><span class="num">22</span>மாநகராட்சி தற்காலிக ஆசிரியர்களுக்கு ₹7,000 வரை ஊதிய உயர்வு</h3><p>டிசம்பர் முதல் இடைநிலை ஆசிரியர்கள் ₹12,000லிருந்து ₹17,000, பட்டதாரி ஆசிரியர்கள் ₹20,000, முதுகலை ஆசிரியர்கள் ₹25,000 பெறுவர் என அறிவிக்கப்பட்டது.</p></article></div></section>
+  <section class="cat"><div class="cat-head"><svg class="cat-icon ic" aria-hidden="true"><use href="#i-wheat"/></svg><h2>மாவட்டங்கள், விவசாயம் &amp; வானிலை</h2></div><div class="stories three"><article class="story" id="story-23"><h3><span class="num">23</span>இன்று தென்காசி, திருநெல்வேலி, கன்னியாகுமரியில் மிதமான மழை</h3><p>சென்னை மண்டல வானிலை மைய முன்னறிவிப்பின்படி மூன்று மாவட்டங்களில் ஓரிரு இடங்களில் மிதமான மழையும், பிற பகுதிகள், புதுச்சேரி, காரைக்காலில் ஆங்காங்கே லேசான மழையும் பெய்யும்.</p><ul><li>டிசம்பர் 31 அன்று மழை மேலும் குறையும்; வட உள்மாவட்டங்களில் அதிகாலை மூடுபனி ஏற்படலாம்.</li></ul></article><article class="story" id="story-24"><h3><span class="num">24</span>தருமபுரியில் 67,000 ஹெக்டேர் நிலம் தரிசு; ஏக்கருக்கு ₹50,000 கோரிக்கை</h3><p>ஆண்டு இலக்கு 1.42 லட்சம் ஹெக்டேருக்கு எதிராகச் சுமார் 75,000 ஹெக்டேரில் மட்டுமே சாகுபடி நடந்துள்ளது; 1.92 லட்சம் விவசாயிகளில் பெரும்பாலானோர் சிறு, குறு விவசாயிகள்.</p><ul><li>ஆண்டு சராசரி 942 மில்லிமீட்டருக்கு எதிராகச் சுமார் 350 மில்லிமீட்டர் மழை மட்டுமே.</li><li>நிலமற்ற தொழிலாளர்களுக்கு ₹25,000 கோரப்பட்டுள்ளது.</li></ul></article><article class="story" id="story-25"><h3><span class="num">25</span>காவிரி டெல்டாவில் 11 லட்சம் ஏக்கருக்கும் மேல் பயிர்கள் காய்ந்து வருகின்றன (28 டிச.)</h3><p>மேட்டூர் நீர் திறப்பு தாமதம், பருவமழை பொய்த்ததால் தஞ்சாவூர், திருவாரூர், நாகப்பட்டினம், மயிலாடுதுறையில் நிலங்கள் வறண்டு வெடித்துள்ளன; சம்பா, தாளடி பயிர்கள் நீரின்றி காய்கின்றன.</p><ul><li>நாகப்பட்டினத்தில் சுமார் 1.65 லட்சம் ஏக்கர் வாடுகிறது; மயிலாடுதுறையில் சுமார் 80,000 ஏக்கர் காயத் தொடங்கியுள்ளது.</li></ul></article><article class="story" id="story-26"><h3><span class="num">26</span>அரிசி கொள்முதல் இலக்கை 29.80 லட்சம் மெட்ரிக் டன்னாக உயர்த்தக் கோரிக்கை</h3><p>16 லட்சம் மெட்ரிக் டன்னிலிருந்து இலக்கை உயர்த்த வேண்டும் என காங்கிரஸ் மக்களவை உறுப்பினர் மாணிக்கம் தாகூர் கவன ஈர்ப்பு அறிவிப்பு வழங்கினார்.</p><ul><li>தமிழ்நாடு நுகர்பொருள் வாணிபக் கழகம், தேசிய கூட்டுறவு நுகர்வோர் கூட்டமைப்பு 43.81 லட்சம் மெட்ரிக் டன் நெல் கொள்முதல் செய்துள்ளன; சுமார் 29.79 லட்சம் மெட்ரிக் டன் அரிசி கிடைக்கும்.</li></ul></article><article class="story" id="story-27"><h3><span class="num">27</span>நெல் போக்குவரத்து ஒப்பந்த நிபந்தனைகளை மாற்ற அறப்போர் இயக்கம் கோரிக்கை</h3><p>நிபந்தனைகள் ஒரே நிறுவனத்துக்குச் சாதகமாக இருப்பதாகக் கூறி, 39 பகுதிகளில் 25 பகுதிகளில் ஒப்பந்த மதிப்பு 2023 உடன் ஒப்பிடக் கடுமையாக உயர்ந்துள்ளதாக அமைப்பு தெரிவித்தது.</p><ul><li>கடலூர் ₹7.67 கோடியிலிருந்து ₹55.49 கோடி; தஞ்சாவூர் ₹9.45 கோடியிலிருந்து ₹46.29 கோடி; திருச்சி ₹8.20 கோடியிலிருந்து ₹31.60 கோடி.</li></ul></article><article class="story" id="story-28"><h3><span class="num">28</span>மதுரையில் மார்ச்–ஏப்ரல் வரை குடிநீர் பிரச்சினை இல்லை; 200 புதிய ஆழ்துளைக் கிணறுகள் திட்டம்</h3><p>100 வார்டுகளிலும் பெரிய சிக்கல் இருக்காது என ஆணையர் கௌரவ் குமார் கூறினார்; பயன்பாடற்ற 71 ஆழ்துளைக் கிணறுகள் சீரமைக்கப்படுகின்றன.</p><ul><li>ஐந்து மண்டலங்களில் மேலும் 200 ஆழ்துளைக் கிணறுகள்; தண்ணீர் தொட்டி வாகனங்களும் பயன்படுத்தப்படும்.</li></ul></article><article class="story" id="story-29"><h3><span class="num">29</span>திருச்சியில் 25 புதிய ஆழ்துளைக் கிணறுகள்; கொள்ளிடம் நீர் வரத்து பாதி (27 டிச.)</h3><p>கொள்ளிடம், காவிரி ஆற்றுப்படுகைகளில் கிணறுகள் அமைக்க ₹4.5 கோடி ஒதுக்கீடு பெறப்பட்டுள்ளது; நகரின் தினசரித் தேவை சுமார் 165 மில்லியன் லிட்டர்.</p><ul><li>கொள்ளிடத்திலிருந்து எதிர்பார்த்த 20 மில்லியன் லிட்டருக்குப் பதிலாக 11 மில்லியன் லிட்டர் மட்டுமே; மூன்று மாதங்களில் கூடுதல் 15 மில்லியன் லிட்டர் எதிர்பார்ப்பு.</li></ul></article><article class="story" id="story-30"><h3><span class="num">30</span>மேட்டூர் அணை நீர்மட்டம் 61.6 அடி; கடந்த ஆண்டைவிட 45 அடி குறைவு (28 டிச.)</h3><p>முழு நீர்மட்டம் 120 அடி கொண்ட அணையில் கடந்த ஆண்டு இதே நாளில் 106.6 அடி இருந்தது.</p><ul><li>நீர்வரத்து வினாடிக்கு 317 கன அடி; வெளியேற்றம் வினாடிக்கு 1,000 கன அடி.</li></ul></article><article class="story" id="story-31"><h3><span class="num">31</span>பவானிசாகர் 77.51 அடி; முல்லைப்பெரியாறு 116.20 அடி; வைகை 43.44 அடி</h3><p>பவானிசாகரில் 14.40 ஆயிரம் மில்லியன் கன அடி நீர், மொத்தக் கொள்ளளவில் 43.91% உள்ளது.</p><ul><li>பவானிசாகர் வெளியேற்றம் வினாடிக்கு 2,705 கன அடி; முல்லைப்பெரியாறு 333 கன அடி; வைகை 50 கன அடி.</li></ul></article><article class="story" id="story-32"><h3><span class="num">32</span>தூத்துக்குடி மாலுமி கப்பல் தாக்குதலில் உயிரிழப்பு; உடலை விரைவில் கொண்டுவர உத்தரவு</h3><p>மணப்பாடு மீனவக் கிராமத்தைச் சேர்ந்த மாலுமி ஒருவர் 'ஓஷன் ஃப்ரீடம்' கப்பலில் ஏற்பட்ட தாக்குதலில் உயிரிழந்ததாக மீன்வளத் துறை அமைச்சர் தெரிவித்தார்; உடலை விரைவில் தாயகம் கொண்டுவர அதிகாரிகளுக்கு உத்தரவிட்டார்.</p><ul><li>கப்பலில் 17 இந்திய மாலுமிகள் இருந்ததாகவும், கப்பல் ஐக்கிய அரபு அமீரகத்தின் கோர் ஃபக்கான் துறைமுகத்துக்குத் திருப்பிவிடப்பட்டதாகவும் கூறப்பட்டது.</li></ul></article><article class="story" id="story-33"><h3><span class="num">33</span>வேளாண் சந்தை விலைகள்: வெங்காயம் கிலோ ₹38; மஞ்சள் குவிண்டால் ₹20,559</h3><p>205 வேளாண் சந்தைகளின் நடுநிலை விலைகளின்படி நெல் குவிண்டால் ₹3,179 பதிவானது; இவை சில்லறை விலைகள் அல்ல, சந்தை நடுநிலை விலைகள்.</p><ul><li>டிசம்பர் 21–27 வாரத்தில் தக்காளி விலை 20.4% குறைந்து கிலோ ₹21.50 ஆனது.</li></ul></article><article class="story" id="story-34"><h3><span class="num">34</span>கோயம்புத்தூர் வணிக விழா ஜனவரி 3 வரை</h3><p>கொடிசியா வர்த்தகக் கண்காட்சி வளாகத்தில் 12வது பதிப்பு நடைபெறுகிறது; கண்காட்சி காலை 11–இரவு 8 மணி, பொழுதுபோக்கு மாலை 6–இரவு 9 மணி.</p><ul><li>நுழைவுக் கட்டணம் ₹50; ஐந்து வயதுக்குட்பட்ட குழந்தைகளுக்கு இலவசம்.</li></ul></article></div></section>
+  <section class="cat"><div class="cat-head"><svg class="cat-icon ic" aria-hidden="true"><use href="#i-chart"/></svg><h2>பொருளாதாரம், கல்வி &amp; சுகாதாரம்</h2></div><div class="stories three"><article class="story" id="story-35"><h3><span class="num">35</span>சென்னையில் தங்கம் சவரனுக்கு ₹880 உயர்வு; ₹93,240 (29 டிச.)</h3><p>22 கேரட் தங்கம் கிராம் ₹110 உயர்ந்து ₹11,655; 24 கேரட் கிராம் ₹12,238, எட்டு கிராம் ₹97,904.</p></article><article class="story" id="story-36"><h3><span class="num">36</span>வெள்ளி கிராம் ₹165; பெட்ரோல், டீசல் விலை மாற்றமில்லை (29 டிச.)</h3><p>வெள்ளி கிலோ ₹1,65,000; பெட்ரோல் லிட்டர் ₹107.76, டீசல் லிட்டர் ₹99.55 எனத் தொடர்கிறது.</p></article><article class="story" id="story-37"><h3><span class="num">37</span>மூன்று ஆண்டுகளில் தமிழ்நாட்டுக்கு ₹1,305 கோடிக்கும் மேல் ஒன்றியத் திட்ட நிதி</h3><p>பட்டியல் சாதியினர் மேம்பாடு, மாணவர் உதவித்தொகைத் திட்டங்களின் கீழ் நிதி விடுவிக்கப்பட்டதாக ஒன்றிய அரசு மாநிலங்களவையில் தெரிவித்தது.</p><ul><li>முதல் திட்டத்தில் ₹741.17 கோடி ஒதுக்கப்பட்டு ₹723.97 கோடி பயன்படுத்தப்பட்டது; 38 மாவட்டங்களில் 1,97,063 பேர் பயனடைந்தனர்.</li><li>பள்ளி முன் உதவித்தொகை ₹106.15 கோடி; பள்ளிக்குப் பிந்தைய உதவித்தொகை ₹361.11 கோடி.</li></ul></article><article class="story" id="story-38"><h3><span class="num">38</span>சென்னை இந்திய தொழில்நுட்ப நிறுவன மருத்துவப் படிப்பு: முறையான விண்ணப்பம் இன்னும் இல்லை</h3><p>2027இல் மருத்துவ இளநிலைப் படிப்பும் 1,000–1,300 படுக்கைகள் கொண்ட போதனை மருத்துவமனையும் திட்டமிடப்பட்டுள்ளன; ஆனால் தேசிய மருத்துவ ஆணையத்திடம் முறையான முன்மொழிவு இன்னும் சமர்ப்பிக்கப்படவில்லை என ஒன்றிய கல்வி அமைச்சர் மக்களவையில் கூறினார்.</p><ul><li>ஆளுநர் குழு, செனட் கொள்கையளவில் ஒப்புதல் அளித்துள்ளன; இது இறுதி அனுமதி அல்ல.</li></ul></article><article class="story" id="story-39"><h3><span class="num">39</span>செயற்கை நுண்ணறிவு குறும்பட விழாவுக்கு அழைப்பு; ஜனவரி 10 கடைசி நாள்</h3><p>சென்னை இந்திய தொழில்நுட்ப நிறுவனத்தின் அனுபவத் தொழில்நுட்ப கண்டுபிடிப்பு மையம், உருவாக்கச் செயற்கை நுண்ணறிவு, விரிவாக்கப்பட்ட உண்மைத் தொழில்நுட்பப் படைப்புகளை அழைத்துள்ளது; விழா ஜனவரி 22, 2027.</p><ul><li>தனிநபர்கள் அல்லது நான்கு பேர் வரையிலான குழுக்கள்; குறும்படங்கள் இரண்டு நிமிடங்களுக்கு மிகக் கூடாது.</li></ul></article><article class="story" id="story-40"><h3><span class="num">40</span>கோயம்பேடு தொழிலாளர்களுக்கு இரத்த அழுத்தம், நீரிழிவு பரிசோதனை செய்ய உத்தரவு</h3><p>சுகாதார அமைச்சர் கே.ஜி. அருண்ராஜ் நகர சுகாதார அதிகாரிகளுக்கு உத்தரவிட்டார்; தொற்றா நோய்கள் குறித்த விழிப்புணர்வையும் வலியுறுத்தினார்.</p><ul><li>குடியிருப்புப் பகுதிகளில் கொசுக் கட்டுப்பாட்டை வலுப்படுத்தவும் அறிவுறுத்தினார்.</li></ul></article><article class="story" id="story-41"><h3><span class="num">41</span>50 வயதுக்கு மேற்பட்ட ஆண்கள் புரோஸ்டேட் பரிசோதனை செய்ய வேண்டும்: நிபுணர்கள்</h3><p>வழக்கமான சுகாதாரப் பரிசோதனையில் புரோஸ்டேட் சுரப்பி பரிசோதனையையும் சேர்க்க வேண்டும் என இணையவழி கருத்தரங்கில் சிறுநீரக அறுவை நிபுணர்கள் கூறினர்.</p><ul><li>இந்தியாவில் 2024இல் 40,000க்கும் மேற்பட்ட புரோஸ்டேட் புற்றுநோய் நோயாளிகள்; வீக்கங்களில் 90% புற்றுநோய் அல்லாதவை.</li></ul></article><article class="story" id="story-42"><h3><span class="num">42</span>முதுகலை மருத்துவச் சேர்க்கை: மூன்றாம் சுற்று அட்டவணை பின்னர் வெளியாகும்</h3><p>2026–27 கல்வியாண்டுக்கான மூன்றாம் சுற்று கலந்தாய்வின் திருத்தப்பட்ட அட்டவணை, மருத்துவ கலந்தாய்வுக் குழு அறிவிப்புக்குப் பிறகு வெளியிடப்படும் என மாநிலத் தேர்வுக் குழு தெரிவித்தது.</p><ul><li>மாணவர்கள் அதிகாரப்பூர்வ இணையதளத்தைத் தொடர்ந்து பார்க்க அறிவுறுத்தப்பட்டுள்ளனர்.</li></ul></article><article class="story" id="story-43"><h3><span class="num">43</span>சென்னையில் நான்கு நீரிழிவு மருந்துகள் அறிமுகம் (27 டிச.)</h3><p>ஆளுநர் ராஜேந்திர விஷ்வநாத் அர்லேகர் மூன்று இன்சுலின் மருந்துகளையும் ஒரு நீரிழிவு–உடல் பருமன் மருந்தையும் அறிமுகப்படுத்தினார்.</p><ul><li>ஐந்து ஆண்டுகளில் ஒரு கோடி பேரைப் பரிசோதிக்கும் திட்டமும் தொடங்கப்பட்டது.</li></ul></article><article class="story" id="story-44"><h3><span class="num">44</span>₹97,060 கோடி தொழில் திட்டங்களுக்கு அமைச்சரவை ஒப்புதல் (24 டிச.)</h3><p>17 திட்டங்களால் 40,335 வேலைவாய்ப்புகள் உருவாகும் என்றும் ₹54,783.64 கோடி சலுகைகள் வழங்கப்படும் என்றும் அரசு தெரிவித்திருந்தது.</p></article></div></section>
+  <section class="cat"><div class="cat-head"><svg class="cat-icon ic" aria-hidden="true"><use href="#i-scale"/></svg><h2>சட்டம், குற்றம் &amp; விபத்துகள்</h2></div><div class="stories three"><article class="story" id="story-45"><h3><span class="num">45</span>🔥 கோவை தொழில்நுட்பப் பணியாளர் கொலை: குற்றம் சாட்டப்பட்டவரின் பெற்றோர் சேலத்துக்கு மாற்றம்</h3><p>24 வயது தகவல் தொழில்நுட்பப் பணியாளர் எஸ். சுவாதி கொலை வழக்கில் முக்கியக் குற்றம் சாட்டப்பட்ட ஆர். சஞ்சயின் பெற்றோர், இருவரும் சிறப்பு துணை ஆய்வாளர்கள், பாரபட்சமற்ற விசாரணைக்காக மாற்றப்பட்டனர்.</p><ul><li>சஞ்சயை மூன்று நாட்கள் காவலில் விசாரிக்க நீதிமன்றம் அனுமதித்தது; தேசிய மகளிர் ஆணையம் ஏழு நாட்களில் அறிக்கை கோரியுள்ளது.</li><li>பழைய காணொளி ஒன்று சமூக ஊடகங்களில் வைரலானதாகச் செய்தி கூறுகிறது.</li></ul></article><article class="story" id="story-46"><h3><span class="num">46</span>கர்ப்பிணி சட்டப் பட்டதாரி கொலை வழக்கு: மூவரை இரண்டு நாட்கள் காவலில் விசாரிக்க அனுமதி</h3><p>கோவையில் தபஸ்ஸும் பானு (30) கொல்லப்பட்ட வழக்கில் பெண் காவலர் உள்ளிட்ட மூவரையும் காவலில் வைத்து விசாரிக்க நீதிமன்றம் அனுமதித்தது.</p><ul><li>மூவரும் டிசம்பர் 9 அன்று கைது செய்யப்பட்டனர்; முக்கியக் குற்றம் சாட்டப்பட்ட கணவர் டிசம்பர் 7 அன்று உயிரிழந்தார்.</li></ul></article><article class="story" id="story-47"><h3><span class="num">47</span>வீரமணி வழக்கு: தலைமறைவுக் குற்றம் சாட்டப்பட்டவரின் கடவுச்சீட்டு முடக்கம்</h3><p>குழந்தைகள் பாலியல் குற்றங்கள் தடுப்புச் சட்ட வழக்குகளில் தலைமறைவாக உள்ள பிரகாஷ் கண்ணையாவின் கடவுச்சீட்டு முடக்கப்பட்டது; ஒரு வழக்கில் ஏழு சாட்சிகள் வாக்குமூலம் அளித்தனர்.</p><ul><li>ஒன்பது வழக்குகளில் எட்டில் குற்றப்பத்திரிகை தாக்கல் செய்யப்பட்டுள்ளது.</li></ul></article><article class="story" id="story-48"><h3><span class="num">48</span>இராணிப்பேட்டையில் 25 இருசக்கர வாகனங்கள் திருடியதாக ஐவர் கைது</h3><p>வேலூர், இராணிப்பேட்டை, திருவண்ணாமலை மாவட்டங்களில் கோயில் திருவிழாக்கள், மருத்துவமனைகள், வங்கிகள், சந்தைகள் அருகே நிறுத்தப்பட்ட வாகனங்களைத் திருடியதாக ஐவர் கைது செய்யப்பட்டனர்.</p><ul><li>வாகனங்கள் ஒவ்வொன்றும் ₹5,000–₹10,000க்கு விற்கப்பட்டதாகக் காவல்துறை கூறியது.</li></ul></article><article class="story" id="story-49"><h3><span class="num">49</span>சேலத்தில் சட்டவிரோத பதாகைகள்: இரு அமைச்சர்கள் உட்பட 26 பேர் மீது வழக்கு</h3><p>அனுமதியின்றி பதாகைகள், விளம்பரப் பலகைகள், கொடிக் கம்பங்கள் வைத்ததாகப் போக்குவரத்து அமைச்சர், உயர்கல்வி அமைச்சர் உட்பட 26 நபர்கள், அமைப்புகள் மீது வழக்கு பதிவு செய்யப்பட்டது.</p><ul><li>தமிழ்நாடு திறந்தவெளி இடங்கள் சிதைவு தடுப்புச் சட்டம், 1959இன் கீழ் வழக்கு; புகார் டிசம்பர் 22 அன்று அளிக்கப்பட்டது.</li></ul></article><article class="story" id="story-50"><h3><span class="num">50</span>இரு சிறுமிகளைப் பாலியல் வன்கொடுமை செய்தவருக்கு ஆயுள் தண்டனை (28 டிச. தீர்ப்பு)</h3><p>விழுப்புரம் சிறப்பு நீதிமன்றம், 8, 6 வயது சகோதரிகளை வன்கொடுமை செய்த மார்ட்டின் ஜீவாவுக்கு (57) இரண்டு குற்றங்களிலும் இயற்கை ஆயுள் முழுவதும் கடுங்காவல் தண்டனையும் ₹20,000 அபராதமும் விதித்தது.</p></article><article class="story" id="story-51"><h3><span class="num">51</span>முன்னாள் சட்டமன்ற உறுப்பினர் சௌந்தரபாண்டியன் மதுரையில் சாலை விபத்தில் உயிரிழப்பு</h3><p>முன்னாள் சமயநல்லூர் சட்டமன்ற உறுப்பினர் என். சௌந்தரபாண்டியன் (74), கே.கே. நகரில் இருசக்கர வாகனத்தில் சென்றபோது நிறுத்தப்பட்ட காரின் கதவு திறக்கப்பட்டதில் மோதி உயிரிழந்தார். (28 டிச. இரவு)</p></article><article class="story" id="story-52"><h3><span class="num">52</span>சென்னை காவல் தலைமையகத்தில் தீ; யாருக்கும் காயமில்லை</h3><p>காவல் தலைமை ஆய்வாளர் அலுவலகத்தில் காலை சுமார் 10.30 மணிக்கு ஏற்பட்ட தீ சுமார் 30 நிமிடங்களில் அணைக்கப்பட்டது; குளிர்சாதனக் கருவியில் மின் கசிவு காரணமாக இருக்கலாம் எனச் சந்தேகிக்கப்படுகிறது.</p></article></div></section>
+  <section class="cat"><div class="cat-head"><svg class="cat-icon ic" aria-hidden="true"><use href="#i-clapper"/></svg><h2>கலாச்சாரம், சினிமா &amp; விளையாட்டு</h2></div><div class="stories three"><article class="story" id="story-53"><h3><span class="num">53</span>ஸ்ரீரங்கத்தில் இன்று நம்மாழ்வார் மோட்சம்; வைகுண்ட ஏகாதசி விழா நிறைவு</h3><p>டிசம்பர் 9 தொடங்கிய விழா இன்று நம்மாழ்வார் மோட்சத்துடன் நிறைவடைகிறது; டிசம்பர் 20 அன்று பரமபத வாசல் திறக்கப்பட்டு இராப்பத்து தொடங்கியது, நேற்று தீர்த்தவாரி நடைபெற்றது.</p></article><article class="story" id="story-54"><h3><span class="num">54</span>சென்னை மார்கழி இசை விழா: இன்று சஞ்சய் சுப்ரமணியன், சுதா ரகுநாதன் கச்சேரி</h3><p>மாலை 6.30 மணிக்கு ஜார்ஜ் டவுன் ராஜா அண்ணாமலை செட்டியார் அரங்கில் சஞ்சய் சுப்ரமணியனும், ஆழ்வார்பேட்டை நாரத கான சபாவில் சுதா ரகுநாதனும் பாடுகின்றனர்.</p><ul><li>மாலை 6.30: மயிலாப்பூர் மியூசிக் அகாடமியில் நித்யஸ்ரீ மகாதேவன்; மாலை 7: தி. நகர் ஸ்ரீ கிருஷ்ண கான சபாவில் நிருபமா ராஜேந்திரா நடனம். செல்வதற்கு முன் நேரத்தை உறுதிப்படுத்தவும்.</li></ul></article><article class="story" id="story-55"><h3><span class="num">55</span>🔥 'இரண்டு வானம்' ஐந்து நாளில் உலகளவில் ₹54 கோடி</h3><p>விஷ்ணு விஷால், மமிதா பைஜு நடித்த படம் இந்தியாவில் ₹43.30 கோடி நிகர வசூல் பெற்றுள்ளதாக சாக்னில்க் மதிப்பிடுகிறது; ஐந்தாவது நாளில் மட்டும் ₹12.10 கோடி.</p><ul><li>தமிழ்ப் பதிப்பு நிகர வசூல் ₹38.85 கோடி.</li><li>ஹைதராபாத் திரையரங்குகளில் மமிதா பைஜுவுக்கான சிறப்பு தலைப்பு அட்டைப் படங்கள், காணொளிகள் சமூக ஊடகங்களில் வைரலானதாகச் செய்தி கூறுகிறது.</li></ul></article><article class="story" id="story-56"><h3><span class="num">56</span>🔥 அஜித்தின் 'கிளாடியேட்டர்ஸ்' ஆவணப்படத்தில் முதலமைச்சர் விஜய்? உறுதிப்படுத்தப்படாத தகவல்</h3><p>மோட்டார் பந்தய ஆவணப்படத்தில் முதலமைச்சர் சுமார் 10 நிமிடங்கள் தோன்றலாம் எனச் செய்திகள் கூறுகின்றன; தயாரிப்புக் குழு உறுதிப்படுத்தவில்லை. 90 நிமிடப் படம் 2027 பொங்கல் காலத்தில் வெளியாகத் திட்டம்.</p><ul><li>இயக்கம் ஏ.எல். விஜய்; தயாரிப்பு ஷாலினி அஜித் குமார்; இசை ஜி.வி. பிரகாஷ் குமார்.</li><li>செப்டம்பரில் சில்வர்ஸ்டோனில் இருவரும் சந்தித்த படங்கள் வைரலானதாகச் செய்தி கூறுகிறது.</li></ul></article><article class="story" id="story-57"><h3><span class="num">57</span>விஜய் ஹசாரே கோப்பை: விதர்பாவிடம் தோற்று தமிழ்நாடு காலிறுதி வாய்ப்பை இழந்தது</h3><p>ராஜ்கோட்டில் தமிழ்நாடு 309/8 எடுக்க, விதர்பா 48.4 ஓவர்களில் 313/5 எடுத்து 5 விக்கெட்டுகளால் வென்றது; யாஷ் ரத்தோட் 101 ரன்கள்.</p><ul><li>தமிழ்நாடு 20 புள்ளிகளுடன் 'ஏ' பிரிவில் மூன்றாம் இடம்; நிகர ரன் விகிதத்தில் ஆந்திரா முன்னேறியது.</li></ul></article><article class="story" id="story-58"><h3><span class="num">58</span>இந்தியன் ஸ்ட்ரீட் பிரீமியர் லீக்: மஜ்ஹி மும்பையை வீழ்த்தி சென்னை சிங்கம்ஸ் இறுதிப் போட்டிக்கு</h3><p>கோவா வெர்னாவில் சென்னை 118/7 எடுத்து, மஜ்ஹி மும்பையை 109/7க்குக் கட்டுப்படுத்தி 9 ரன்களால் வென்றது; எஜாஜ் அகமது 3 விக்கெட்டுகள்.</p><ul><li>இறுதிப் போட்டி ஜனவரி 3, 2027 இரவு 7 மணி, வெர்னா. வெளியேற்றச் சுற்று இன்று இரவு 7 மணி.</li></ul></article><article class="story" id="story-59"><h3><span class="num">59</span>உலக பிளிட்ஸ் சதுரங்கம்: கார்ல்சனை வீழ்த்திய பிரக்ஞானந்தா; இன்று இறுதிச் சுற்றுகள்</h3><p>இஸ்தான்புல்லில் பிரக்ஞானந்தா நடப்புச் சாம்பியன் மேக்னஸ் கார்ல்சனைக் கருப்புக் காய்களுடன் வீழ்த்தினார்; 13 சுற்றுகளுக்குப் பிறகு 9 புள்ளிகளுடன் ஆறாம் இடம்.</p><ul><li>முன்னிலை ஹான்ஸ் மோக் நீமன் 10.5/13; பெண்கள் பிரிவில் வைஷாலி 7.5 புள்ளிகளுடன் ஆறாம் இடம்.</li><li>மீதமுள்ள 6 சுற்றுகள் இன்று; முதல் நான்கு இடங்கள் நாக்-அவுட் சுற்றுக்குச் செல்வர்.</li></ul></article><article class="story" id="story-60"><h3><span class="num">60</span>உலக ரேபிட் சாம்பியன் பிரணவுக்கு முதலமைச்சர் விஜய் வாழ்த்து</h3><p>சென்னையைச் சேர்ந்த பிரணவ் வெங்கடேஷ் (20) 13 சுற்றுகளில் 10 புள்ளிகளுடன் தோல்வியின்றிப் பட்டம் வென்றார்; 'தமிழ்நாட்டுக்குப் பெருமை' என முதலமைச்சர் வாழ்த்தினார்.</p><ul><li>7 வெற்றிகள், 6 சமநிலைகள்; விஸ்வநாதன் ஆனந்துக்குப் பிறகு இரண்டாவது இந்தியர்.</li></ul></article></div></section>
+
+  <aside class="watch" aria-label="இன்று கவனிக்க">
+    <h2><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg><span>இன்று கவனிக்க</span></h2>
+    <ul><li>இன்று தென்காசி, திருநெல்வேலி, கன்னியாகுமரியில் மிதமான மழை (செய்தி 23)</li><li>ஸ்ரீரங்கம் நம்மாழ்வார் மோட்சம், விழா நிறைவு (செய்தி 53)</li><li>அய்யப்பன்தாங்கல் மின்தடை காலை 10–பிற்பகல் 3 மணி (செய்தி 20)</li><li>உலக பிளிட்ஸ் இறுதிச் சுற்றுகள்; சென்னை மார்கழி கச்சேரிகள் மாலை 6.30 மணி (செய்தி 54, 59)</li><li>புத்தாண்டு பாதுகாப்பு ஏற்பாடுகள், சிறப்புப் பேருந்துகள், ரயில் (செய்தி 16, 18, 19)</li></ul>
+  </aside>
+
+
+  <footer>
+    <p><svg class="ic" aria-hidden="true"><use href="#i-news"/></svg> <strong>iNEWS</strong> · தமிழ்நாடு · புதன், 30 டிசம்பர் 2026 (மார்கழி 14, பராபவ ஆண்டு)</p>
+    <p class="footer-district"><a href="district/2026-12-30.html"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>மாவட்ட செய்திகள் →</a></p>
+    <p class="end"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg> இதழ் நிறைவு <svg class="ic" aria-hidden="true"><use href="#i-star"/></svg></p>
+  </footer>
+</div>
+<script>
+(function () {
+  /* Always load at the top: scroll restoration must not jump
+     the page down on refresh. */
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  if (location.hash) {
+    history.replaceState(null, "", location.pathname + location.search);
+  }
+  window.scrollTo(0, 0);
+  window.addEventListener("load", function () { window.scrollTo(0, 0); });
+
+})();
+</script>
+<script>
+(function () {
+  /* Medium-style scrolling (Elite, 29 Dec 2026) — removable block.
+     Progress bar, floating mini-header with the current section,
+     story reveal fade-in, floating back-to-top / next-story.
+     Touches nothing else: the refresh-to-top behaviour above
+     is left exactly as it was. */
+  var bar = document.getElementById("msBar");
+  var mini = document.getElementById("msMini");
+  var fab = document.getElementById("msFab");
+  var nextBtn = document.getElementById("msNext");
+  var topBtn = document.getElementById("msTop");
+  if (!bar || !mini || !fab) return;
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var behaviour = reduced ? "auto" : "smooth";
+
+  /* mini-header date, read from the masthead so it always
+     matches the edition on the page */
+  var dateSrc = document.querySelector(".mast-dates-mobile span") ||
+                document.querySelector(".top-centre span:last-child");
+  var dateEl = document.getElementById("msDate");
+  if (dateSrc && dateEl) dateEl.textContent = dateSrc.textContent.trim();
+
+  /* Sections for the mini-header label. The Top 5 box and the
+     lead story are tracked separately: both live in .front-grid,
+     and tracking the grid as "Top 5 News" kept that label up
+     through the whole of Story 1 on a phone, where the two stack.
+     The lead's label is its own category, from its kicker
+     ("அரசியல் · செய்தி 1" -> "அரசியல்"), so each edition labels
+     itself. Positions are read live on every update rather than
+     cached, so font/image loads can never leave the tracker
+     working from stale offsets. */
+  var sectionEl = document.getElementById("msSection");
+  var sections = [];
+  function addSection(el, label) {
+    if (el && label) sections.push({ el: el, label: label });
+  }
+  addSection(document.querySelector(".five"), "Top 5 News");
+  var lead = document.querySelector("article.lead");
+  var kicker = lead ? lead.querySelector(".kicker") : null;
+  var leadLabel = kicker ?
+    kicker.textContent.trim().split("·")[0].trim() : "";
+  addSection(lead, leadLabel || "முக்கிய செய்தி");
+  var cats = document.querySelectorAll("section.cat");
+  for (var i = 0; i < cats.length; i++) {
+    var h = cats[i].querySelector(".cat-head h2");
+    addSection(cats[i], h ? h.textContent.trim() : "");
+  }
+  var watch = document.querySelector(".watch");
+  addSection(watch,
+    (watch && watch.getAttribute("aria-label")) || "இன்று கவனிக்க");
+
+  var mast = document.querySelector(".mast-centre");
+
+  /* Reading line just below the 46px mini-header. The section
+     whose box contains this line is the one being read, so the
+     label flips the moment a section top reaches the header —
+     identically scrolling down or back up. 64px also sits just
+     past the 60px scroll-margin, so next-story / jump landings
+     count as inside the section they landed on. On desktop the
+     Top 5 box and lead story sit side by side and both contain
+     the line, so both names show; stacked on a phone only one
+     ever does. In the gap between sections the last section
+     passed keeps the label until the next one arrives. */
+  var PROBE = 64;
+  function currentLabel() {
+    var containing = [], passed = null;
+    for (var j = 0; j < sections.length; j++) {
+      var r = sections[j].el.getBoundingClientRect();
+      if (r.top <= PROBE) {
+        passed = sections[j];
+        if (r.bottom > PROBE &&
+            containing.indexOf(sections[j].label) === -1) {
+          containing.push(sections[j].label);
+        }
+      }
+    }
+    if (containing.length) return containing.join(" · ");
+    if (passed) return passed.label;
+    return sections.length ? sections[0].label : "";
+  }
+
+  var ticking = false;
+  function update() {
+    ticking = false;
+    var y = window.pageYOffset;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var p = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
+    bar.style.transform = "scaleX(" + p + ")";
+    var mastBottom = mast ?
+      mast.getBoundingClientRect().bottom + y : 320;
+    mini.classList.toggle("ms-show", y >= mastBottom);
+    if (topBtn) topBtn.disabled = y <= 320;
+    var label = currentLabel();
+    if (sectionEl && sectionEl.textContent !== label) {
+      sectionEl.textContent = label;
+    }
+    /* next-story greys out once the last block is reached */
+    var last = watch;
+    if (nextBtn && last) {
+      nextBtn.disabled =
+        last.getBoundingClientRect().top < window.innerHeight * 0.5;
+    }
+  }
+  function schedule() {
+    if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+  }
+  window.addEventListener("scroll", schedule, { passive: true });
+  window.addEventListener("resize", schedule);
+  window.addEventListener("orientationchange", schedule);
+  window.addEventListener("load", schedule);
+  if ("ResizeObserver" in window) {
+    /* layout shifts without a scroll (fonts loading)
+       still refresh the label from live positions */
+    new ResizeObserver(schedule).observe(document.body);
+  }
+  update();
+
+  function toTop() { window.scrollTo({ top: 0, behavior: behaviour }); }
+  topBtn.addEventListener("click", toTop);
+  document.getElementById("msHome").addEventListener("click", toTop);
+  nextBtn.addEventListener("click", function () {
+    var targets = document.querySelectorAll(
+      "article.lead, article.story, .watch");
+    for (var j = 0; j < targets.length; j++) {
+      if (targets[j].getBoundingClientRect().top > 90) {
+        targets[j].scrollIntoView({ behavior: behaviour, block: "start" });
+        return;
+      }
+    }
+  });
+
+  /* reveal fade-in: only blocks below the first screen animate,
+     triggered just before they enter; blocks stay visible by
+     default, so nothing can be left hidden */
+  if (!reduced && "IntersectionObserver" in window) {
+    var blocks = document.querySelectorAll(
+      ".cat-head, article.story, .watch");
+    var wide = window.matchMedia("(min-width: 900px)").matches;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.classList.add("ms-in");
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0, rootMargin: "0px 0px 12% 0px" });
+    blocks.forEach(function (el, idx) {
+      if (el.getBoundingClientRect().top > window.innerHeight * 0.92) {
+        el.classList.add("ms-reveal");
+        if (wide) el.style.animationDelay = ((idx % 3) * 70) + "ms";
+        io.observe(el);
+      }
+    });
+  }
+})();
+</script>
+<script>
+(function () {
+  /* Archive date picker (Elite, 29 Dec 2026): tapping the top
+     calendar icon (desktop top line, mobile date line) opens a
+     native date picker from the first archived edition,
+     29 Dec 2026, to today (IST, the edition's timezone).
+     A past date loads that archive edition; today loads live. */
+  var btns = document.querySelectorAll(".cal-btn");
+  if (!btns.length) return;
+
+  function todayIST() {
+    /* en-CA gives YYYY-MM-DD; IST keeps "today" aligned with
+       the edition date for readers in any timezone */
+    try {
+      return new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Asia/Kolkata",
+        year: "numeric", month: "2-digit", day: "2-digit"
+      }).format(new Date());
+    } catch (e) {
+      var d = new Date();
+      function p(n) { return (n < 10 ? "0" : "") + n; }
+      return d.getFullYear() + "-" + p(d.getMonth() + 1) +
+             "-" + p(d.getDate());
+    }
+  }
+
+  /* Created lazily on first tap, so no invisible control sits
+     in the page; the labelled calendar button is the entry
+     point, hence aria-hidden / tabindex -1 on the input. */
+  var MIN = "2026-12-29";
+  var input = null;
+  function ensureInput() {
+    if (input) return input;
+    input = document.createElement("input");
+    input.type = "date";
+    input.className = "cal-input";
+    input.min = MIN;
+    input.setAttribute("aria-hidden", "true");
+    input.tabIndex = -1;
+    input.addEventListener("change", function () { go(input.value); });
+    document.body.appendChild(input);
+    return input;
+  }
+
+  /* Paths are relative so this works unchanged in the live
+     edition (tn-ta/) and in a dated archive copy
+     (archive/tn-ta/YYYY-MM-DD.html), where the same picker
+     then jumps between archive dates or back to live. */
+  var inArchive = /\/archive\/tn-ta\//.test(location.pathname);
+  function go(date) {
+    if (!date || date < MIN) return;
+    var today = todayIST();
+    if (date >= today) {
+      location.href = inArchive ? "../../tn-ta/" : "./";
+    } else {
+      location.href = (inArchive ? "./" : "../archive/tn-ta/") +
+                      date + ".html";
+    }
+  }
+
+  function open() {
+    ensureInput();
+    /* refresh max in case the page sat open past midnight IST;
+       clear the value so re-picking the same date still fires */
+    input.max = todayIST();
+    input.value = "";
+    if (input.showPicker) {
+      try { input.showPicker(); return; } catch (e) { /* fall through */ }
+    }
+    input.focus();
+    input.click();
+  }
+  for (var i = 0; i < btns.length; i++) {
+    btns[i].addEventListener("click", open);
+  }
+})();
+</script>
+</body>
+</html>
