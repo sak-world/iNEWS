@@ -70,7 +70,7 @@ button{font:inherit;cursor:pointer;min-height:44px}
 @media(prefers-reduced-motion:reduce){.ms-mini{transition:none}.ms-reveal.ms-in{animation:none}}
 @media print{.ms-progress,.ms-mini,.ms-fab{display:none!important}}
 
-/* ===== Header exactly as main iNEWS TN, 29 Dec 2026 =====
+/* ===== Header exactly as main iNEWS TN =====
    topline location/date/count, big iNEWS logo, QUICK ROUNDUP,
    date line. Not the compact variant. */
 .topline{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;
@@ -346,14 +346,14 @@ footer .end .ic{width:14px;height:14px;vertical-align:-2px}
        big iNEWS logo, QUICK ROUNDUP, date line -->
   <div class="topline">
     <span class="top-left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21.5S5 15.6 5 9.8A7 7 0 0 1 19 9.8C19 15.6 12 21.5 12 21.5Z"/><circle cx="12" cy="9.8" r="2.6"/></svg><span><span class="nw"><b id="locName">வடக்கு</b> ·</span> <span class="nw">தமிழ்நாடு</span></span></span>
-    <span class="top-centre"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>29 Dec 2026, Tuesday | 29 டிச. 2026, செவ்வாய் | மார்கழி 14 பராபவ ஆண்டு</span></span>
+    <span class="top-centre"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span id="topCentreDate">29 Dec 2026, Tuesday | 29 டிச. 2026, செவ்வாய் | மார்கழி 14 பராபவ ஆண்டு</span></span>
     <span class="top-right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3.5" y="5" width="14" height="14" rx="1.5"/><path d="M17.5 9.5h1a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-1M7 9h7M7 12.5h7M7 16h4.5"/></svg><span><span class="nw" id="countLabel">15 செய்திகள்</span></span></span>
   </div>
   <div class="masthead-row">
     <div class="mast-centre" id="mast">
       <h1 class="masthead" aria-label="iNEWS — Quick roundup"><svg class="inews-logo" viewBox="0 0 276 92" role="img" aria-label="iNEWS" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="8" width="62" height="62" rx="10" fill="#cf142b"/><circle cx="37" cy="28" r="7" fill="#ffffff"/><rect x="31" y="42" width="12" height="20" rx="3" fill="#ffffff"/><text x="82" y="62" font-family="'Playfair Display',Georgia,serif" font-size="58" font-weight="900" letter-spacing="2" fill="#14181d">NEWS</text><rect x="6" y="82" width="264" height="3" fill="#14181d"/><rect x="6" y="82" width="62" height="3" fill="#cf142b"/></svg></h1>
       <p class="tagline">Quick roundup</p>
-      <p class="mast-dates-mobile"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>29 Dec 2026 Tuesday · மார்கழி 14 பராபவ ஆண்டு</span></p>
+      <p class="mast-dates-mobile"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span id="mastDateMobile">29 Dec 2026 Tuesday · மார்கழி 14 பராபவ ஆண்டு</span></span></p>
     </div>
   </div>
 
@@ -379,7 +379,7 @@ footer .end .ic{width:14px;height:14px;vertical-align:-2px}
   <section id="cards" aria-live="polite"></section>
 
   <footer>
-    <p><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="14" height="14" rx="1.5"/><path d="M17.5 9.5h1a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-1M7 9h7M7 12.5h7M7 16h4.5"/></svg> <strong>iNEWS</strong> · மாவட்டப் பதிப்பு · செவ்வாய், 29 டிசம்பர் 2026 (மார்கழி 14, பராபவ ஆண்டு)</p>
+    <p><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="14" height="14" rx="1.5"/><path d="M17.5 9.5h1a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-1M7 9h7M7 12.5h7M7 16h4.5"/></svg> <strong>iNEWS</strong> · மாவட்டப் பதிப்பு · <span id="footerDate">செவ்வாய், 29 டிசம்பர் 2026 (மார்கழி 14, பராபவ ஆண்டு)</span></p>
     <p class="footer-main"><a href="../"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.5S5 15.6 5 9.8A7 7 0 0 1 19 9.8C19 15.6 12 21.5 12 21.5Z"/><circle cx="12" cy="9.8" r="2.6"/></svg>தமிழ்நாடு செய்திகள் →</a></p>
     <p class="end"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8L3.5 9.6l5.9-.8Z"/></svg> இதழ் நிறைவு <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8L3.5 9.6l5.9-.8Z"/></svg></p>
   </footer>
@@ -408,6 +408,99 @@ if (location.hash) {
 }
 window.scrollTo(0, 0);
 window.addEventListener("load", function () { window.scrollTo(0, 0); });
+
+/* Header date: always today in IST (Asia/Kolkata), whatever
+   timezone the reader is in — never a hard-coded edition date,
+   so the masthead cannot lag a day behind. The Tamil date uses
+   the standard Tamil month-start dates (Margazhi 1 = 16 Dec,
+   so 29 Dec 2026 = Margazhi 14, 30 Dec = Margazhi 15) and the
+   60-year cycle anchored on Parabhava for the Tamil year that
+   began Chithirai 2026. Re-checked every minute and whenever
+   the page becomes visible again, so an open page rolls over
+   at IST midnight. */
+var TAMIL_WEEKDAYS = ["ஞாயிறு","திங்கள்","செவ்வாய்","புதன்","வியாழன்","வெள்ளி","சனி"];
+var TAMIL_MONTHS_SHORT = ["ஜன.","பிப்.","மார்ச்","ஏப்.","மே","ஜூன்","ஜூலை","ஆக.","செப்.","அக்.","நவ.","டிச."];
+var TAMIL_MONTHS_LONG = ["ஜனவரி","பிப்ரவரி","மார்ச்","ஏப்ரல்","மே","ஜூன்","ஜூலை","ஆகஸ்ட்","செப்டம்பர்","அக்டோபர்","நவம்பர்","டிசம்பர்"];
+/* [Tamil month, Gregorian month (1-12), start day] in Tamil-year order */
+var TAMIL_MONTH_STARTS = [
+  ["சித்திரை",4,14],["வைகாசி",5,15],["ஆனி",6,15],["ஆடி",7,17],
+  ["ஆவணி",8,17],["புரட்டாசி",9,17],["ஐப்பசி",10,18],["கார்த்திகை",11,17],
+  ["மார்கழி",12,16],["தை",1,14],["மாசி",2,13],["பங்குனி",3,15]
+];
+var TAMIL_YEAR_NAMES = [
+  "பராபவ","பிலவங்க","கீலக","சௌமிய","சாதாரண","விரோதிகிருது","பரிதாபி","பிரமாதீச",
+  "ஆனந்த","ராட்சச","நள","பிங்கள","காளயுக்தி","சித்தார்த்தி","ரௌத்திரி","துன்மதி",
+  "துந்துபி","ருத்ரோத்காரி","ரக்தாட்சி","குரோதன","அட்சய","பிரபவ","விபவ","சுக்ல",
+  "பிரமோதூத","பிரஜோத்பத்தி","ஆங்கீரச","ஸ்ரீமுக","பவ","யுவ","தாது","ஈஸ்வர",
+  "பகுதான்ய","பிரமாதி","விக்ரம","விஷு","சித்திரபானு","சுபானு","தாரண","பார்த்திவ",
+  "வியய","சர்வஜித்","சர்வதாரி","விரோதி","விகிருதி","கர","நந்தன","விஜய",
+  "ஜய","மன்மத","துன்முகி","ஹேவிளம்பி","விளம்பி","விகாரி","சார்வரி","பிலவ",
+  "சுபகிருது","சோபகிருது","குரோதி","விசுவாவசு"
+];
+function istTodayParts(now){
+  var parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Kolkata", weekday: "long",
+    day: "numeric", month: "numeric", year: "numeric"
+  }).formatToParts(now || new Date());
+  var out = {};
+  parts.forEach(function(p){ out[p.type] = p.value; });
+  out.day = parseInt(out.day, 10);
+  out.month = parseInt(out.month, 10);
+  out.year = parseInt(out.year, 10);
+  out.weekdayIndex = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"].indexOf(out.weekday);
+  return out;
+}
+function tamilDateParts(g){
+  /* Find the most recent Tamil month start on/before the
+     Gregorian (IST) date, checking this year then last year. */
+  var best = null;
+  [g.year, g.year - 1].forEach(function(y){
+    TAMIL_MONTH_STARTS.forEach(function(m){
+      var start = Date.UTC(y, m[1] - 1, m[2]);
+      var cur = Date.UTC(g.year, g.month - 1, g.day);
+      if (start <= cur && (!best || start > best.start)) {
+        best = { name: m[0], start: start, startYear: y, month: m[1] };
+      }
+    });
+  });
+  var day = Math.round((Date.UTC(g.year, g.month - 1, g.day) - best.start) / 86400000) + 1;
+  /* Tamil year begins at Chithirai (mid-April): dates in
+     Jan–mid-Apr belong to the Tamil year begun last April. */
+  var tamilYearBegin = (g.month > 4 || (g.month === 4 && g.day >= 14)) ? g.year : g.year - 1;
+  var idx = ((tamilYearBegin - 2026) % 60 + 60) % 60;
+  return { monthName: best.name, day: day, yearName: TAMIL_YEAR_NAMES[idx] };
+}
+var headerDateKey = "";
+function renderHeaderDate(){
+  var g, t;
+  try { g = istTodayParts(); t = tamilDateParts(g); } catch (e) { return; }
+  var key = g.year + "-" + g.month + "-" + g.day;
+  if (key === headerDateKey) return;
+  headerDateKey = key;
+  var monShort = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][g.month - 1];
+  var tamilDate = t.monthName + " " + t.day + " " + t.yearName + " ஆண்டு";
+  var set = function(id, text){
+    var el = document.getElementById(id);
+    if (el) el.textContent = text;
+  };
+  set("topCentreDate",
+    g.day + " " + monShort + " " + g.year + ", " + g.weekday + " | " +
+    g.day + " " + TAMIL_MONTHS_SHORT[g.month - 1] + " " + g.year + ", " +
+    TAMIL_WEEKDAYS[g.weekdayIndex] + " | " + tamilDate);
+  set("mastDateMobile",
+    g.day + " " + monShort + " " + g.year + " " + g.weekday + " · " + tamilDate);
+  set("msDate",
+    g.day + " " + monShort + " " + g.year + " " + g.weekday + " · " + tamilDate);
+  set("footerDate",
+    TAMIL_WEEKDAYS[g.weekdayIndex] + ", " + g.day + " " +
+    TAMIL_MONTHS_LONG[g.month - 1] + " " + g.year +
+    " (" + t.monthName + " " + t.day + ", " + t.yearName + " ஆண்டு)");
+}
+renderHeaderDate();
+setInterval(renderHeaderDate, 60000);
+document.addEventListener("visibilitychange", function(){
+  if (!document.hidden) renderHeaderDate();
+});
 
 /* 38 districts grouped into 5 directions (9 + 9 + 8 + 5 + 7 = 38). */
 var DIRECTIONS = [
@@ -1358,7 +1451,21 @@ function renderDirectionList(){
    Never the edition's already-published stories and never
    sample times: if the feed cannot be loaded, the panel
    says so and offers a retry. The feed is re-fetched every
-   5 minutes so new collector items appear without a reload. */
+   5 minutes so new collector items appear without a reload.
+
+   Relevance filter (tightened 30 Dec 2026 after unrelated
+   items such as general-knowledge trivia reached the wire):
+   a headline is shown only if it carries a positive Tamil
+   Nadu signal — the state, a district or TN town, a TN
+   institution or party (strong signals, accepted from any
+   source), or, from a TN-oriented feed only, a TN leader or
+   district-administration term (weak signals). Trivia,
+   astrology/vasthu, entertainment promos, recipes and
+   commodity-price items are blocked outright, as are
+   other-state stories with no strong TN signal, future-dated
+   items, and near-duplicates of a story already on the wire.
+   Fewer than 6 relevant items shows fewer than 6 — the wire
+   is never padded with unrelated articles. */
 var WIRE_CAT_COLOURS = ["#a31621","#0b6bcb","#1e7a46","#b25f00","#6b3fa0","#0e7c86","#9c2b6e"];
 var WIRE_SOURCES = {
   "GoogleNewsTamil":"Google News", "GoogleNewsTN":"Google News",
@@ -1367,6 +1474,172 @@ var WIRE_SOURCES = {
 };
 var wireOpen = -1;
 var wireItems = null; /* null = loading, [] = unavailable */
+var wireFilteredOut = false; /* feed loaded, nothing relevant */
+
+/* --- Live Wire relevance filter --- */
+function wireEscRe(s){ return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+function wireTaRe(words){ return new RegExp(words.map(wireEscRe).join("|")); }
+function wireEnRe(words){
+  return new RegExp("\\b(?:" + words.map(wireEscRe).join("|") + ")\\b", "i");
+}
+var WIRE_TN_SOURCES = {
+  "GoogleNewsTN":1, "HinduTN":1, "DinamalarGN":1,
+  "HinduTamilGN":1, "News18TamilGN":1
+};
+var WIRE_TN_SOURCE_RE = /^(Dinamalar|Dinakaran|DailyThanthi|Maalaimalar|HinduTamil|News18Tamil|Polimer|ThanthiTV|PuthiyaThalaimurai)/;
+var WIRE_DISTRICTS_TA = [];
+DIRECTIONS.forEach(function(d){
+  d.districts.forEach(function(name){ WIRE_DISTRICTS_TA.push(name); });
+});
+var WIRE_STRONG_TA = wireTaRe(WIRE_DISTRICTS_TA.concat([
+  /* TN towns / common short forms */
+  "திருச்சி","கோவை","நெல்லை","தஞ்சை","கும்பகோணம்","சிதம்பரம்","வேளாங்கண்ணி",
+  "இராமேஸ்வரம்","பழனி","கொடைக்கானல்","ஊட்டி","ஏற்காடு","ஒசூர்","சிவகாசி",
+  "ஸ்ரீபெரும்புதூர்","தாம்பரம்","ஆவடி","அம்பத்தூர்","பொள்ளாச்சி","மேட்டுப்பாளையம்",
+  "அரக்கோணம்","காட்பாடி","ஆம்பூர்","வாணியம்பாடி","திண்டிவனம்","நெய்வேலி",
+  "சீர்காழி","மன்னார்குடி","பட்டுக்கோட்டை","காரைக்குடி","பரமக்குடி","சாத்தூர்",
+  "கோவில்பட்டி","திருச்செந்தூர்","நாகர்கோவில்","அம்பாசமுத்திரம்","சங்கரன்கோவில்",
+  "பத்தமடை","பெரியகுளம்","கம்பம்","ஆண்டிப்பட்டி","உசிலம்பட்டி","திருமங்கலம்",
+  "நிலக்கோட்டை","ஒட்டன்சத்திரம்","காங்கேயம்","தாராபுரம்","பல்லடம்","அவினாசி",
+  "சத்தியமங்கலம்","கோபிசெட்டிபாளையம்","பெருந்துறை","ராசிபுரம்","திருச்செங்கோடு",
+  "குமாரபாளையம்","ஆத்தூர்","மேட்டூர்","ஓமலூர்","சங்ககிரி","அரூர்","பாலக்கோடு",
+  "பென்னாகரம்","ஒகேனக்கல்",
+  /* state, institutions, TN parties */
+  "தமிழ்நாடு","தமிழக","மெட்ராஸ் உயர் நீதிமன்றம்","சென்னை உயர் நீதிமன்றம்",
+  "சட்டப்பேரவை","சென்னை மெட்ரோ",
+  "திமுக","அதிமுக","தவெக","நாம் தமிழர்","விசிக","பாமக","தேமுதிக","அமமுக"
+]));
+var WIRE_STRONG_EN = wireEnRe([
+  "Tamil Nadu","Tamilnadu","Madras High Court","Madras HC","Chennai Metro",
+  "TNSTC","TANGEDCO","CMRL","DMK","AIADMK","TVK","NTK","VCK","PMK","DMDK","AMMK",
+  "Chennai","Madras","Chengalpattu","Kanchipuram","Tiruvallur","Vellore",
+  "Ranipet","Tirupattur","Tiruvannamalai","Villupuram","Madurai","Theni",
+  "Sivaganga","Virudhunagar","Ramanathapuram","Thoothukudi","Tuticorin",
+  "Tenkasi","Tirunelveli","Kanniyakumari","Kanyakumari","Krishnagiri",
+  "Dharmapuri","Namakkal","Erode","Tiruppur","Coimbatore","Kovai","Nilgiris",
+  "Cuddalore","Mayiladuthurai","Nagapattinam","Tiruvarur","Thanjavur",
+  "Kallakurichi","Ariyalur","Perambalur","Karur","Tiruchirappalli","Trichy",
+  "Dindigul","Pudukkottai","Kumbakonam","Chidambaram","Velankanni",
+  "Rameswaram","Palani","Kodaikanal","Ooty","Yercaud","Hosur","Sivakasi",
+  "Sriperumbudur","Tambaram","Avadi","Ambattur","Pollachi","Mettupalayam",
+  "Arakkonam","Katpadi","Ambur","Vaniyambadi","Tindivanam","Neyveli",
+  "Sirkazhi","Mannargudi","Pattukkottai","Karaikudi","Paramakudi","Sattur",
+  "Kovilpatti","Tiruchendur","Nagercoil","Ambasamudram","Sankarankovil",
+  "Pathamadai","Periyakulam","Cumbum","Andipatti","Usilampatti",
+  "Thirumangalam","Nilakottai","Oddanchatram","Kangeyam","Dharapuram",
+  "Palladam","Avinashi","Sathyamangalam","Gobichettipalayam","Perundurai",
+  "Rasipuram","Tiruchengode","Kumarapalayam","Attur","Mettur","Omalur",
+  "Sankagiri","Harur","Palacode","Pennagaram","Hogenakkal","Nellai","Thanjai"
+]);
+/* Weak signals count only from a TN-oriented feed: TN leaders,
+   the (TN) Chief Minister, district administration. */
+var WIRE_WEAK_TA = wireTaRe([
+  "ஸ்டாலின்","உதயநிதி","எடப்பாடி","பழனிசாமி","சீமான்","அண்ணாமலை",
+  "திருமாவளவன்","வைகோ","ராமதாஸ்","அன்புமணி","சசிகலா","தினகரன்",
+  "கனிமொழி","துரைமுருகன்","செந்தில் பாலாஜி","பொன்முடி","முதல்வர்",
+  "மாவட்ட","ஆட்சியர்","வட்டாட்சியர்","மாநகராட்சி","நகராட்சி","ஊராட்சி",
+  "அமைச்சரவை","சென்னை சூப்பர் கிங்ஸ்"
+]);
+var WIRE_WEAK_EN = wireEnRe([
+  "Stalin","Udhayanidhi","Edappadi","Palaniswami","Seeman","Annamalai",
+  "Thirumavalavan","Vaiko","Ramadoss","Anbumani","Sasikala","Dhinakaran",
+  "Kanimozhi","Salem","CSK","CM Vijay","Chief Minister Vijay"
+]);
+/* Another state/country named with no strong TN signal is
+   not district news, however the feed labelled it. */
+var WIRE_OTHER_TA = wireTaRe([
+  "கேரள","கர்நாடக","ஆந்திர","தெலங்கானா","புதுச்சேரி","டெல்லி","மும்பை",
+  "கொல்கத்தா","மேற்கு வங்க","உத்தரப் பிரதேச","பீகார்","குஜராத்","மகாராஷ்டிர",
+  "ராஜஸ்தான்","மத்தியப் பிரதேச","பஞ்சாப்","ஹரியானா","அசாம்","ஒடிசா",
+  "ஜார்க்கண்ட்","சத்தீஸ்கர்","உத்தராகண்ட்","ஹிமாசல","காஷ்மீர்","கோவா",
+  "மணிப்பூர்","திரிபுரா","மேகாலயா","நாகாலாந்து","அருணாசல","மிசோரம்",
+  "சிக்கிம்","இலங்கை","பாகிஸ்தான்","வங்கதேசம்","நேபாளம்","மம்தா","யோகி",
+  "கேஜ்ரிவால்","சித்தராமையா","ரேவந்த்","பினராயி","நிதீஷ்","சந்திரபாபு"
+]);
+var WIRE_OTHER_EN = wireEnRe([
+  "Kerala","Karnataka","Andhra Pradesh","Telangana","Puducherry","Delhi",
+  "Mumbai","Kolkata","West Bengal","Uttar Pradesh","Bihar","Gujarat",
+  "Maharashtra","Rajasthan","Madhya Pradesh","Punjab","Haryana","Assam",
+  "Odisha","Jharkhand","Chhattisgarh","Uttarakhand","Himachal","Kashmir",
+  "Goa","Manipur","Tripura","Meghalaya","Nagaland","Arunachal","Mizoram",
+  "Sikkim","Sri Lanka","Pakistan","Bangladesh","Nepal","Chandigarh",
+  "Hyderabad","Bengaluru","Bangalore","Thiruvananthapuram","Kochi","Pune",
+  "Ahmedabad","Jaipur","Lucknow","Patna","Guwahati","Bhubaneswar","Raipur",
+  "Ranchi","Dehradun","Shimla","Panaji","Imphal","Agartala","Shillong",
+  "Kohima","Aizawl","Gangtok","Itanagar","Vijayawada","Visakhapatnam",
+  "Mysuru","Mangaluru","Kozhikode","Thrissur"
+]);
+/* Blocked outright, even with a TN word in the headline:
+   trivia/evergreen features, astrology, entertainment
+   promos, recipes, finance advice, commodity prices. */
+var WIRE_BLOCK = [
+  /தெரியுமா/, /ஆச்சரியத்?\s*தகவல்/, /பேருக்குத்\s*தெரியாத/,
+  /உலகின்\s*மிக/, /உலகிலேயே\s*மிக/, /சுவாரசிய[^.]{0,30}வரலாறு/,
+  /வரலாற்றுக்\s*கதை/, /did\s*you\s*know/i,
+  /world'?s\s+(longest|largest|oldest|tallest|biggest)/i, /\bthrowback\b/i,
+  /வாஸ்து/, /பல்லி[^.]{0,40}பலன்/, /palli\s+vilum/i, /ஜோதிட/,
+  /ராசி\s*பலன்/, /ராசிபலன்/, /\bhoroscope\b/i, /\bastrology\b/i,
+  /\bnumerology\b/i, /எண்\s*கணிதம்/, /கனவில்[^.]{0,30}வந்தால்/,
+  /டீசர்/, /\bteaser\b/i, /box\s*office/i, /வசூலில்/, /வசூல்\s*சாதனை/,
+  /கலெக்சன்/, /first\s*look/i, /பர்ஸ்ட்\s*லுக்/, /\bOTT\b/, /ஓடிடி/,
+  /திரை\s*விமர்சனம்/, /பட\s*விமர்சனம்/, /movie\s*review/i,
+  /ரெசிபி/, /\brecipe\b/i, /சமையல்\s*குறிப்பு/, /சிபில்/, /\bCIBIL\b/i,
+  /(தங்கம்|வெள்ளி)\s*விலை/, /gold\s*(price|rate)/i, /silver\s*(price|rate)/i,
+  /(பெட்ரோல்|டீசல்)\s*விலை/, /(petrol|diesel)\s*price/i,
+  /உடல்\s*எடை\s*குறைக்க/, /weight\s*loss/i
+];
+function wireBlocked(title){
+  for (var i = 0; i < WIRE_BLOCK.length; i++) {
+    if (WIRE_BLOCK[i].test(title)) return true;
+  }
+  /* film trailer, but not a lorry-trailer accident */
+  if (/(டிரைலர்|trailer)/i.test(title) &&
+      !/(லாரி|மோதி|விபத்து|truck|lorry|accident|crash)/i.test(title)) {
+    return true;
+  }
+  return false;
+}
+function wireRelevant(title, sourceCode){
+  if (!title || title.length < 12) return false;
+  if (wireBlocked(title)) return false;
+  var strong = WIRE_STRONG_TA.test(title) || WIRE_STRONG_EN.test(title);
+  if (!strong && (WIRE_OTHER_TA.test(title) || WIRE_OTHER_EN.test(title))) {
+    return false;
+  }
+  if (strong) return true;
+  var tnFeed = !!(WIRE_TN_SOURCES[sourceCode] ||
+                  WIRE_TN_SOURCE_RE.test(sourceCode || ""));
+  return tnFeed && (WIRE_WEAK_TA.test(title) || WIRE_WEAK_EN.test(title));
+}
+/* Near-duplicate suppression: the same story from two
+   publishers must not take two of the six slots. */
+function wireTokens(title){
+  var raw = title.toLowerCase().match(/[a-z0-9]+|[\u0B80-\u0BFF]+/g) || [];
+  var stop = {the:1,a:1,an:1,of:1,in:1,on:1,for:1,to:1,and:1,at:1,by:1,
+    with:1,from:1,over:1,after:1,before:1,tamil:1,nadu:1,
+    "தமிழ்நாடு":1,"தமிழக":1,"தமிழகத்தில்":1};
+  var expand = {hc:["high","court"], sc:["supreme","court"],
+    cm:["chief","minister"], tn:[]};
+  var set = {};
+  raw.forEach(function(w){
+    var words = expand[w] || [w];
+    words.forEach(function(x){
+      if (x.length > 2 && !stop[x]) set[x] = 1;
+    });
+  });
+  return set;
+}
+function wireNearDuplicate(tokens, keptTokens){
+  var keys = Object.keys(tokens);
+  if (keys.length < 4) return false;
+  for (var i = 0; i < keptTokens.length; i++) {
+    var other = keptTokens[i], overlap = 0;
+    keys.forEach(function(k){ if (other[k]) overlap++; });
+    var smaller = Math.min(keys.length, Object.keys(other).length);
+    if (overlap >= 4 && smaller && overlap / smaller >= 0.6) return true;
+  }
+  return false;
+}
 
 function agoLabel(mins){
   if (mins < 1) return "இப்போதுதான்";
@@ -1403,9 +1676,11 @@ function wireItem(raw){
   if (!raw || !raw.title || !raw.published) return null;
   var ts = Date.parse(raw.published);
   if (isNaN(ts)) return null;
+  if (ts > Date.now() + 30 * 60000) return null; /* future-dated */
   var title = String(raw.title).trim(), source = WIRE_SOURCES[raw.source] || raw.source || "";
   var m = title.match(/^(.*\S)\s+-\s+([^-.!?]{2,60})$/);
   if (m) { title = m[1]; source = m[2].trim(); }
+  if (!wireRelevant(title, raw.source)) return null;
   var link = (typeof raw.link === "string" && /^https?:\/\//i.test(raw.link)) ? raw.link : "";
   return { title: title, source: source, link: link, ts: ts, id: raw.id || title };
 }
@@ -1418,7 +1693,10 @@ function renderLiveWire(){
   }
   if (!wireItems.length) {
     $("lwSub").textContent = "தமிழ்நாடு · சமீபத்திய 6";
-    $("lwList").innerHTML = '<li class="lw-empty">நேரடிச் செய்திகள் இப்போது கிடைக்கவில்லை.'
+    $("lwList").innerHTML = '<li class="lw-empty">'
+      + (wireFilteredOut
+        ? "தமிழ்நாடு தொடர்பான சமீபத்திய செய்திகள் இப்போது இல்லை."
+        : "நேரடிச் செய்திகள் இப்போது கிடைக்கவில்லை.")
       + '<button type="button" class="lw-retry" id="lwRetry">மீண்டும் முயற்சி</button></li>';
     $("lwRetry").onclick = function(){ wireItems = null; renderLiveWire(); loadLiveWire(); };
     return;
@@ -1465,16 +1743,29 @@ function loadLiveWire(){
       var raw = Array.isArray(data) ? data : (data.items || data.stories || []);
       var seen = {}, items = [];
       raw.forEach(function(x){
-        var item = wireItem(x);
-        if (item && !seen[item.id]) { seen[item.id] = 1; items.push(item); }
+        var item = wireItem(x); /* relevance filter inside */
+        if (!item) return;
+        var key = item.title.toLowerCase().replace(/\s+/g, " ");
+        if (seen[item.id] || seen[key]) return;
+        seen[item.id] = 1; seen[key] = 1; items.push(item);
       });
       items.sort(function(a, b){ return b.ts - a.ts; });
-      wireItems = items.slice(0, 6);
+      var kept = [], keptTokens = [];
+      items.forEach(function(item){
+        if (kept.length >= 6) return;
+        var tokens = wireTokens(item.title);
+        if (wireNearDuplicate(tokens, keptTokens)) return;
+        kept.push(item); keptTokens.push(tokens);
+      });
+      wireItems = kept;
+      wireFilteredOut = raw.length > 0 && kept.length === 0;
       if (wireOpen >= wireItems.length) wireOpen = -1;
       renderLiveWire();
     })
     .catch(function(){
-      if (!wireItems || !wireItems.length) { wireItems = []; renderLiveWire(); }
+      if (!wireItems || !wireItems.length) {
+        wireItems = []; wireFilteredOut = false; renderLiveWire();
+      }
     });
 }
 loadLiveWire();
@@ -1528,14 +1819,8 @@ document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeSheet
 var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 var msBehaviour = reducedMotion ? "auto" : "smooth";
 
-/* mini-header date, read from the masthead so it always
-   matches the edition on the page */
-(function(){
-  var dateSrc = document.querySelector(".mast-dates-mobile span") ||
-                document.querySelector(".top-centre span:last-child");
-  var dateEl = $("msDate");
-  if (dateSrc && dateEl) dateEl.textContent = dateSrc.textContent.trim();
-})();
+/* mini-header date is set by renderHeaderDate() above,
+   from today in IST, same as the masthead. */
 
 /* Reading line just below the 46px mini-header, as on main:
    the card whose box contains this line is the one being read,
