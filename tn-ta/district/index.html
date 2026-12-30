@@ -140,13 +140,14 @@ h1.masthead{margin:2px 0 0;line-height:1}
 }
 
 
-/* Live Wire — same behaviour as the main edition: red நேரடி
-   pill + உடனடிச் செய்திகள் header (no count, time or place
-   in the header), red-dot timeline, latest 10 Tamil-only items
-   for the selected direction, paginated as two sets of five
+/* District Live Wire — independent of the main edition and
+   of the direction selector: red நேரடி pill + மாவட்ட
+   உடனடிச் செய்திகள் header, red-dot timeline, latest 10
+   Tamil-only district-specific items from the separate
+   district-livewire.json feed, paginated as two sets of five
    (1–5, then 6–10). No source is shown: tapping a headline
-   opens a bottom-sheet news bubble with a crisp 3–5 line
-   summary, close and prev/next across all 10. */
+   opens a bottom-sheet news bubble with a short title and a
+   short story, close and prev/next across all 10. */
 #livewire{border:1.5px solid var(--line);border-top:3px solid #cf142b;
   background:#fff;margin:0 0 14px;min-width:0;scroll-margin-top:58px}
 .lw-head{display:flex;align-items:center;flex-wrap:wrap;gap:3px 10px;padding:8px 14px 6px;min-width:0}
@@ -178,6 +179,8 @@ h1.masthead{margin:2px 0 0;line-height:1}
 .lw-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;
   font-family:"Noto Sans Tamil",system-ui,sans-serif;font-size:12.5px;line-height:1.35}
 .lw-ago{color:#cf142b;font-weight:800;white-space:nowrap}
+.lw-dist{color:var(--red);font-weight:800;white-space:nowrap}
+.lw-dist::before{content:"·";margin-right:8px;color:var(--hair)}
 .lw-head-line{display:block;font-family:"Noto Serif Tamil",serif;font-weight:700;
   font-size:16px;line-height:1.38;margin-top:2px;overflow-wrap:break-word;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -424,18 +427,21 @@ footer .end .ic{width:14px;height:14px;vertical-align:-2px}
   </div>
 
 
-  <!-- Live Wire, same as main: latest 10 Tamil-only items for
-       the selected direction, shown five at a time with
-       pagination (1–5 / 6–10), real published timestamps, no
-       source; tap a headline for the summary bubble. The feed
+  <!-- District Live Wire, independent of main and of the
+       direction selector below/above: latest 10 Tamil-only
+       district-specific items from district-livewire.json,
+       shown five at a time with pagination (1–5 / 6–10),
+       real published timestamps, no source; tap a headline
+       for the short-story bubble. Choosing a direction
+       changes only the cards, never this wire. The feed
        auto-refreshes every 60 seconds. -->
-  <section id="livewire" aria-label="உடனடிச் செய்திகள்">
+  <section id="livewire" aria-label="மாவட்ட உடனடிச் செய்திகள்">
     <div class="lw-head">
       <span class="lw-live"><i aria-hidden="true"></i>நேரடி</span>
-      <h2>உடனடிச் செய்திகள்</h2>
+      <h2>மாவட்ட உடனடிச் செய்திகள்</h2>
     </div>
     <ol class="lw-list" id="lwList"><li class="lw-empty">நேரடிச் செய்திகள் ஏற்றப்படுகிறது…</li></ol>
-    <nav class="lw-pager" id="lwPager" aria-label="உடனடிச் செய்திகள் பக்கங்கள்" hidden></nav>
+    <nav class="lw-pager" id="lwPager" aria-label="மாவட்ட உடனடிச் செய்திகள் பக்கங்கள்" hidden></nav>
   </section>
 
   <section id="cards" aria-live="polite"></section>
@@ -1507,19 +1513,25 @@ function renderDirectionList(){
   });
 }
 
-/* Live Wire: same behaviour as the main edition. Latest 10
-   Tamil-only items from the collector feed, newest first,
-   shown five at a time with pagination (two sets of five),
-   with each story's real published timestamp; no source is
-   shown and tapping a headline opens a bottom-sheet bubble
-   with a crisp 3–5 line summary, close and prev/next.
-   Choosing a direction changes the wire: items naming that
-   direction's districts/towns come first, then statewide
-   items (no other direction named); items clearly belonging
-   to another direction are left out. The page polls the feed
-   every 60 seconds (cache-busted, no-store) and refetches on
-   visibility/focus/online, so new items appear without a
-   browser refresh; the collector updates the feed itself
+/* District Live Wire: independent of the main edition.
+   Latest 10 Tamil-only, district-specific items from the
+   separate district-livewire.json collector feed (never the
+   main livewire.json, and never a fallback to it, so main
+   stories cannot repeat here), newest first, shown five at
+   a time with pagination (two sets of five), with each
+   story's real published timestamp; no source is shown and
+   tapping a headline opens a bottom-sheet bubble with a
+   short title and a short story, close and prev/next.
+   The wire is also independent of direction: choosing a
+   direction changes only the cards below, never this wire,
+   its page, or its order. The collector tags each item
+   with its district and deduplicates against main; as a
+   second guard this page drops any item that names no
+   district/town and carries no district tag, so statewide
+   stories cannot slip in either. The page polls the feed
+   every 60 seconds (cache-busted, no-store) and refetches
+   on visibility/focus/online, so new items appear without
+   a browser refresh; the collector updates the feed itself
    every 15 minutes. Never the edition's already-published
    stories and never sample times.
 
@@ -1537,14 +1549,14 @@ function renderDirectionList(){
    Fewer than 10 relevant items shows fewer than 10 (and no
    pager at five or fewer) — the wire is never padded with
    unrelated articles. */
-var wireItems = null; /* null = loading, [] = none for direction */
-var wireAll = null;   /* every parsed feed item, before direction pick */
+var wireItems = null; /* null = loading, [] = no district items */
+var wireAll = null;   /* every parsed district-feed item */
 var wireFilteredOut = false; /* feed loaded, nothing relevant */
 var wireSig = "";
 var wireSheetIdx = -1, wireSheetId = null, wireSheetSig = "";
 var wireSheetEl = null, wireBackdropEl = null, wireLastBtn = null;
 var wireLastFetch = 0, wireFetching = false;
-var WIRE_MAX = 10;       /* latest items kept for a direction */
+var WIRE_MAX = 10;       /* latest district items kept */
 var WIRE_PAGE_SIZE = 5;  /* items shown per page: 1–5, 6–10 */
 var wirePage = 0;        /* current pagination page, 0-based */
 
@@ -1713,10 +1725,12 @@ function wireNearDuplicate(tokens, keptTokens){
   return false;
 }
 
-/* Places per direction, for choosing the wire by direction:
-   the direction's districts plus its well-known towns and
-   short forms, with stems for inflected forms
-   (விழுப்புரத்தில், செங்கல்பட்டில், புதுக்கோட்டையில்). */
+/* Places per direction, only to tell whether an item is
+   district-specific at all (never to filter by the chosen
+   direction): each direction's districts plus its
+   well-known towns and short forms, with stems for
+   inflected forms (விழுப்புரத்தில், செங்கல்பட்டில்,
+   புதுக்கோட்டையில்). */
 var WIRE_PLACES = {
   north: ["ஸ்ரீபெரும்புதூர்","தாம்பரம்","ஆவடி","அம்பத்தூர்","அரக்கோணம்",
     "காட்பாடி","ஆம்பூர்","வாணியம்பாடி","திண்டிவனம்","சென்னை மெட்ரோ",
@@ -1822,6 +1836,27 @@ function cleanSummary(raw, title){
   if (out.length > 560) out = out.slice(0, 557).replace(/\s+\S*$/, "") + "…";
   return out;
 }
+/* District label for an item: the collector's district tag
+   (district / districts[0]) when present, else a district
+   named in the title/summary. Shown in the meta line so a
+   mixed-district wire stays readable; "" when unknown. */
+function wireDistrictLabel(raw, text){
+  var tag = "";
+  if (raw) {
+    if (typeof raw.district === "string") tag = raw.district;
+    else if (Array.isArray(raw.districts) && raw.districts.length)
+      tag = String(raw.districts[0] || "");
+    else if (typeof raw.districtName === "string") tag = raw.districtName;
+  }
+  tag = tag.trim();
+  /* accept a Tamil tag as-is; an English/unknown tag is not
+     shown on this Tamil page */
+  if (tag && (tag.match(/[\u0B80-\u0BFF]/g) || []).length >= 3) return tag;
+  for (var i = 0; i < WIRE_DISTRICTS_TA.length; i++) {
+    if (text.indexOf(WIRE_DISTRICTS_TA[i]) >= 0) return WIRE_DISTRICTS_TA[i];
+  }
+  return "";
+}
 /* Google News titles end " - Publisher": strip it — no source
    is shown. The summary comes from the collector feed. */
 function wireItem(raw){
@@ -1843,55 +1878,35 @@ function wireItem(raw){
   var summary = cleanSummary(
     raw.summary || raw.brief || raw.description || raw.excerpt || raw.body || "",
     title);
+  var district = wireDistrictLabel(raw, title + " " + summary);
   return { title: title, summary: summary, ts: ts,
-           id: raw.id || title,
+           id: raw.id || title, district: district,
            dirs: wireDirectionsOf(title + " " + summary) };
 }
 
 function wireSignature(items){
-  return current + "::" + items.map(function(x){
+  return items.map(function(x){
     return x.id + "@" + x.ts + ":" + (x.summary ? x.summary.length : 0);
   }).join("|");
 }
-/* Pick the wire for the chosen direction from the parsed
-   feed: that direction's items first (newest first), then
-   statewide items naming no other direction, latest 10,
-   near-duplicates suppressed. Fewer than 10 shows fewer —
-   the wire is never padded with another direction's news. */
+/* Pick the district wire from the parsed feed: newest
+   first, district-specific items only (a district/town
+   named, or a collector district tag — statewide items are
+   dropped, so nothing from main repeats here), latest 10,
+   near-duplicates suppressed. Independent of the chosen
+   direction. Fewer than 10 shows fewer — the wire is never
+   padded with statewide or main-edition news. */
 function pickWireItems(){
   if (!wireAll) return null;
-  var mine = [], statewide = [];
-  wireAll.forEach(function(item){
-    if (item.dirs.indexOf(current) >= 0) mine.push(item);
-    else if (!item.dirs.length) statewide.push(item);
-  });
   var kept = [], keptTokens = [];
-  mine.concat(statewide).forEach(function(item){
+  wireAll.forEach(function(item){
     if (kept.length >= WIRE_MAX) return;
+    if (!item.dirs.length && !item.district) return;
     var tokens = wireTokens(item.title);
     if (wireNearDuplicate(tokens, keptTokens)) return;
     kept.push(item); keptTokens.push(tokens);
   });
   return kept;
-}
-function applyWireDirection(){
-  /* a direction change always starts again at the first
-     set of five */
-  var pageChanged = wirePage !== 0;
-  wirePage = 0;
-  if (!wireAll) { renderLiveWire(); return; }
-  var kept = pickWireItems();
-  var sig = wireSignature(kept);
-  wireItems = kept;
-  if (sig !== wireSig) {
-    wireSig = sig;
-    closeWireBubble();
-    renderLiveWire();
-  } else if (pageChanged) {
-    renderLiveWire();
-  } else {
-    tickWireAgo();
-  }
 }
 function renderLiveWire(){
   if (wireItems === null) {
@@ -1903,8 +1918,8 @@ function renderLiveWire(){
     closeWireBubble();
     $("lwList").innerHTML = '<li class="lw-empty">'
       + (wireFilteredOut
-        ? DIR[current].name + " திசைக்கான உடனடிச் செய்திகள் இப்போது இல்லை."
-        : "நேரடிச் செய்திகள் இப்போது கிடைக்கவில்லை.")
+        ? "மாவட்ட உடனடிச் செய்திகள் இப்போது இல்லை."
+        : "மாவட்ட நேரடிச் செய்திகள் இப்போது கிடைக்கவில்லை.")
       + '<button type="button" class="lw-retry" id="lwRetry">மீண்டும் முயற்சி</button></li>';
     $("lwRetry").onclick = function(){ refreshLiveWire(true); };
     renderWirePager(0, 0, 0);
@@ -1926,6 +1941,8 @@ function renderLiveWire(){
       + '<span class="lw-meta"><span class="lw-ago" data-ago="' + i + '">'
       + agoLabel(wireMinsAgo(c)) + "</span>"
       + '<span class="lw-clock">' + esc(istClock(c.ts)) + "</span>"
+      + (c.district
+          ? '<span class="lw-dist">' + esc(c.district) + "</span>" : "")
       + "</span>"
       + '<span class="lw-head-line">' + esc(c.title) + "</span>"
       + '<span class="lw-chev" aria-hidden="true">›</span></button>'
@@ -2141,12 +2158,20 @@ function tickWireAgo(){
     sheetAgo.textContent = agoLabel(wireMinsAgo(wireItems[wireSheetIdx]));
 }
 
-/* Same feed sources as main, freshest first; ../livewire.json
-   is the copy published beside the main edition. */
+/* Separate district feed only, freshest first;
+   ../district-livewire.json is the copy published beside
+   the main edition (this page lives in tn-ta/district/).
+   Deliberately no fallback to the main livewire.json: if
+   the district feed is unavailable the wire shows its
+   empty/retry state rather than repeating main. Expected
+   item shape: {title, summary, published, district, id?}
+   — short Tamil title, short-story summary, real
+   published timestamp, collector district tag. */
 var WIRE_SOURCES_URLS = [
-  "https://raw.githubusercontent.com/sak-world/iNEWS/main/tn-ta/livewire.json",
-  "https://sak-world.github.io/iNEWS/tn-ta/livewire.json",
-  "../livewire.json"
+  "https://raw.githubusercontent.com/sak-world/iNEWS/main/tn-ta/district-livewire.json",
+  "https://sak-world.github.io/iNEWS/tn-ta/district-livewire.json",
+  "../district-livewire.json",
+  "./district-livewire.json"
 ];
 function loadWireFrom(i, anyLoaded){
   if (i >= WIRE_SOURCES_URLS.length) {
@@ -2221,8 +2246,8 @@ function selectDirection(id, scroll){
       + "<ul>"+c.pts.map(function(p){return "<li>"+esc(p)+"</li>";}).join("")+"</ul>"
       + "</article>";
   }).join("");
-  applyWireDirection();
-  refreshLiveWire(false);
+  /* direction changes only the cards: the district Live
+     Wire above is independent and is left untouched */
   setupReveal();
   scheduleUpdate();
   if(scroll){
