@@ -140,10 +140,12 @@ h1.masthead{margin:2px 0 0;line-height:1}
 }
 
 
-/* Live Wire — compact vertical breaking timeline between the
-   direction selector and the cards: red-dot rail, latest 6 of
-   the selected direction, time-ago + category, tap to expand.
-   Same square hairline boxes and serif as the story cards. */
+/* Live Wire — same behaviour as the main edition: red நேரடி
+   pill + உடனடிச் செய்திகள் header (no count, time or place
+   in the header), red-dot timeline, latest 6 Tamil-only items
+   for the selected direction. No source is shown: tapping a
+   headline opens a bottom-sheet news bubble with a crisp
+   3–5 line summary, close and prev/next. */
 #livewire{border:1.5px solid var(--line);border-top:3px solid #cf142b;
   background:#fff;margin:0 0 14px;min-width:0}
 .lw-head{display:flex;align-items:center;flex-wrap:wrap;gap:3px 10px;padding:8px 14px 6px;min-width:0}
@@ -155,9 +157,6 @@ h1.masthead{margin:2px 0 0;line-height:1}
 @keyframes lw-pulse{0%,100%{opacity:1}50%{opacity:.25}}
 .lw-head h2{margin:0;font-family:"Noto Serif Tamil",serif;font-weight:800;
   font-size:18px;line-height:1.3;white-space:nowrap;min-width:0}
-.lw-sub{margin-left:auto;text-align:right;color:var(--muted);
-  font-family:"Noto Sans Tamil",system-ui,sans-serif;font-size:13px;font-weight:600;
-  white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .lw-list{list-style:none;margin:0;padding:1px 14px 5px;position:relative}
 .lw-list::before{content:"";position:absolute;left:19px;top:12px;bottom:16px;
   border-left:2px solid #e8dcc4}
@@ -179,30 +178,60 @@ h1.masthead{margin:2px 0 0;line-height:1}
 .lw-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;
   font-family:"Noto Sans Tamil",system-ui,sans-serif;font-size:12.5px;line-height:1.35}
 .lw-ago{color:#cf142b;font-weight:800;white-space:nowrap}
-.lw-cat{display:inline-flex;align-items:center;gap:5px;font-weight:700;color:#453e30;
-  border:1px solid var(--line);background:#faf8f2;padding:1px 8px;white-space:nowrap}
-.lw-cat i{width:7px;height:7px;border-radius:50%;flex:none}
-.lw-dist{color:var(--muted);font-weight:600;white-space:nowrap}
-.lw-dist svg{vertical-align:-2px}
 .lw-head-line{display:block;font-family:"Noto Serif Tamil",serif;font-weight:700;
   font-size:16px;line-height:1.38;margin-top:2px;overflow-wrap:break-word;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.lw-chev{position:absolute;right:2px;top:50%;transform:translateY(-50%);
-  color:#cf142b;font-size:15px;transition:transform .25s ease}
-.lw-item.open .lw-chev{transform:translateY(-50%) rotate(180deg)}
+.lw-chev{position:absolute;right:4px;top:50%;transform:translateY(-50%);
+  color:#cf142b;font-size:22px;font-weight:700;line-height:1}
 .lw-btn:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
-.lw-body{padding:0 2px 10px;animation:lw-in .3s ease both}
-.lw-body p{margin:0;font-size:14.5px;line-height:1.58}
-.lw-body ul{margin:7px 0 0;padding-left:1.15rem}
-.lw-body li{font-size:14.5px;line-height:1.5;margin-bottom:4px}
-.lw-body li::marker{color:var(--red)}
-.lw-jump{margin-top:10px;background:#fff;border:1.5px solid var(--line);border-radius:0;
-  padding:7px 14px;font-family:"Noto Sans Tamil",system-ui,sans-serif;
-  font-size:14px;font-weight:700;color:var(--ink);min-height:40px}
-.lw-jump:hover,.lw-jump:focus-visible{border-color:var(--red);color:var(--red)}
-a.lw-jump{display:inline-flex;align-items:center;text-decoration:none}
-.lw-src{color:var(--muted);font-family:"Noto Sans Tamil",system-ui,sans-serif;
-  font-size:13.5px;font-weight:600}
+/* News bubble: bottom sheet on phones, floating bubble on
+   wider screens (same as main). */
+.lw-backdrop{position:fixed;inset:0;z-index:70;background:rgba(20,24,29,.48);
+  opacity:0;transition:opacity .25s ease}
+.lw-backdrop.show{opacity:1}
+.lw-sheet{position:fixed;left:0;right:0;bottom:0;z-index:71;margin:0 auto;
+  width:100%;max-width:640px;max-height:86dvh;overflow-y:auto;overflow-x:hidden;
+  overscroll-behavior:contain;background:#fff;border-top:3px solid #cf142b;
+  border-radius:18px 18px 0 0;box-shadow:0 -12px 40px rgba(20,24,29,.28);
+  padding:10px 20px calc(16px + max(env(safe-area-inset-bottom,0px),
+    var(--bottom-padding,0px)));
+  font-family:"Noto Sans Tamil",system-ui,sans-serif;color:var(--ink);
+  transform:translateY(103%);transition:transform .32s cubic-bezier(.32,.72,.24,1)}
+.lw-sheet.show{transform:none}
+.lw-grab{width:44px;height:5px;border-radius:999px;background:#ddd6c6;
+  margin:2px auto 12px}
+.lw-sheet-top{display:flex;align-items:center;gap:9px;min-width:0}
+.lw-sheet .lw-live{font-size:11.5px;padding:2px 8px}
+.lw-sheet-time{font-size:12.5px;color:var(--muted);font-weight:600;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lw-sheet-time b{color:#cf142b;font-weight:800}
+.lw-close{margin-left:auto;flex:none;width:44px;height:44px;border-radius:50%;
+  border:1.5px solid var(--line);background:#fff;color:var(--ink);
+  font-size:21px;line-height:1;cursor:pointer}
+.lw-close:hover,.lw-close:focus-visible{border-color:#cf142b;color:#cf142b}
+.lw-sheet h3{margin:10px 0 0;font-family:"Noto Serif Tamil",serif;
+  font-weight:800;font-size:22px;line-height:1.42;overflow-wrap:break-word}
+.lw-summary{margin:12px 0 0;font-size:16.5px;line-height:1.68;color:#2c2c2c;
+  overflow-wrap:break-word}
+.lw-summary-empty{color:var(--muted);font-size:15px}
+.lw-sheet-foot{display:flex;align-items:center;gap:8px;margin-top:18px;
+  padding-top:14px;border-top:1px solid #efe8d8}
+.lw-nav{flex:none;min-height:44px;padding:8px 16px;border-radius:999px;
+  border:1.5px solid #cf142b;background:#fff;color:#a31621;
+  font-family:"Noto Sans Tamil",system-ui,sans-serif;
+  font-weight:800;font-size:14.5px;cursor:pointer}
+.lw-nav.next{background:#cf142b;color:#fff}
+.lw-nav:disabled{opacity:.35;cursor:default}
+.lw-nav:focus-visible,.lw-close:focus-visible{outline:2px solid var(--red);
+  outline-offset:2px}
+.lw-dots{display:flex;align-items:center;gap:4px;margin:0 auto;min-width:0}
+.lw-dots i{width:6px;height:6px;border-radius:999px;background:#ddd6c6;flex:none}
+.lw-dots i.on{width:14px;background:#cf142b}
+.lw-count{flex:none;font-size:13px;color:var(--muted);font-weight:700;
+  white-space:nowrap}
+@media(min-width:641px){
+  .lw-sheet{bottom:22px;width:calc(100% - 40px);border-radius:18px}
+}
 .lw-clock{color:var(--muted);font-weight:600;white-space:nowrap}
 .lw-empty{position:relative;padding:10px 2px 12px 26px;color:var(--muted);
   font-family:"Noto Sans Tamil",system-ui,sans-serif;font-size:14.5px;font-weight:600}
@@ -210,18 +239,24 @@ a.lw-jump{display:inline-flex;align-items:center;text-decoration:none}
   padding:5px 12px;font-family:"Noto Sans Tamil",system-ui,sans-serif;
   font-size:13.5px;font-weight:700;color:var(--ink);min-height:36px}
 .lw-retry:hover,.lw-retry:focus-visible{border-color:var(--red);color:var(--red)}
-.card.lw-flash{outline:2px solid #cf142b;outline-offset:-2px}
 @media(max-width:640px){
   .lw-head{padding:8px 12px 5px;gap:2px 8px}
   .lw-head h2{font-size:17px}
-  .lw-sub{order:3;flex:1 1 100%;text-align:left;font-size:12.5px}
   .lw-list{padding:1px 12px 4px}
   .lw-list::before{left:17px}
   .lw-head-line{font-size:15.5px}
   .lw-btn{padding:6px 22px 6px 2px}
   .lw-meta{font-size:12px}
+  .lw-sheet{padding-left:16px;padding-right:16px}
+  .lw-sheet h3{font-size:20px}
+  .lw-summary{font-size:16px}
+  .lw-nav{padding:8px 11px;font-size:13.5px}
 }
-@media print{#livewire{border-top-color:#000}.lw-chev,.lw-jump{display:none}}
+@media(prefers-reduced-motion:reduce){
+  .lw-live i,.lw-item,.lw-item:first-child .lw-node{animation:none}
+  .lw-backdrop,.lw-sheet{transition:none}
+}
+@media print{#livewire{border-top-color:#000}.lw-chev,.lw-backdrop,.lw-sheet{display:none}}
 
 /* Cards — main edition story boxes: square 1.5px hairline
    boxes, gap 10, serif headings, kicker meta line */
@@ -364,14 +399,14 @@ footer .end .ic{width:14px;height:14px;vertical-align:-2px}
   </div>
 
 
-  <!-- Live Wire: latest 6 from the collector API feed
-       (../livewire.json), real published timestamps,
-       tap an item to expand it -->
+  <!-- Live Wire, same as main: latest 6 Tamil-only items for
+       the selected direction, real published timestamps, no
+       source; tap a headline for the summary bubble. The feed
+       auto-refreshes every 60 seconds. -->
   <section id="livewire" aria-label="உடனடிச் செய்திகள்">
     <div class="lw-head">
       <span class="lw-live"><i aria-hidden="true"></i>நேரடி</span>
       <h2>உடனடிச் செய்திகள்</h2>
-      <span class="lw-sub" id="lwSub">தமிழ்நாடு · சமீபத்திய 6</span>
     </div>
     <ol class="lw-list" id="lwList"><li class="lw-empty">நேரடிச் செய்திகள் ஏற்றப்படுகிறது…</li></ol>
   </section>
@@ -1445,13 +1480,20 @@ function renderDirectionList(){
   });
 }
 
-/* Live Wire: latest 6 from the collector API feed at
-   ../livewire.json (published beside the main edition),
-   newest first, with each story's real published timestamp.
-   Never the edition's already-published stories and never
-   sample times: if the feed cannot be loaded, the panel
-   says so and offers a retry. The feed is re-fetched every
-   5 minutes so new collector items appear without a reload.
+/* Live Wire: same behaviour as the main edition. Latest 6
+   Tamil-only items from the collector feed, newest first,
+   with each story's real published timestamp; no source is
+   shown and tapping a headline opens a bottom-sheet bubble
+   with a crisp 3–5 line summary, close and prev/next.
+   Choosing a direction changes the wire: items naming that
+   direction's districts/towns come first, then statewide
+   items (no other direction named); items clearly belonging
+   to another direction are left out. The page polls the feed
+   every 60 seconds (cache-busted, no-store) and refetches on
+   visibility/focus/online, so new items appear without a
+   browser refresh; the collector updates the feed itself
+   every 15 minutes. Never the edition's already-published
+   stories and never sample times.
 
    Relevance filter (tightened 30 Dec 2026 after unrelated
    items such as general-knowledge trivia reached the wire):
@@ -1466,15 +1508,13 @@ function renderDirectionList(){
    items, and near-duplicates of a story already on the wire.
    Fewer than 6 relevant items shows fewer than 6 — the wire
    is never padded with unrelated articles. */
-var WIRE_CAT_COLOURS = ["#a31621","#0b6bcb","#1e7a46","#b25f00","#6b3fa0","#0e7c86","#9c2b6e"];
-var WIRE_SOURCES = {
-  "GoogleNewsTamil":"Google News", "GoogleNewsTN":"Google News",
-  "HinduTN":"The Hindu", "DinamalarGN":"தினமலர்",
-  "HinduTamilGN":"இந்து தமிழ்", "News18TamilGN":"News18 Tamil"
-};
-var wireOpen = -1;
-var wireItems = null; /* null = loading, [] = unavailable */
+var wireItems = null; /* null = loading, [] = none for direction */
+var wireAll = null;   /* every parsed feed item, before direction pick */
 var wireFilteredOut = false; /* feed loaded, nothing relevant */
+var wireSig = "";
+var wireSheetIdx = -1, wireSheetId = null, wireSheetSig = "";
+var wireSheetEl = null, wireBackdropEl = null, wireLastBtn = null;
+var wireLastFetch = 0, wireFetching = false;
 
 /* --- Live Wire relevance filter --- */
 function wireEscRe(s){ return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
@@ -1641,6 +1681,57 @@ function wireNearDuplicate(tokens, keptTokens){
   return false;
 }
 
+/* Places per direction, for choosing the wire by direction:
+   the direction's districts plus its well-known towns and
+   short forms, with stems for inflected forms
+   (விழுப்புரத்தில், செங்கல்பட்டில், புதுக்கோட்டையில்). */
+var WIRE_PLACES = {
+  north: ["ஸ்ரீபெரும்புதூர்","தாம்பரம்","ஆவடி","அம்பத்தூர்","அரக்கோணம்",
+    "காட்பாடி","ஆம்பூர்","வாணியம்பாடி","திண்டிவனம்","சென்னை மெட்ரோ",
+    "விழுப்புர","காஞ்சிபுர","செங்கல்பட்ட"],
+  south: ["நெல்லை","இராமேஸ்வரம்","சிவகாசி","காரைக்குடி","பரமக்குடி",
+    "சாத்தூர்","கோவில்பட்டி","திருச்செந்தூர்","நாகர்கோவில்",
+    "அம்பாசமுத்திரம்","சங்கரன்கோவில்","பத்தமடை","பெரியகுளம்","கம்பம்",
+    "ஆண்டிப்பட்டி","உசிலம்பட்டி","திருமங்கலம்","ஆர்.எஸ்.மங்கலம்",
+    "இராமநாதபுர"],
+  west: ["கோவை","ஊட்டி","ஏற்காடு","ஒசூர்","பொள்ளாச்சி","மேட்டுப்பாளையம்",
+    "காங்கேயம்","தாராபுரம்","பல்லடம்","அவினாசி","சத்தியமங்கலம்",
+    "கோபிசெட்டிபாளையம்","பெருந்துறை","ராசிபுரம்","திருச்செங்கோடு",
+    "குமாரபாளையம்","ஆத்தூர்","மேட்டூர்","ஓமலூர்","சங்ககிரி","அரூர்",
+    "பாலக்கோடு","பென்னாகரம்","ஒகேனக்கல்"],
+  east: ["தஞ்சை","கும்பகோணம்","சிதம்பரம்","வேளாங்கண்ணி","நெய்வேலி",
+    "சீர்காழி","மன்னார்குடி","பட்டுக்கோட்டை","நாகப்பட்டின"],
+  central: ["திருச்சி","பழனி","கொடைக்கானல்","நிலக்கோட்டை",
+    "ஒட்டன்சத்திரம்","புதுக்கோட்ட"]
+};
+var WIRE_DIR_RE = {};
+DIRECTIONS.forEach(function(d){
+  WIRE_DIR_RE[d.id] = wireTaRe(d.districts.concat(WIRE_PLACES[d.id] || []));
+});
+function wireDirectionsOf(text){
+  var out = [];
+  DIRECTIONS.forEach(function(d){
+    if (WIRE_DIR_RE[d.id].test(text)) out.push(d.id);
+  });
+  return out;
+}
+/* Tamil only, as on main: an English headline is discarded
+   even when it is the same story as a Tamil one. A short
+   English prefix before "|" (e.g. "Pongal Cash Announcement |")
+   is dropped when the rest is Tamil. */
+function wireTamilTitle(title){
+  var t = title;
+  var pipe = t.indexOf("|");
+  if (pipe > 0) {
+    var before = t.slice(0, pipe), after = t.slice(pipe + 1).trim();
+    if (!/[\u0B80-\u0BFF]/.test(before) &&
+        (after.match(/[\u0B80-\u0BFF]/g) || []).length >= 10) t = after;
+  }
+  var ta = (t.match(/[\u0B80-\u0BFF]/g) || []).length;
+  var en = (t.match(/[A-Za-z]/g) || []).length;
+  return ta >= 10 && ta > en ? t : null;
+}
+
 function agoLabel(mins){
   if (mins < 1) return "இப்போதுதான்";
   if (mins < 60) return mins + " நிமிடங்களுக்கு முன்";
@@ -1665,119 +1756,332 @@ function istClock(ts){
     return (sameDay ? "" : dayFmt.format(d) + ", ") + time + " IST";
   } catch (e) { return ""; }
 }
-function catColour(cat){
-  var n = 0;
-  for (var i = 0; i < cat.length; i++) n = (n * 31 + cat.charCodeAt(i)) >>> 0;
-  return WIRE_CAT_COLOURS[n % WIRE_CAT_COLOURS.length];
+/* Crisp 3–5 line summary for the news bubble: plain text,
+   no repeated headline, no source name, at most five
+   sentences, Tamil only. */
+function cleanSummary(raw, title){
+  if (typeof raw !== "string") return "";
+  var s = raw.replace(/<[^>]*>/g, " ")
+    .replace(/&#(\d+);/g, function(_, n){ return String.fromCharCode(+n); })
+    .replace(/&nbsp;/gi, " ").replace(/&quot;/gi, '"')
+    .replace(/&#39;|&apos;/gi, "'").replace(/&lt;/gi, "<")
+    .replace(/&gt;/gi, ">").replace(/&amp;/gi, "&")
+    .replace(/\s+/g, " ").trim();
+  if (!s) return "";
+  if (title) {
+    var at = s.toLowerCase().indexOf(title.toLowerCase());
+    if (at >= 0 && at < 80)
+      s = s.slice(at + title.length).replace(/^[\s\-–—:·|]+/, "").trim();
+  }
+  /* a leftover publisher name is not a summary, and no
+     source is ever shown */
+  s = s.replace(/\s*[-–—·|]?\s*(News18 Tamil|Hindu Tamil Thisai|The Hindu|Google News|Dinamalar|தினமலர்|இந்து தமிழ்)\s*$/i, "").trim();
+  if (!s || s.toLowerCase() === String(title || "").toLowerCase()) return "";
+  var ta = (s.match(/[\u0B80-\u0BFF]/g) || []).length;
+  var en = (s.match(/[A-Za-z]/g) || []).length;
+  if (ta < 20 || ta <= en) return ""; /* Tamil only, real summary */
+  var sentences = s.match(/[^.!?…]+[.!?…]+["”']?/g) || [s];
+  var out = "";
+  for (var i = 0; i < sentences.length && i < 5; i++) {
+    var next = (out + " " + sentences[i].trim()).trim();
+    if (out && next.length > 520) break;
+    out = next;
+  }
+  if (out.length > 560) out = out.slice(0, 557).replace(/\s+\S*$/, "") + "…";
+  return out;
 }
-/* Google News titles end " - Publisher": show the publisher as
-   the source and keep the headline clean. */
+/* Google News titles end " - Publisher": strip it — no source
+   is shown. The summary comes from the collector feed. */
 function wireItem(raw){
   if (!raw || !raw.title || !raw.published) return null;
   var ts = Date.parse(raw.published);
   if (isNaN(ts)) return null;
   if (ts > Date.now() + 30 * 60000) return null; /* future-dated */
-  var title = String(raw.title).trim(), source = WIRE_SOURCES[raw.source] || raw.source || "";
+  var title = String(raw.title).trim();
   var m = title.match(/^(.*\S)\s+-\s+([^-.!?]{2,60})$/);
-  if (m) { title = m[1]; source = m[2].trim(); }
+  if (m) title = m[1];
+  var pipe = title.match(/^(.*\S)\s*\|\s*[^|.!?]{2,40}$/);
+  if (pipe && pipe[1].length >= 12 &&
+      (pipe[1].match(/[\u0B80-\u0BFF]/g) || []).length >= 10) {
+    title = pipe[1].trim();
+  }
+  title = wireTamilTitle(title); /* English discarded */
+  if (!title) return null;
   if (!wireRelevant(title, raw.source)) return null;
-  var link = (typeof raw.link === "string" && /^https?:\/\//i.test(raw.link)) ? raw.link : "";
-  return { title: title, source: source, link: link, ts: ts, id: raw.id || title };
+  var summary = cleanSummary(
+    raw.summary || raw.brief || raw.description || raw.excerpt || raw.body || "",
+    title);
+  return { title: title, summary: summary, ts: ts,
+           id: raw.id || title,
+           dirs: wireDirectionsOf(title + " " + summary) };
 }
 
+function wireSignature(items){
+  return current + "::" + items.map(function(x){
+    return x.id + "@" + x.ts + ":" + (x.summary ? x.summary.length : 0);
+  }).join("|");
+}
+/* Pick the wire for the chosen direction from the parsed
+   feed: that direction's items first (newest first), then
+   statewide items naming no other direction, latest 6,
+   near-duplicates suppressed. Fewer than 6 shows fewer —
+   the wire is never padded with another direction's news. */
+function pickWireItems(){
+  if (!wireAll) return null;
+  var mine = [], statewide = [];
+  wireAll.forEach(function(item){
+    if (item.dirs.indexOf(current) >= 0) mine.push(item);
+    else if (!item.dirs.length) statewide.push(item);
+  });
+  var kept = [], keptTokens = [];
+  mine.concat(statewide).forEach(function(item){
+    if (kept.length >= 6) return;
+    var tokens = wireTokens(item.title);
+    if (wireNearDuplicate(tokens, keptTokens)) return;
+    kept.push(item); keptTokens.push(tokens);
+  });
+  return kept;
+}
+function applyWireDirection(){
+  if (!wireAll) { renderLiveWire(); return; }
+  var kept = pickWireItems();
+  var sig = wireSignature(kept);
+  wireItems = kept;
+  if (sig !== wireSig) {
+    wireSig = sig;
+    closeWireBubble();
+    renderLiveWire();
+  } else {
+    tickWireAgo();
+  }
+}
 function renderLiveWire(){
   if (wireItems === null) {
-    $("lwSub").textContent = "தமிழ்நாடு · சமீபத்திய 6";
     $("lwList").innerHTML = '<li class="lw-empty">நேரடிச் செய்திகள் ஏற்றப்படுகிறது…</li>';
     return;
   }
   if (!wireItems.length) {
-    $("lwSub").textContent = "தமிழ்நாடு · சமீபத்திய 6";
+    closeWireBubble();
     $("lwList").innerHTML = '<li class="lw-empty">'
       + (wireFilteredOut
-        ? "தமிழ்நாடு தொடர்பான சமீபத்திய செய்திகள் இப்போது இல்லை."
+        ? DIR[current].name + " திசைக்கான உடனடிச் செய்திகள் இப்போது இல்லை."
         : "நேரடிச் செய்திகள் இப்போது கிடைக்கவில்லை.")
       + '<button type="button" class="lw-retry" id="lwRetry">மீண்டும் முயற்சி</button></li>';
-    $("lwRetry").onclick = function(){ wireItems = null; renderLiveWire(); loadLiveWire(); };
+    $("lwRetry").onclick = function(){ refreshLiveWire(true); };
     return;
   }
-  $("lwSub").textContent = "தமிழ்நாடு · சமீபத்திய " + wireItems.length;
   $("lwList").innerHTML = wireItems.map(function(c, i){
-    var open = (i === wireOpen);
-    return '<li class="lw-item' + (open ? " open" : "") + '">'
+    return '<li class="lw-item">'
       + '<span class="lw-node" aria-hidden="true"></span>'
-      + '<button type="button" class="lw-btn" data-wire="' + i + '" aria-expanded="' + open + '">'
+      + '<button type="button" class="lw-btn" data-wire="' + i + '" aria-haspopup="dialog">'
       + '<span class="lw-meta"><span class="lw-ago" data-ago="' + i + '">'
       + agoLabel(wireMinsAgo(c)) + "</span>"
       + '<span class="lw-clock">' + esc(istClock(c.ts)) + "</span>"
-      + (c.source
-        ? '<span class="lw-cat"><i style="background:' + catColour(c.source) + '"></i>'
-          + esc(c.source) + "</span>"
-        : "")
       + "</span>"
       + '<span class="lw-head-line">' + esc(c.title) + "</span>"
-      + '<span class="lw-chev" aria-hidden="true">⌄</span></button>'
-      + (open
-        ? '<div class="lw-body">'
-          + (c.source ? '<p class="lw-src">' + esc(c.source) + " · " + esc(istClock(c.ts)) + "</p>" : "")
-          + (c.link
-            ? '<a class="lw-jump" href="' + esc(c.link) + '" target="_blank" rel="noopener noreferrer">மூலச் செய்தியைப் படிக்க →</a>'
-            : "")
-          + "</div>"
-        : "")
+      + '<span class="lw-chev" aria-hidden="true">›</span></button>'
       + "</li>";
   }).join("");
   Array.prototype.forEach.call($("lwList").querySelectorAll(".lw-btn"), function(b){
     b.onclick = function(){
-      var i = parseInt(b.getAttribute("data-wire"), 10);
-      wireOpen = (wireOpen === i) ? -1 : i;
-      renderLiveWire();
+      openWireBubble(parseInt(b.getAttribute("data-wire"), 10), b);
     };
   });
 }
 
-function loadLiveWire(){
-  fetch("../livewire.json?t=" + Date.now(), { cache: "no-store" })
-    .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(function(data){
-      var raw = Array.isArray(data) ? data : (data.items || data.stories || []);
-      var seen = {}, items = [];
-      raw.forEach(function(x){
-        var item = wireItem(x); /* relevance filter inside */
-        if (!item) return;
-        var key = item.title.toLowerCase().replace(/\s+/g, " ");
-        if (seen[item.id] || seen[key]) return;
-        seen[item.id] = 1; seen[key] = 1; items.push(item);
-      });
-      items.sort(function(a, b){ return b.ts - a.ts; });
-      var kept = [], keptTokens = [];
-      items.forEach(function(item){
-        if (kept.length >= 6) return;
-        var tokens = wireTokens(item.title);
-        if (wireNearDuplicate(tokens, keptTokens)) return;
-        kept.push(item); keptTokens.push(tokens);
-      });
-      wireItems = kept;
-      wireFilteredOut = raw.length > 0 && kept.length === 0;
-      if (wireOpen >= wireItems.length) wireOpen = -1;
-      renderLiveWire();
-    })
-    .catch(function(){
-      if (!wireItems || !wireItems.length) {
-        wireItems = []; wireFilteredOut = false; renderLiveWire();
-      }
-    });
+/* ---- News bubble (bottom sheet), same as main ---- */
+function openWireBubble(i, btn){
+  if (!wireItems || !wireItems[i]) return;
+  wireSheetIdx = i; wireSheetId = wireItems[i].id; wireLastBtn = btn || null;
+  if (!wireSheetEl) buildWireBubble();
+  renderWireBubble();
+  document.body.style.overflow = "hidden";
+  requestAnimationFrame(function(){
+    if (wireBackdropEl) wireBackdropEl.classList.add("show");
+    if (wireSheetEl) wireSheetEl.classList.add("show");
+  });
+  var c = wireSheetEl.querySelector(".lw-close");
+  if (c) c.focus({preventScroll: true});
 }
-loadLiveWire();
-setInterval(loadLiveWire, 5 * 60000);
-/* keep the time-ago labels honest while the page stays open */
-setInterval(function(){
+function buildWireBubble(){
+  wireBackdropEl = document.createElement("div");
+  wireBackdropEl.className = "lw-backdrop";
+  wireBackdropEl.addEventListener("click", closeWireBubble);
+  wireSheetEl = document.createElement("div");
+  wireSheetEl.className = "lw-sheet";
+  wireSheetEl.setAttribute("role", "dialog");
+  wireSheetEl.setAttribute("aria-modal", "true");
+  wireSheetEl.setAttribute("aria-labelledby", "lwSheetTitle");
+  document.body.appendChild(wireBackdropEl);
+  document.body.appendChild(wireSheetEl);
+  document.addEventListener("keydown", wireBubbleKeys);
+  var tx = 0, ty = 0;
+  wireSheetEl.addEventListener("touchstart", function(e){
+    var t = e.changedTouches[0]; tx = t.clientX; ty = t.clientY;
+  }, {passive: true});
+  wireSheetEl.addEventListener("touchend", function(e){
+    var t = e.changedTouches[0], dx = t.clientX - tx, dy = t.clientY - ty;
+    if (Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.4)
+      stepWireBubble(dx < 0 ? 1 : -1);        /* swipe: next / prev */
+    else if (dy > 72 && Math.abs(dy) > Math.abs(dx) * 1.4 &&
+             wireSheetEl.scrollTop <= 0)
+      closeWireBubble();                      /* swipe down: close */
+  }, {passive: true});
+}
+function renderWireBubble(){
+  var c = wireItems && wireItems[wireSheetIdx];
+  if (!c || !wireSheetEl) return;
+  wireSheetSig = c.id + ":" + wireSheetIdx + "/" + wireItems.length + ":" +
+                 (c.summary ? c.summary.length : 0);
+  var dots = wireItems.map(function(_, j){
+    return '<i class="' + (j === wireSheetIdx ? "on" : "") + '"></i>';
+  }).join("");
+  wireSheetEl.innerHTML =
+    '<div class="lw-grab" aria-hidden="true"></div>'
+    + '<div class="lw-sheet-top">'
+    + '<span class="lw-live"><i aria-hidden="true"></i>நேரடி</span>'
+    + '<span class="lw-sheet-time"><b data-sheet-ago>'
+    + esc(agoLabel(wireMinsAgo(c))) + "</b> · "
+    + esc(istClock(c.ts).replace(/ IST$/, ""))
+    + "</span>"
+    + '<button type="button" class="lw-close" aria-label="மூடு · Close">×</button>'
+    + "</div>"
+    + '<h3 id="lwSheetTitle">' + esc(c.title) + "</h3>"
+    + (c.summary
+        ? '<p class="lw-summary">' + esc(c.summary) + "</p>"
+        : '<p class="lw-summary lw-summary-empty">'
+          + "இந்தச் செய்தியின் சுருக்கம் இன்னும் வரவில்லை.</p>")
+    + '<div class="lw-sheet-foot">'
+    + '<button type="button" class="lw-nav prev"'
+    + (wireSheetIdx <= 0 ? " disabled" : "")
+    + ' aria-label="முந்தைய உடனடிச் செய்தி">‹ முந்தைய</button>'
+    + '<span class="lw-dots" aria-hidden="true">' + dots + "</span>"
+    + '<span class="lw-count">' + (wireSheetIdx + 1) + " / "
+    + wireItems.length + "</span>"
+    + '<button type="button" class="lw-nav next"'
+    + (wireSheetIdx >= wireItems.length - 1 ? " disabled" : "")
+    + ' aria-label="அடுத்த உடனடிச் செய்தி">அடுத்த செய்தி ›</button>'
+    + "</div>";
+  wireSheetEl.querySelector(".lw-close").onclick = closeWireBubble;
+  var prev = wireSheetEl.querySelector(".lw-nav.prev");
+  var next = wireSheetEl.querySelector(".lw-nav.next");
+  if (prev) prev.onclick = function(){ stepWireBubble(-1); };
+  if (next) next.onclick = function(){ stepWireBubble(1); };
+  wireSheetEl.scrollTop = 0;
+}
+function stepWireBubble(d){
+  var i = wireSheetIdx + d;
+  if (!wireItems || i < 0 || i >= wireItems.length) return;
+  wireSheetIdx = i; wireSheetId = wireItems[i].id;
+  renderWireBubble();
+  var btn = wireSheetEl.querySelector(d > 0 ? ".lw-nav.next" : ".lw-nav.prev");
+  if (btn && !btn.disabled) btn.focus({preventScroll: true});
+  else wireSheetEl.querySelector(".lw-close").focus({preventScroll: true});
+}
+function closeWireBubble(){
+  if (!wireSheetEl) return;
+  var el = wireSheetEl, bd = wireBackdropEl;
+  wireSheetEl = wireBackdropEl = null;
+  wireSheetIdx = -1; wireSheetId = null; wireSheetSig = "";
+  el.classList.remove("show");
+  if (bd) bd.classList.remove("show");
+  document.body.style.overflow = "";
+  document.removeEventListener("keydown", wireBubbleKeys);
+  setTimeout(function(){ el.remove(); if (bd) bd.remove(); }, 340);
+  if (wireLastBtn) wireLastBtn.focus();
+}
+function wireBubbleKeys(e){
+  if (!wireSheetEl) return;
+  if (e.key === "Escape") closeWireBubble();
+  else if (e.key === "ArrowRight") stepWireBubble(1);
+  else if (e.key === "ArrowLeft") stepWireBubble(-1);
+}
+/* Feed refreshed under an open bubble: stay on the same
+   story, or close if it has left the wire. */
+function syncWireBubble(){
+  if (!wireSheetEl || !wireItems) return;
+  var idx = -1;
+  wireItems.forEach(function(x, j){ if (x.id === wireSheetId) idx = j; });
+  if (idx < 0) { closeWireBubble(); return; }
+  wireSheetIdx = idx;
+  var c = wireItems[idx];
+  var sig = c.id + ":" + idx + "/" + wireItems.length + ":" +
+            (c.summary ? c.summary.length : 0);
+  if (sig !== wireSheetSig) renderWireBubble();
+}
+function tickWireAgo(){
   if (!wireItems) return;
   Array.prototype.forEach.call($("lwList").querySelectorAll("[data-ago]"), function(el){
     var i = parseInt(el.getAttribute("data-ago"), 10);
     if (wireItems[i]) el.textContent = agoLabel(wireMinsAgo(wireItems[i]));
   });
-}, 60000);
+  var sheetAgo = document.querySelector("[data-sheet-ago]");
+  if (sheetAgo && wireItems[wireSheetIdx])
+    sheetAgo.textContent = agoLabel(wireMinsAgo(wireItems[wireSheetIdx]));
+}
+
+/* Same feed sources as main, freshest first; ../livewire.json
+   is the copy published beside the main edition. */
+var WIRE_SOURCES_URLS = [
+  "https://raw.githubusercontent.com/sak-world/iNEWS/main/tn-ta/livewire.json",
+  "https://sak-world.github.io/iNEWS/tn-ta/livewire.json",
+  "../livewire.json"
+];
+function loadWireFrom(i, anyLoaded){
+  if (i >= WIRE_SOURCES_URLS.length) {
+    wireFetching = false;
+    if (!wireAll) {
+      wireItems = []; wireFilteredOut = anyLoaded; renderLiveWire();
+    }
+    return;
+  }
+  fetch(WIRE_SOURCES_URLS[i] + "?t=" + Date.now(), { cache: "no-store" })
+    .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function(data){
+      var raw = Array.isArray(data) ? data : (data.items || data.stories || []);
+      var seen = {}, items = [];
+      raw.forEach(function(x){
+        var item = wireItem(x); /* Tamil-only + relevance inside */
+        if (!item) return;
+        var key = item.title.toLowerCase().replace(/\s+/g, " ");
+        if (seen[item.id] || seen[key]) return;
+        seen[item.id] = 1; seen[key] = 1; items.push(item);
+      });
+      if (!items.length) { loadWireFrom(i + 1, true); return; }
+      wireFetching = false;
+      items.sort(function(a, b){ return b.ts - a.ts; });
+      wireAll = items;
+      wireFilteredOut = false;
+      var kept = pickWireItems();
+      var sig = wireSignature(kept);
+      wireItems = kept;
+      wireFilteredOut = kept.length === 0;
+      if (sig !== wireSig) {
+        wireSig = sig;
+        renderLiveWire();
+        syncWireBubble();
+      } else {
+        tickWireAgo();
+      }
+    })
+    .catch(function(){ loadWireFrom(i + 1, anyLoaded); });
+}
+function refreshLiveWire(force){
+  var now = Date.now();
+  if (wireFetching) return;
+  if (!force && now - wireLastFetch < 20000) return;
+  wireLastFetch = now;
+  wireFetching = true;
+  loadWireFrom(0, false);
+}
+refreshLiveWire(true);
+setInterval(function(){ refreshLiveWire(false); }, 60000);
+setInterval(tickWireAgo, 30000);
+document.addEventListener("visibilitychange", function(){
+  if (!document.hidden) { tickWireAgo(); refreshLiveWire(false); }
+});
+window.addEventListener("focus", function(){ refreshLiveWire(false); });
+window.addEventListener("online", function(){ refreshLiveWire(true); });
 
 function selectDirection(id, scroll){
   current = id;
@@ -1796,6 +2100,8 @@ function selectDirection(id, scroll){
       + "<ul>"+c.pts.map(function(p){return "<li>"+esc(p)+"</li>";}).join("")+"</ul>"
       + "</article>";
   }).join("");
+  applyWireDirection();
+  refreshLiveWire(false);
   setupReveal();
   scheduleUpdate();
   if(scroll){
