@@ -24,5 +24,5 @@ for src,url in FEEDS.items():
 seen={}; 
 for x in out: seen.setdefault(x['id'],x)
 items=list(seen.values())
-p=pathlib.Path.home()/'workspace/inews/collector/pool.json'; p.write_text(json.dumps({'collected_at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'count':len(items),'items':items},ensure_ascii=False,indent=1))
+p=pathlib.Path('collector/pool.json'); p.write_text(json.dumps({'collected_at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'count':len(items),'items':items},ensure_ascii=False,indent=1))
 print('pool',len(items),p)

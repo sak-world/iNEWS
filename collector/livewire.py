@@ -1,5 +1,5 @@
 import json,pathlib,email.utils,re
-root=pathlib.Path.home()/'workspace/inews'; d=json.loads((root/'collector/pool.json').read_text())
+root=pathlib.Path('.'); d=json.loads((root/'collector/pool.json').read_text())
 def ts(x):
  try:return email.utils.parsedate_to_datetime(x['published']).timestamp()
  except:return 0
