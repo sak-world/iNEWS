@@ -942,9 +942,12 @@
   }
 
   /* ===== archive date picker (Elite, 29 Dec 2026) =====
-     The top calendar icon (and its date) is a button opening a
-     native date picker: 29 Dec 2026 to today. Visually identical
-     to the plain date line it replaces. */
+     The top calendar icon (and its date) is a button opening an
+     archive calendar: 29 Dec 2026 to today. Visually identical
+     to the plain date line it replaces.
+     Custom calendar, not a native date input (fixed 30 Dec 2026):
+     iOS Safari's native picker ignores min/max, so future dates
+     stayed selectable. Here out-of-range days are disabled. */
   .cal-btn{display:inline-flex;align-items:center;gap:6px;min-width:0;
     margin:0;padding:4px 2px;border:0;background:none;cursor:pointer;
     font:inherit;color:inherit;letter-spacing:inherit;text-align:center;
@@ -952,10 +955,47 @@
   .cal-btn .ic{flex:0 0 auto}
   .mast-dates-mobile .cal-btn .ic{margin-right:0}
   .cal-btn:focus-visible{outline:2px solid var(--red);outline-offset:2px}
-  /* the date input itself stays out of sight; the button opens
-     its picker via showPicker() */
-  .cal-input{position:fixed;top:8px;left:50%;width:24px;height:24px;
-    margin:0;padding:0;border:0;opacity:0;pointer-events:none}
+  .cal-backdrop{position:fixed;inset:0;z-index:60;background:rgba(23,19,12,.45)}
+  .cal-pop{position:fixed;z-index:61;top:64px;left:50%;
+    transform:translateX(-50%);width:min(340px,calc(100vw - 24px));
+    background:var(--paper);color:var(--ink);
+    border:2px solid var(--ink);outline:1px solid var(--ink);outline-offset:3px;
+    padding:14px 16px 12px;
+    font-family:"Noto Sans Tamil","Segoe UI",system-ui,sans-serif}
+  .cal-head{display:flex;align-items:center;justify-content:space-between;
+    gap:8px;border-bottom:1px solid var(--hair);padding-bottom:8px}
+  .cal-title{font-family:"Noto Serif Tamil",serif;font-weight:800;
+    font-size:1.02rem}
+  .cal-title small{display:block;font-family:"Playfair Display",Georgia,serif;
+    font-weight:700;font-size:.72rem;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--muted)}
+  .cal-close{flex:0 0 auto;width:36px;height:36px;border:1px solid var(--hair);
+    background:none;color:inherit;font-size:1.15rem;line-height:1;cursor:pointer}
+  .cal-nav{display:flex;align-items:center;justify-content:space-between;
+    margin:10px 0 6px}
+  .cal-month{font-weight:700;font-size:.98rem;text-align:center}
+  .cal-arrow{width:38px;height:38px;border:1px solid var(--hair);background:none;
+    color:inherit;font-size:1.05rem;line-height:1;cursor:pointer}
+  .cal-arrow:disabled{opacity:.3;cursor:not-allowed}
+  .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+  .cal-dow{text-align:center;font-size:.74rem;font-weight:700;color:var(--muted);
+    padding:3px 0}
+  .cal-day{min-height:40px;border:1px solid transparent;background:none;
+    color:inherit;font:inherit;font-size:.95rem;cursor:pointer;padding:0}
+  .cal-day:hover:not(:disabled){border-color:var(--hair);background:var(--paper2)}
+  .cal-day:disabled{color:#b7ab90;cursor:not-allowed;text-decoration:line-through}
+  .cal-day.is-today{border-color:var(--red);color:var(--red);font-weight:800}
+  .cal-day.is-current{background:var(--ink);color:var(--paper);font-weight:800}
+  .cal-day.is-current.is-today{background:var(--red);border-color:var(--red);
+    color:#fff}
+  .cal-blank{min-height:40px}
+  .cal-foot{margin-top:10px;border-top:1px solid var(--hair);padding-top:10px}
+  .cal-today{width:100%;min-height:42px;border:1.5px solid var(--red);
+    background:none;color:var(--red);font:inherit;font-weight:800;
+    font-size:.95rem;cursor:pointer}
+  .cal-today:hover{background:var(--red);color:#fff}
+  .cal-close:focus-visible,.cal-arrow:focus-visible,.cal-day:focus-visible,
+  .cal-today:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -1224,14 +1264,30 @@
 </script>
 <script>
 (function () {
-  /* Archive date picker (Elite, 29 Dec 2026): tapping the top
-     calendar icon (desktop top line, mobile date line) opens a
-     native date picker from the first archived edition,
-     29 Dec 2026, to today (IST, the edition's timezone).
-     A past date loads that archive edition; today loads live. */
+  /* Archive date picker (Elite, 29 Dec 2026; fixed 30 Dec 2026):
+     tapping the top calendar icon (desktop top line, mobile date
+     line) opens a custom archive calendar from the first archived
+     edition, 29 Dec 2026, to today (IST, the edition's timezone).
+     A past date loads that archive edition; today loads live.
+     Custom calendar because iOS Safari's native date picker
+     ignores min/max, leaving future dates selectable; here they
+     are rendered disabled, and go() re-checks the range anyway.
+     Returning to today cache-busts the live URL: the bare URL
+     could be served from browser / GitHub Pages cache as
+     yesterday's edition after a late publish. */
   var btns = document.querySelectorAll(".cal-btn");
   if (!btns.length) return;
 
+  var MIN = "2026-12-29";
+  var MONTHS_TA = ["ஜனவரி","பிப்ரவரி","மார்ச்","ஏப்ரல்","மே","ஜூன்",
+    "ஜூலை","ஆகஸ்ட்","செப்டம்பர்","அக்டோபர்","நவம்பர்","டிசம்பர்"];
+  var MONTHS_EN = ["January","February","March","April","May","June",
+    "July","August","September","October","November","December"];
+  var DOW_TA = ["ஞா","தி","செ","பு","வி","வெ","ச"];
+  var DOW_EN = ["Sunday","Monday","Tuesday","Wednesday","Thursday",
+    "Friday","Saturday"];
+
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
   function todayIST() {
     /* en-CA gives YYYY-MM-DD; IST keeps "today" aligned with
        the edition date for readers in any timezone */
@@ -1242,28 +1298,9 @@
       }).format(new Date());
     } catch (e) {
       var d = new Date();
-      function p(n) { return (n < 10 ? "0" : "") + n; }
-      return d.getFullYear() + "-" + p(d.getMonth() + 1) +
-             "-" + p(d.getDate());
+      return d.getFullYear() + "-" + pad(d.getMonth() + 1) +
+             "-" + pad(d.getDate());
     }
-  }
-
-  /* Created lazily on first tap, so no invisible control sits
-     in the page; the labelled calendar button is the entry
-     point, hence aria-hidden / tabindex -1 on the input. */
-  var MIN = "2026-12-29";
-  var input = null;
-  function ensureInput() {
-    if (input) return input;
-    input = document.createElement("input");
-    input.type = "date";
-    input.className = "cal-input";
-    input.min = MIN;
-    input.setAttribute("aria-hidden", "true");
-    input.tabIndex = -1;
-    input.addEventListener("change", function () { go(input.value); });
-    document.body.appendChild(input);
-    return input;
   }
 
   /* Paths are relative so this works unchanged in the live
@@ -1271,30 +1308,169 @@
      (archive/tn-ta/YYYY-MM-DD.html), where the same picker
      then jumps between archive dates or back to live. */
   var inArchive = /\/archive\/tn-ta\//.test(location.pathname);
+  var archiveMatch = location.pathname.match(
+    /\/archive\/tn-ta\/(\d{4}-\d{2}-\d{2})\.html$/);
+  var currentDate = archiveMatch ? archiveMatch[1] : null;
+
   function go(date) {
-    if (!date || date < MIN) return;
     var today = todayIST();
-    if (date >= today) {
-      location.href = inArchive ? "../../tn-ta/" : "./";
+    /* hard guard: nothing before the first edition, and no
+       future dates, whatever the UI let through */
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date || "") ||
+        date < MIN || date > today) return;
+    if (date === today) {
+      /* cache-bust so a cached yesterday edition is never
+         served as "today" */
+      location.href = (inArchive ? "../../tn-ta/" : "./") +
+        "?edition=" + date + "&v=" + Date.now();
     } else {
       location.href = (inArchive ? "./" : "../archive/tn-ta/") +
                       date + ".html";
     }
   }
 
-  function open() {
-    ensureInput();
-    /* refresh max in case the page sat open past midnight IST;
-       clear the value so re-picking the same date still fires */
-    input.max = todayIST();
-    input.value = "";
-    if (input.showPicker) {
-      try { input.showPicker(); return; } catch (e) { /* fall through */ }
+  var backdrop = null, pop = null, lastBtn = null;
+  var viewYear = 0, viewMonth = 0; /* month 0-11 */
+
+  function monthKey(y, m) { return y * 12 + m; }
+
+  function render() {
+    var today = todayIST();
+    var t = today.split("-");
+    var todayKey = monthKey(+t[0], +t[1] - 1);
+    var minKey = monthKey(2026, 11); /* December 2026 */
+    var key = monthKey(viewYear, viewMonth);
+    if (key < minKey) { viewYear = 2026; viewMonth = 11; key = minKey; }
+    if (key > todayKey) {
+      viewYear = +t[0]; viewMonth = +t[1] - 1; key = todayKey;
     }
-    input.focus();
-    input.click();
+
+    pop.querySelector(".cal-month").textContent =
+      MONTHS_TA[viewMonth] + " " + viewYear + " · " +
+      MONTHS_EN[viewMonth] + " " + viewYear;
+    pop.querySelector(".cal-prev").disabled = key <= minKey;
+    pop.querySelector(".cal-next").disabled = key >= todayKey;
+
+    var grid = pop.querySelector(".cal-grid");
+    grid.innerHTML = "";
+    for (var i = 0; i < 7; i++) {
+      var dow = document.createElement("span");
+      dow.className = "cal-dow";
+      dow.textContent = DOW_TA[i];
+      dow.title = DOW_EN[i];
+      grid.appendChild(dow);
+    }
+    var firstDow = new Date(Date.UTC(viewYear, viewMonth, 1)).getUTCDay();
+    var days = new Date(Date.UTC(viewYear, viewMonth + 1, 0)).getUTCDate();
+    for (var b = 0; b < firstDow; b++) {
+      var blank = document.createElement("span");
+      blank.className = "cal-blank";
+      blank.setAttribute("aria-hidden", "true");
+      grid.appendChild(blank);
+    }
+    for (var d = 1; d <= days; d++) {
+      var date = viewYear + "-" + pad(viewMonth + 1) + "-" + pad(d);
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "cal-day";
+      btn.textContent = d;
+      btn.setAttribute("data-date", date);
+      if (date === today) btn.className += " is-today";
+      if (date === currentDate) btn.className += " is-current";
+      if (date < MIN || date > today) {
+        /* before the first edition, or a future date: shown
+           but not selectable */
+        btn.disabled = true;
+        btn.setAttribute("aria-label",
+          date + (date > today ? " — இன்னும் வரவில்லை" :
+                                 " — இதழ் இல்லை"));
+      } else {
+        btn.setAttribute("aria-label",
+          d + " " + MONTHS_EN[viewMonth] + " " + viewYear +
+          (date === today ? " — இன்றைய இதழ் · today's edition" :
+                            " — இதழ் · edition"));
+        (function (picked) {
+          btn.addEventListener("click", function () { go(picked); });
+        })(date);
+      }
+      grid.appendChild(btn);
+    }
   }
+
+  function close() {
+    if (backdrop) backdrop.remove();
+    if (pop) pop.remove();
+    backdrop = pop = null;
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].setAttribute("aria-expanded", "false");
+    }
+    document.removeEventListener("keydown", onKey);
+    if (lastBtn) lastBtn.focus();
+  }
+  function onKey(e) {
+    if (e.key === "Escape") close();
+  }
+
+  function open(e) {
+    lastBtn = e.currentTarget;
+    var today = todayIST();
+    /* open on the archive month being read, else today's */
+    var start = (currentDate && currentDate >= MIN &&
+                 currentDate <= today) ? currentDate : today;
+    var s = start.split("-");
+    viewYear = +s[0]; viewMonth = +s[1] - 1;
+
+    backdrop = document.createElement("div");
+    backdrop.className = "cal-backdrop";
+    backdrop.addEventListener("click", close);
+    pop = document.createElement("div");
+    pop.className = "cal-pop";
+    pop.setAttribute("role", "dialog");
+    pop.setAttribute("aria-modal", "true");
+    pop.setAttribute("aria-label",
+      "பழைய இதழ் தேர்வு செய் — Choose an archive edition");
+    pop.innerHTML =
+      '<div class="cal-head"><span class="cal-title">பழைய இதழ்' +
+      '<small>Archive editions</small></span>' +
+      '<button type="button" class="cal-close" ' +
+      'aria-label="மூடு · Close">×</button></div>' +
+      '<div class="cal-nav">' +
+      '<button type="button" class="cal-arrow cal-prev" ' +
+      'aria-label="முந்தைய மாதம் · Previous month">‹</button>' +
+      '<span class="cal-month"></span>' +
+      '<button type="button" class="cal-arrow cal-next" ' +
+      'aria-label="அடுத்த மாதம் · Next month">›</button></div>' +
+      '<div class="cal-grid"></div>' +
+      '<div class="cal-foot"><button type="button" class="cal-today">' +
+      'இன்றைய இதழ் · Today</button></div>';
+    document.body.appendChild(backdrop);
+    document.body.appendChild(pop);
+    pop.querySelector(".cal-close").addEventListener("click", close);
+    pop.querySelector(".cal-prev").addEventListener("click", function () {
+      viewMonth--; if (viewMonth < 0) { viewMonth = 11; viewYear--; }
+      render();
+    });
+    pop.querySelector(".cal-next").addEventListener("click", function () {
+      viewMonth++; if (viewMonth > 11) { viewMonth = 0; viewYear++; }
+      render();
+    });
+    pop.querySelector(".cal-today").addEventListener("click", function () {
+      go(todayIST());
+    });
+    render();
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].setAttribute("aria-expanded", "true");
+    }
+    document.addEventListener("keydown", onKey);
+    var focusDay = pop.querySelector(".cal-day.is-current:not(:disabled)") ||
+                   pop.querySelector(".cal-day.is-today:not(:disabled)") ||
+                   pop.querySelector(".cal-close");
+    focusDay.focus();
+  }
+
   for (var i = 0; i < btns.length; i++) {
+    btns[i].setAttribute("aria-haspopup", "dialog");
+    btns[i].setAttribute("aria-expanded", "false");
     btns[i].addEventListener("click", open);
   }
 })();
