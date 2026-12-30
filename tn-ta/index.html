@@ -996,6 +996,59 @@
   .cal-today:hover{background:var(--red);color:#fff}
   .cal-close:focus-visible,.cal-arrow:focus-visible,.cal-day:focus-visible,
   .cal-today:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+
+  /* ===== Live Wire, 30 Dec 2026 (Elite) =====
+     Compact vertical breaking timeline: 6 items, below the
+     Panchangam banner, above Top 5. Tap an item to expand. */
+  .live-wire{width:100%;max-width:820px;margin:18px auto 0;min-width:0;
+    font-family:"Noto Sans Tamil","Segoe UI",system-ui,sans-serif}
+  .lw-head{display:flex;align-items:center;gap:10px;margin:0 0 10px;min-width:0}
+  .lw-pulse{flex:0 0 auto;width:11px;height:11px;border-radius:50%;
+    background:#cf142b;box-shadow:0 0 0 0 rgba(207,20,43,.45);
+    animation:lw-pulse 1.8s ease-out infinite}
+  @keyframes lw-pulse{70%{box-shadow:0 0 0 9px rgba(207,20,43,0)}
+    100%{box-shadow:0 0 0 0 rgba(207,20,43,0)}}
+  .lw-head h2{font-family:"Noto Serif Tamil",serif;font-weight:800;
+    font-size:clamp(1.15rem,3.6vw,1.45rem);line-height:1.3;margin:0;color:#cf142b}
+  .lw-head h2 span{color:var(--ink);font-family:"Playfair Display",Georgia,serif;
+    font-size:.82em;letter-spacing:.04em}
+  .lw-note{margin-left:auto;flex:0 0 auto;font-size:12px;color:var(--muted)}
+  .lw-list{list-style:none;margin:0;padding:0;position:relative}
+  .lw-list::before{content:"";position:absolute;left:6px;top:14px;bottom:14px;
+    border-left:2px solid #e3d9c2}
+  .lw-item{position:relative;padding:0 0 8px 28px;min-width:0}
+  .lw-item:last-child{padding-bottom:0}
+  .lw-item::before{content:"";position:absolute;left:0;top:14px;width:14px;
+    height:14px;border-radius:50%;background:#cf142b;
+    box-shadow:0 0 0 3px #fff}
+  .lw-item details{border:1.5px solid #d9d4c7;border-radius:12px;background:#fff}
+  .lw-item summary{list-style:none;cursor:pointer;padding:9px 13px;min-width:0;
+    -webkit-tap-highlight-color:transparent}
+  .lw-item summary::-webkit-details-marker{display:none}
+  .lw-item summary:focus-visible{outline:2px solid var(--red);outline-offset:2px;
+    border-radius:12px}
+  .lw-meta{display:flex;align-items:center;gap:8px;min-width:0}
+  .lw-ago{color:#cf142b;font-weight:800;font-size:13px;white-space:nowrap}
+  .lw-cat{font-size:11.5px;font-weight:700;color:#5b6470;background:#f4f1e8;
+    border-radius:999px;padding:1px 8px;white-space:nowrap;
+    overflow:hidden;text-overflow:ellipsis}
+  .lw-chev{margin-left:auto;flex:0 0 auto;color:var(--muted);font-size:13px;
+    transition:transform .2s ease}
+  .lw-item details[open] .lw-chev{transform:rotate(180deg)}
+  .lw-title{display:block;margin-top:2px;font-weight:700;font-size:15.5px;
+    line-height:1.45;color:var(--ink);overflow-wrap:break-word}
+  .lw-body{padding:0 13px 11px;font-size:14.5px;line-height:1.6;color:#332c1e}
+  .lw-body p{margin:0}
+  .lw-ref{margin-top:6px;font-size:12.5px;font-weight:700;color:var(--red)}
+  @media(max-width:640px){
+    .live-wire{margin-top:14px}
+    .lw-title{font-size:15px}
+    .lw-item{padding-left:24px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .lw-pulse{animation:none}
+    .lw-chev{transition:none}
+  }
 </style>
 </head>
 <body>
@@ -1037,6 +1090,73 @@
     <div class="data-cell"><h3><svg class="ic" aria-hidden="true"><use href="#i-rain"/></svg>வானிலை இன்று</h3><p class="big">30°C/25°C</p><p>லேசான தூறல் வாய்ப்பு</p></div><div class="data-cell"><h3><svg class="ic" aria-hidden="true"><use href="#i-gold"/></svg>தங்கம் 22 கேரட் (29 டிச.)</h3><p class="big">கிராம் ₹11,655</p><p>சவரன் ₹93,240 (₹880 உயர்வு)</p></div><div class="data-cell"><h3><svg class="ic" aria-hidden="true"><use href="#i-coin"/></svg>வெள்ளி</h3><p class="big">கிராம் ₹165</p></div><div class="data-cell"><h3><svg class="ic" aria-hidden="true"><use href="#i-fuel"/></svg>பெட்ரோல் (29 டிச.)</h3><p class="big">₹107.76/லிட்டர்</p></div><div class="data-cell"><h3><svg class="ic" aria-hidden="true"><use href="#i-fuel"/></svg>டீசல்</h3><p class="big">₹99.55/லிட்டர்</p></div><div class="data-cell"><h3><svg class="ic" aria-hidden="true"><use href="#i-drop"/></svg>நீர்த்தேக்கங்கள்</h3><p class="big">30.8%</p><p>சென்னை (செய்தி 15)</p></div>
   </div>
 
+
+  <!-- Live Wire (Elite, 30 Dec 2026): 6-item compact vertical
+       timeline below the Panchangam banner, above Top 5.
+       Headlines from today's edition; times are sample
+       time-ago labels until the collector feed is wired in. -->
+  <section class="live-wire" aria-label="நேரடி அப்டேட் — Live Wire">
+    <div class="lw-head">
+      <span class="lw-pulse" aria-hidden="true"></span>
+      <h2>நேரடி அப்டேட் <span>· Live Wire</span></h2>
+      <span class="lw-note">மாதிரி நேரங்கள்</span>
+    </div>
+    <ol class="lw-list">
+      <li class="lw-item"><details>
+        <summary><span class="lw-meta"><span class="lw-ago" data-mins="4">4 நிமிடங்களுக்கு முன்</span><span class="lw-cat">வறட்சி</span><span class="lw-chev" aria-hidden="true">▾</span></span>
+        <span class="lw-title">தமிழ்நாட்டின் 38 மாவட்டங்களும் வறட்சி பாதிப்பு: ₹6,000 கோடி நிவாரணத் தொகுப்பு</span></summary>
+        <div class="lw-body"><p>38 மாவட்டங்களும் வறட்சி பாதிப்பு; ₹6,000 கோடி தொகுப்பு குறித்து எதிர்க்கட்சிகள் கேள்வி எழுப்பியுள்ளன.</p><p class="lw-ref">செய்தி 1 · இன்றைய பதிப்பில் முழு விவரம்</p></div>
+      </details></li>
+      <li class="lw-item"><details>
+        <summary><span class="lw-meta"><span class="lw-ago" data-mins="12">12 நிமிடங்களுக்கு முன்</span><span class="lw-cat">சென்னை</span><span class="lw-chev" aria-hidden="true">▾</span></span>
+        <span class="lw-title">சென்னை நீர்த்தேக்கங்களில் 30.8% நீர் மட்டுமே; ஏப்ரல் வரை மட்டுமே போதும்</span></summary>
+        <div class="lw-body"><p>பூண்டி, புழல், சோழவரம், செம்பரம்பாக்கம், கண்ணன்கோட்டை ஐந்து நீர்த்தேக்கங்களில் 11,757 மில்லியன் கன அடி கொள்ளளவுக்கு எதிராக 3,619 மில்லியன் கன அடி மட்டுமே உள்ளது என அதிகாரிகள் தெரிவித்தனர்.</p><p class="lw-ref">செய்தி 15 · இன்றைய பதிப்பில் முழு விவரம்</p></div>
+      </details></li>
+      <li class="lw-item"><details>
+        <summary><span class="lw-meta"><span class="lw-ago" data-mins="24">24 நிமிடங்களுக்கு முன்</span><span class="lw-cat">வானிலை</span><span class="lw-chev" aria-hidden="true">▾</span></span>
+        <span class="lw-title">இன்று தென்காசி, திருநெல்வேலி, கன்னியாகுமரியில் மிதமான மழை</span></summary>
+        <div class="lw-body"><p>சென்னை மண்டல வானிலை மைய முன்னறிவிப்பின்படி மூன்று மாவட்டங்களில் ஓரிரு இடங்களில் மிதமான மழையும், பிற பகுதிகள், புதுச்சேரி, காரைக்காலில் ஆங்காங்கே லேசான மழையும் பெய்யும்.</p><p class="lw-ref">செய்தி 23 · இன்றைய பதிப்பில் முழு விவரம்</p></div>
+      </details></li>
+      <li class="lw-item"><details>
+        <summary><span class="lw-meta"><span class="lw-ago" data-mins="41">41 நிமிடங்களுக்கு முன்</span><span class="lw-cat">அரசியல்</span><span class="lw-chev" aria-hidden="true">▾</span></span>
+        <span class="lw-title">பழனிசாமி பதவி விலக வேண்டும் அல்லது கட்சியை ஒன்றிணைக்க வேண்டும்: வேலுமணி</span></summary>
+        <div class="lw-body"><p>தேர்தல் தோல்விகளுக்குப் பொறுப்பேற்று அதிமுக பொதுச் செயலாளர் எடப்பாடி பழனிசாமி பதவி விலக வேண்டும், அல்லது வெளியேறியவர்களைத் திரும்ப அழைத்து ஒற்றுமையை மீட்க வேண்டும் என முன்னாள் அமைச்சர் எஸ்.பி. வேலுமணி விரிவான அறிக்கையில் கூறினார்.</p><p class="lw-ref">செய்தி 5 · இன்றைய பதிப்பில் முழு விவரம்</p></div>
+      </details></li>
+      <li class="lw-item"><details>
+        <summary><span class="lw-meta"><span class="lw-ago" data-mins="63">1 மணி நேரத்திற்கு முன்</span><span class="lw-cat">விளையாட்டு</span><span class="lw-chev" aria-hidden="true">▾</span></span>
+        <span class="lw-title">உலக பிளிட்ஸ் சதுரங்கம்: கார்ல்சனை வீழ்த்திய பிரக்ஞானந்தா; இன்று இறுதிச் சுற்றுகள்</span></summary>
+        <div class="lw-body"><p>இஸ்தான்புல்லில் பிரக்ஞானந்தா நடப்புச் சாம்பியன் மேக்னஸ் கார்ல்சனைக் கருப்புக் காய்களுடன் வீழ்த்தினார்; 13 சுற்றுகளுக்குப் பிறகு 9 புள்ளிகளுடன் ஆறாம் இடம்.</p><p class="lw-ref">செய்தி 59 · இன்றைய பதிப்பில் முழு விவரம்</p></div>
+      </details></li>
+      <li class="lw-item"><details>
+        <summary><span class="lw-meta"><span class="lw-ago" data-mins="95">1 மணி 35 நிமிடங்களுக்கு முன்</span><span class="lw-cat">சினிமா</span><span class="lw-chev" aria-hidden="true">▾</span></span>
+        <span class="lw-title">'இரண்டு வானம்' ஐந்து நாளில் உலகளவில் ₹54 கோடி</span></summary>
+        <div class="lw-body"><p>விஷ்ணு விஷால், மமிதா பைஜு நடித்த படம் இந்தியாவில் ₹43.30 கோடி நிகர வசூல் பெற்றுள்ளதாக சாக்னில்க் மதிப்பிடுகிறது; ஐந்தாவது நாளில் மட்டும் ₹12.10 கோடி.</p><p class="lw-ref">செய்தி 55 · இன்றைய பதிப்பில் முழு விவரம்</p></div>
+      </details></li>
+    </ol>
+  </section>
+  <script>
+  /* Live Wire Tamil time-ago: renders from data-mins and
+     ticks up each minute while the page stays open. */
+  (function(){
+    var start = Date.now();
+    function ago(mins){
+      if (mins < 1) return 'இப்போதுதான்';
+      if (mins < 60) return mins + ' நிமிடங்களுக்கு முன்';
+      var h = Math.floor(mins/60), m = mins % 60;
+      if (!m) return h + ' மணி நேரத்திற்கு முன்';
+      return h + ' மணி ' + m + ' நிமிடங்களுக்கு முன்';
+    }
+    function tick(){
+      var extra = Math.floor((Date.now() - start) / 60000);
+      var els = document.querySelectorAll('.lw-ago[data-mins]');
+      for (var i = 0; i < els.length; i++){
+        els[i].textContent = ago(parseInt(els[i].getAttribute('data-mins'), 10) + extra);
+      }
+    }
+    tick();
+    setInterval(tick, 30000);
+  })();
+  </script>
 
   <div class="front-grid">
     <div class="front-left">
