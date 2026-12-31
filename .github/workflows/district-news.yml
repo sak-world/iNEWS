@@ -1,5 +1,13 @@
 name: Tamil district news
 on:
+  # A publication or workflow update can catch up overdue feeds. District
+  # output files are deliberately excluded so publishing cannot retrigger it.
+  push:
+    branches: [main]
+    paths:
+      - tn-ta/livewire.json
+      - tn-ta/district-livewire.json
+      - .github/workflows/district-news.yml
   workflow_dispatch:
     inputs:
       target:
@@ -36,8 +44,9 @@ jobs:
           key: district-state-v1-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
             district-state-v1-${{ github.ref_name }}-
-      - name: Collect the scheduled direction or manual selection
+      - name: Collect scheduled, overdue or manually selected districts
         env:
+          EVENT: ${{ github.event_name }}
           SCHEDULE: ${{ github.event.schedule }}
           TARGET: ${{ inputs.target }}
         run: |
@@ -48,7 +57,7 @@ jobs:
             '6,21,36,51 * * * *') TARGET=west ;;
             '9,24,39,54 * * * *') TARGET=east ;;
             '12,27,42,57 * * * *') TARGET=central ;;
-            '') ;;
+            '') if [ "$EVENT" = push ]; then TARGET=overdue; fi ;;
             *) exit 1 ;;
           esac
           python3 collector/district_news.py --target "$TARGET"

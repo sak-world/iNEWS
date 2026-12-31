@@ -204,14 +204,16 @@ def merge_history(previous, fresh, now, slug=None):
 
 DIRECTIONS = ("north", "south", "west", "east", "central")
 RECENT_SECONDS = 300
+OVERDUE_SECONDS = 15 * 60
 
 
 def collect_districts(feeds, root=ROOT, *, target):
-    if not isinstance(target, str) or target not in (*DIRECTIONS, "all", "failed", *DISTRICTS):
+    if not isinstance(target, str) or target not in (*DIRECTIONS, "all", "overdue", "failed", *DISTRICTS):
         raise ValueError("Select a direction, district, failed feeds or all districts.")
     status_path = root / "admin/district-status.json"
     history = json.loads(status_path.read_text(encoding="utf-8")) if status_path.exists() else {}
     now = time.time()
+    cutoff = now - OVERDUE_SECONDS
     paused_until = max((v.get("retry_until", 0) for v in history.values()), default=0)
     folder = root / "tn-ta/district"
     enabled = {f["id"]: f for f in feeds if f["id"] in DISTRICTS and f["enabled"]}
@@ -231,6 +233,7 @@ def collect_districts(feeds, root=ROOT, *, target):
     for key, feed in enabled.items():
         prior = history.get(key, {})
         if not (target in ("all", key, DISTRICTS[key]["direction"])
+                or (target == "overdue" and (not prior.get("checked") or prior["checked"] <= cutoff))
                 or (target == "failed" and prior.get("error"))):
             continue
         if paused_until > now:
@@ -268,6 +271,6 @@ def collect_districts(feeds, root=ROOT, *, target):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--target", required=True, choices=(*DIRECTIONS, "failed", "all", *DISTRICTS))
+    parser.add_argument("--target", required=True, choices=(*DIRECTIONS, "failed", "all", "overdue", *DISTRICTS))
     results = collect_districts(load_feeds(), target=parser.parse_args().target)
     print("Selected", len(results), "skipped", sum("skipped" in r for r in results.values()))
