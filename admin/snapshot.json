@@ -1,68 +1,68 @@
 {
- "collected": 1798716319,
+ "collected": 1798719649,
  "feeds": [
   {
    "id": "GoogleNewsTN1hTA",
    "name": "Google News · TN last hour",
    "livewire": true,
-   "count": 17,
-   "newest": 1798715669
+   "count": 18,
+   "newest": 1798719534
   },
   {
    "id": "DailyThanthiTN",
    "name": "Daily Thanthi · TN",
    "livewire": true,
    "count": 40,
-   "newest": 1798715669
+   "newest": 1798717954
   },
   {
    "id": "HinduTamilTN",
    "name": "Hindu Tamil · TN",
    "livewire": true,
    "count": 40,
-   "newest": 1798715548
+   "newest": 1798719193
   },
   {
    "id": "GoogleNewsTNStateTA",
    "name": "Google News · TN Tamil",
    "livewire": true,
    "count": 100,
-   "newest": 1798713905
+   "newest": 1798719193
   },
   {
    "id": "GoogleNewsTNCitiesTA",
    "name": "Google News · TN cities",
    "livewire": true,
    "count": 100,
-   "newest": 1798715669
+   "newest": 1798718640
   },
   {
    "id": "GoogleNewsTamil",
    "name": "Google News Tamil",
    "livewire": false,
    "count": 26,
-   "newest": 1798712605
+   "newest": 1798716568
   },
   {
    "id": "GoogleNewsTN",
    "name": "Google News TN",
    "livewire": true,
    "count": 100,
-   "newest": 1798715725
+   "newest": 1798719125
   },
   {
    "id": "HinduTN",
    "name": "The Hindu · TN",
    "livewire": true,
    "count": 60,
-   "newest": 1798712784
+   "newest": 1798718717
   },
   {
    "id": "HinduNational",
    "name": "The Hindu · National",
    "livewire": false,
    "count": 60,
-   "newest": 1798715865
+   "newest": 1798718717
   },
   {
    "id": "IndianExpress",
@@ -70,7 +70,7 @@
    "livewire": false,
    "count": 0,
    "error": "HTTP 403",
-   "reused": 33
+   "reused": 23
   },
   {
    "id": "BBCTamil",
@@ -84,44 +84,428 @@
    "name": "Dinamalar (via GN)",
    "livewire": true,
    "count": 100,
-   "newest": 1798713381
+   "newest": 1798719387
   },
   {
    "id": "News18TamilGN",
    "name": "News18 Tamil (via GN)",
    "livewire": true,
    "count": 100,
-   "newest": 1798715160
+   "newest": 1798718220
   }
  ],
  "wire": [
-  5,
-  7,
-  10,
-  11,
-  15,
-  16,
-  21,
+  0,
+  3,
+  8,
+  12,
+  18,
+  19,
   22,
-  23,
-  24,
-  28,
-  29,
+  25,
+  26,
+  30,
+  31,
+  32,
+  33,
+  34,
+  35,
+  37,
   38,
-  40,
-  44,
-  47,
-  48,
-  52,
-  54,
-  60
+  41,
+  42,
+  43
  ],
  "rows": [
   [
+   "GoogleNewsTN1hTA",
+   1798719534,
+   "மாணவர் நலன் காக்க வேண்டும்: முதலமைச்சருக்குத் தமிழ்நாடு ஆசிரியர் முன்னேற்றக் கழகம் கோரிக்கை.. - arasiyal today",
+   "https://news.google.com/rss/articles/CBMiygFBVV95cUxPLXkyamU0T2VYdjZPaldHYm13cVFEeWZ6UE1rQVo1Sy02TDZkSmd6SkhtZDlnRmZReVBNZ0d2RmpZeWN3Ylowd3VZS3luUlNZY01CRlkxVnhrNGRwVTZtenZTMUtId1JHZFpBZm81eWtwVkxwVHd5eHlBblFRQ3Z0TEdxVWozYTNxT2thUHJWWDdmQ1J3LUNpMnF4bl92aF9PbE1ZZWFIaEp1YUJDOEExNFpiTVE3ZzFFeHNDc3VESXFDcFVTZGxDOEZ3?oc=5"
+  ],
+  [
+   "DinamalarGN",
+   1798719387,
+   "ஷாருக்கான் படத்தை இயக்குகிறாரா நெல்சன்? - Dinamalar",
+   "https://news.google.com/rss/articles/CBMilgFBVV95cUxNenZWNWxwQ1QyWlBSdXFWd0tIV0tYYUFoYVM4OE1NUzVYZzkyb3M0c3FtSDlPYUVINW40WXRHWXFKRmFfcDlHRFRXSFh3SkV3T0stR1E3TnViM0lrYVVOY01nczJId2Y4NWRvUUR3UXBxSVF4QTIwSFRwYVBndHlQb0tJRFE2N1B0YVdFNlZVQ1FvM2FvaEE?oc=5"
+  ],
+  [
+   "GoogleNewsTN1hTA",
+   1798719193,
+   "ரேஷன் பொருட்கள் கடத்தல்: 2026-ல் தமிழகம் முழுவதும் 13,381 வழக்குகள் பதிவு; 13,828 பேர் கைது - Hindu Tamil Thisai",
+   "https://news.google.com/rss/articles/CBMiogFBVV95cUxNVUpubGU2a05ZZ3lqWXNVeVUxWF9DWVdBalRoMm1yb25OZ0ZRSVdkdnFfR2oxWDJGVF9fbGxjX0dsc2JRQW5Mbjk2eHZ0dzljV3YxXzFwQ1Vvd3JQeWhJM2F2a0JRZ1Z3Rk45QndyOG5XS1ZDNmRZaEV6R2oxODRKU3p4QjNxWGwwanZYemtjY2cweHJuWDAyTlJyZVZHVW14TnfSAa8BQVVfeXFMTVh2eUdRbDlrWjJ6N0xRTGtLYldaWDJ3cDliV2t5MlkyS1BqaVVoaG8zbWRRYi1YRjVYTklYTGdiQUhkNWV1RXVCczBGWGNXcExfdzF4TmNWRVhKX1R2d1NINTYtMmpFRkZwSGd3U2NEUUo4cE1SOW9CYTQ3dzhWdFdKLVhXY2xuQjhuQm43U0lsWHJKUTdGakFiMTdXaWFxSkdZZU0wZTFKSV9QQnlybw?oc=5"
+  ],
+  [
+   "HinduTamilTN",
+   1798719193,
+   "ரேஷன் பொருட்கள் கடத்தல்: 2026-ல் தமிழகம் முழுவதும் 13,381 வழக்குகள் பதிவு; 13,828 பேர் கைது",
+   "https://www.hindutamil.in/news/tamilnadu/tn-police-crack-down-on-ration-smuggling-and-13828-arrested"
+  ],
+  [
+   "GoogleNewsTN",
+   1798719125,
+   "Stalin accuses Vijay of shifting responsibility for Tamil Nadu’s drinking water crisis - Hindusthan Samachar English",
+   "https://news.google.com/rss/articles/CBMiigFBVV95cUxQV3hkLU9fdXd4RW5ad2xiN2ZXM2QxSG8zMG5WRWZmX3pZcUNqaWQ1ZkR1YVVVOG1iZmZIM3RlMDJjLW45a2ZkN21kVzgzTUpfNkZXWlVrVXI4Z3Jlc0dGUWtPM0ZlOFhNbkw0N0dCXzNIVmR4cXZhbl8yXzJ1OVlWNDBtZmpnRldXcHc?oc=5"
+  ],
+  [
+   "DinamalarGN",
+   1798719070,
+   "கேலி, கிண்டலுக்கு பதிலடி கொடுத்த பரியா அப்துல்லா - Dinamalar",
+   "https://news.google.com/rss/articles/CBMimAFBVV95cUxQODdZSHdHSG9KZkFlMmc3QkJHWW1ucU02OTZCcWwyMW11NnVLeEVNaVdCbzdTTmMwUU9SZUhhN2tRLWZ6WDRUSld1RkdRMWxMX01Tdi1sMWpEY0JCeGctank4NU1zOTNUclloTGlYelBweWxmLW9nQXo1c3E5RnBDc0N6aTZCSFBSdmRneWhFbUhiQV83MVQwSw?oc=5"
+  ],
+  [
+   "GoogleNewsTN",
+   1798718814,
+   "TVK Member Among 6 Arrested in Tamil Nadu Child Sexual Abuse Case - NDTV",
+   "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNUUdpRkhNSlhPMEJKa0hNTVMzZ09rOEg2YndsSGFZaHpUaUltLUw5YnNLWG8tMXFDMDg0SGxIUkRlWkJ2UlMwUm1uNjQtb0h3MUpQQmRGejItdDE0bVdfbXk2NUh1NXBlQUlDdWJ3YjRkNmpmQzdMMGR3X1A1ZGJtdGpoNkRVdW8xN0pJeEtoVExaSnFpU2FYdDdOMWlGbXI2ZDVPeHlmMVdIUdIBsgFBVV95cUxPN0pPMkRyYTJBZUdRdE9XY2JRSE90eXZzVnRZd0J6amY1MUtycEJXeHZ2MEVLbzI5dy1TNnROSUlPYklOVEtLbDREU0pOWXZRZkZJMF9aYVpRNXBfTlhmVFgyNmJzZUozME5OQVU4eHdsUTdFVXVKNzBtalBLd3Rvd0VjYnVsaWU5bXZZemo3RjhoMm5qUUdxMHRfNEJnVURYV1BUVkl6TUVIZm1QaFBLMEp3?oc=5"
+  ],
+  [
+   "HinduTN",
+   1798718717,
+   "Fresh rioting inside Madurai Central Prison; two prisoners injured as police open fire",
+   "https://www.thehindu.com/news/national/tamil-nadu/fresh-rioting-inside-madurai-central-prison-two-prisoners-injured-as-police-open-fire/article71876362.ece"
+  ],
+  [
+   "GoogleNewsTN1hTA",
+   1798718709,
+   "டி.ஆர்.பி. ராஜாவின் பேச்சுக்கு மு.க.ஸ்டாலின் பகிரங்க மன்னிப்புக் கேட்க வேண்டும் - அமைச்சர் கீர்த்தனா - Maalai Malar",
+   "https://news.google.com/rss/articles/CBMivgFBVV95cUxNS2lDenhzVXAtNV9aVmdRZXN2TWJXZ2ZZdk1ZaXlfQ1Y0OVJwY2Q4NjFTOXE2ZGZZQTNGbTU1Q2NKRUZaZ0lZWDd3MkZqNmxZQ1YtbkNxMWliaEkzWGlSR2lmRUR2UE0zNGRDZ2cwRkwxbGwza3Jsb1d2cnpHVUt5YUlNV2NkMXVPZVA4XzhnTXhNNHRVem53cHZlVFpxUk9nckFzNXNRVkZOZ3dIandIdDM3YmFkeGx1QjUycmlB0gHLAUFVX3lxTE54OU5SeHFBVTNCdXd5YTZjbDg5WkhOQ19DUjlHNVdNZ1VxR1RacTRMUGV5aUN3UEo0UHZGc2h4YzJKQUkzYlF2dGNGZVFCV3ZzcmZwSVduS0lGaHc3dW45QkJPRVdWQW9Nc25xMXZubmdTa09XUzhYRWFwbVptY2hXWU5uakY1ZWtUNXY3cktpYjlBaDFCTnptaVllX0lCRDlUdjVKNklmSjFTSEFkTS1INFlZZG1Gam9NektYWHdBTzBwVTUtWlpWczFv?oc=5"
+  ],
+  [
    "HinduNational",
-   1798715865,
+   1798718702,
+   "J&K avalanche LIVE: Many feared dead as massive avalanche strikes Gurez area",
+   "https://www.thehindu.com/news/national/jammu-and-kashmir/jammu-kashmir-bandipora-avalanche-weather-today-live-updates-december-31-2026/article71875826.ece"
+  ],
+  [
+   "GoogleNewsTNCitiesTA",
+   1798718640,
+   "ஸ்போர்ஸ் கார்னர்: கிரிக்கெட்: பைன் ஸ்டார் வெற்றி - Dinamalar",
+   "https://news.google.com/rss/articles/CBMirgFBVV95cUxNbEFGd0NZd1NFTnlTLWhtZ0NMZUp3ZVRhaUlpYXM0YlVZNnVmVWhUSTZPSW9tR21fSncyYnZHZGZaY3NDRndPLXZEQWtvRlhNZkdGLUt3ZHduMkdVRGlORUZiZXJKYXg4T3Q0dFBXT2lGQnQ4OC1oVjQ0cFFkUUEweDMtRnpVemZJYi1JdkFkcG04UEN6WnlUTHFkLU4zUDhzS1prVGd4YlFub1JsX1E?oc=5"
+  ],
+  [
+   "HinduNational",
+   1798718619,
    "New Year celebrations LIVE: World rings in 2027",
    "https://www.thehindu.com/news/international/new-year-celebrations-across-world-2027/article71876204.ece"
+  ],
+  [
+   "GoogleNewsTNCitiesTA",
+   1798718599,
+   "மதுரை மத்திய சிறை மோதல்; கைதிகளின் அடிப்படை உரிமைகள் மற்றும் மருத்துவ வசதிகளை உறுதிப்படுத்த வேண்டும்: எஸ்டிபிஐ கட்சி வலியுறுத்தல - Dinakaran",
+   "https://news.google.com/rss/articles/CBMiogFBVV95cUxPeDljalFlSmNFQTc0UzBrUXF5eGdiVlUweWgxbWtUZVNoNHR3cXgzdzBFQ3dPcGdpLTIzV25HMWFOYnNYZTJ6cld0b2dVWEhwc08wVjdUdDJKOXN5TlRlT0MyMVR6S2Q3NjRUZlNHUkctMDVKVS0xcl9qOVpVSlBmZWJocHBjWGJFNEdpdkl3Mml3QVd2TGU5YUZGRHBSYTBsY3fSAaIBQVVfeXFMT3g5Y2pRZUpjRUE3NFMwa1FxeXhnYlZVMHloMW1rVGVTaDR0d3F4M3cwRUN3T3BnaS0yM1duRzFhTmJzWGUyenJXdG9nVVhIcHNPMFY3VHQySjlzeU5UZU9DMjFUektkNzY0VGZTR1JHLTA1SlUtMXJfajlaVUpQZmViaHBwY1hiRTRHaXZJdzJpd0FXdkxlOWFGRkRwUmEwbGN3?oc=5"
+  ],
+  [
+   "DinamalarGN",
+   1798718493,
+   "ராஷ்மிகாவின் மைசா- சென்சார், ரன்னிங் டைம் வெளியானது - Dinamalar",
+   "https://news.google.com/rss/articles/CBMisgFBVV95cUxNdUY0Z2NiQjR2c0lqWHIwcXNjTEk2X3NuTU15eERxVTdLOERJeFJya1VLZzNQUmpoUlJUTWl3dHpJYlZkTWl6LTJROE1YMWRoby1LOHZxUXh3Ulo3X0NOMTBWQmZNTkV0X0JvVEJ5MTlOQzBWME4yT1BlQjdnYmRzNTFUTHEtUnJsTXpHVmZOVEgzcTMwXzZNTVpTMGE1a3pNZm01U0RJdmhMNGR1bUpOQnlB?oc=5"
+  ],
+  [
+   "GoogleNewsTN1hTA",
+   1798718409,
+   "என்ன பெரிய இரண்டு வானம்.. தகப்பனோட தவிப்பு தெரியுமா.. மாமியாரை பழிவாங்க படமா? இயக்குனர் மீது போலீசில் புகார் - www.polimernews.com",
+   "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQM3Z6N1g3YmFXNXJYQW1hQVFSYW15cDh5eDlJUGR1R3NPY0hXU1NqUGo5TV93TlQ0cmQwMm9LTlNnS2s5U2RLRGtwWUtSYUNGRDdzc3VUS0hDdEFJWVlKWlFiOFhjaU1hYmc5QXllWGtmNWNLNkVSRzZRZ3EtZ2tJc196bE1BUUM4Sm1pbDVwRTVmNEtFUV8weXF1cXN3bk05ZlVJdTVIWTBGZHQ5Yml0YXZnd3JQZ1RlUjZDNTlGdnpEZEtHbUgxSVRPaGJLRkJ6T1E?oc=5"
+  ],
+  [
+   "GoogleNewsTN",
+   1798718267,
+   "Tamil Nadu Thermal Stations Hold 593,000 Tonnes of Coal - Construction World",
+   "https://news.google.com/rss/articles/CBMizAFBVV95cUxPT05RSk90V1N5ZGRrRm1QeVozVHB4c0M2dUZmLWk0eElVaDlSbTNwWEpmVUFBSTR2RmI3YldFQTV3VDNpQXZYMzlMSlgwRXdBdEw4TXhVWTd2VkhTTUc2YlRVdTd4dnhTZk1qR0J6OXFmQ0FJVzl5YWdST2FxRUVKSjNOa2dqYVZOMWlMQ2FucUJPYVB2UTB3U3NRSGFFUVlZQlJjSzR3bmpDTHRMMGZ3dXY1UzNuVnd5dnd1a3JEWl9OSDEtaC1BVW43UUk?oc=5"
+  ],
+  [
+   "GoogleNewsTN",
+   1798718267,
+   "Tamil Nadu CM Inaugurates Works, Distributes Rs. 1.71 bn Aid - Construction World",
+   "https://news.google.com/rss/articles/CBMizAFBVV95cUxOemYzQ0NqZ0g5RUFlNFpWMWstM1hqVmVUeUh0ZFQwdTRSRk1Gcjg5VU5ITVY0UmVxb1lqQ2tiRGo0di0yWTR0UmZ0XzFza0NoSmxCanA0LWlkbUZSeWN6cDBybnE5TG13THlPTFpqdFRpRmE4UEZnTjgzb2VkVm9KNFJUMGtuTXQxX0wzM0JYT0FWX2xJcWIyTnhsV2Ezak1TWGxlalREMWR2bWg1bjR2X2lyR2hleUx4bXhRYWlVTGp2MlR0M0JQbDVKcTA?oc=5"
+  ],
+  [
+   "DinamalarGN",
+   1798718232,
+   "டைம் பட்டியலில் இடம்பெற்ற ஒரே இந்திய படம் வாரணாசி - Dinamalar",
+   "https://news.google.com/rss/articles/CBMisAFBVV95cUxOc0ZUY0xQc0lJeWhkQmFUNmljcjBSMFhsc1pIc2lLNnY2RVhXOXJFWFBEcGs5NGd6eHRBQ1d5WUxicExUbEI0YVZlNTJERGQzRWN3cDJvQ1Z2TFZfcW1aUUd6QV8xSnlKbTM5QkdwUFVuVlFnbTlpVG1iWkdPWjAwNDZRTWJ4ZTdtN0V3VU1hYXktQ3JjZkpDbkkzMHRjWW1BQWJPQ0tjY3EtaTJsQ0hrRA?oc=5"
+  ],
+  [
+   "GoogleNewsTN1hTA",
+   1798718220,
+   "மரக்கன்று நடும் விழா: மதுரை - Dinamalar",
+   "https://news.google.com/rss/articles/CBMipwFBVV95cUxQOFM1cmlObm1oS3dzRjlxTjZXSjMxVXhFN0tJWnVac29RWTd3WXloalI5Uk1UMDloMF9ZdWNxanh1Qk4zai1BdEczVkxscTBuOWxqdEhIYTVXamtvbUlkZ0dUdXU5UThjc1Y4QzhWZ1JjXzIxNGFWOHhObVNqdldTSjAzVERxSVJ0aFNMOFZfczJRMjRySkdKZDl0bFBjakNhYkl1Vy04Zw?oc=5"
+  ],
+  [
+   "GoogleNewsTN1hTA",
+   1798718220,
+   "பொங்கல் பரிசு தொகுப்பு உடன் கூடுதலாக 2 தேங்காய் வழங்க தமிழ்நாடு அரசு உத்தரவிட அன்புமணி கோரிக்கை - News18 Tamil",
+   "https://news.google.com/rss/articles/CBMi1AFBVV95cUxONDJzX3RwdzhYT1NPOUlja1g1NG5RWHA0Qm5nSjU5a0g4SzlPeExGa3FTd2NvVG1Ycy13LW0xSWpfR21ELVFoN1FqamdpLWZtY0ZjcTdfVzNleEdmdndhQkxNZWNHbGdEcC1XNU11YVVPcHREOGExNDNXdXZXWEE2NWVGWWptYWNTcG5yaDdjTlNQOGgtaGJ3dDVTMjBJWjVfczJiSG90UGVCbjJNOE5HWVEtWnRLd2luREItWGx6Z09kS2F6TW1qeDROV2lpRTJJc2huRw?oc=5"
+  ],
+  [
+   "GoogleNewsTN1hTA",
+   1798718108,
+   "சிறைகள் சித்திரவதைக் கூடம் அல்ல.! கைதிகளுக்கும் மனித உரிமை உண்டு..! ஜவாஹிருல்லா காட்டம்.!! - TamilWire",
+   "https://news.google.com/rss/articles/CBMirgFBVV95cUxNSlgtZ0NFMlZwdk9Ra1RCa2VPdVJwSHo2VTFKYjF5czFkU0lkMktYNXY2enRUWFlFTmtMWFUwem5mbGoyUlFvTVV2SGJudklaYmhKOThXZ2p0SUhnSkJxY0dsWFlnSzQ2VGMxOWY4M2Rqc3NrRV9rYVBkZmRZdnJLUnVMc05TZ1c0MUZhYlo5aTdOY08xMkZxTmQ0OWJFOG5qa2Z2Uzc4WTdRb2ZyckE?oc=5"
+  ],
+  [
+   "GoogleNewsTN1hTA",
+   1798717954,
+   "பொங்கல் பரிசுத் தொகுப்பில் 2 தேங்காய் வழங்க வேண்டும்: அன்புமணி வலியுறுத்தல் - Daily Thanthi",
+   "https://news.google.com/rss/articles/CBMitwFBVV95cUxNaTdmNHFTNlpZaVU4U3hVZEJfRmthZEZaMEw2bmx1Z29Id2Y4LUZLRm9DMUo0aXVlWWxoRU1OeVo3QjJwWnMyZ1dCamhoRUpzYmJKdC1FVTcwT3BkRDZzanAxekhoVmM1emt6Q3JIVUhnakRXNzVkaE91cWRaVTlEOW84WEFFYkdPV2xpRGFfTXN1eTVDbFY4ZWNUVmdJckxsazRkTHpBTE1scndMc1NPYnBERGpMTG_SAcQBQVVfeXFMT3otNUZWTTcwTjUwbGVCS3JaNDZEdzRfeWpodHgwRE14RDNVV2ZpTXJ1a09velNCOEg3MElCTFUtQnpweHR3cmFmQ0hNMDBNZTJCODhaSFRLelRYWW05YVJ2SW15alRpVW5Qc25qOEp4bTZNLWNvNExFSWRIaDZHMTlfaUh0QzZHb3lvbkdscTdLYmJYY3podGxQMElzU0NIdk9BNmVUSjRBcFBCalJ0OUJOZ25KU0Z6RXZNWnpQakVFNnBLNQ?oc=5"
+  ],
+  [
+   "DailyThanthiTN",
+   1798717954,
+   "பொங்கல் பரிசுத் தொகுப்பில் 2 தேங்காய் வழங்க வேண்டும்: அன்புமணி வலியுறுத்தல்",
+   "https://www.dailythanthi.com/news/tamilnadu/two-coconuts-should-be-provided-in-the-pongal-gift-hamper-anbumani-urges"
+  ],
+  [
+   "GoogleNewsTN1hTA",
+   1798717920,
+   "பயிர் பாதிப்பு கணக்கெடுப்பிலும் வி.ஏ.ஓ.,க்கள் தயக்கம்: தன்னார்வலர்களை நியமிக்க விவசாயிகள் எதிர்பார்ப்பு - Dinamalar",
+   "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQZmdjZjdkNy0wazg2a0Rsc1hhdVF2NFg5WU9xMUhwdVJjWUZkZlZ1dUU5QXRoai1xN2Ixd0wwUjhRUHBtVjVEdDFTbWV1bkNTQ1ZfNF9uYkxDbzRObk42WWlrcGJJZEhKM0lnVFFXeFd5S2ZGQnlBS3BfcFhFWURfc2l3TG1ad0Q5NDExVUc0cmxpMWphcTl3OGpMQUVDQnRwY21GX1prRG52c3Y3N01XRGw5NVdacUY5V3FCeUFVZjd4bTRVV1psYlgzMUdsdjRIS1hSU2JPVQ?oc=5"
+  ],
+  [
+   "GoogleNewsTN1hTA",
+   1798717920,
+   "வேர்களை தேடி திட்டம் மூலம் 12 நாட்டு இளைஞர்கள் வருகை - Dinamalar",
+   "https://news.google.com/rss/articles/CBMizwFBVV95cUxQZkp2dXY0Um1FZXFCek5mYXhhNUtMT0xJY2xKZmYwVjllcF9RblVtdTdvT2lCdFQzUjFzeGRLNU1NdnE1azdvMEhMa0IwcWJBT25LUnBNdnRKbGJGR0Z3V29mSGlaWHhzaTEwSG45MTFGQ2ZZZFlpS3U2V2puelJ3WHoxanZiUnlreXZNM19ScHc1cDFEMnJMUVRNclNNN3BjTFQ2Z013cms2Z0hRVmFfQ0xpUFpQanFLZ2RsZ0RtY3AwZWw0aUpoOS1qTDllNWs?oc=5"
+  ],
+  [
+   "GoogleNewsTNCitiesTA",
+   1798717920,
+   "பாஸ்போர்ட் வழங்குவதில் மதுரை மண்டலம் சாதனை: 2026ல் மட்டும் 3 லட்சம் விண்ணப்பங்கள் - Dinamalar",
+   "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNdFhCa0R5d3hTbE9PbmEzdnNsUC1aN0Y4NlZJN1JxUENEZkt0MzNFdVJRajNwdXVxNmdIQ1BKTGIxWHRkUk4za1JaUWpmREZ5M3kxZTJJRjZ1MWREZkdHT0dXRlRodGxhSzVUWjZkUVNTVmtKVjFTQWJOV3BpNkhsd2dUQ2pyU3JRaERWTS1fbGs5NER2Q0c2MmZfZk5TSk43NGEteWo3d214QndsSlFQbnNGNm91RGJQeU5aMjBFZGdwN0hReXN4akZEdHllRU1ZMFVDOEROOWthME5H?oc=5"
+  ],
+  [
+   "HinduTamilTN",
+   1798717910,
+   "மதுரை மத்திய சிறையில் 2-வது நாளாக பயங்கர கலவரம்: துப்பாக்கிச் சூட்டில் 2 கைதிகள் காயம்",
+   "https://www.hindutamil.in/news/tamilnadu/violent-unrest-at-madurai-central-prison-for-the-second-day-2-inmates-and-10-prison-guards-injured-in-firing-incident"
+  ],
+  [
+   "GoogleNewsTNCitiesTA",
+   1798717910,
+   "மதுரை மத்திய சிறையில் 2-வது நாளாக பயங்கர கலவரம்: துப்பாக்கிச் சூட்டில் 2 கைதிகள் காயம் - Hindu Tamil Thisai",
+   "https://news.google.com/rss/articles/CBMi7wFBVV95cUxNU2U4QkdvWFdsN21vbjgtZ0tRdERQOFMxemdXTUNFTWRQNnlfaUEzdGJKNlNSSVg3bXdsU2w3dUx1eWZXRXZPSWJVdGw0WGtPa19jaG1CNWZwUnNneUkzamE1LXBLdS1xcllvbi1RWjdoT2trT253MDRMNHhmZFZkT0xyV0FaYjJZRFZDTms4RUxtMWppR3Y1T1lUelBWbG9oZ1NvQ1Zxa2w2M2pKM3JCdklUR19sV2dHaGdMUnVBT0tzVmIxc1BiRVBMeXdsQVA5eHJhek1KWTRPbTVsSG5wN0ZMQkE2X090QnpJSTRZb9IB_AFBVV95cUxNWVZxc3pkM2N4NmU4cUZXRE5HYjY4bzJCdHVlQ0I2QUtkSXA3M3lRNjNrdHBLOVFUcDdNSjNRYjJKa294OWIycWhmdURBc2lXZmpFakFIU3Y1WXM5eXBSWjVFb0UwM3dMbFVCSGtkODMwZ3V6eFpMc21fLVkwSXRNbG1idldzU2g5WW9EUjh0WjF3UG5CVjJKX0RMdDZSRmtPQ3F2bnlXN0Z3eDZDV2UxcUFSU1FELU1ObE4yZW5ySVRVQ3dKQnBBY3p4Y280aTg0M2FYeGtfaGx5dEZiQXMxcUd4YjVVZWxKaHZLV21oLXk5WjNaNk5Hb190N3U?oc=5"
+  ],
+  [
+   "News18TamilGN",
+   1798717860,
+   "நீங்கள் பேனா பிடிக்கும் விதமே நீங்கள் யார் என்று சொல்லும்... உங்கள் குணநலனை தெரிந்துகொள்ளுங்கள்! - News18 Tamil",
+   "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOTXptNXRvZk85Y0puNklwMThWU2MzdDgtUlZNNVM3dlNhUlJlcFFycmtfblNIT2JVMDZ6S2VjMVBLdHRGMzEyR1pVcEhCTFVmanBNVW1hUTRta3BWdjhuQUpmbWNCajJfRzVqMVc0ZHZMZk5QVURyaUtuWXU4NWI5d0dkSTM4LVF0UmlKenJBWWY5djVwSlpTYWE0Q21MdWNNNUc1Vm5LRVM4Y2tpZmNYM2s5akZVU09RTS1qM01XeFBJOEE2eldLSHZ0emt2X1FaZkE?oc=5"
+  ],
+  [
+   "HinduNational",
+   1798717856,
+   "Telangana 2026, a year in review",
+   "https://www.thehindu.com/news/national/telangana/telangana-2026-a-year-in-review/article71871890.ece"
+  ],
+  [
+   "GoogleNewsTNCitiesTA",
+   1798717778,
+   "\"காப்பாத்த சொல்லுங்க, நான் ஒண்ணுமே பண்ணல\" வலியில் கதறிய மதுரை சிறை கைதி - Thanthi TV",
+   "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQNFJFUXkwQnNPNEVkVEEybVpPREVNN2tFVlFaVFhoVVM4ckt0aG4wZV9zeUV3U2tiSFNuYnloUF82d3AtSFNrallwdDB6d3R3bWxod0dGZTNhcGNVbFFCcEFHUTYxN2JCamRtMkZoeXZLU1lqMnhGTi1OSURtWFl0eno5b1FzdnZudFRSSDEzeWNvNUlXUVpIUUpWcXM5TEVVNDdwVmU5TUFQNUtGbXFiTmhXT2ZHelBPc240cWpMaXBaSUxRTFpUajJ5a1dseHg3MTNLcEc4WG1hU25zMUsw0gHsAUFVX3lxTE9ZTGU5ckdLLXhKbEt4V1BTVnlra2NuaFRZc1pzMGw2RUlRQVR6TmtQbFd1dlN4MjlMaFdsUU9fUkQyZDJfYmVkUVM1eEJlYy1WU1VRU1BubEhrdGlqR0RRVUhkZkFNZEFGRzJOUlc4MzFDcmRuQnB1MUZrX1A1eEE5T25BOFZlVVFpekN1eXpiS0RzYnlRcVlraGo5dnJ6c3c4dUJVbTZUY0xnWkpjcElvb085Tm14dHRZVzZLcDF1YnI4Mm1vOVNJUWVxejVhUm5NWXJZeGdJYU1sNmZ4UHJFRnFlWWxlZzBNZzhq?oc=5"
+  ],
+  [
+   "GoogleNewsTN1hTA",
+   1798717636,
+   "ZEE Tamil News. . டாவோஸ் World Economic Forum மாநாட்டில் பங்கேற்கும் முதலமைச்சர் விஜய்!\n\n#CMVijay #TVKVijay #Davos #Davos2027 #WorldEconomicForum #WEF #DavosSummit #zeetamilnews - Facebook",
+   "https://news.google.com/rss/articles/CBMipgVBVV95cUxPWFkwSmtsSG03bXJ3aEF6TVNtNVN5VnA5Qlp1NWo2SjdkQV9rWmdqczl0by03Z2E4Q1BWdHFlMTlxbnlRa1dKWlpXZm56dzRzc0ZMd1RkWkZfdC03ajNBSHdwNGFWSzhvX0o4aHBNcHJVdnVGZjRGRTBvVDBkMXQ0WERjOWxfb3l3RF9hUUdONGdmUUIwbjZ3eDdkNXZIcF9iSjhBX3lCcnNrNTN4cVNqcERFMjZ4RnBWTzFwQ0t3eTNTaDgwR0FBMjF4QkF4aVFMTTlrRjdEUURkZzhqNlYwZGVvcWRGbzBrM2ZzcmZqODdCYlFJUTU4NlYzTzJnMThwMWNIZk9NQXk5cDJjd1piOU1CVkxwajh2NnRic2RGSlc5NlhaeW5ud0pDOFFnMWVTZVBmamUycWZMcVZqekIyVWtvMmZpTlVwN1R3TjNPSlNZaFd2NmhESFEtSi1JUU5veFIxVG0tLU15TnFvczBpbW81bGExZHlpMGdUVXpqSW1jYkVXelpjMlJoNmtzNjQ2aElSNVhQZGNEaGtFT3RrcjhMeW9VQl9VdUtIdUdYcVlhOWhTbzdsbVEtQ09pR3NMZDgwX284VDVHTk5xN0E5ZnYzSVpZcmgyLUNYWVhvQ2R4R3pCT3U5Z2I0bllWcHlTTV9yc0hXRk0zQ3M0Y3BlSGh5dEppU2RzNnB3TzJtVW85WkppZjZTemRFVkI3UzdTd1JYSEVjaGlOOXNhS3FVWUhiNlBNQTQzN004bEpvTkRzVTJwMW5CaWtzdk9sSi1FTVJEZjJzZ055S1FBWE90TUVNTzZXUWFNTHYxQkx2S0hqUlo3dGlKUVo0V1poWTU4NGprT0dvbUpwYmZPZmVOZlNHR0ZwTVB1QTktaVlFRG5JWHlNZ2c?oc=5"
+  ],
+  [
+   "GoogleNewsTNCitiesTA",
+   1798717560,
+   "ஏ.பி.வி.பி. தென் தமிழக புதிய பொறுப்பாளர்கள் - Dinamalar",
+   "https://news.google.com/rss/articles/CBMivwFBVV95cUxQYXFYMW5pZDVERC1EYTUxMXVYTFZvU1FvckllMWxsZU5xREVIbS1UZEVQMXhfaHlOSDkxQXRzZnBLdmVDb2ZqYjRIcFIzSnotS0pydzkzMlJQMmpWaG1xWjFRc2tBb1pqcm9mSlBuNUpsQWNEdjA3UE11cElnM2Jobk05LWlxWkRaX0lKTHQxYzk4eUl5RE9VNWZVdmtHRHQzdTZKV3plQ2tYaHl6akp4OWZqazFaU0w1eFcwTXAtYw?oc=5"
+  ],
+  [
+   "News18TamilGN",
+   1798717560,
+   "தப்சும் பானு கொலை வழக்கு: பெண் காவலர் தீபா உள்ளிட்ட மூவர் கோவை மத்திய சிறையில் அடைப்பு - News18 Tamil",
+   "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOUUVtaXhqTTBjWXVKY3JCR0Z3SjZRT1hrdjQ3a3VQSExkZC1jUTlGTEFCVHJzNE1sSU15MnpXWmFtVkNwODRaVUJrcUxhakJTSzZyRnNOaDV6OHh5RmFJREhncHM4TWJkMkVNM210SmtPdDFOVDhNWTVYeE56UDVVVHhsNE1JaDkybi13TEtSOHNudWQ3WUFnaDJ5aXh0MkUxOEpmR2ZwMnRpV1hpRzFVN0NYdXU0Zms1OXM0UHc2Q2wySllpX1habQ?oc=5"
+  ],
+  [
+   "GoogleNewsTN1hTA",
+   1798717528,
+   "Northeast monsoon: தமிழ்நாட்டில் வடகிழக்கு பருவமழை இயல்பை விட 29% குறைவு.. ஆனாலும் 3 மாவட்டங்களில் மழை அதிகம் - Oneindia Tamil",
+   "https://news.google.com/rss/articles/CBMizgFBVV95cUxNajBNcFJnMklUcHJqeVNQRkNfVTQtUVZCRC15SGkzdHJYRG8wZFRTcjRUTFIyU3gtVU45anpPN0NRMXhrd0lXOEpNa3RWWm5ZWGpqSnA0VDBQbmc1VmNGOVFJZ0tZUHh3Njg1MU1EYUFjSERIa1dSa2xhZ21FOUozSGlkOXl3WFlmMnhLV0ZyX2JMaFl5MUxQMF9kWmVIUFJGVUJkV21HVDh2QzRPbUh4X0xBMXJvVXZjSlNUZDBKcHFUYzlOWm15TlBUd2lxZw?oc=5"
+  ],
+  [
+   "DailyThanthiTN",
+   1798717523,
+   "மத்திய அரசின் வளர்ச்சித் திட்டங்களை செயல்படுத்துவதில் தவெக அரசு மெத்தனம் காட்டக்கூடாது - நயினார் நாகேந்திரன்",
+   "https://www.dailythanthi.com/news/tamilnadu/the-tvk-government-must-not-show-any-lethargy-in-implementing-the-central-governments-development-schemes-nainar-nagendran"
+  ],
+  [
+   "HinduNational",
+   1798717432,
+   "Indian Presidential election to Assembly polls: Major upcoming events in 2027",
+   "https://www.thehindu.com/news/national/major-upcoming-events-in-2027-indian-presidential-election-state-assembly-census/article71803819.ece"
+  ],
+  [
+   "GoogleNewsTNCitiesTA",
+   1798717294,
+   "``உள்ளே நிலை என்ன?''.. மதுரை சிறையில் மீண்டும் வெடித்த மோதல்.. பரபரப்பு காட்சிகள் - Thanthi TV",
+   "https://news.google.com/rss/articles/CBMiqgNBVV95cUxPWDMzLVdNa0VFUWFWakdtNjdQWWhXVFZPMVBPbFBRZnVESXo0eUxwVVFWU1hGc0lnRHJCM24xV2hmNGdXZlBNWE8xVWcwZ0trdlFieGJOZzctZFVYQlhCWDFJbnFYZFljRkR3dXluaGFUZ2tYWU5PRGNJNVVFaWFDRlJOMDNNc2VvUXVBMmJDbUNiaHJzeHNaOU90a0ZQM05LUGhXNC1QajBwQVdhb1kzeFdQd2hFMmdUVkMtT1lLVFY3WFdNUVpKU05pYVVaUlVEVk16UHgyeUtzNUhjbGVIUjN1TFdNckZPODViQjlUZUFOVFV4Ry1PdnFESDNYZGZZajBUcnRCajV2enNFQmlzMGdzb1NpbHlkYTIwNTJVaXdHSzdmTWF5TWZIamhmSlRVdm1TLUdFZVpEekZISGNlRTFtU2NwbzNuSzI1SWptVTJQdVByMkNKRHNfREl5QWREY3pjZjQ3TWFzZmlTcmJfb1FvaTk4Vk4tZlpCUk1SWUVvT3RuQzNMSTRYdWppVVNieG5CRm91NE5tUjgxQy00clZvMkVpMWt3YWfSAbcDQVVfeXFMTk9Vb05TcktocjNfSUYxbEg0ek11RDhWSmt1RnJabWtVeFloSC1ibXI5c3RMMUljQ1dPSW8tWGpkWkpzQ09qM2Y5b21TZi15NGFkRW1vMGVSSVB6NzBCX05IWXRnQXJJR1FtLVNTb3pVaHgzeHhnMG9vS2NxVkpBT2xiWTRTTkpDSkhCd1BWbE15eUZLODhfOWViLWYtM3VGUzFPYVR3a2c5OFcwTkpOQkZYY1VER0tNbnNVYlpVdzhtSmVNZXlqYXRHMHVicFRKY0VibGpnNW54aEFVQ1dEV2p5U09aWDBYd2hrTzNiSy03aHhSaUtWY1FIYVQ2T2NvSWFpa3pDaE41R0J5Q0NGZXM4QTRTeWRLSWxOY1lKUXBNbWVrN21KVTBTbDJCQlcwU3MxX2tVVHROS25Sbk1WQTBnLUlmT0lRcWV0dVAxYWlBNmJVWl9UZkxFQkJ2aFVTeGNqc0RIazlwbW5yMFNyN2MtMEVjMS1kOGdtWUVQUDcxdm52bUo3S2hBREF1ZUV2MFJNc2wzdmRfVjA4MHZPZjdSOFkxZW8zUjBJcUhTanVLYVl1VERfNA?oc=5"
+  ],
+  [
+   "GoogleNewsTNCitiesTA",
+   1798717223,
+   "சிறையில் கைதிகளை அடிக்கிறார்கள்.. காயமடைந்த கைதி பரபரப்பு குற்றச்சாட்டு - மதுரை மத்திய சிறையில் என்ன நடக்கிறது? - Samayam Tamil",
+   "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPbkJGS0ZZdHNQUFVGaWc2dVE4bkt5Um52Vnk3Z0lpNXBBTnZwWl83b0lTLUx4S3BoYUtVNWw3QzFsUFMtUkEtNTZjMS01d1pab0lsRWNSeWdQckdLb0JvT1gxbVhBRDU1ZWE5bUJWV2RVcEstd29ySlhIc2VDNWtQUkNIN3pSX3U4S0lONi1uZXo5dFZaVTV2Z1cxbE1zcHVENVFWSWNYUU84Qm1FUFA3YjVnMGItVXlNUDFudGRoWmphMGJ3WWJFdTlaNDJUYXBjSElPZkxPYXlrYUZjcHpDRWMyeVNkc3VBT2fSAe8BQVVfeXFMT24wb3F5eXpPbDRSRVN6LVdXYkJHcGpkZDJGdGJpVkF1cEo2dkduUVhySk10U1IxTG1lQ0tsTU5ydUw2MllKeFdRclIwMjY4b2xfMmdpY1AyZWY0aE43UkFPcjVRYUlwaU1jRElkZWktaXZ0UVJLb0FXbDJ2Q3BIQ3R4M0otUS16Rk1zUlBZTVhTTFFCLTRCZHAwMV9jVnN4Z2lvRHNjcnY5eEE0WjEwMHFiMHRSMm1iYThLdUdKN2RZSnM2dmhPT0pxdGVBOU9VWWVLTXhSZUFYek5Qd2VrOTJDTVEwU05jS0pUR2xHcG8?oc=5"
+  ],
+  [
+   "HinduNational",
+   1798717172,
+   "Meem TV presenter Habib Umar arrested over Bhagyalakshmi Temple video",
+   "https://www.thehindu.com/news/cities/Hyderabad/meem-tv-presenter-habib-umar-arrested-over-bhagyalakshmi-temple-video/article71875858.ece"
+  ],
+  [
+   "GoogleNewsTN",
+   1798717167,
+   "89 cattle found in two lorries on GST Road in TN; complaints filed - The Pioneer",
+   "https://news.google.com/rss/articles/CBMihAFBVV95cUxPZ1JtYmpONDA3SmZTeDF5aHR1Z0VtV0JYdG12Y3BKRzUwVXF5UllqbTNZc2F0TEhIc3BPRHVoR0RyU01IcHpSVVlremxFYWNFc3A1Sm5DLW5lcTNydEhKeXBxYWVnYWFYWTRIWDA5QU9oYk0xQlA0WXczaEJrNk9FcUVxbzPSAZIBQVVfeXFMUEI0amg1eks5d3ZBUHNVX01aS192SFRSLVpiZ2lUMXpOWkMxaXJiQ1FDS08yVEF0S0hXaXc0YUZBQ2h1RkpKTlNzQTA5NS1kX2xTOTJUZjRGN0d4VVMzUFVZZWptRm1LWDV2YVNMMERLdnVvYWpucHRWd3FHMG05aFhxYXZ5YWg4NU15MEo1WkpaMVE?oc=5"
+  ],
+  [
+   "GoogleNewsTNCitiesTA",
+   1798717155,
+   "மூன்று கைதிகள் மீது துப்பாக்கிச் சூடு; மதுரை மத்திய சிறைக்குச் சென்ற சிறைத்துறை டிஜிபி சங்கர் - Vikatan",
+   "https://news.google.com/rss/articles/CBMiugFBVV95cUxPME9YWnlDSWxGdjlBS3JjSEgyc3E0aUVaNURRRzFzeTVEY0RyUk56azhkVzFGWFJmVk5vMHZKckJKb2c4bmlTVk04NVpxNV9hcXozMHljQk9SX2toYnJ2c3dFTWdmVmVCWVY0NnM5cWNKSmw0V3dfU3ZpVlRablE0eXRDcEZNaGFKRnVKbmdFRENfb0F4QUduU2VSMTZ6SjZhekFYN1VzeVJmeThPOThlcTkzVG56NElwSXfSAccBQVVfeXFMTk5mSEQxbVpmRERDc1dSaDRxRlFjTFplRXAxQzJwMFZ2dnI0RTFNMjE0MnJCeG1FdmN2d1JvQ21pMmRVVHFEWEhnb1ViaEFEb2hxR2FJWTVSdjRwdEluV0djbWh6U2ZfZC04NzB0N3FUUGFiYzlYd3N3T3N5ZjViZzdEU3pUaXhDM1BMWGVzb0Q3U2ZoVC1mRy1ZN053akhqU0tLSGFMSVdJV3dzRGNLbWtLQnV6TEtBdG40a1BhTG40TXB1ZE8tTQ?oc=5"
+  ],
+  [
+   "GoogleNewsTNCitiesTA",
+   1798717127,
+   "மதுரை மத்திய சிறையில் மீண்டும் கலவரம்: 16 காவலர்கள்; 2 கைதிகள் என 18 பேர் காயம் - Dinakaran",
+   "https://news.google.com/rss/articles/CBMimwFBVV95cUxQN3pJaDB6d0MxcXItUF82c1dsa19oc3VhZVN1M1NGcnZTaUlBRFhvTUpXRE16MzRFZEpzMmFwc2ZXcGp5Wk4tcGhDV3p3WjhqTVZtS1pmMC1jeHNSNmZxdmF4ZWFROFdaMkk1TXFDVU13aU1Hdm1xMkZBU3ZPb082Q1pYSkxEeGZBMmVhRFZFV3NHbm04NXBRSjBob9IBnwFBVV95cUxOMU5FWndEMkNTRnN6NTNyYjZDZHhTQk94ckp4TlRlT1FQNFNkaDZjUWhNTVV5RjNJWXVTNDFhcUJFZjBHLWdCMjBuSkNybVd4OXhwbXZuVDNPRDBibHpQTVNIOTJ0aGprUzB6dGM4cHg4b2NieHB3NG9WbGZiZHBGQTlZNnMwQkJMWTg1M1FpSmFaTHF0WTd0aXZ6YS13X2c?oc=5"
+  ],
+  [
+   "GoogleNewsTN1hTA",
+   1798717107,
+   "’தமிழகத்தில் முடங்கிக்கிடக்கும் ரூ.470 கோடி நிதி’: ஈரோடு எம்.பி.யால் வெளிவந்த அதிர்ச்சி ரிப்போர்ட்! - Nakkheeran",
+   "https://news.google.com/rss/articles/CBMipgFBVV95cUxNVUxPb2N2dGZyS0FoZm42U1hVdVlQczNwVWNkQ1NsSWlSMlBfSUt0Vy1rd1luRldicVo2OTFoNF9jYlR2dFFkSXVhWVptQVVNYTJxaWdRM3J2bExFY1ZaMWNmczlxcnVCMm44V05MMk1OZ25GdUg2a2gwWF9rUXMxNTQwY3NqOF9DSjFIMElwX0txckh1bzRBVGNzVm51ejRtNVJpWWln0gGrAUFVX3lxTFBvNmhCaGVBZlNtWkpGWS1TRmpNVmxFeVNCRmJWd2RQOHRhbW8wa1lmZ196NHg3eE9OQThNX3J6d2tOZlNpOEdLa3YwZVU5QUNIYnhYYVZRZHVFQnlObTc5YWRHb2FRRmpfVGh4Z2FtTC1SaElTTGgwYXNZSW5HU0QtNzlOYXptdUJPR1ZvYmlMRUxhSHlhMmtOV1BLOV9wVWVDbWo1ZTZmRWxyMA?oc=5"
+  ],
+  [
+   "GoogleNewsTNCitiesTA",
+   1798717021,
+   "ரத்த காயத்தோடு கைதிகள்.. ஹாஸ்பிடலில் காவலர்கள் - என்ன நடக்குது மதுரையில்.. - Thanthi TV",
+   "https://news.google.com/rss/articles/CBMiogNBVV95cUxQNjZlcVA5cldzZGx6TWJqZ283VVIxNFVvbVJXY1RIWTBvTkswbjRsZlNQNFY0TThhTzJVS3RNRGlHaWwyek9lQTRRQ0xQbDBHdlFwVHhCcXdkSnpBS1l1S2hyeU1aX2NqeFpFNkpuNmN5S0dMZm50NDU3ZFdkNVNua2lYajhIdEx5ZDRXdzZSUnRxRVNlbDl3Y2JIWHpUOFlkeXJNQ1h3ckxkNFRDU2JyVVFQRnhKMHhYR1J3NEVUcGhlZjVVd2Z3emxUdnJNRGw2TFF2Mjc0SlU0cTRlR0dpN0lZMDZfa0RsYldZSkhsQzdaVDR3anRRUElSOGpmaXQ4RTdIQV9qM1loNDExNE96dG5xMk55aHI4Y1Q5S2xNX290dDZOaHBUN0VDN0RZelhzYWhNMHJmdURTeDJHWFlPUks4bG5KV1VwbGxoWU1nMkJMT2VKUWtUN255TnVyMGVBcmZiSjBUVVhNbjI3YnJES3FvcGNzaTNmRDhzMGltOTVJZWdkU0JQLWRfMzAyb2xlRFQxVlFDSkx3S3pQMnJhVTV30gGvA0FVX3lxTE52SkQ3T3dwOHBvNURENURKVW5HQ21hOUtOb0NPdklkVW9TbE5pV2dMclpxUjJIQm9URkJFeUlGQnBfOTFRQTJBY0pGbEd0ajZOWVRXeGR3dFo1cklqc0xWX2NZRlVIclBiVkc2NTBqWGdxSi1aQm1mVzhtcnJTemhfanNpaVNPd2JFbUZ1dElkMm1YRW9PNS1oV1FKN1VOelBzNmxyRHRiUlZ6b0llYTR6ZnhEMnlXc0JqY3lwYW5TaWo3NTdIRjBCLXIwaldGUXdYdlllcF8zcjZlVS1RckdUaUNvUXdfZ1RPcE1IS1UyMDRTMEdGOXVGUWtMZWpwdWlrTFNwQnBZbGJ3dWRLQW9iNlpSdGk1Q0VNd3dtRFpVbldDclRFc1U4RFZVMS1BX3QtREYxTzNjQThpb0lfeFFEc01yU05kYzUySld0Z0h1VlA0cW9yUkw5blFsRFBFUnU5TzIzOV8wdy01WVA2bzR3MEswdi1nZFNOOVpZN3FkMThFSEhHOUt6dUQxVE53eTFSOVJsaTk2dVpQejBWa0xKb25kNTJuTTR3QklPR0tZ?oc=5"
+  ],
+  [
+   "News18TamilGN",
+   1798717020,
+   "குளிர்காலத்தில் அதிகரிக்கும் தலைவலி மற்றும் ஒற்றைத் தலைவலி... இதற்கான உண்மையான காரணங்கள் மற்றும் ஆயுர்வேத தீர்வுகள்! - News18 Tamil",
+   "https://news.google.com/rss/articles/CBMikAJBVV95cUxQX3BOQXZCY1ppakd6bkkzdm9EcmNUanh2SXZqYXNLMFBUblVoQ2ExbExRN0R0TnFGZ211a0daQ3hpMEpfODhfUE5JeVFOWUFITzJNd1hZUFFkVTRXQ2dJNG1mS0M3YWhQWUhxcXJuTi1ua1hyZlRFbHVWZjhZa2VUVmZHUkF0SDhqemNHYkZEMDEtb1VnUmlnaERHRWN5SnlYMkZ4TUtBRDlnNkd0RVpkRDZSaHhpT1JGTGQwaXNYUmRRYTFoamItT0Z1TEllSG1WbEgxNGtGWGQ2aUdSYVRET0pMVGRNbUljWWhGcXBRUENUZWZjMTBrVEhLcHN0enl3VjNORFF5YUFSUkJZeFVCbg?oc=5"
+  ],
+  [
+   "GoogleNewsTN",
+   1798716949,
+   "Tamil Nadu: Clash Among Inmates At Palayamkottai Central Prison Over Drinking Tea; Cases Registered Against 12 - ETV Bharat",
+   "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPQUlySGpLbE9CNjJpTTdGYXJDUGJmX25BeTVDcGkybV8tUDlfZkRXOXZjTlN5RHc1QXRlWDNaTE1XVnluMjFURkZ0V2xZOXYtUGp1QlR0d2w1RFEzY2dpT0dXVmJFZmtmREk3blh1MmplNGJKUUdpNVlwQ2pxcGZDdWJTUHhoZndjWkpTN2wzTnJ3NVppZ1otdU9lUkhpbUtkeWU2bzBNckQzMjJjM2p3UGtYWHVnMW5sZDNkVG5zRVhfRnBHQ1B2SzFpWHl4VDkxdTVqTnJoazJTTHQteThhYW1tSdIB6AFBVV95cUxOSEEyMTg3OWQ5My15bFpUS19CakdSSFlNbkYtOG1IRHNMbWZSODBNZjh4czBGV3lVTW5ZN09WajhDWHZWdV9JLWVPSzByVTNISGtJYUN3aERrTHdmLWFkRkpfLWtBT1dZbHdwdTNCaGZMRU5HblZ4V2Z1SS1wbUtZNElXa2lnUjN3QjFOV1JKckF4NkNfZzY2dUpOeXI5R3JMdXdXNnUzLUZEYVRwWXJUVUlPS0Y2YkxJcjNYVi01VXNBdEJEOXdVdS1ydW9Rdl83Y21fVjdkczNtM3NkYWpQUHMxNlp5YXBW?oc=5"
+  ],
+  [
+   "GoogleNewsTN1hTA",
+   1798716900,
+   "ஜனவரி 1 முதல் 5 வரை எந்தெந்த மாவட்டங்களில் மழை? வானிலை மையம் தகவல்! - Dinasuvadu",
+   "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNMkFUQnkyalE2c2dnalpzQ2I1NkZxNlhrXzJUTHhISm9vYUlOZWJxMUtyUjBfT3FjbU5QUEV0Y2k3anlDUjdKdVFZTUF0R09TazJBTmpiNjd3enJlVGkwWjBVS3RNSU9HQUZaeFFSMUJMVDVtN18ydFhZSHRqY3BlMU9ZYjFfQzNDNUVzN1p1SGhpMl9SdXVySE1vQmhWWGNidmN3UzdZbGZVdTJIRGt1cGJkUDY5UXZUV2hMQmhpWjhRQldzdlFDSmlRdEpqWlNoa1dsVU12Sl9YMnM?oc=5"
+  ],
+  [
+   "HinduTamilTN",
+   1798716880,
+   "வானிலை முன்னறிவிப்பு: டெல்டா, தென் கடலோர மாவட்டங்களில் மழை வாய்ப்பு",
+   "https://www.hindutamil.in/news/tamilnadu/possibility-of-heavy-rain-in-delta-districts-tomorrow"
+  ],
+  [
+   "HinduTN",
+   1798716856,
+   "Former MLA Selva Mohandas Pandian expelled from AIADMK",
+   "https://www.thehindu.com/news/national/tamil-nadu/former-mla-selva-mohandas-pandian-expelled-from-aiadmk/article71875929.ece"
+  ],
+  [
+   "GoogleNewsTNCitiesTA",
+   1798716851,
+   "மதுரை சிறையில் துணை ஜெயிலருக்கு நேர்ந்த அதிர்ச்சி-உச்சகட்ட பதற்றம் - Thanthi TV",
+   "https://news.google.com/rss/articles/CBMiogNBVV95cUxOa0M0U2ZMODdGTXZQSnBFMjdCaVBiTm5IVklJbUM1enkwM2l5Z25mQVhnQWs1cGhaem52bUtPaTU3bVIzZEpSNE5tMkJtZXZxeGhzSVhCRkRfVkhzODczOWNYem8yQ1IwMlBqbVJWYjBkZlZyMXhRTEhicVkxS0hHYzN3cWhqRDhlY2ZabGo1ZHNPZkd6el80dExIS3dJQ1JzSXVRNlVDNno0cXB5UGNxLXhuYVVBWkt5SEh2UUVQekFEcTVIaVNsUE51SUh4MXIzVkltSzd4R1JUNWhDQU9LbC0tMERtNDV5N1R2cEttZkdXNFNrbEJKZnJxRGJLZjB2bGNGZ0NmM0tBbjFqdDBKTk9KYm1ORTZZNUg5WXBnc1pnOW1PNEhSZnFHX3RVam93T0lpdElycmNMbmVZb2ZFM2Z6NGJDRjhqSlN4UmJ6QXJTZU1SRnZmSDZOUlZXa3IxNlVXcERYdFdVa2FsTGxZSDBnYnNUbDRTNkV2cTNNS3hDTGNDWTdOZGlfNkZ0LUdVR1ZsT2szRlA1Y3REN1ZnTjZ30gGvA0FVX3lxTFBMR1lybm83SEVkTWo2b0pqdFJEYndLUFpnUE1aczZEYUNqX2U3U1VSSWIyT0E2cFczQ0c4R2JQM1lHUTdWMk8wSDBjS09DNkNWNWhmYUlnT3lFVHk3MzZLVEFETWJBQW51ZVg1VTJMdjctX2M1TGljckVKOTkwclBmUVlOdFhPWE1HenQ0enBRVjRDMzhqY25mbUFzSUhLTjVzNlpSelFCbkNHVDhzVGlCajhaVXktMklBM3RNdjRUX1lpUmh0a18wbmhNSHJHMGNmMlJGSVNmSW1rcWlNbHNLWDVLVkozNlRnMnpBNVJfQ21BM2toQW1WQjFEemNzd19yNWd0X1VBb3hXem1yQ0JSUWpwY1EyQWJIa0NvaEwyZTNZaUx4ZUpMdmF1RENoQWF3YThJSTlvYlBPQml2Zk1nX0p5T29oVHRpVDZjam82UnJCUFpyYmZFbzBDLUpLWXZRQkppaXhVMTEteXlRcUFuNUVNWW10a2VLTXBRSHRZSEgxbmNvTTlZS182eU1UbmdnZkFfNk91UzlSTkVrZXdxY09NaHdaMzdRMFJ6ZVdj?oc=5"
+  ],
+  [
+   "GoogleNewsTN1hTA",
+   1798716839,
+   "மரத்தில் இருந்து கொத்துக்கொத்தாக விழுந்து இறந்த காகங்கள்- பொதுமக்கள் அச்சம் - Maalai Malar",
+   "https://news.google.com/rss/articles/CBMikAFBVV95cUxNTHk3NHppNEJOdm9uZllEbVJvb1AxT29sN1YzMGZjT0pqTVpmU3B0Z2o0MVhWZEVjX2VYOFJ6ekxCbGhhTEtpdWxlTWRiYjd5RmF5eUJmR2ZZZ1IyYkJyaVJLQUxLcWtFcnJoUl9WVkJlM2EyODF4YWhTaFJxNFFOV0pGZ2RhQkJZM2piU1FSOG3SAZ4BQVVfeXFMTjdSd1czeWNWR0FfajRGZjBtSDRCOE1PWnB2MmthNDlzTmhsZ2h6TWVKSVpvYWdfMm1jLWFJVGk4OGdJMkVBQmxsdkFDMEdfV0JLX010bGpiSDZoSFVfLWx1MGltVzdmTC1zM0xfbXFzVXpOMzhNQ2dic1VabndzS2hPWlZnWWFUM0N3ZmdoUTNIUnd5NDJ3eFlCN3FrTEE?oc=5"
+  ],
+  [
+   "GoogleNewsTNCitiesTA",
+   1798716838,
+   "மதுரை சிறையில் 2வது நாளாக கைதிகள் வன்முறை: காவலர்கள் மீது கல்வீச்சுத் தாக்குதல் - மருத்துவமனையில் பலத்த போலீஸ் பாதுகாப்பு! - Dinakaran",
+   "https://news.google.com/rss/articles/CBMi9AFBVV95cUxPTHdxNVBkX0h0eDIzekpLSXVtQ2FjNEotenBzU3NUemFabjNKR2R1YWFmc2xMZXNVNTcyaDRrV2RGaTZJUXp4eTVsMFczTWNIdldFYWI3enFNandlbHRqUkFfMXJ2QlhjWE5GejV6YW9GRV82SnFuaU9fdUtNRlJvSlVxMEphR3JEYjR3ODN1dTZTM1RkUFhJZjE3N2gyeE9OcFNaeXNDQTVQRGxHQVdSSVFJazdVM3JtcDdZc1ZVMnkzSGxMampJbmNRd0tqRDR6V1lLeE56ZWpZdENqSjJOdnNUc1hUYk1LY1ZNUG0xZXNfOGdM0gH4AUFVX3lxTE9qQ2pmVm5XT3RSZVg1dkFDYnRqZ1ZRLUNLVFBKVDJLNVVpYXJXQVBMVTRYSkVzbmRiUXU2aUxQRGpDbGRiR3VUTXVYcjVnTjVLRnhDQkxKY3d5dXRNWG5hdHlxNXdTWTFGWl84TTdiYkw1dDRHYmJIUk00bjBfeHp5bEZkRDhka3ZBZklSMkgtY3FWMTFscklDWXBON3pFZ09oWFE1RXJRUlRVLVhZRVFpX2pERHhvQ1dxa1RqQk5hVzVNNV9XOU5UTEJDeGd2UTdUVlRfeUVjR0Z6cmhtZi12eHU3Z1Y4NmItR3FMRFgyUTk2eVJDZlBK?oc=5"
+  ],
+  [
+   "HinduNational",
+   1798716764,
+   "Karnataka will move Supreme Court again over drought relief: Deputy CM G. Parameshwara",
+   "https://www.thehindu.com/news/national/karnataka/karnataka-will-move-supreme-court-again-over-drought-relief-deputy-cm-g-parameshwara/article71876218.ece"
+  ],
+  [
+   "GoogleNewsTNCitiesTA",
+   1798716615,
+   "மதுரை சிறையில் வெறியாட்டம் ஆடும் கைதிகள் - 10 காவலர்கள் காயம்... நொடிக்கு நொடி திக்திக் - Thanthi TV",
+   "https://news.google.com/rss/articles/CBMivwNBVV95cUxOeEFpenBlMUVYS19Cb3FleG94dTNlTEpHU01ieUFmWVI2OFUtaWpCNElkY2FnMkNnSUpJZGdyOW15Rlo1RHQ5T1EwNEpBck1wLWExUG9sV0t6b1lrSzBLLWFZcmxmNWIzeEg5SkVTNU56MXFrcE1lRW45Q0JHMENmTHNndnVNUjRyUDhURVJRVFlYZE81RFl0emhGekd0RjVhU2RaSXRrbW9icjE3Z0xROW1MZWV3MnItanZuZVREVl9RZEc3MldJZnUwaTBQWGpITEJ4NU85ajh6bHRGaXpzTFNKYXJVNWw4Z1hNV0w1bVBGUXFSOUF4Y1BxV2c5SGlDUm5CM0hWZE4zXzlzbGdQcjNkOXY0eEVKbW5rMXdtQ212RkU3OEFxd0hWTnRoNmpkN09ta0RkZTFfemtfemZTWmthOTY2M2tsYi1tckNUQVlQSjdKald4MzRNQzBaczluOVJHWVdpLWZPa2I0bURvN1Y5MG9nWUp5cE5tck9NdXRQSGk0UEk2eDBBUE5UNlpjQm5oZVVLQkVqakhTYktVNUU4QWpNWGFIQnl0YXlBb1BWRERLS0Zoc1B4N0dQc3fSAcwDQVVfeXFMTW1lazd3M0hkbWR0R0lmY19EcE5wWVZDYVVnY1FMQUlJOEJTdkJkZ3lRR0ZaTXhENXRDakRXRmgxalM5eWNDcHNCemZaSlJMVWk2WWVQRzBrVXEwcDB3NnFab19xeVBOY1N0RGtoR204elJQNDU2TzF1Y1ZPOTBuN21teXBQVGh3bHFHREMyc0ZqRGpFb0JsMGt2MjdfYUN3enFYTlFWNFhpdjZJY2F3Q04zQlY1RlJXczdIellqa18yY1RaZW41X0dOc1lrbUdRZ0dpRmcta1o2YTBqcUdTWkdudnBMYnJOQ0R3ZmFfY3pUeHZFZFFNQkZiRFljZVNJb1YxTk9NRXE5OExVLTVxTC1taGxNZFhQNy1jYnVHbnR2SzlUYTJmOWhVV28xc2ZzbENqWmVNOXRFSXJZZkdJdHZJU1hrS0lVOThaWGR6M0lfWnZSUzNhdExOeGNfdHRoVjhJaWpxaDNZeXUtQkZXT1YzZC1hOW5yamQ4M1VDNVBHckk4NnRnamZpeUJNWGFqOTlFUEZ6a1hzaUtWbFd3N25Vcm43RUZEdDM5Tk5lRlZOUE5DblNBS2E0RGtKTVRfdVRadkI5MGpMblNWaQ?oc=5"
+  ],
+  [
+   "GoogleNewsTamil",
+   1798716568,
+   "2026ஆம் ஆண்டில் 21 கத்தோலிக்க மறைப்பணியாளர்கள் மற்றும் மேய்ப்புப் பணியாளர்கள் படுகொலை - Vatican News",
+   "https://news.google.com/rss/articles/CBMiugFBVV95cUxObURkR2Q4VlA2aGlqOEFlQ29Xb0tuVlN0cERZemVsQW5vTFdNdlB4YVY1WmF1cEJVU09HTHFHRmpSZjFXbXpGV0tMdnVfUUpuREZYZzQxTzN5Rjd5bGxYNzhQWG9LdlFpVEVLVGJwejE5X3ljN0t0aVpDaUVMTFhDTExlTXR5S0R4UXd1aXlBYml0dkJtNHBjRFZ6MVFrUWlQRmxFTXFaYzBOVW9IOW1ENnpXUFFfWG15Rmc?oc=5"
+  ],
+  [
+   "GoogleNewsTN1hTA",
+   1798716510,
+   "உள்ளாட்சிப் பணிகளுக்கு டிஎன்பிஎஸ்சி மூலம் ஆட்சேர்ப்பு: தமிழ்நாடு அரசு - Dinakaran",
+   "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNdGt6c1BRZW9ydUFzVVNOTjJDWWJhLWxEUmQ5RlZXWXNocm40S1pYZUxoQkJuRWNSeVZ0Tjd6WGZtbG1tc0E1ZzFtMlh6WE5fcDVBTU9wUGVKWDVSVkFIQnBkbzZQY05kTzBmVXBDQ3NmNnZYVWNvVWRCeElQYWtVaDdrMHVxWkNh0gGMAUFVX3lxTFBfMFFDdGpXT0FHWDJNUHVYMnYzNzVZMDFwRm1oWmxQS2V3NjBjc09xeWVyQ3ZJLVY1akRzM1dJOWZwbTl3MlhLTFZleWFqSlI1MnByZ2tyWHlQb2kyNmlmSXV3alNJQ0pLdGVOVnozS29LS19UTERlenJ4RUxRNm5MV2VKOTNQbDljenNC?oc=5"
+  ],
+  [
+   "HinduTN",
+   1798716489,
+   "Villupuram police shoot murder accused in leg after attack on sub-inspector",
+   "https://www.thehindu.com/news/national/tamil-nadu/villupuram-police-shoot-murder-accused-in-leg-after-attack-on-sub-inspector/article71875495.ece"
+  ],
+  [
+   "GoogleNewsTN1hTA",
+   1798716453,
+   "புத்தாண்டு விடுமுறை: தமிழகம் முழுவதும் 4,655 சிறப்பு பஸ்கள் அறிவிப்பு - Makkal Kural",
+   "https://news.google.com/rss/articles/CBMivAJBVV95cUxOOVlBbFJrcGFybVAyb3QwOUR5VlFiWTgyLUdPN2FfN05TSHMxSUpSdzZHRUR2SHR5WGVqaW1OWFRfaGJibTN0eDlpaVZpTy1qR29sb0ZSMzFRN2dCLXhmMnF4Mmd4ZVhOdzZpOWJVNXFlU1ZpRmdQTU5NMWRqeDMwUDNTam8xT1Vpa0t6Z1hHaU4wNXJXWWJPWDllTHVLSkpuM3ZCcEFJVXliOEVRa2gwc2g0M0hxSUVvbFl0N0owcUFncHhHbzVVa0k1SXhyMUJrZWZtM2ZqT1hZeHFVazlZT0tELUxqWno5Q0gtQVhXNWdCOXdNUVRNLTd3QkZRQ1psZnVJRUp5ZXZLY2k1NjExY3NVdjNMVHBza3JwemFCb284R0lMN1dPQ3NwTVNXejU3NTBlQVM3ZFhmVU41?oc=5"
+  ],
+  [
+   "GoogleNewsTN1hTA",
+   1798716413,
+   "ZEE Tamil News. . புத்துயிர் பெறும் ஒரகடம் - செய்யாறு Expressway - ரூ.3,000 கோடியில் மெகா திட்டம்!\n\n#Oragadam #Cheyyar #OragadamCheyyarExpressway #Expressway #IndustrialDevelopment #InfrastructureDevelopment #ChennaiNews #Tiruvannamalai  #ZeeTamilNews - Facebook",
+   "https://news.google.com/rss/articles/CBMi-wVBVV95cUxOX3dvczhJb1l4T2pmb1FJclRjbWZRRWE0WWtxbXdfY3ZYVjFaR0c2RFBYSFh5TWFNOHF4bzhCNnU4dWhtLVRoV1hhdGtRa0ktWktFVUduZDZ4N0NwXy1xTk84d2JHVHhXQWxmWXhjOEZEanpEdlVKYUFMamRNOGVmeGJZdVMxbEZsUDZpODlqVlZ3NUJvZXRZY1d0UER3cFp1TjJFc21uUkdscWVGZ3htZkFReWpFOEl6V0tGNllsZDV1VW1EUXFNY3JtbW55S0ptNG92dDBrTXkzRG5HOXBBNWk4V1VOdTYyNE5fOVpRVERNUW5uSUFGT0lSTkNqVS15eXVzdjR4MkZ1UEtUeUxYTEtZaGlXOVBQdmVjTmpXNUI2aEtWcjRYQ2w4MVFYSVRscWN0dE1Sa3JkN3o1aHZ6Ry1LQVhtVmlOSm9OZWlNNlBiZkJ0UlhMQ3JnazljZ20xZGppSXVOeHFPSTZNZXZHTU1MeVYwMFhHamFHcTg2THhwR0Vad3dYTEtqSENmNmRmM1hBNHEtQkRldU5lRm9UbzhoWEpzVm55MmpfRGFOQnlGaHpCT25BUVg4ellBQ0E3X3dOd08tTkhfYnhWbFUtbV9ES3RLSnpVLVU0UGxiRFA0NTc3OVJENTJ4d25YWFV2aVRWT2lnYnNFWmU1ZHFUeXRLZ0VnakwxeGxiUENpRWtwQVNlN2dMX1paSERIMFYzYmN0bmRIN0hVWXFuY0pZUjUwTGFlYldtYnhGa0p3VElENDNpemlWb0pRcm1rc284TGUxZlV5Ny1INzVzalZULWk3eDlHUlU0OFMyQm4tYXNIUFhuWGxobUZ3VzREak10bGZHeXl2Y0o3WVpPVllpd01TVzBXUm9EWi1saFFNRE13UElwS1BaLXlHaGtIN0pQMXZxV2tIVi00cjAzRnhlMi0wcEs2OUxRZTM4dUFtRWFwUFZVY0d5Y2R1OFU1Si1WVUo2dnVhTjZHc2E0WXluRDU1SHZRVzBxMnZV?oc=5"
+  ],
+  [
+   "HinduNational",
+   1798716381,
+   "Telangana MLA holds up water bottle, discardable plate to speak on microplastic shedding",
+   "https://www.thehindu.com/news/national/telangana/telangana-mla-holds-up-water-bottle-discardable-plate-to-speak-on-microplastic-shedding/article71876189.ece"
+  ],
+  [
+   "GoogleNewsTNCitiesTA",
+   1798716332,
+   "2027 புத்தாண்டு கொண்டாட்டம்: சென்னையில் பலத்த பாதுகாப்பு; போக்குவரத்து மாற்றம் - தடைகள் முழு விவரம்! - ETV Bharat",
+   "https://news.google.com/rss/articles/CBMi-wFBVV95cUxQczJDRlZpclZfREMwQjAzdmQza3pXLVJsaC1rTmxYR2xpSjVOTTRReWxrX0lOeXlhd1pIMHZvQ05FNWJCRExPV1JvVnRscFpIN2F4ZDVMRnE2WjM4SUM2UDZMdERDWHM1MTFTclMxTExkYUt2R1pwVUdoUHRicXgwLU5nQklfeGZYSHFwOG1NRHhuNlVwZkNuenBWTzZQTXdCTlFNTk4yLWZnQUV2WkJUdGlsVTJaTm5JTG9tQkdKTVpSVGtfbjNfZGVUSTZfQlYxZDU1alBfWnR6Z2RxSUc0NDN1TWN5SGE4NlBiVjU2TGtKZUl3MVU5NzRhZ9IBgAJBVV95cUxQNVAxNmdPeDhrb1ByOVdkOXpYRElzQ2p4RDM3aFo2QzREUl9QdHZfRURsdUE0TjE2aUF4VVF0OFpJTVZaVHJ3TDlGRXAtMmlFTnN4ZnVadkhTX2ZNR3NlNmlLbzZMTXhEbHdHdGlwckxGcFNXald4YWR4dzVZQk5DbFZtYUhaWS1Pd21IZ2VyR2pqX3ZpVW1POU5NX2UxLVgtSXYyalM4UXptWEFYMkVDQ25BYmJEWm1QS1VqQjFodzVWQmpQbjkzbWRVRHpteHlVcTRwVi1DMFlaUURtOEhqek1oQVpnQVl3ZklfdXhvNC1sUzFma2JtVjNJdlVtVWU3?oc=5"
+  ],
+  [
+   "GoogleNewsTNCitiesTA",
+   1798716285,
+   "மதுரை மத்திய சிறையில் மீண்டும் துப்பாக்கிச் சூடு; பதற்றத்தை தணிக்க 100-க்கும் மேற்பட்ட போலீசார் குவிப்பு - ETV Bharat",
+   "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOaEhINWI0bWs1UGpsMXJGZDBWN3FMWm85US10Zjh4S1dpekhFMHExRGY1TU41NkVfSm00alROQVhjaDhIVnE3WGdmY2RiQlpZSjUzSFdKMGxOaTduVWRqWmNrS3RMTXZDWG5wdTQwU2hGemVRTmZVbFlIdXBJSUZJNWlxR21LTEpHc01wRXFIUzVRVjVnNUlSc0k4NkZLTXRDbTJIVEJCdlpyc0RUN2dOYjB5SWRub2gxVF9J0gHAAUFVX3lxTE82OXAydVFsamZGX0QyUEZoRGZGY1poek9uNDJ1VTZPakp6VWhMdk1WU3FzMjBhcGJocGNRNDFSX2NRRjFfcGp0QTZRN1pHX2FJRExSXzdBWmplZVlYSVV6ZmVRNXJXdU4wcjNxcWxJbU5weFFBWDZnRmFUUjR6Q0VyS21YdGlPRmtEcTZiNFY4Z2tOS0VJVmpCSGJURG1JMXhxaHNXaGxQM2lPRGQtaktYdDZEYXRkS2pzWXpaTVVteQ?oc=5"
+  ],
+  [
+   "GoogleNewsTNCitiesTA",
+   1798715998,
+   "“காதலித்துப் பாருங்கள் வலி தெரியும்” கோவை சஞ்சய் சொன்னது என்ன?\n\n#zeetamilnews #swathimurdercase #coimbatore #Sanjay #swathicase  #coimbatorenews #shorts - Facebook",
+   "https://news.google.com/rss/articles/CBMihgZBVV95cUxOWk83S2VDeEhuMEV0a1JCTmIwVUFfVFNydXpaZmtTTDN5WVVmbGRHOGQ5eG5Oem5kcDBQZlhyLUNUMklhYjEtM0pPaUlpZDlBQXNOWGNqc2owX0dvdm5ENFdzMTY4UHI1cjB5U0wtSk1QWEozbGRXM1h3RG1VaXJPTUs1djF1c0JkV01IWWczUW90aWVsU2YyWDhuRU5jOFkyYnk5UnZCbDlKeUxvWXoyMkQ5bDVKRk8yLTZRa01ZeXVzYk5NTm1IdU5yZkpzNEx0QjBuXzFfa0Q5VDVTM1FrUW92ZS1NNzQ1WEZualBFM2FXS2pReHZ4dzRFX1ZsZ05yeUFDSlNqQlpGZHNZTS15Ui0wQVQ5WHJESmJGMGpueHUwU1BobVc1cy14OEYtd0EzR01Vc3MtcV84T2hzSms0OTVYQmdQNmQ1Q01YV1pyaGhCOHU4eVVBb0g1ZkhuVkkxbEJIOU1NM2FvV3N5enBpa0J3VmpLVG1qUFNfU1RsMlVnNEJzaHQzaXUtalJYWWV2MnM4Q2RQdDhNaWVvbkxUenIxUUhGamJJYlNWQ1FCSGRuR3JiQXhuS2RmSkc5ZlQ0cG15cmdWd3FNVVBtN3ZVaFNpSUh3SW5HXy1tU0pzYTFTREplMkxoV2tGUlFIbUotVTBIakFrU1htMVVxamFnV1c3N2h6ZDJnWmtsTGc4NkRYcVZBcWswTXhyQUJKSTAwMUZ3UHQzdHpkZ3hqV0N5dlFoX1RsVlF2Y1dZRGI2b0ZWdWw4eWVvZHkyR0ZEYnVzbnU1c3ZuMTN2bGRfQTNwaUQ0SmZWREZnN1pSa2lSZ05MUzBlMUZqU0JqeC0xZ1htUUtNTVhKY2RZNlo4VDVUQXl5aVdhbWJzckFvajdIMWstQmdBcV9aZHpIS2NsSlcwdHdYdklOelI3TXUwT01SMjJXNkJwM3RfWGVubjZtTmtjUVBsOGxOV3ExZHE2bEdSVG5EZ0tMaUVodU9fSzhOTlNkVTJoN3FYVUhFYm4zdktuek9tZXc?oc=5"
+  ],
+  [
+   "GoogleNewsTNStateTA",
+   1798715930,
+   "மதுரை சிறையில் மோதல்: சிறைவாசிகளின் பாதுகாப்பை உறுதி செய்ய இந்திய கம்யூனிஸ்ட் கட்சி வலியுறுத்தல்! - TamilWire",
+   "https://news.google.com/rss/articles/CBMimgFBVV95cUxOdXRaWmFuWUVsOEtHazZSYk9OSXhnc2RLRE5fZVUxdldCZ3NjSWtyWlQ4U0NFN0ZER0dlQXdpbUxTS3RkZjhJU0M1cHAxUmlnc3hJWUdnM25FYXFyTS1xOW1iczZ0R1hPWF83a2RxLTQ2UHg0R1dMYTBhbEo0ZGpHRTRGZGZYRXNjUzM5RnRHNnJ4VUhFVFZmNzhR?oc=5"
   ],
   [
    "HinduNational",
@@ -136,28 +520,16 @@
    "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQXy1TdWhJYU5uVUZ2MGxkd3Fyd0NtaHJaYkFUSlE2V1FHaVVCWmRwcWZwZGFnMXBmWU96QnI2bDZPU0ZmOVNuSnM2NW5vY2xkc0JwRTd4ZWswS0lWMzJSdVF5Rmo1SUZKUXZWazdXNklTVm94Nlk0cDNRX2VkWnBERHBLbnBCUHJSaTBn?oc=5"
   ],
   [
-   "GoogleNewsTN",
-   1798715700,
-   "'Land not handed over, files not moving': DMK MP P Wilson flags 14 NH projects worth Rs 7,846 crore delay - The Times of India",
-   "https://news.google.com/rss/articles/CBMinAJBVV95cUxNWUgwWUQtbHpzLVA3R3VwVkRBNmlUbXI5azhaN3NWT0pIdE1pNVZXZjMzdU5JZnNUcW9uaTloTDlvNlJ6SGliOUFXQURhd1ZXLWpFQ0JXOVZhQjlSTkhxaTlZLTVuVm9GRFRPUlJNRER6dmNfZFMyeTBNU0pEWDFfaVdwc19EdmdzeVQ0OGlOUGdrUXdJUlEwZm80WmhZakoxT2NvS2RMdWJhWDVzMy00X2g0UW04ZGRqVElwSDlQRGFfcWdpdmhkX3RQMmZGdHZrbXh2NE80NlhHRHhPZ2t1ZHptUy1GOFNabThBRFFoLXRuUVFZZmV4ZWZUMzZnV3pFOXlOMUdzaklOc2lkQlFXZ085RlY1ZWJ4OTBRatIBogJBVV95cUxNbHgxNEJ2WW9pZjJzZlpfZTJQRVI1dVhnTU5RN0xnV1VUTEpzMWdkaWdhTmIzS3RrTUZkVXVyU29HS2NCT01DMVdYX1JsemI2ejJuS2lYeWtXOEhfSzJVNEJtZGQyYm9CamhQekx3Zm00ek9yOU9Hd1I5dmR4MTF2dUtGWmtqMXliM05aZnl1LVhqR2xGajhMNEIxY2gtdUhmVl9wbUxZa19ibWtqbkdkeVdHRkNvanl1OENGZENVTDlrT3kxZ2JTNHNOYjFVM25qUVhtUnVRVkZYOUFmYTljV3FoT2c4VWFNeWp1VjJJWFZPSXZ3ZmtXTUFLcVF3d3Q2TmJ1TFZCVXFKTk5uRkVyWUpSanF4V0hsamN6WjUteDM3dw?oc=5"
-  ],
-  [
-   "GoogleNewsTN1hTA",
-   1798715669,
-   "மதுரை மத்திய சிறையில் மோதல்: சிறைவாசிகளின் பாதுகாப்பை உறுதி செய்ய வேண்டும் - மு.வீரபாண்டியன் - Daily Thanthi",
-   "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOMXhQM2VWQ095aU5DeHRHejh5bHhpLS1NZjlNNTJHaVlvdGowM3pyZWJvWV83STU3QWRIU29LT2VWRFhaTHI1cVhQQWQ4OXJaSEpWSkNLX2ZpckxRME1jUHB4bDVNWjBjYnREejQwV1ZQdlNCNVFjbGFJY2dJbk9kNVZkcEFPSlVlU0RyZHRpTk5fdXFCcG9VQXk2Z296OWlIQUtjSWtOOVJwaUFMQmNNZTVJRVV2UjhZUThtaUhjSlJzYk5iUkRBM3hWbFpxYmtYWVBSai1pc9IB5AFBVV95cUxQZFNvczRrWnlQUTNUcWVicGtGSXBXVlJHWGJDd2RnTllBckRsSEdmeTJDOGZ1OHkzV0ZhSmRlRzM1RGRPN0VOWFFCcTN4MjhTb0paWjBBdUN5emVtWndDOW5yTUE0ZFl4UWtjMHF0MkJNX0VGN0RWd1RzbmQ1RHdVYUo1YU5WTHo2NTljYjRWWWZfeGt3Q2FibG1FcGp0ZVU0YWFWXzd3R3JndFZGeDFlXzRwOEZLYXhMNGI3cFJSRFRRaGRzNi16aTZpcTdaQjlWN2Z6c3BuYXNLVm5XZF93NEs4eFo?oc=5"
-  ],
-  [
    "DailyThanthiTN",
    1798715669,
    "மதுரை மத்திய சிறையில் மோதல்: சிறைவாசிகளின் பாதுகாப்பை உறுதி செய்ய வேண்டும் - மு.வீரபாண்டியன்",
    "https://www.dailythanthi.com/news/tamilnadu/clash-at-madurai-central-prison-m-veerapandian-urges-authorities-to-ensure-the-safety-of-inmates"
   ],
   [
-   "HinduNational",
-   1798715641,
-   "Telangana MLA holds up water bottle, discardable plate to speak on microplastic shedding",
-   "https://www.thehindu.com/news/national/telangana/telangana-mla-holds-up-water-bottle-discardable-plate-to-speak-on-microplastic-shedding/article71876189.ece"
+   "GoogleNewsTNCitiesTA",
+   1798715669,
+   "மதுரை மத்திய சிறையில் மோதல்: சிறைவாசிகளின் பாதுகாப்பை உறுதி செய்ய வேண்டும் - மு.வீரபாண்டியன் - Daily Thanthi",
+   "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOMXhQM2VWQ095aU5DeHRHejh5bHhpLS1NZjlNNTJHaVlvdGowM3pyZWJvWV83STU3QWRIU29LT2VWRFhaTHI1cVhQQWQ4OXJaSEpWSkNLX2ZpckxRME1jUHB4bDVNWjBjYnREejQwV1ZQdlNCNVFjbGFJY2dJbk9kNVZkcEFPSlVlU0RyZHRpTk5fdXFCcG9VQXk2Z296OWlIQUtjSWtOOVJwaUFMQmNNZTVJRVV2UjhZUThtaUhjSlJzYk5iUkRBM3hWbFpxYmtYWVBSai1pc9IB5AFBVV95cUxQZFNvczRrWnlQUTNUcWVicGtGSXBXVlJHWGJDd2RnTllBckRsSEdmeTJDOGZ1OHkzV0ZhSmRlRzM1RGRPN0VOWFFCcTN4MjhTb0paWjBBdUN5emVtWndDOW5yTUE0ZFl4UWtjMHF0MkJNX0VGN0RWd1RzbmQ1RHdVYUo1YU5WTHo2NTljYjRWWWZfeGt3Q2FibG1FcGp0ZVU0YWFWXzd3R3JndFZGeDFlXzRwOEZLYXhMNGI3cFJSRFRRaGRzNi16aTZpcTdaQjlWN2Z6c3BuYXNLVm5XZF93NEs4eFo?oc=5"
   ],
   [
    "HinduTamilTN",
@@ -184,12 +556,6 @@
    "https://www.dailythanthi.com/news/tamilnadu/25-new-stalls-provided-by-minister-anand-to-improve-the-livelihoods-of-female-street-vendors"
   ],
   [
-   "GoogleNewsTN1hTA",
-   1798715465,
-   "கர்நாடக முதல்வர் தமிழகம் வர எதிர்ப்பு; திருச்சி, முக்கொம்பு காவிரி ஆற்றில் இறங்கி விவசாயிகள் போராட்டம்...! - Rockfort Times",
-   "https://news.google.com/rss/articles/CBMi9gFBVV95cUxPRU52Y3A3eXd5YWpjb29hZmQybXh3NElOY0djZERBZThDWUJsWEhvT200dThySUdYcW5hc3hQa0M0Q3RFaV80SG1PaENURFNyb0t6UHlSS1hlelItVVF0Y3UwM1BmWGRXWnVob0dwT2R1bTJWa0NiZ2hLV3J1Nmh3aVZoenZCenhPTDBOUFFQTU9oVk45N3ZUOGtJaVJISGQ2T0YteVRCRTZvTFpudkhUSXcxbjVvN2w2MUVMalZ4czd6WGRHUnN6bzZhbHduTUhhM3NpbVpvUmJxREJNX3YySHNydkFZakFUbXVLMUhGQV9zQ1g5VVE?oc=5"
-  ],
-  [
    "HinduNational",
    1798715364,
    "CPI(M) to publicly censure T.I. Madhusoodanan over controversial Payyannur speech",
@@ -211,13 +577,13 @@
    "GoogleNewsTNCitiesTA",
    1798715349,
    "மதுரை மத்திய சிறையில் 5 முறைக்கு மேல் துப்பாக்கிச்சூடு நடத்தப்பட்டதால் பரபரப்பு - Dinakaran",
-   "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQWDhLcV9EV1ZMQjFySnc2NU13eFpqeDdqQTlIZVNYeHJtSkZNQ0JPZkhpTnVfYmZTM0RfMWxMUGxEaFRyaVZ4ZXVnR3RZbkp0VGdoMWdiMHlfREhfUHhJbWZhOGo3TXIxSE84eG9UTVZPRnZqNTJBQnNVMG5mWUR0dTR5UVNFRDBo0gGMAUFVX3lxTE04MGMxdTJlcnNqUzdzS2hvV3RZeG85NEJFWThGcDRpVHUwd1p1bjhoNm1rMER6eTRVT3lSN1NJTTJyZXI4amZWazZNckRxWW03N2IzS3JYeEh2aDhqbm9wUzg5VnZ5eEhQbVREblFVTk51Ulc2dll2YlNaUE9NOTdjWHZuWWNVb0FHbHBT?oc=5"
+   "https://news.google.com/rss/articles/CBMijAFBVV95cUxNODBjMXUyZXJzalM3c0tob1d0WXhvOTRCRVk4RnA0aVR1MHdadW44aDZtazBEenk0VU95UjdTSU0ycmVyOGpmVms2TXJEcVltNzdiM0tyWHhIdmg4am5vcFM4OVZ2eXhIUG1URG5RVU5OdVJXNnZZdmJTWlBPTTk3Y1h2blljVW9BR2xwU9IBjAFBVV95cUxNODBjMXUyZXJzalM3c0tob1d0WXhvOTRCRVk4RnA0aVR1MHdadW44aDZtazBEenk0VU95UjdTSU0ycmVyOGpmVms2TXJEcVltNzdiM0tyWHhIdmg4am5vcFM4OVZ2eXhIUG1URG5RVU5OdVJXNnZZdmJTWlBPTTk3Y1h2blljVW9BR2xwUw?oc=5"
   ],
   [
-   "GoogleNewsTN1hTA",
-   1798715323,
-   "திமுகவைத் தோற்கடித்தால் பெண்களுக்கு அரசியல் அறிவு இல்லையா? டிஆர்பி ராஜாவுக்கு அமைச்சர் கீர்த்தனா பதில்! - DinaMani",
-   "https://news.google.com/rss/articles/CBMimgFBVV95cUxQT29NaU51QWsxSEN6UDF4S2h5eXlPanZFeFYyZ1ZtYWFqaEI2Wll5ZEI5Q3NkYktBcFBmMGFiQWRHS0s3U19NVGZELTNOc1BoaGdERGtnaFBkM3g3NjYyUG9SUEVraXFkVldFaTUyVmVFa2xEc1dmSDUybmpmcU5QTTJneEl1MmdRcGFZSVd4UEg5OGROR3JQbEVR0gGnAUFVX3lxTE80ZHJ5Y2R3WGM0S21TOElIZHVid2F4Ry1EajB0UG5remVpbzZVLVpSSnJjUDh2TkFCTDQ0Ui02NmNpQnE4N3ZGZG9BbHN3NTFRdThJUi1yNnBIeElmX1QzTUhSR1J2QUVRMnJ6eDZBcWlrMkRleTNIZF91R2tUb1AxbHdoZWx6NVFEeWhPTEZYcWlwR0V5VkdFZ2JaM1NMUV9NdFZIYTNZ?oc=5"
+   "GoogleNewsTN",
+   1798715334,
+   "Karunanidhi went to Karnataka at height of Cauvery issue: TVK on Pongal invite row - India Today",
+   "https://news.google.com/rss/articles/CBMi7AFBVV95cUxQZXVveUZsM3hHTW5MdGNYdHlPY3JHWTg1ODhzNFU0ckR4Y2hPUklCSUVVRTB0ZTRiTl9yb0FCZFpXRE5STVNac1lKWmRtWkh6UWVpRkp1bTJOYnVGcHNxTW0wbkt3V3lJRTVITEVnUnZLOXNfSzc0WExoNHcyb1FBMldyV3BZS05VcVA2SVJQcWFvQ1ZBY05nZ0N4Rk9MbFJLSndRWXNKdnRxTEVHUEgyN2xhTTZPTWhOUVphekJJd0JiTEVFX0FJaHdEWmVCRkhmNl8wRk82WjBJTFEwdHYwS3FhQ3FDTGRZMXpTYtIB7AFBVV95cUxQZXVveUZsM3hHTW5MdGNYdHlPY3JHWTg1ODhzNFU0ckR4Y2hPUklCSUVVRTB0ZTRiTl9yb0FCZFpXRE5STVNac1lKWmRtWkh6UWVpRkp1bTJOYnVGcHNxTW0wbkt3V3lJRTVITEVnUnZLOXNfSzc0WExoNHcyb1FBMldyV3BZS05VcVA2SVJQcWFvQ1ZBY05nZ0N4Rk9MbFJLSndRWXNKdnRxTEVHUEgyN2xhTTZPTWhOUVphekJJd0JiTEVFX0FJaHdEWmVCRkhmNl8wRk82WjBJTFEwdHYwS3FhQ3FDTGRZMXpTYg?oc=5"
   ],
   [
    "HinduNational",
@@ -226,28 +592,22 @@
    "https://www.thehindu.com/news/national/telangana/year-ender-scr-carries-219-cr-passengers-earns-a-record-5065-cr-revenue/article71876208.ece"
   ],
   [
+   "GoogleNewsTN",
+   1798715291,
+   "Statewide drought in Tamil Nadu: how drought is declared and relief funded - Vision IAS",
+   "https://news.google.com/rss/articles/CBMixAFBVV95cUxQU3ZNZXp1dHE5d3BKMlFRNjVoZXNPTUZoYXVVa2QyTXp0ZFpQbFd5X1JLSHJaLWtGQ21iNjVXbW9md25XVTVRTFBtX29veHVDbDB6aVlOYV9DZDZnaVkyYmF5a3puX2xoaGEtQVQ4M0h4aldjdXlGR3JEX29LWUFDSVNBbjlZT01Yb2FvcnhsMmlLallYQ25RNmlBUVZ3di1UMWpKTUxrVm5IVU5vY3F6cmRYaDh2bXdJa1hLUVE1TmV5aXA2?oc=5"
+  ],
+  [
    "News18TamilGN",
    1798715160,
    "செல்வமகள் சேமிப்பு திட்டத்தில் மாதம் ரூ.2,500 முதலீடு செய்தால்... 21 ஆண்டுகளில் கிடைக்கும் தொகை என்ன? - News18 Tamil",
    "https://news.google.com/rss/articles/CBMi9wFBVV95cUxPNUYtRWpkMVhYYVYxTkRkTHVCaThsZ2pvdkFaOWJSbGFNZEhQUHcyaUlWak01MFFZUzVKN3hsTWZMUjlsZGVHZEZacEUxTXlBeFJlTm11QXUzcExsNkxPcXJiaGVnRlptUnF3Y1NISGdQTVVmbFFRRTVTelcwQmEzbDZoWWFLbnlMMXlWNk9oQTl4bzdkcmIySzlmSXlhRmtzcW54UkdmcDlsSVBQY1FwalBUQnExbGVMYWlhX2dlUFpVQll2ZVlvRE81cGpPVXdQdm5HbE1idzJIU19FelNsNklLTkpveUFsUG9FeElxMmdsWmtqY0Zn?oc=5"
   ],
   [
-   "HinduNational",
-   1798715145,
-   "Jammu and Kashmir avalanche LIVE: Many feared dead as massive avalanche strikes Gurez area",
-   "https://www.thehindu.com/news/national/jammu-and-kashmir/jammu-kashmir-bandipora-avalanche-weather-today-live-updates-december-31-2026/article71875826.ece"
-  ],
-  [
    "BBCTamil",
    1798714790,
    "'எங்கள் நிலம் இனாம் நிலம் அல்ல': கரூரில் பத்திரப்பதிவுத் தடைக்கு எதிராக மக்கள் போராடுவது ஏன்?",
    "https://www.bbc.com/tamil/articles/cj622zn00142o?at_medium=RSS&at_campaign=rss"
-  ],
-  [
-   "GoogleNewsTNCitiesTA",
-   1798714740,
-   "மருத்துவச் சிகிச்சை விவகாரத்தில் வெடித்த மோதல்: மதுரை சிறையில் மீண்டும் பதற்றம்! - Dinasuvadu",
-   "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNNDUzS1dPM0lROC1JMWZDMEl2TGpMM0JxMkFtU0ZzMFdKNExYTWJicVc1NkNfOWdQVmNndjJuWG9pc3hsV0VHN0JkOWs0VGgtMEtwUjdybHR6UmhrejhNZ3FoS3BESnp0LTBzNEQ0MmZkcVBtTy01ZEk0ZlhPWXI3blpxNDVwTUREMTdwVHZQdC1OM1l4NlNEWFZzZUFFcHU5WU94dHpzclRuRGkxX0lVWUZIR0hPOGE5cTc4bzFQSTJfXzR0M1BBTg?oc=5"
   ],
   [
    "GoogleNewsTNCitiesTA",
@@ -268,16 +628,16 @@
    "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9mSjM0emNWcEc1cWdDNTR2d25hU0Q4dlJsdzJTUlVEbWlaZHIzZzlaNE5YZUp1MVozM1A2MEJpZVZRdW5BX1M5YXVsOEVTX1BsZXM0Q0J1RzNPS04yNjlPNg?oc=5"
   ],
   [
+   "GoogleNewsTamil",
+   1798714527,
+   "ஜம்மு காஷ்மீர் பனிச்சரிவில் புதைந்த கிராமத்தில் 60-க்கும் மேற்பட்டோர் உயிரிழப்பு - மீட்புப் பணிகள் தீவிரம் - Hindu Tamil Thisai",
+   "https://news.google.com/rss/articles/CBMivgFBVV95cUxQV3k5Tk1CZHJWWl9NMU5XellCcWs2WDhrUHNnbkE2aXdWYU1CR2R4VzRHeDRFYWZ0WVBaZ0NDcXZ0QzIyVk5HajB6UFRaN0RLWlRpWERUUWo1ZDlraV9PX0dCM04zeS16ZC1mVm5aUUtDSVhvVnBTZzJUWC1LUEdEVEc3ZWxURDVHUTB0ZTRGR2d4TXE5UGIxeEl1SnlGV043YU9HUjBYMjFiRVFCS01KRHpiSWdKUENsY3QtM3Jn0gHLAUFVX3lxTE9pM0RETW1ReGgzZDlZNThBaGxudVlibkVSQ0dKSnlVcHFrNjg0QVpHSnEyblVJWGZtUjktZTNhekJFZTE3NG84djIxV3cycEZ6WHpjd2tpaEZYVld5UV8ydTBIRjN3V3FzX0dEVi03ZkR1cERUenZHR01fb3RTa2NPSFRHQjlLZTNEM3V3XzNPWVZCVDNuY0hra0lNUHFGT2UydUZVS2pHN3JiU25YNDloM2ZDcVppajk2dnpHdHNfNWVnenBqZTJfQnVN?oc=5"
+  ],
+  [
    "News18TamilGN",
    1798714500,
    "இரண்டு வானம் மெகா வெற்றியால் புத்தாண்டு ரிலீஸில் திடீர் மாற்றம்! - News18 Tamil",
    "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPZk1HRUROMDQ5UkgtTnkwWG9jdEhSQWpWQnVGSC1pUDhYSERmY0lfVklvX3czanl0STB6RmlfeFJCbFNsajlBVkNJcXJHTVRpMUJwLU5WT0VaaVFCWEJuRklpX0JSbUpmMW1QYURmTktBTGlianRENURVWkx0eTFNYzc2TFFqWjdMVEtWX1EtcllqU2tFcDIwQjBNczNCWENYV3J5Z1d4Z3Q2RXpJbWNoSlRCTEZDVUczWHlxeE55MEdvb28?oc=5"
-  ],
-  [
-   "GoogleNewsTN1hTA",
-   1798714483,
-   "ஆங்கில புத்தாண்டு: இபிஎஸ், பிரேமலதா- தலைவர்கள் வாழ்த்து - Maalai Malar",
-   "https://news.google.com/rss/articles/CBMimgFBVV95cUxObm80eGlMZEN1bWhVWUt0cXU4R3ZKcnFReEsyM0Y5MHRvZzBWcGVaM2NJQnRYR05VVmpVNWFQRU9qQ2JYQm1VLUFuS3NtZUJEdUlHNzVFM1R3RkI3VXlpT1RUNUdCV2xGMmpfd1Q3T3pkV3JpeG1QUlZzdEFlRUZWMGxDcC1NMnlxTk9ZdEI1SmVEWi1jNG9mbi130gGnAUFVX3lxTE1JMmpmTWxfVllTZ19kMlc4MUhzY2dTMzctTWhqSzB1Sk8wVy1STjlWMEF1VF94NEthc1NGazB1bFJ0Z094Qzk0bkR5TG1xQ2hxYjZhTE9SUnE0X1hncGVJdjdJQkhXOHU4VHFKenRYdFBPNkl6Z2hFQ3lvckpvaE1scm1ieG5VMHpUU0hHUUdITi1TQkpTaldEZUxyZk53RmJfUkZsd1ZV?oc=5"
   ],
   [
    "GoogleNewsTN",
@@ -292,22 +652,22 @@
    "https://www.dailythanthi.com/news/tamilnadu/tension-persists-at-madurai-central-prison-10-police-personnel-injured-in-an-attack-by-inmates"
   ],
   [
-   "GoogleNewsTN1hTA",
-   1798714292,
-   "தவெக அரசால்... ரூ.7,846 கோடி தேசிய நெடுஞ்சாலைத் திட்டங்கள் தேக்கம்... - Kumudam",
-   "https://news.google.com/rss/articles/CBMiggFBVV95cUxNc1haTHU1cW5OaHlTYTdjTGdyM1g2cjVfb2Y2R0hsQ2VRWXN6Ql9jVjNreENHNzA2SXdNaXl2VlhFNGRhUDNpcUxLOXllRFdBaEwzMTZTYlIwVTBSVEVIZkNIVGliendFTXpVYy1ZVW04d2FtSzVwdGNIaXVwbFZ2Y0FR?oc=5"
+   "GoogleNewsTNCitiesTA",
+   1798714360,
+   "மதுரை மத்திய சிறையில் மீண்டும் கலவரம் – 10 ஆம்புலன்ஸ்கள் குவிப்பு; கைதிகளின் நிலை என்ன? - Samayam Tamil",
+   "https://news.google.com/rss/articles/CBMizwFBVV95cUxPZ2pTN3pRZ056WjNmTGhvZ1NCR1ZadG5oaTZJczVhcDk4WV9pUlZfVlRVd3lJaC01NGtBa3pYZDFfTXJuYTNJQzJMY2o3ZlcxeDI2MG10NmRkb0w4aXVtMGhvQ0dBWTRFc0NnMlRiMnl3MGplWHVoeldsREdkM0QySzlTUkpFZ09COEpCQkdMMmdnRDJ1dTEtY3N4NEVRejB1VXNRQ3FiSWwzSlRhNG80OHp5WDJEVHNqOFUwbzd5YURQajNFbHBsaHlVUDA3bWfSAdQBQVVfeXFMT054WW81ZW10bHRrXzBuajVZcmViYVlFbGlPd1FZcWc5cjRKcGJpVWVWc09zeW16MWJqV0hqVTN2Y1EtZms1Z3hodDZmc2ZxZm9KWm1QcFF1SzVJdTQ2cGp0aXljUmFQV25QOXNicVU1RDZ6eTU5M182Q3JQaDgxdjVhRnNiVTgtX0xtZy1jbjlRVk5xTFlhRkRLajNHa3MyUmFWbDdyVG00VTFPSUVBNG5YTlVOb212cWg4VHp0OHQtMmp3UnhEN3ZyNFhmSEwwV2I5M0o?oc=5"
+  ],
+  [
+   "DinamalarGN",
+   1798714275,
+   "Ajith - தினமலர் சினிமா - Dinamalar - Dinamalar",
+   "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5CWXNwQnNpUEZpZnFRcjVuV2dhZDF5UlFuSm9EWFByNGQ0TlBIXzBvVzd5NTRWcDVmTWt6S3J3WkdPWEN5eDYzMFVkVWU5VXNTN25DbWxod0JXTEhGTk1TZlpWM3hQUQ?oc=5"
   ],
   [
    "HinduNational",
    1798714209,
    "Karnataka 2026, a year in review",
    "https://www.thehindu.com/news/national/karnataka/karnataka-2026-a-year-in-review/article71835770.ece"
-  ],
-  [
-   "GoogleNewsTN1hTA",
-   1798714201,
-   "\"AI-ன் அசுர வளர்ச்சி மனித குலத்துக்கு நல்லதல்ல\" - மைக்ரோசாப்ட் AI பிரிவின் தலைவர் எச்சரிக்கை - Polimer News",
-   "https://news.google.com/rss/articles/CBMisgFBVV95cUxPWjdaUDVEb1laQzY1d2hGSUVyelhuMFFMUWFpVVROU0hEV0d5ckV0Wkd6RjdDakdNZGg3T21qRmk2WThSamlWYUdBR21hVFV3ZGJZVnVXN0pkcjdkc1NrNzFuYnl1bFlXTXB0cEV3ZVM3c0tnbW1zMHh4WkRKM2h2NkQ4UFEzd2tlV2Z1d3BRT0JhcUVLWl96emp2WWpSSnZwdUpRSi1JSVpZeGhpM0Z6V2ln?oc=5"
   ],
   [
    "HinduNational",
@@ -340,10 +700,16 @@
    "https://www.thehindu.com/news/national/year-in-review-2026-a-look-back-at-the-churn-in-state-politics/article71840395.ece"
   ],
   [
-   "GoogleNewsTN1hTA",
+   "DinamalarGN",
+   1798713957,
+   "Hellokadhal - தினமலர் சினிமா - Dinamalar - Dinamalar",
+   "https://news.google.com/rss/articles/CBMibkFVX3lxTE16RUJYZm9wYUQzZGhmakhMRl9sVEdtOFU0Znh5c3V3ZjNKdVY0aDZqamltNnU4bE51allGZllFTWFiSWZpbGp3YnBjOHRLYnFtY0pneHdtbEVzbkRNZHZGVkZ3VEdjOS1LSkpaYjlR?oc=5"
+  ],
+  [
+   "GoogleNewsTNStateTA",
    1798713905,
    "பாளையங்கோட்டை ஜெயிலில் கைதிகள் கோஷ்டி மோதல்- 10 பேர் மீது வழக்கு - Maalai Malar",
-   "https://news.google.com/rss/articles/CBMi3wVBVV95cUxPWTlCcjVKMkJQTFY2Y0c5LUFtMjItb1ItalVkZm9uUHYtak5KWVlhT1A0bnR3bEF2dUpVWWdjLWZOdWJZSEIycmdnQzN1eEV6SUxhaUs2OTcxVnZmUmhNc2lpaTE3WE8zaXZlQlRDdElVbUh4M3RITlJvWXU1V01XNV9iOFFudkNXQ2lpb1lfNnJoVWdFWFlEMUhJSnRwenVIc2ZxbE5kMlpxZlNyOTVyNlZnaTl5TEpTaExSQzZoR29TQzVydG5NeHFfQkx3R3hqaGNIbHk0MUNZWkZUcW9qS2ZWQnpMVV9lSzUyNGJLbDJuWnNfdXYzR3VwRFFYZTA3T0psUlpxTEZuS0hpZlN4T2hnYmd1VDIyNmpSMnFDZ3N3dlFnckRmMnh0X0xsbmpxTU03emktYmRIeTN5MlNWYTFQN2RXUW5Ld3ZoTDh2bUR6VXNkamRvTFlLR0x4dmhoY3BKT2FsWjRDRmZ4Y19iTU9TVnVreXN4SS1YT09fUmx3M2Y2Vkc5S1Z1ZnhfbzBTYU5OY2FScnBZX3UyMm5CNUpMYUppVF9OQ2xnVUxZNVJqMlRiNlNFZU9abER1Xy1ZUFNCQ1dSWkJkWkxkc2JRSU9scmtHeTd4bWlZMUdIYmNWSlF5YmRNci1odkUxb2d3VmJQUjBXVzhNYTFiQVRPTXY3NEI5dGdiM2Q0TFpxczh1a3htdEdyenJKbjVyX3NKc1M1NGNuN0dGVm9aVnJ6TjJrWXExUllUYjJVMHRiUlBTZVEwbkhEa244VUJnTUw4UE8zdmYzSkh2bjBzbHZ1N3N6eTROVkJfOVFqWVFzOVBocUFJMU40YkJIaU1KbEJsWEI4VG80cGdoWFJkTVBYT2M5ZVUtWXdVQ1RDWEMtTmpJSmJUb1hmM0Zocy1xMG9YdTJtNUEyMDQ1RVVxWDd4QlZMb09WZGs0bjBNQVd6V0xrY0pQTW5fU3JJVlZuOVXSAewFQVVfeXFMTldiMTJXVXhiUDNMZ2xMaEFSazFzTy1aZktoOEYxOEJDLU1WemtCNmM0OVdQS2FIaDZuZXFGUGRHM1FNNE42S1FWMnVMNVpoSlRvVUlQMWZ3QS1kcl9DakxrSVo5VUprY0VReUx2ZjVvZE0xR2drN1RhOXY1eE5zNkg4OXJidXJydDVnalo1WUtXWFNXNDlNcnpYRllaTUFqcWlxd1IxYnZGYlp3UmNJZGlhZ2tlYU1vT05POTk5U2JkUGd0QzBudzZDMUtDdDlLM3NXVlFPYUhlNlNsREphY1Q0WUZTYS1FZElQUDRhdWVVYUdicXljYzVvUVFNMmhEYnBxM1hSLTk1ekFUQ1dpWUFJNTRqY1pXREY4c0FRZGFFNHJqLTNjNWwyalFpWjRMbDlLdHZ4eF9sY09iRFVjcXROalcyWWhyaW15dmNHMllUclpPVDV4QTY4QUhWMDlIZFBLN0h5Um1CWlp0ZURuRHo0T21HRExaZlBpY2VtMDhZSkoxeWJXU1gxQUNoYmx3d2d2aUJaa3pPdi1TU01xQy0tSW41RGI5Mi1OM1B5QW0waGhNd053LXF2bHdrQ2ktdFdmSXFiN3dBcVV4ZmExQ0lVc01saElTek9mVHZwY3kyeEdYY1hnU1o5Um4zS1haQ0ZMR2hxVTdteDFPT2NTcV9SeXFwZ29EYnpDOEVEWExXTXg2Z01BY2syTmQ2TS05Vy1SaFBJRktOcDhHZV9HSlRpN09Ka1l1eGdpSjd4LUtyNjJ1Ml95cGdxZXEtRlE5T2xJeEplakYxa1pZdkNaay1jVWNOOW44cDctLUJ6a3dPc21MQUhFYnVfWEFRMHJzLV9rcDc0TllWNlU5VjNIcUxfMU5idEJXSDdRQWZUc3licWFneU9iMXhXS3VVVE5yYmo4S1VBYTN5NGJkc294MDVqQll6b3pvcGpvc0ZkUGFyR1N2NnBlc0NLVGd3dk41VXBNUGtNSFJNcm5Meg?oc=5"
+   "https://news.google.com/rss/articles/CBMinwFBVV95cUxPellYRWRIMGNQMFBuSkFWQktVczZCQ3FfSlRIaHNvWmpxOWJrck5Gbl9FdTEtSE05UExiXzd2amhOVFRzOTMzaURUTUlUV1o4UGNQSlRqS3QxbUtvcl9BNk5ZSEctaGk1dTZyUURqdGlxTEN6cXFYVllxRG1LUnhTX19UNmtUZEtNRTM5am1aTWxWYmdDdUVaVXUxX051dGPSAawBQVVfeXFMTmRpS1VkRGFMR3dzQkhUWDBveWZYamlyS1B0TENLXzVPVUs3WlNqUGNwUDlBd1QyaXBIUlBUVXJDWE1MSXVIOFpOR3VvaGRzQ0M5VlNvcFBGaXRaY2pEaDFjaWNZMkhGTE1STjRnWUtlRWtjVzdocVk1N3pJbVFVckNXSVV3dmJpYzdtY01WQlBwRmtnUE9DY1BvWjN5WDVRWEx0bXY3RW5uOFhtZQ?oc=5"
   ],
   [
    "News18TamilGN",
@@ -358,7 +724,7 @@
    "https://www.thehindu.com/news/cities/Delhi/jnu-murder-roommate-confesses-to-killing-btech-student-with-dumbbells-after-month-of-frequent-fights/article71875148.ece"
   ],
   [
-   "GoogleNewsTN1hTA",
+   "GoogleNewsTNCitiesTA",
    1798713683,
    "Breaking! மதுரை மத்திய சிறையில் 2வது நாளாக வெடித்த கலவரம்! துப்பாக்கி சூட்டில் கைதி பலி?! 3 காவலர்கள் படுகாயம்! - TamilWire",
    "https://news.google.com/rss/articles/CBMimAFBVV95cUxNdWpadjVQZ0FVRDBfTUdEX2NTSWVqZms5QjIwNVdlYk9FZ3F4VWROYVhJRE9WWUU4U2p2QTI1enlZWEhITHZfVk93TVdhLU8zblAyektrbm1kN1FBcGdQcUtoRDR4QTdtX0tQeHZFY1cxVzN0WTZNeWo0UmZoX0JJZFVMcFVXVHpGM19nVWx3WmRuSXRldDBrcw?oc=5"
@@ -374,12 +740,6 @@
    1798713610,
    "Villupuram Murder Case: Sixth Suspect Shot During Police Operation In Tamil Nadu; SI Injured - ETV Bharat",
    "https://news.google.com/rss/articles/CBMixAFBVV95cUxPUkN1RkpzQWZPclI4aUJkdjFMZFBhSWdDdXhReWUwMDJ2a18zcjY1X21tbHZXWkZ0M2diQ2puWnJmVUFJZjN1U2U2R0ZwaXdsakR6Q3o3WTBmckt0ODZDYlVsd1V6R1JEOWdfX0pxYjhvQy12WnZlNy13N21XR2lUcVVZYm91WGhMY3dUeTVObHJ2VllMR1NtLVhvUDdxbTV0NEhHTTE3YTNGai1fb0NRU0EzbFRNOXNIVUFsNG5aa2dmM1Zw0gHKAUFVX3lxTFB1U0V2QXBwdlRiNUx3MWpDMGw0SS1UM3RpekhGOWJUSmVSS0h3c3ZYb3lYaXhHZUlBRHROeUk4d2lMMTRxRndKSWs2eUJfVkpubWNnaXJtSF9EZ3FSbDkzSXFRdFFLdTRJWV9rcHlwT05DOERRWERNVkVSaUJqR3NIcW9NQ1hQSVdwYTM5TVJaY3lwbENPZ0xEMzUwVDREMmVrVFhMZEpPaHE5M0tPZzdVUk9sZVB1YnYtV0NaRXVXMGltWEctYk9iRVE?oc=5"
-  ],
-  [
-   "GoogleNewsTN1hTA",
-   1798713597,
-   "இலங்கை கடற்படை கைது செய்த மீனவர்களை மீட்க வெளியுறவு அமைச்சருக்கு முதல்வர் விஜய் கடிதம் - Hindu Tamil Thisai",
-   "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPaEJaX01kcm90SjdnZkdiR1p6a3RaRDdNTGN3a3I2cFd0djRaa2xZUkQyNzhfSnF2VXI3M0xlbDRlWHNaUFFtV2JaM2pBTENHWEtvd0R6c1JFNkJvZXFjV1QtYm14TzBWVVdFMGlOel9sUU5lZFN6R05zLTNGem1fZjFfYmtHeDBWbTVZNmJ5Y0s1X1NxVzZocGpaREZSNzFwRllKV2ZSbldCLUR1aEF0ckJtd3Nzem9jNWZpdTRTSExYdTVDQ1hkT21XNFc5QnhCTFHSAd8BQVVfeXFMUFBQNkQzeGc4UFVMVjRCajNYWko4YnJpcjh6N0RPZEkzdGYyYnBCejg0MjhLbGJlSHpRcTBZcFF3QVhhS19UQ083V3BwVHlWOFpMZFJ0VWVsMDZwYkgyN3NfN3ZDdXA0UnhpQjNUY2VhMFdjRXAyNkZBaG1RanFPUldkNFJQR0hVcFQzTEpXa3pub0k5SWV6Z0JwNnh4TGxUN3ZRN0JuT1BGc2JyUHdGaU5nNG9GbllYMG44bWMxdWMzRTBVTEx4MWRtY2VMVFRxNWNfLXlaaF9ydW8yeVBDUQ?oc=5"
   ],
   [
    "HinduTamilTN",
@@ -400,13 +760,19 @@
    "https://www.thehindu.com/news/national/andhra-pradesh/student-from-andhra-killed-at-jnu-was-a-dancer-shuttler-and-his-familys-only-support/article71876167.ece"
   ],
   [
+   "GoogleNewsTN",
+   1798713485,
+   "Tamil Nadu - DD News",
+   "https://news.google.com/rss/articles/CBMib0FVX3lxTE1tMUtpcTlmU3ltNDhGWEl5UWFfeTQwejJOZGVIajd5YUt4Y2ozak95eHlHTUdhY0tNMHFxQTFPSEFxbzFJb25uSDY0bnExaC1RUERxRmE1OXpvMHlwWnB3TUxMSndUSEVsZ040bnR2aw?oc=5"
+  ],
+  [
    "GoogleNewsTNCitiesTA",
    1798713432,
    "மதுரை மத்திய சிறை கலவரம் குறித்து அமைச்சர் நிர்மல் குமார் விளக்கம் - madurai central prison riot - Minnambalam",
    "https://news.google.com/rss/articles/CBMihwFBVV95cUxPUk1VejZnV3FIWlQyaGRWNTNqbE9qc3hJVWRsNTM3cndvQWxhV1lPN21iWmUwdk9ubzdDT182ZGZNSzhLVkVsYUIwclhJWVNScnEtRGtzS3UtQ1poUWt0X0xGTTgzNHdRVkVCNDc4MGJ2MmdzNFlRTzZiMm9Ubml6T2ZfWG00MFk?oc=5"
   ],
   [
-   "GoogleNewsTN1hTA",
+   "GoogleNewsTNStateTA",
    1798713391,
    "ஆ.ராசா எங்கப்பா.? ஞானேஷ் குமார் விஷயத்தில் கப்சிப்..! கிண்டலடித்த தவெக எம்.எல்.ஏ. முஸ்தபா..!! - TamilWire",
    "https://news.google.com/rss/articles/CBMiowFBVV95cUxOS3hRSUtwT1N6LTkwZkV5dy02Q3JsWTRTME9zcFRGaERpMEhxTFdNcHo0eng3bmNPelRyQUllaGtucmhBRm5QZnZzS25ia2lSNVd0Q0dRcXh5Y0oxRlYzSG5PS2hsd2NDZVk5cU9tbzMzMHlzWGxodVBVbjB3TmtDQTZsYmdPa3FNYURvNS1jcGhMU3hVbWF6U2VfckRhZ1FtaWZF?oc=5"
@@ -433,19 +799,19 @@
    "GoogleNewsTNCitiesTA",
    1798713334,
    "மதுரை சிறையில் துப்பாக்கிச்சூடு - 10 காவலர்கள், 2 கைதிகள் காயம் - மீண்டும் பதற்றம்\n\n#maduraicentralprison | #maduraijail | #madurai | #ZeeTamilNews - Facebook",
-   "https://news.google.com/rss/articles/CBMikAdBVV95cUxNWTZhN3FYaU5DX0IxZUZyU1ZMcW1kRU84Tlh5T1RZcVo5NjBFTGg1cUI4VTJSWEU2ZlBYOVk3R05Ldm50bXI0bkR4QnA5Z2Y1aTltZGZFZUdJWDR1MGRzbmtTX3JZb2ZDZ1hGeG1RWExlcnQ0aFpmWnE4XzhGaTNnb1NzQ2NYcExBbHEwT2V2clpSYnBkUmxXanpDSnpLcnRtY2dlNjFGM3BuQS1raWZCRlBHRUU0elpmVjY1bHJaMHlYczFMMHdWcFVrTWprUFFsS2ZtVmVvbjZDeV9ud3lMeTFoLTdNQkVkcVFDTEo5eDZGVk9yWDViOW1qbHB0ZlRTUzBTbFNRcnltZHIzejBJTFdFVE5CQlZiWmNGVGxVYmMyOEhDd1F0WW9LV2QyVGdhdzA0bGN4NFF0N3JXRURFSnZnOXFwQUpCMkxDZElhYnJCckNRZDdJQ1NEVzEyU3ltQWJpQjZZeVBoczBRNmgtajh0QW82dlNwR0RJempkdk1fdnpsOUs3OGs4bTgtRm9lQVpfc3lFMksxa2VBeFpwVjFmOUwwZDE1X1ZRTEk0d0dWc3g2UnJxLV8wVlFBNmJHS2tTQ0h3Rng3YjJqdUtIYUltbHlQQ3FaUjdndzlRRmZ5M2tFNjAzaV90RVRvdUxuTVVIOHB6aHZMLWZ6ZGpIZGVfUmNDSjhxX0Y0RmRiWDJPTl9kTnFqUE03bmJFWXJFWnBJNlpuNlFwMnFsQ3A5T1BNSTRtOFJ5UkdOZmE2Y2d3OW1XS2VpRUctV2ZsWlhvM0Fsd1JNUmsxYnc5anQtSnlNSDJmaUtDM2ZnRGRaVmRJMmR3UktCVjd3SGZ3RjJVN2FqLTJYLUlkWHZKNnF1bS1RSVY3el9nWnoyUFZ2SG1IZkZMNmxha2pwZ25SbE93TGYxdndVRmNrd0t2cG9zMWx3aWphN2V6Rm9ZYmRkekFfN25nRi1iZXUzUWhqWHBxaDZIMzJPbXd2cnc3cFBvUVNsQXBnam1SWnI2dklySmZhTlFabmstUG9xTzlsWlVzS2N2TGxMMGNmbktsVVh6ZWRnellBTlZOZ2QzdXVrdzQzUGk4eFpnSEdpMnhYcEE5azRmbWRmZS1vbkpBalNVQ19nMlIzX1hnWXZYTE5FSEFjWVo2T1lqbS1KblYteXhXNnhYUVIycHJSaTlCS2lheWRjQmk0NkNoZTVNZ1ZNekE?oc=5"
+   "https://news.google.com/rss/articles/CBMijwdBVV95cUxQM3RESHY4ZElRdzZoX2FIUU53Q3hKZTlTNTB6VE55X1Bsb0QySW1ESVQzak1taFFwbGZrYWJSSnZHaGNvUlJlaC1qcmxBaERNSjN5Si05UlV6MTI1dmViWmFlUFRyQWQtN3p6MTN6bXZrX2doR2VCenlJZ3lJdG1fLWppQkdWNHFlLTBGejhBRzdpa3JULUFwWk5QRVNrWVFnM1JaOGRvRTZkT3dZd21xelJ1NWxZdVNpSWxPN3dnLUktTWcxaTFrX01FOWRDOVZubW1hX1phbHFYbGhlR2dPYnVUNjFZREt5N1d2MExiaDMyZWVYTFliSkxGM0cyM3BwcHBJbVdpQ0lNX0pfbzBHWm85SEtlNWRvMlEtb2NBOVoxajRSODB4SVc2OFBJT1JOSmhEQWZYNkF6VlpXbDFKN2hSeDV3ZDJxbXd0bEtCakVIY2hLVGxYTWQ1MF9hOVBudDhoNExuaWRjaGZLUzQ3bDFSVTJCbU5qbGQybEZ6YW9vSE13dmV4NXI2cTBfWGZmSEdLenpvcDUwcmF6WEVIdTlhT1ZKc3AxYlg3aUxzUFFiN2FPUDB2Mi1DaV8xUkt3MENXLVNwT1hrM1NFWFlNSFI2dFhjVXV2LUp6THFLUDNtanhKWnhZZDU4MWQ4SUY3UlhUSlp3MHZvWnhEalBHZnVKVGJKNWtnd3ZUSFNmcnF5RlM5SnowZFZoM3ZscWdHZ2dKckoyV0x4UXREOGMxVGplZkRCR3Vma21VajNqd2xpMFZhSUstUW9GYjFXTmEtRUdtYkw4S2RfcHhEaGFSNFFIbVk1ZnBIeTdJbFQzZHFGTzlqZHJvTXZTWHc0UjlnUVZSR3dYMURGQU1JbzRvMjFEXzNZZ1dEdmRQSHV6bnMzeUVtVzBNdFNqYlFmWEZTWl8yTmd3c3NFXzJnWF94OXFLeW56WDF5UWZ3SlNSZmNJTmUyUDRRLUZSVUlvYXpjQ0RMcDRLeS1mY2hGODROa0xIbFFvYkVvdmV0TXJFWk41Tjc4aTVrLXg0M2Q3aUUyN05qS09LTUgwRHV5dFlFeFZSZldEZXhxZDRYOUFpbzJSMjV1T3hRYjJHUkdKYWhGeHpoVHhvcUZmWFhfanZTOGxYVmwxNkRBN1lhU29aYzVrR2ZJZEdZdHZPWHQwMnJHc0FLV1dOOUZsR2pyT2wxUjVpamlUeFJ1NXpTU0dhVQ?oc=5"
+  ],
+  [
+   "GoogleNewsTNCitiesTA",
+   1798713312,
+   "பழையவை கழிந்து, புதியவை உருவாக 2027ம் ஆண்டு ஆங்கில புத்தாண்டை வரவேற்போம். இடம்: கோவை - Dinamalar",
+   "https://news.google.com/rss/articles/CBMiYkFVX3lxTE0tVjN3bXVuZWRCVVdxckRzLU9tN1FFdjlkUGdOVFJOdHAtNVpiUFFkaU1UdElDNFBqczB1QjZ5MFUycklHYk55Z1pOY3owR1d4bERmSDZMREd0djdCT1pMa29B?oc=5"
   ],
   [
    "HinduNational",
    1798713261,
    "Sitharaman releases special 'My Stamp' to mark golden jubilee of Indian Civil Accounts Service",
    "https://www.thehindu.com/news/national/sitharaman-releases-special-my-stamp-to-mark-golden-jubilee-of-indian-civil-accounts-service/article71876160.ece"
-  ],
-  [
-   "GoogleNewsTN1hTA",
-   1798713242,
-   "பாதியில் ஓடுபவர் தலைவராக முடியாது முதல்வர் குறித்து ஸ்டாலின் விமர்சனம் - Dinamalar",
-   "https://news.google.com/rss/articles/CBMitAFBVV95cUxPaUV1a01wU1o5YUg2dTZ0M1RZV0d4cy1BMU1PMWI3ZFVlaG9rbXNJMWdXQ2ZDTlV1RDUzNEJhaEtsNmRDWlBpakN4TVRYeVpmbzRWUHBfYm9ES3RYTmpJLXBacWZuaU5oNXVjRFBwaFVIVVJ6Vm9MVDIzSlQyU3BBNzFEazc4TTA4RTdabFAwS2xHTXJEMTRxT3NHQ21abDFER1RZM1l5S1dfZmEwMjRsa2FsSEI?oc=5"
   ],
   [
    "News18TamilGN",
@@ -466,22 +832,10 @@
    "https://www.thehindu.com/news/national/guarding-against-gerrymandering-explained/article71872675.ece"
   ],
   [
-   "GoogleNewsTN1hTA",
+   "GoogleNewsTNStateTA",
    1798713194,
    "குடும்ப தகராறில் நள்ளிரவில் மாமியார் வீட்டிற்கு தீ வைத்த மருமகன் - Maalai Malar",
    "https://news.google.com/rss/articles/CBMijAFBVV95cUxOMWtlbGozYURxeHNyTDBna3ZtV2UyVG5peF8zSGkwekIzZFJJSUloWDhKOWJRSjBEajlUaWFTbDE4YnFPQmV1N2NyNGVwckFmYURQUllXLUowVHNYTm92b1NzN0pWX3hSS2dNbG1CV1AyR0t4ZkF1bDZEMUZaTTZ3cGtHZU04YlB0MC1hdtIBmgFBVV95cUxNUzUtLUFwRlg1U3VQNy1vcFhsRHIzNl8tdTAwLUpoQ3V1VFBHMnIxTkViRUl3SG1xdlkxZFZLREZzMzJhNzVNNWZkOEktSkliU3ZHOExlM01iRDVCVUdSQU5Ca3lSZkV1TjBzNXdVajd1dmVmTF9RSTBPU0c2Q3RRandtejd1ZzdXaFl3X1VXM3phYW80bjZVT2R3?oc=5"
-  ],
-  [
-   "DinamalarGN",
-   1798713189,
-   "AliasRukmini - தினமலர் சினிமா - Dinamalar - Dinamalar",
-   "https://news.google.com/rss/articles/CBMib0FVX3lxTE1DYV9PMGRVUXNmdWp5WWJkVkc1N0ZVdDZXOVFydjdnd29NTGNvNTQ4ZFoyaHB0NHhFY3RyRXNjSWY1akZXVFVrZjE3RE5VZGpwaUJuaWF0WVg3dXpqa3pPLXVpcVhWRFcyYXZ2SjF0Zw?oc=5"
-  ],
-  [
-   "GoogleNewsTN1hTA",
-   1798713177,
-   "2027ல் தமிழக மக்களின் துன்பங்கள் நீங்கி மகிழ்ச்சி பெருகட்டும்! மு.க. ஸ்டாலின் வாழ்த்து - DinaMani",
-   "https://news.google.com/rss/articles/CBMiowFBVV95cUxOWGxtWjdmQzRzMXZhal9oOGpEQktkeVlkTXptaTBqWVJ2djVtdEs2S0NfWjBRc3RUVVVGRFZCRXVqUUdEVHo4dDEyb2ZpQTVsNGZaVHhWZjJvRmo4dHNwTFZwTThDTjBXeTZIWTJleDZnSnYzUnpCbHhuOTBNa2V0NVAtdll6QlR4NWZLZkNQanJ2bmdUbW1sZ1kyWk9hdC1Jaks00gGwAUFVX3lxTE1XV1dBT0ttR3F2UzYwM3lSNGg2WEk3LURLSXNPR2ZOVGJESGRNS18zeEp0RUxEMmJLakgxdlV1ejdmc0twNVFWcHgwVVh4c0U4eDQwM05JNTlnSVQ2cV9fVV9pbEFBNk5uWlZrNndkTl9EczFMTVc3b3hYcl9vRklabFNVNW9mYWxpdzB6OXZBeTd6a0RJU3dZUUNzYWUwdWV0b0hVUVVnS1JEQWJ1YzN3?oc=5"
   ],
   [
    "News18TamilGN",
@@ -490,34 +844,16 @@
    "https://news.google.com/rss/articles/CBMikwJBVV95cUxPQTItbDktSjdrLS1zQjMxc28ySE1XMmxtTERRbkJUQjZBUEZOTHBKMTQzM2U1cXVXYUhXQXVPWl9GNFh1QUN3MUhGeFBpcjJZWmc1WEhsdHZIb3F6R0VDV1dnaU0wZEEtX0pNdS10dWlwYWFCMGVoeFdHT0tpMnU4T2R4QTM2ZUdxLW5QNnYtNXZ4aU14X1NlM09IMURDQjNNOUNCbUMzWkVzOVc4ajRMbEgtcjkzTTk0bDV4Tmdrb1czN084emYyVzdfVW44ZFZ2ajFoMkIyQS1rTXdtRFRzQVVneHo3UlVDOTFoYkRYakpkcG9odno4NDFFOTJIUkJDdHlhWGFDelM5QUlXTXVIS1p3OA?oc=5"
   ],
   [
-   "GoogleNewsTN1hTA",
-   1798713052,
-   "சென்னை - பெங்களூரு எக்ஸ்பிரஸ்வே: 5 மாதங்களாகத் தடைப்படும் ஸ்ரீபெரும்புதூர் வழித்தடப் பணிகள் - Athirvu News -",
-   "https://news.google.com/rss/articles/CBMidEFVX3lxTFA5TmxRSzhTbmhZZkluZ1FBdlYyWFNFUUxyWVU5WGFKM0djWVlwZ2NTR1EteDkxeDhiYVdJVTZlXzdaYXpLc2YwdkdXUDNSdGZuMUM0TzhxbXNTNElYd0dYV1BDREJjNWc3d0w3RlNDb0oycWJE?oc=5"
-  ],
-  [
-   "GoogleNewsTN1hTA",
+   "GoogleNewsTNCitiesTA",
    1798713000,
    "மதுரை மத்திய சிறையில் 2வது நாளாக இன்றும் வன்முறை; போலீசார் துப்பாக்கிச்சூடு - Dinamalar",
    "https://news.google.com/rss/articles/CBMixAFBVV95cUxOYzlFZHBJaW9XSWFKdlZ6SFVIMTZrZmhPM05VRWp0dndjNkNwcWJLYnhEOGh5TkZRYlhlY2kxM1cwNEE0NmhUMWJQT0s3ZHkzTVhCcVFSTEdteHFadXZENllQc2RUVXl3QUU5UDQzYWRPMGZGZGVoTDJ4OG5nV2t2T0dNQ3hmV3hvUVJ4c1ZvUHdWcjhIWE93bm9wNUl5QWoxcW1TOVdwY05BYU80SV9ZM3VZYTFTdlhZdnVXNGVaek55ZXlJ?oc=5"
-  ],
-  [
-   "GoogleNewsTN1hTA",
-   1798713000,
-   "இலங்கை கடற்படையால் கைது செய்யப்பட்ட தமிழக மீனவர்கள் - முதல்வர் விஜய் கடிதம் - IBC Tamilnadu",
-   "https://news.google.com/rss/articles/CBMimgFBVV95cUxQVTRXb2REeU03ZDJhVG51NE1WZmlpbGdqWFk2M04xWEVsbHlOVV9XUlJGTERjQnFTM0tjNVlFN2c4QXNOUUE5TkJlOFhqWkRmYnJ5N3JNRmpLRWpHeWZoaWJTVFU2LUk4RXR5OURXUzBPRnhJejlkNEVrZXIxVndVTEwwNW9yN3g1ajNHOWEwcTVsX3RnWVVLTFNB?oc=5"
   ],
   [
    "GoogleNewsTN",
    1798712971,
    "101 Years Young: Centenarian Tamil Nadu Woman Clinches Gold At State-Level Athletics Competition - ETV Bharat",
    "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNTURqRzRoMWZUbFJwS2cxcmVYNkMwNDUxQml2NnpEdkVXX0VpM19YZ2pQcW90TEppbzhxYzQ5NnNrVkZjSDNIMVo1cFVpdktJaUhoTVJhSkwyY0hfVDB5SVFDZWRtdzlkNWdPenhHa0NIbGd6eWM4NFFZbThXeUh3M1M3MXdKOWhLQTNlSUJ0SkhqLXBRdlhhRC1ad0xEb3UzeUl1Zkk2LUxMRl9EZ1M5b1o5QUhkVkVLWHNBWm1GM3NmcVQzdEV3VWROVFdRSGpYY1VFN2FmNTh4U29hT3dIUdIB5gFBVV95cUxNLU1MZjNEQ2NZZXNRVnZPMExOWEs0bXhkcTJoekNiZTBCTTlqUlhmT1BObE51dFVuMFFMX0FGSGRtR0VBeGZxUENReDNYSkxKODFZRHg1RUlDOWczZUhlcjVDY1p0Vm1zUzVDZHM4WWxKYk5aaC1qTTFQYVFkUFFtaG1Hd3ljN09kWGxiRW9kME9YUUtKeUxHTl8wc1NJUE1FRXZFT09ESVJfNnphc1B4azUzcElDalQ2ak1kazVudjhQSGc2Mlg0a1FDU2hiN0dteDRqdmhxT3piLWVQZTVGUlJrMWYyUQ?oc=5"
-  ],
-  [
-   "GoogleNewsTN1hTA",
-   1798712966,
-   "அரசியல் கட்சிகளுக்கு கோடிகளில் கொட்டிய நன்கொடை! பாஜகவுக்கு ரூ.2,414 கோடி! காங்., திமுக, தவெகவுக்கு எவ்வளவு? - TamilWire",
-   "https://news.google.com/rss/articles/CBMikwFBVV95cUxONTktTFFoamJfclBWYTlDWkdFRVhwdDNYNW1SR1FuZEVlVWg4R3VmYzNGdVE5d1B0QnNvYjl3U24yMnZ6aXdTZldWOWV0UHpyMlhuYlJRV3NEQXg0eUItem1wNFZuQTJyU3lYdGtZUmNHSmRwWnRnaUNIYkxuSGI5OG5uN0FkWnNsb1pfaURtS0pxY3c?oc=5"
   ],
   [
    "GoogleNewsTN",
@@ -586,22 +922,22 @@
    "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQLTdfZW1YWmczczVUNnJpX05PSVZ4UkJXdHNXZldZV2FpN2MxNEczMGVEOWlzRlhTU196YldvcnI1cFdpQms2czFCQ3lZZXd5S3FMNnNMYnlNQWFQZFFmOXEtZmNldmNFWFRrcnNrNkRyeE4zRFFYWFVfc1R4Q203Ykl6QS1vUFN5UFphQkRjQkJtX2ExSGdBcnQ3VkpueG0yakV5UU9rT3BUWlRRMVlVM0h5M1VvTHFfclVqLWFSUmRPUlhrbW9YdzJYbERKTHNLWXFKZA?oc=5"
   ],
   [
+   "News18TamilGN",
+   1798712520,
+   "அனைத்து ரேஷன் அட்டைதாரர்களுக்கும் ₹5,000 பொங்கல் பரிசுத் தொகை ... தமிழ்நாடு அரசு அறிவிக்க ராஜேந்திர பாலாஜி கோரிக்கை - News18 Tamil",
+   "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOVlkzcDg5bEJnd0lCcVBma2VKcmZSZlZBVDFha2tqNFFsLWpvUmcwLUp2NHVZOEJITUdUSkRNUVFObUJHNTRnS3JWZ3RKZnBnNXhvOTA3WmF0anRmVk9uMy1JNnE4TUdfSk13cDVvcGhJdGw3akN4bnpGQXVwOTkyN18tMjhGcVBGUF9aMS1RX0FHU0JZY3dNOFhVdDJQVUhyVnFpSWhFNUJmTDBaVnplRkNHblhrWUcwOG1PRmppSm9fX1NYdE1GSXg5ejNjNE5VNXEydmRSUQ?oc=5"
+  ],
+  [
    "GoogleNewsTNCitiesTA",
    1798712400,
    "மதுரையை தொடர்ந்து பாளையங்கோட்டை ஜெயிலிலும் பரபரப்பு Nellai Central Prison - Dinamalar",
    "https://news.google.com/rss/articles/CBMisAFBVV95cUxNczdrdUdlMGVnamYya1ZuMTZtaEtoOUhRb21XRUZzLTJGc3c4VWp3SXFNODAtN3NVbEx5UUNVeHMzSDJYNE00WnZqVEZQXzNFWDZfZXVPeno0TUhqeHFMcHVnaXgzZWxFRk05XzdTcXRnZG1hdThzZUtodVB5NkZlSEJ1N1ZRNXFvNFQ5Ni01Y2g4eEptd1RESnV6SWt0VkUza2J5ZHpQclFhM0l3WmtqVA?oc=5"
   ],
   [
-   "GoogleNewsTNCitiesTA",
-   1798712340,
-   "மதுரை சிறையில் மீண்டும் கலவரம்.. துப்பாக்கிச் சூடு!.. 10க்கும் மேற்பட்ட காவலர்கள் காயம்... - Webdunia Tamil",
-   "https://news.google.com/rss/articles/CBMivAFBVV95cUxNZjlUcGZBZUp3NUMtVjdQcVd6aDNHNG4zQlRRX3NsckthQm1GWThwalhtR3Zra0FsMlB5a216R0F3ZXNYeHBER1ViWHRVMHo5eUgtUnRtWUFvUWhsYUdOYzZjWDFGMTZmNkNLWHFSSUszTWxhdkhZVTFFWThwTGQtX01CNzFpN2hCWnl0SU5LOXBiVVpCX1NhWEI1OUk2X0FxTExhSGhwdXBadkxFbkpibWdaYjVMXzZsZHdJYdIBugFBVV95cUxOUHFQcWV6dkZoVTlPNEZDRnc2U2FEcnRsa1Zmekw5d3JtMy16Vk8tUFlvRldWSTBienBtRXU4LWVjZG0yc3B5TGZVVHBmN3FOZGNyVnprY2s5MTl1Y2p2YkFScGdXeUVEMlZzQUlqOThVYjJVakFEQV9vSEJxaXF1ckVMQnpaWlYwZy03MzBad0JZaWl5eVVYUXpFR083RS1BeUpQeGl2R0JlOHF3aTA3bUVqT2hJQy1zX1E?oc=5"
-  ],
-  [
-   "GoogleNewsTNCitiesTA",
-   1798712328,
-   "சென்னையில் இன்று லேசான மழை பெய்யும்.. அடுத்த ஒரு வாரம் கிளைமேட் எப்படி? வானிலை அப்டேட்! - Oneindia Tamil",
-   "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQTVdMN3hXWHlfYVdhcnAtMnNWbzFjeWNsZXdCS1R6TXF3dnlYTUU3dTdzUHg3SFZ1VmRRZ3NIblBBbEJpc2pPVllCS1cxel80amQyd3NDQXpqbF80M2dYdUYtbm9lTXBCZE5nYllycWxUMDByYWVtWkQ0X0g1a01ZM01razhnTS1WT3ZDYzh2OHNzVjRxWldROFRHTWVwVkQ5NkRBQl9RcVpMQUROOHNRS21rdUxlNjJVYVBSUTA5LVBrYWNxQjBiSUMtdGtGQ05DWlNOWC1BaUtETGZ6d2c?oc=5"
+   "DinamalarGN",
+   1798712244,
+   "புத்தாண்டு தொடக்கம் : முதல் வாரத்தில் ஓடிடியில் வெளியாகும் புதுப்படங்கள்...! - Dinamalar",
+   "https://news.google.com/rss/articles/CBMipwFBVV95cUxOMFpldkJlNkhHUndsTjRxNFg1VEhOZ0JBQi04bHphOU9CN2lxNF9VZE9OQ0xVVUhKN2F2Y2FYRUpBS1ZqQmE2bXdYVDlQSDlpbkVDV2VDcG5EMVh5QnNLM1pUREg0ZXkwdHFYTENDNnByV2pHWDV1R0h5VmdncjktLUpZQm9jczRtZS1SRVVnQlhjYWVCYzhNeEZ6cWh4NHlZcWdkN29fVQ?oc=5"
   ],
   [
    "GoogleNewsTNCitiesTA",
@@ -610,7 +946,7 @@
    "https://news.google.com/rss/articles/CBMiwAFBVV95cUxObjA3VlFJa0x2bmlXTEtFSGNpZ1NscF9oVjZvWlQtQmNoTFhPb2ZfSUpsRjQwaTVSdXd1SGpkR25IbWJMQlMyTUJwOXB0blNxYUpXNmF3b2JkWXRuV1BLQlEwRFg3NFZZaWJOQU9xS2V2aC1lYnBGUjVKT002TVRyYjNkZ2dVa3JadTZGTDFjbF9xVXUzVTV5SG1hekxkLVhGbXRCZjVVcGd2NmwwUFVCb1RBUmxrYmxTX3ZuSWtDT0k?oc=5"
   ],
   [
-   "GoogleNewsTNCitiesTA",
+   "GoogleNewsTNStateTA",
    1798712156,
    "வீராணம் ஏரியில் நீர்மட்டம் சரிவு: சென்னைக்கு குடிநீர் விநியோகம் பாதிக்கும் அபாயம் - Maalai Malar",
    "https://news.google.com/rss/articles/CBMilAFBVV95cUxNQ0dCVDRIamY4RHhlUlQ4VW5QanZJWVhGMWVHc2JfSFYxTHNTVzgxbXJWb01fUHdHcWNONzBuRjg1SVgxeFVVV2ZILTFfLUFyZkxBQXJ6Wi1ROWhtYTktVXBHS0xkMXlab2F0eG9nYmpOQzhEa2NCU3h0dWgxTUl5NUxQemQzMFFGelFyV3g2VE9aX2Vx0gGiAUFVX3lxTE5XbzdlcE5Mc0RCYjhEcTlXU0pPSVNWMGVXRmJhQ1gxbUFZVkI2dVZxalg3UHBicHRvZXZad1lETFdZVzFiazJLakVZWDN2LVVDVWJ5YXZEeFo2R0tsN1NDc21rQWIzQjViZjRqSVN0cVJCRGFPWFBKZUhXQUxrT1BmeEZfZEFZYjhyd01GRWJoWjk2cG13SDFaS0RoZWJwY29BQQ?oc=5"
@@ -635,6 +971,12 @@
   ],
   [
    "GoogleNewsTNStateTA",
+   1798712087,
+   "திமுகவை தோற்கடித்தால் பெண்களுக்கு அறிவில்லையா.? அதிகாரத்தை இழந்தால் அவமதிப்பதா.? அமைச்சர் கீர்த்தனா ஆவேசம்.!! - TamilWire",
+   "https://news.google.com/rss/articles/CBMingFBVV95cUxPaUQtMFZCN0g5NzA4QkRZRVczZkFqTFNVVm5pMTdTZzNVa1lDWExoZzhfY2h1ZkhKLW16SGhYMUdWODNhaENzQzg0d2dsY1pJWXpRTFBvNUE3WnQtQUZsNk52UnVlS2FTbzJickt3UUc1ZlIxVVEybS1RRHV0ejh4aG5iaDduRVZWY2sxdDg5LVBSZXhnY3Z3cnRlYzdpdw?oc=5"
+  ],
+  [
+   "GoogleNewsTNStateTA",
    1798712085,
    "சூரிய மின்சக்தி திட்டத்தில் தமிழகம் பின்னடைவு: 1.34 லட்சம் வீடுகளில் மட்டுமே நிறுவல் - Dinakaran",
    "https://news.google.com/rss/articles/CBMilwFBVV95cUxQZHNXZldidWhod2RNcGNzWEdqYWhVYkh4em1pZmR0cUZ2MV9nWFpxZ0x6cjJCWlM4b3dBSjIyWXEzMDYyN21BS3JqMGIzcWF0cWFPOXJ6d2dINGgwUHVmdVJSVHpyLUczWnJJUTdLMlJXXy1JY05wOC1lV3RvRWF6bXJET1NESEhTX3NPX1ZnTnRLeWNPMEtj0gGXAUFVX3lxTFBkc1dmV2J1aGh3ZE1wY3NYR2phaFViSHh6bWlmZHRxRnYxX2dYWnFnTHpyMkJaUzhvd0FKMjJZcTMwNjI3bUFLcmowYjNxYXRxYU85cnp3Z0g0aDBQdWZ1UlJUenItRzNacklRN0syUldfLUljTnA4LWVXdG9FYXptckRPU0RISFNfc09fVmdOdEt5Y08wS2M?oc=5"
@@ -655,7 +997,7 @@
    "GoogleNewsTNCitiesTA",
    1798711923,
    "கோடையில் குடிநீர் தட்டுப்பாடு ஏற்படும் அபாயம்? 206 விவசாய கிணறுகளை நம்பும் சென்னை குடிநீர் வாரியம் - Dinakaran",
-   "https://news.google.com/rss/articles/CBMidEFVX3lxTFBValZhUU02V3pJcnZpUzc2M1Z4VWFCXzNxQlJscW5mMkhYQ0pUT0FLY0xGTER0cW44WE1BeURZUWpWTnQ0Und5R3NZYU5VM3JQWXM4ZFVSWV9xemNEOWc3bFg3UlZ2aHU0OUloY242STZXaDBO0gF4QVVfeXFMTzd5eTNkYnhKVWpkcVgtWmVOTHROcHZtNmtsUTdTdG8xWGVYczVDZWJreVczLV9qblJpVjVVblFOUWtGTWdpck5hcHBnOE5ZTTVLZnZXWHA5blU0RDJJc1Nwa1hhMk1zTzNnYkpoSEpTcXpvcDQ4TFZB?oc=5"
+   "https://news.google.com/rss/articles/CBMieEFVX3lxTE83eXkzZGJ4SlVqZHFYLVplTkx0TnB2bTZrbFE3U3RvMVhlWHM1Q2Via3lXMy1fam5SaVY1VW5RTlFrRk1naXJOYXBwZzhOWU01S2Z2V1hwOW5VNEQySXNTcGtYYTJNc08zZ2JKaEhKU3F6b3A0OExWQdIBeEFVX3lxTE83eXkzZGJ4SlVqZHFYLVplTkx0TnB2bTZrbFE3U3RvMVhlWHM1Q2Via3lXMy1fam5SaVY1VW5RTlFrRk1naXJOYXBwZzhOWU01S2Z2V1hwOW5VNEQySXNTcGtYYTJNc08zZ2JKaEhKU3F6b3A0OExWQQ?oc=5"
   ],
   [
    "GoogleNewsTNStateTA",
@@ -688,16 +1030,16 @@
    "https://news.google.com/rss/articles/CBMipgFBVV95cUxNR19jTTIxbDd6TTZKLUtxS3FCaEV0Z2tLQWxBZm1Rc2dnN0JnTlBQZ3hXTktyYndNNFpuMVc3RXI3M2VtbWNZeTBZQTgxdGcwcHNpekUtQ3RkWW10bjJPU0UwRldkLUhSOER6UVE2SzZvOGVNb0xqeDlsQmNyQjRTRER3SUc1YVoycWQ1b0YxNTZsM1BHZnFfQXhxTVBtYlgzNl84b3hn0gGzAUFVX3lxTE02d1d3X2xubGlySHU1NjQzc1NGa3lSTnZ0X3ZxTHRGem5OOTBtbzBqSFFxamhmZ2JKZlNiZWd5ZDBEamNWT0JiRHNRNVZiTVVkcm1QeDFSSi1hc3BwYndXNlpOZ3FUWnROWl85QV9PUVdWZjZBV2drQ1ZGeHpaY09hNWVtMWIycmNfU1NoQW9uNnRuTjBhMEtKaDhUN2lfYkdvMW1ucXpPei04T1RsQUpIcEZr?oc=5"
   ],
   [
-   "GoogleNewsTNCitiesTA",
+   "News18TamilGN",
    1798711260,
    "மதுரை மத்திய சிறையில் மீண்டும் மோதல்! துப்பாக்கியால் சுட்ட காவல்துறை! - News18 Tamil",
    "https://news.google.com/rss/articles/CBMitAFBVV95cUxQdmZSU243dWZzaVZ1LUlKbzZpMmhFN2JCUkhjRHhmMm1TN3RucUI0OGpPZS04QTl4NldIdXRjSFgyVnBPUEVSeS1jaFVxOTZucUs1MHNGcW9nVjhZY0ZPd1pNdURpb0tSR0x2UWRieEx6LU1BNFBodnZYYWl4OVU1QzBZN1lSaG9PQVdodkVPS25KbmNRNHN5ZElGM1lUTGJtMXpyeEs4Vlo2NC1mMWFYSm1Mdkc?oc=5"
   ],
   [
    "DinamalarGN",
-   1798711240,
-   "2026Movies - தினமலர் சினிமா - Dinamalar - Dinamalar",
-   "https://news.google.com/rss/articles/CBMibEFVX3lxTE5OWHFBRWM1OG1GY2xodE04amIzZkNrbTVheDBEM0ZEbHR0UjhwM0NFeDZURXFvUVlpODRjWXNfOERna291ZjJOTDgzcWhBRDhaakdmSHg0WVJMMUVQVEZ6aEVFOGQzQVBET2lKNg?oc=5"
+   1798711211,
+   "2026… கம்பேக் கொடுத்தவர்கள்… இருக்கிற இடம் தெரியாமல் இருந்தவர்கள்! - Dinamalar",
+   "https://news.google.com/rss/articles/CBMirAFBVV95cUxNdHhhTERZXzgxQW9hRVJmMXJMNFMtNEFfT2JPZVBmOHVNeFB0YXBLNDVBRUdMcUhHWFBkYlh2cENPcWRPaGpvN3BjX29ubkNaNjY0ZGg0Q3dqN3E5MnNVbG0wZkxGZlJYdmlDaU5xVkxQOHM5X3UtdXVtTHdwQXhVR0JpYkNKUVpWSXRhSmNkMEVjVzlpdHZuVHQxNjNMdmJUSFdGdTBOLUNHQ3Zj?oc=5"
   ],
   [
    "HinduTN",
@@ -730,12 +1072,6 @@
    "https://www.thehindu.com/news/national/tamil-nadu/tvk-congress-mlas-submit-petition-to-speaker-against-udhayanidhi-stalin/article71866455.ece"
   ],
   [
-   "DinamalarGN",
-   1798711153,
-   "Toxic - தினமலர் சினிமா - Dinamalar - Dinamalar",
-   "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBCRm9FNFJfQjhEaVAybTdINjM1X1pLOFQ3VklzWXJ5QUluLVBZajVhRllMa2dWOXVBbEM2ZkNIWE5ndmpxTklQLWJKSDZiWVk1WHptbXJZaTVfMDlyOVkzbmNMTzNiQQ?oc=5"
-  ],
-  [
    "HinduTamilTN",
    1798711150,
    "“இணையதளத்தில் பதிந்தால் அதிகாரிகள் நேரில் வந்து கரும்பு கொள்முதல் செய்வர்”- அமைச்சர் வினோத் தகவல்",
@@ -749,27 +1085,15 @@
   ],
   [
    "GoogleNewsTNCitiesTA",
-   1798711105,
-   "மதுரை மத்திய சிறையில் மீண்டும் கலவரம்.. 6 முறை வான் நோக்கி சுட்ட காவல்துறை! 10 போலீசார் காயம் - Oneindia Tamil",
-   "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQdUtTcmdHUGpuazF2bXFpUlViQkVWeWViZnRUMThIS1BvWWt6REQ5SXg3cGRLdE40RzJIVDlzTWpOaXowMFhLVEtYU19SdXVuWkJmaElJR1JPZzRxTE9CZmI1N2NQbkdyc0daNVM3YkJfSktHN2RQaTRiT1hrVUJ1OF9DbWFiLU13VHlDT0FTVTFUaGprWWF3Zk5EbU05cGUxTWMwNjlGOVB1NGNkSDhBbzlrRmFaa2EwTGNncm44aUhtSUJKUThTNXV3YWtNc2NEY0pma2RJQTFmOWM?oc=5"
-  ],
-  [
-   "GoogleNewsTNCitiesTA",
    1798711096,
    "Breaking! 6 முறை துப்பாக்கிச்சூடு! மதுரை மத்திய சிறையில் மீண்டும் வெடித்த கலவரம்! 50-க்கும் மேற்பட்ட அதிரடிப் படையினர் குவிப்பு! - TamilWire",
    "https://news.google.com/rss/articles/CBMioAFBVV95cUxOU3hWZTJMWEgya05jTzctbERfaTloNHBYRWdYVlZzT1BqNlp4QzliR01fNDZBVWdMRFpvN3RrSGt0RFJ1SjRrRWpqd3MyUTZScXNVc1NSUTdMMjE1TkhsTWYwNWlxT0ZXYnRsWE1XblE1Z1UtRk1iUkNPMVVZbjc4TUJKdUpiUmJTSlE2X2lvVzd5MHA0OVZibHlhQ0NhS3pN?oc=5"
   ],
   [
-   "DinamalarGN",
-   1798711070,
-   "Arjun - தினமலர் சினிமா - Dinamalar - Dinamalar",
-   "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1kRlB3dUR5azRRODRwbEhOcmo4d2pDcXFUVEE1OGZwWnVTSVkzbExvN1pNemxYX2YxNG1iQlJ3SEVkSnJnV1pLWnpRaXI2VVNMeDRuQmkzSEVXT1B0WGYteFNqaU5IQQ?oc=5"
-  ],
-  [
    "GoogleNewsTNCitiesTA",
-   1798711044,
+   1798711020,
    "6 முறைக்கும் மேல் துப்பாக்கிச் சூடு; காயமடைந்த காவலர்கள்; மதுரை மத்திய சிறையில் மீண்டும் பதற்றம் - Vikatan",
-   "https://news.google.com/rss/articles/CBMiygFBVV95cUxOTXhqVUNjZW1jLVhLYWE5TjJqdEdWZHR3dDJMeE1PcVlNbFRnRmhvdU9CYndNN2RZajB6b0Z6aGsxaXJSd0drQTJKZ0k4dTBKbFJQVFFwdHdvY0RfRENTSzd3UDR4MUt4cXNaNlZTdkFtWkw4ZGpqbENXOC1MLWhLZzVwMVFWb2IxR3VFWWViSTVXZFVJZTIwcHpTbzQtOXM2RGdDdHY3OEVwdENfeTZFbjFSMWNTdmY3ZnJLRl8za2xERE15eVRvb2RB0gHXAUFVX3lxTE4yZ3JJbHlqbjNFakZRTFpIZmhkNzR0aDN6akVNUkktR1JLbkxMRHdETmpYb2FYQXlVeUtDbjlhNFdGb2FZUFVrTkdiZkJSdTM2VkFhOXQ0TVJNMXR3QWRXSmZXeGhJTHNXdDlDSWJWU1VTMDlablh3NEFjTkN1bHpBVDFjbFNIUW96bk9RMk15ZW1ZUzMzZ3BQaWpFVWxVYmY0ak1Hdm8tWV9JV3d6eUpLRC1XVEFfTmVnSUFrRlF3dnlBYTFTZmJRdkxmbzl2bEpBRFExUVBZ?oc=5"
+   "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNTGJhdmpKSS1uX1BSRW41dVZiakdiODUtaHpncGFrVjBkRDQ0cFMzMklEVjBjamhVQW1YY1pwc3RwU1o5VkIxcVZqMW1FdmhkcklINkhnck5XQVlCcGFoRkYxZG5kS0JobXRTR2hTT25VdnVPbF84ckN1SF9Gb1AwWXNieHU2cHFGM0hLZUJXcGR4Um9FTFlUZFJqa0hScWVya1R4M3BLVmZKWFRzbkJsdjZtUXZ4cXc0TzB4ZU92LTE3a0RyQ0pueTlYd2pNeVp0eU5sY25GMEgyUdIB2gFBVV95cUxNTGJhdmpKSS1uX1BSRW41dVZiakdiODUtaHpncGFrVjBkRDQ0cFMzMklEVjBjamhVQW1YY1pwc3RwU1o5VkIxcVZqMW1FdmhkcklINkhnck5XQVlCcGFoRkYxZG5kS0JobXRTR2hTT25VdnVPbF84ckN1SF9Gb1AwWXNieHU2cHFGM0hLZUJXcGR4Um9FTFlUZFJqa0hScWVya1R4M3BLVmZKWFRzbkJsdjZtUXZ4cXc0TzB4ZU92LTE3a0RyQ0pueTlYd2pNeVp0eU5sY25GMEgyUQ?oc=5"
   ],
   [
    "GoogleNewsTNCitiesTA",
@@ -826,12 +1150,6 @@
    "https://news.google.com/rss/articles/CBMivwFBVV95cUxOdzU3WU53MlE1OXkzeWJfcFlGWkhfMlNndm1IOTFqWENwa0ZiT3F0ZXl4MWRUcDJpVldDYXpJcTNlTkZPbW5CSzZoSUc1d3V2TUpJR2N3dXVjN2g1ME92Rm9nd3dEd040UFVPeWJHOTM1d2syc0ZaZktMM0VJMGdRNVR0MGhJN0g5c1BRWHg4TGFqTl9VUUU3NWtqR1RHbHA1MElEall5QjdLNTVoS0V6Rk5UZ2RFaE5RV0UzWWcyaw?oc=5"
   ],
   [
-   "GoogleNewsTNCitiesTA",
-   1798710700,
-   "மதுரை மத்திய சிறையில் மீண்டும் துப்பாக்கிச்சூடு: 6 முறை வானத்தை நோக்கிச் சுட்ட காவலர்கள் – என்ன நடந்தது? - Samayam Tamil",
-   "https://news.google.com/rss/articles/CBMivgFBVV95cUxQV05OczRZQ3cta3B1ZV9jNXFaVW9KVWhLbjlMR000Nko4ZVVCYmZycFZ6Z0xjclZFQzNjREwtakNiaFVzYWI2eXc4RlBGS1Z0ZUQzOTRXbGtwUmY1MDUwMUtURnZkbUxDcU03cUlfRGZwOTdVMGV6ajE5M3otZWFGalVjcDRFMzJpRUIwTkZSenI5cjJTR3Y3OHFLZmhHelQwN1Zsa3hxMkxMYUVLS0d4cXlUNzEtUXB5djZxWG5B0gHDAUFVX3lxTE1ScGNQbkIycFBKVi1zREc4Ykx1dXZ4eW5nM1VnbWtFZW5zc0dEZTJZRlJ4UkR6Sl9NREZUMXlyVlUzeDQ0UzFneFRPLWowQmwzMGtQZ2pRWVFnYnAtR2lyZ3hyNk56MmVwbnE0ekxUTmU4QjU0c2EwYjJNcEc5QjRqNEJGRWc1WTB6OHJHMks0SWdXRTVjQlhYNWZJSUd2VGpac29idDdXa1JfY1FyR0U2d3MxZTduRnpLVWtYdXBTR1l0Yw?oc=5"
-  ],
-  [
    "HinduTamilTN",
    1798710641,
    "“அரசின் பொங்கல் விழாவுக்கு டி.கே.சிவகுமாரை அழைத்ததில் தவறு இல்லை” - அமைச்சர் நிர்மல் குமார்",
@@ -857,21 +1175,9 @@
   ],
   [
    "DinamalarGN",
-   1798710420,
-   "Vishnuvishal - தினமலர் சினிமா - Dinamalar - Dinamalar",
-   "https://news.google.com/rss/articles/CBMib0FVX3lxTE1YR3FSX0RZOVRPcEpWRnhhVURGcllJc2VrT3VSZmdSeS1tcW9fM3Z3VnZ3T0Rrc1NkaXJSLVRGcTdRcWxFRkJ1UlpPQzI5STRiUG5CS3RqSzNuR2N5X2VTLVB1V2l1OGsySC1kV3ZhQQ?oc=5"
-  ],
-  [
-   "DinamalarGN",
-   1798710420,
-   "Nazriyanazim - தினமலர் சினிமா - Dinamalar - Dinamalar",
-   "https://news.google.com/rss/articles/CBMib0FVX3lxTFBYZUh1MFR3TXNUV1d5MHpCdGFMbUZGeTZkUjhWdVBMel8zclhidGhEM2l5TTBWZGxFaDd0MmVKNnVTeHdtY0YxaFhLYzFYQUNDdXpXLWRMbncwQm9KNENyZFhhRkoxWUlpVXBHOUVrRQ?oc=5"
-  ],
-  [
-   "DinamalarGN",
-   1798710420,
-   "Simbu - தினமலர் சினிமா - Dinamalar - Dinamalar",
-   "https://news.google.com/rss/articles/CBMiZkFVX3lxTE12eElyZ2JwakMxQTRfVjVBVi0zWWRYbkhZRXNfR1FJMTZCXzFtcGNQR1NUczVlLUVLekt5dHllLTZsdkFyUDFCRkRfZjFJbVdrX19rUTV4ZEJiN1M3V3lubDNyaElaUQ?oc=5"
+   1798710421,
+   "தினமலர் சினிமா - Dinamalar",
+   "https://news.google.com/rss/articles/CBMidEFVX3lxTE9BX0pjSzFEbEF4V05MMzh5dzlPNGNYTjJsTkVBTHNKM2U3Z1dTeVBmczZUcnhDdkhrc3p3dnRYZ2hHZTlhQ1piNm5waHVSYnBZdV9JWV93OXdJU0E0dFFTeVpMTm9MdlJxOFRyVHh6cVZmMF9y?oc=5"
   ],
   [
    "GoogleNewsTNCitiesTA",
@@ -934,6 +1240,12 @@
    "https://news.google.com/rss/articles/CBMi_wFBVV95cUxQSnFteDFwUEtYeFBoX2NKQmx0MTlDd25TZUlfYThNOHNaVWdhRnRlSjJxRzZ6ZWJneUtCRlpXai1zNy1TcTdNNDJreVJDUnozU1N4NWdFV2d5T3BSWkdxdGFCTVE1U1BoRkxhZFpxci1aT01fTnFCRmNEdDdYTmw1R2RQVXR5RE9xQVFYdHRBUVVHQzVLbE9XaXZPUHlPU0UzaENQRkNPakk3dXprNEtPaXJiV1o2UldoRTVQOURjVHlJNUlScWFHQ2xhNEVIM1hnVVFpTXNQM0tBMkVTVzZ3c3U3TUF2RjloQVFSYXYyam5oWGRQbXJpbHAzemJpRTg?oc=5"
   ],
   [
+   "GoogleNewsTNStateTA",
+   1798709832,
+   "ஹலோ எஃப்.எம்.மின் 2026ஆம் ஆண்டுக்கான ‘கிரீடம்’ விருது சிறந்த அரசியல் ஆளுமை மு.க. ஸ்டாலின் - Viduthalai.in",
+   "https://news.google.com/rss/articles/CBMiwAJBVV95cUxOLUxBamY5dU1IODVLNm96VG40ZVF0R0ptMncwb0NhcGJlako0OVZsYzI4SS11c3plVzVBQUUwbmpXTHNHMG5wY203TFlHb3A2RW5Xc3lIMGs0LVJtZkRMNDdRUEo4a21sTXhRMlhrbnlQWmRSbFh3dUZYSkYzUHliSzJhYjkxVFNfeTJFZk5sWEpCa3E5Y1ozSGR6RjZlbjBkc3VPTGt6TEFnVm8zY3NjUFpxNFJHaHZzVUp5dlA0XzJ6ZWhzYVZGZ281YzNNdzZuVXhkcXdYa3cyWkV6emJZNVpJTFZkUzdZSjBhZi01N2VZS2JPRUNXWGxYVmYyalNDdFVBQ043blh6cVBLSGNBVHN2U0RmcFZnckJiTy1SYjNaTFloa0NFUkZwUF9QLVRpNFlaVzZvSlZtQkFBTE1ETg?oc=5"
+  ],
+  [
    "GoogleNewsTNCitiesTA",
    1798709820,
    "வேலைக்கு சென்ற இடத்தில் விபரீதம் மாடியிலிருந்து விழுந்து மாணவர் பலி - Dinamalar",
@@ -944,12 +1256,6 @@
    1798709742,
    "TN Weather: புத்தாண்டு தினத்தில் வெளுத்து வாங்கப்போகும் மழை.. எங்கெல்லாம் தெரியுமா? - Kumudam",
    "https://news.google.com/rss/articles/CBMinAFBVV95cUxPUnJRSUM2TEJQUFdIN3prZ3hBcC1uMXhFTktoRzF4S1pmX1NPcms0bEl1cU5kLXN3TFVYYUpKX1JXc2E2MGRfNU5QLUx4ZE56WWxJZ1U4Y0RxdVZDT3lNRkNkQndzbVRLdXU4dW84QXJwcm15ZHlWWEFKUWwzUURTWEpVam81LXFVOWp4Rlh0QnRzTjhrekh4dW9iWTc?oc=5"
-  ],
-  [
-   "GoogleNewsTNCitiesTA",
-   1798709735,
-   "சென்னை–பெங்களூரு புல்லட் ரயில்.. 2027 பட்ஜெட்டில் முக்கிய அறிவிப்பு வருமா? - Oneindia Tamil",
-   "https://news.google.com/rss/articles/CBMiygFBVV95cUxNWGE0TXM1elJUT3lBZHBRaHBMbHNIVEtwSmpWR0V6Um9qWXhOTk5rdnM0UEhHVlpsMGROcXhSLWFhakZXSzBDQ1poUzdyeV8wQ0sxZDNRY0o2ZTFLbVpnT2p4Tl9xQ2NfM20zX1NGeTg1bjVSX0VFNlRpN2Z1cUkyWVFpdDUxMEtNN3RpV0FsNEZIMzBjaGtiZ193bWIzV0V6RWVtMGF6R0FYVmdFTUVLZHc1MUxTOUxIRFo4SU5XTXRSclFsLU1pNFRR?oc=5"
   ],
   [
    "News18TamilGN",
@@ -988,22 +1294,10 @@
    "https://news.google.com/rss/articles/CBMiowFBVV95cUxNOC1yTVBfaVluQWlwY0hzdHNTNFZBZTdwaFZneTZEQUxROURSVFBHTDJFby0zY2Q2OXhjNjJ0b2J6SzVjN3ZvZXNkelE4TXBJWFRCZTlvZVhzM0Z5LURJMXB2bFJWTU1QcGV4RV9BdUJMSnBucDA5WUdoMHJTZ1BYVFVoMlZYekc5SmdYYTFCdzhGcVZ5TTVaOUh4dTkzTXcwcXBV0gGwAUFVX3lxTE1tVVpzV0M0Wi1aMWk1cUZxUVFFNUsxOUw5WGlWUXM3Q3dGN3A4eVZ6b3Q4ODlKMFhqNXJzM3J0dG1obkllWVpCdkFKaXlFaHQ4Sy1MZ0s3N3NpUEVWc3NRS0RmUlNRVnNSMHdyM2VHNUxQSTdlTnB1ZWt5Nzd1TVpxZURjd2NaWkNrQXpzTnRZR2hKVEpVdkdVV2h0Mld1X1lxOE12TkpTd1JrRTgtamlE?oc=5"
   ],
   [
-   "GoogleNewsTNCitiesTA",
-   1798709515,
-   "சென்னை ஏரிகளில் நீர் இருப்பு 29% மட்டுமே..ஒருநாள் விட்டு ஒருநாள் குடிநீர்! கோடையை சமாளிப்பது எப்படி? - Oneindia Tamil",
-   "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNVnJTeE9lRDNvQ21Db283Wm5zYVQwamVZUkFOVm1tcExaSjR6dUNNMjA4aHNKZ2tVd3MzeEJlaEk2WEprMGk1ZEpSS09VSzUwWXloNVFwX1JEa2dLVThxMFloMDBOOEJNeVhXRVdGcXN4eXd0RVEwQzJBY291YmtlazZVTldvZWtPM014LWpldlhKdVZOWDF3Y1hmZFpEQVFVVVR1R01RelQ5OHg1WkRVb1Bad0pHVDR1MTZrYjNGamdCdkZtMUc4MWY3RDE2UzlJeThTbV9QSjdUOHRHN1MxR3pjLTE?oc=5"
-  ],
-  [
    "GoogleNewsTN",
    1798709460,
    "Tamil Nadu moves Supreme Court to restore backward class quota for several Christian communities - The Statesman",
    "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPNDQ5WWFqbjA3SUZRaC1jRXdUOEZmZEZ6TUtjS3JURjhIbzdJSjVXSjBrWXY3RVlJMmdGR241ZXFHazFsMFlUTmNreExPek5DU1loNGpRTDJNSTNjM2dFWkl6ZHU3UkFvN3RtWnhySHl5aENRWUpPYk5MTHpsWWdxcU4wS1RZZTVoSVFDdk5mYnRLNUZ3RUp3YlZjTjgtMzlMMEhyTWk4WHJldFpkR2dsVDk3cWRkLUs1NVpsd19hM2VrUlM3alRISFd6c0xQOGpPbHRTNGw4ZzBXcWpCeUxtVNIB5gFBVV95cUxPSm9RTzRoZ0M0NTZqeTg4WE9pNkhwcG1jMGIzbkt1VWFzNVlhRlN0YUU0ZmJLRWc2Y3FFcjVuTW92T3lnLWJfOTBQU3gxRFNOZkxmQ2RBTnVYT0Rud2xjYm8ybHFrVkhsX3ZSaW1CUDNwSWUxRnFKX3p2ZHoyRFhCT2pTRmY0aEZPLTk0UkFaTjlISXdaY1FWWkxvTl9wekk5YXh6aEpDR25GV3ZZdGxnUGFrUE9RYmJqZWFzTllITzJWY0FOZEFudmJqQ0hOckctOWVTczlzRWJVQml2OUl1Q2lXQ2twZw?oc=5"
-  ],
-  [
-   "GoogleNewsTNCitiesTA",
-   1798709415,
-   "சேலத்தில் இருந்து சென்னைக்கு காலை நேர தினசரி ரயில் – மத்திய அமைச்சருக்குக் அன்புமணி கடிதம் - Samayam Tamil",
-   "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQd1BBVFN6LVFONUVNaWNTV1p4NU50c05GNlhVM3NvdkRxR0FyNm9RS0E4LWZmZHFvVHdVbVFkVWJkbkNnSEJyQlg2dlpWTUJnUG42YWNxZ2N6UmUwR0tGQUlDYm9qcEtPZ0txRExyRTZvaDBHNm95VG0tQUpJbDk3a1diYndqTjFnYkNhWTA3UnlmVlZVWEdkcmhZSGhwelViV1gyYzJXRXhNNlQ4Q21iX2lBZk4zcThLQmstQ29EMWphT2PSAcgBQVVfeXFMTnBLOG94cVN2M3o2NXQxNXBRdEtRaU9LZHN6M09zamxkYmNhbG5tQTRSTWV4Z2JEeXZxRjh2a3VjUDdsMVR4ODJzTThNQ1BEeXRvR1dCTktqLW5vR3l6SVJNazkzUVY0TlFNN1Y3QXA0aU9SX2dTU25GVzhwNmdLMTlFdHlIaWdzb2E5Y0NZNzhyUDgzcjdMSmJENUlzODVZaU82WXNLb2ljeUZoZTNiX3M1WTFpa0x1aWFQSWdkV1ZEZ3lIVUp5aTY?oc=5"
   ],
   [
    "DailyThanthiTN",
@@ -1072,6 +1366,12 @@
    "https://news.google.com/rss/articles/CBMixAFBVV95cUxNSEk0NlpsejFpZk9hZV9JMkpLeGR3MW9TUTd0bTI3aUhPdHJaaWdScFNaR0pYbVV6c1E4NVpFRThLRzlhem96T0FtZllOUHZ6dmg5cDlUYUVoUmhnRl93cG5JRlZuS0JCM0R1ZlhDX3I5djFtTEIwaVZiOXVNRFprVVkzN1l2djZfMzdMclBNeTA1dWZ6SjQzdDlnQTlWU2JreDRZckdhUGVJc29sZXVaU0Y2Z0Y2ZTBTekY2d1kyclJvQWM50gHKAUFVX3lxTE9NMmx1N0ZFT0RtSlNQbzBNU21qRVZBZzBfbkVac0ttdEZ5M1laUl9hMEE3UnBzNlV1MDFmWFRPQmJ0Z2pVWVRyM25ESnNpU25DeTJGd1FEck8tOGNYV1luNFk4Q3lIYmh2NE5lQkxJTlFUNEJFeGtjS3RUWUlRZ204ZWVmbWNUdGFBdnNiVGVScmRiQjE0aVFMYXFkZGh6SU1JN0dtLXZBdElYME14bUpkcGpOSjJqVHRoSDNrQ3RLX1dzMTVTdzMtZXc?oc=5"
   ],
   [
+   "DinamalarGN",
+   1798708800,
+   "Recent Comments - Dinamalar",
+   "https://news.google.com/rss/articles/CBMiWkFVX3lxTE80dGhjQlNiVm1kWHV6UjhPS0N3dTZrTndzSGtKamM3ZE9UX0dRX29LT2xIaGVucVctS05VRkNWSGI5dTRCMDlsWDRRUGZLLUl3VFV6RVRnSTFrdw?oc=5"
+  ],
+  [
    "News18TamilGN",
    1798708800,
    "பொங்கல் பரிசுக்கு கரும்பு வழங்க விருப்பமா.? - விவசாயிகளுக்கு இணையதளப் பதிவு வாய்ப்பு - News18 Tamil",
@@ -1126,18 +1426,6 @@
    "https://news.google.com/rss/articles/CBMizAFBVV95cUxNa2pXV21EbGl4NXcwY3FuYXRtMXFnanpUYW1UMDRPdGUxeGdHS0tHeWc4eDAwQzk5V1NkSnJzNnk3dnZfbDh1VUlvUDJXY0RURGtXdVY0NVRRUXpMaXdXRUdyUUctMEVSaUh1Z1FsdmNPOXZveGllM2piYjhlMlYxZ24tcWxnbFlmUEc3VnRxSmMydjJfMmttS1NMclhCbmcxTHkybHdRRHhmOGx1STI1c2ZVM3FvY3dkUkVoRDV6WGNfS04yU1U4NjVWNjLSAdIBQVVfeXFMT1RWTVJUZlNmN284VF9RUlU1YVkyWV80czFsV3JFakRWVzd6WGg3MmhzYmVjamhMS1dtSXp6c0lWTDdJaHprM1gyeUdNTzJvWFZxS2djQ1dKbDh5U0xNWGlhellPRFF0VW54NjNHTkZmSy1PRlRrMjNBNDFYamdEUUhOalVaVGdTay1nV2VNWVp4ZzZla2lsa2hoSG9MSUF1c1lWT19BMk9YdmRCYml3b1JYSERNQjFTeXpSX2JHRzN2R1g1OTFuS3pPQzZlbllOekFn?oc=5"
   ],
   [
-   "GoogleNewsTamil",
-   1798708461,
-   "காஷ்மீரில் பனிச்சரிவு - 60 பேர் மாண்டதாக அச்சம் - Seithi Mediacorp",
-   "https://news.google.com/rss/articles/CBMifkFVX3lxTE9ycVNZN0NXMlNKRFNvTEFXSUFaaTFQenB4T2pBd01OWDE0eWpLbnJQWWg5bmtGdWxiaTBWVXB6R0xoaHlzRjd5QWVaOUYyZDJRb1RidTU4dVlKWnhacEZ6MmpDeGRUWk8xTU1IUTktSF90Mi1EZkhoRkxCOVdPUQ?oc=5"
-  ],
-  [
-   "DinamalarGN",
-   1798708440,
-   "இன்றுடன் விடைபெறும் 2026; வருது புதிய வருடம் 2027; தலைவர்கள் ஆங்கில புத்தாண்டு வாழ்த்து! - Dinamalar",
-   "https://news.google.com/rss/articles/CBMingFBVV95cUxOdDVoYmxNa0dOUm9BVXBiMFowQi1fcEVLTDE2MHdyQ1dISjJhQmpZeFlRUHB3NmZBMGlXaEVIdnFTS2N3WjlWbVBlaDg1VU1fOWZtU05iM0p1aUxUdVZURHhQV3p3cmdfVS1sdXdhOUJtemx4dmJHYUtfOFNWMmVkUG1IY2FueHA2R3p3V1hCNWpOM2ZuNy03SjBPS2tQZw?oc=5"
-  ],
-  [
    "HinduNational",
    1798708400,
    "Over 100 women join night walk in Bengaluru’s Yelahanka to assess footpaths",
@@ -1153,25 +1441,13 @@
    "GoogleNewsTNCitiesTA",
    1798708376,
    "மதுரை மத்திய சிறையில் இரண்டாவது நாளாக கைதிகள் போராட்டம்: 200-க்கும் மேற்பட்ட போலீசார் குவிப்பு! - Dinakaran",
-   "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPRVotN3RLOE1tOUNOeU9EUnVsMTgyY3BIYmtwUkY3SnpDRlhQQmhHc1BnMExXRHVTOTN6dE9hdjliSEQyRzh0VERWOXVGUThiR0FOS1YtN0hpdUl6Y2hwbGdCbVg1YXJ1VEI1RWtfWkp3aDVkVi14WXB5bUh3b2hKZGg4S0xRRHU5YXI2X3hsbzR0MzZOdWxDRTRuVktZV0hEbUxIVWdSc215cWxlQ2prZXFpamRDTmVramVVemtsS2tJYTlnSFpDc2llbWxILVhGNG1VQTBXdFBNNWlvTGxmbDNLdnhDQdIB5gFBVV95cUxPRVotN3RLOE1tOUNOeU9EUnVsMTgyY3BIYmtwUkY3SnpDRlhQQmhHc1BnMExXRHVTOTN6dE9hdjliSEQyRzh0VERWOXVGUThiR0FOS1YtN0hpdUl6Y2hwbGdCbVg1YXJ1VEI1RWtfWkp3aDVkVi14WXB5bUh3b2hKZGg4S0xRRHU5YXI2X3hsbzR0MzZOdWxDRTRuVktZV0hEbUxIVWdSc215cWxlQ2prZXFpamRDTmVramVVemtsS2tJYTlnSFpDc2llbWxILVhGNG1VQTBXdFBNNWlvTGxmbDNLdnhDQQ?oc=5"
-  ],
-  [
-   "GoogleNewsTamil",
-   1798708311,
-   "Today Top News Headlines || இன்றைய டாப் செய்திகள் (31.12.2026) | Thanthi TV - Thanthi TV",
-   "https://news.google.com/rss/articles/CBMihwFBVV95cUxQU0RkSkVXVjVkeFZBd3dHVGxlN0wxM2djWEF4MzgybFBJZTlzNXBHZG1MUExiU21YV3FkU2Z6WkQzZ1VDQWtkMm16a1QtMXhYY0xWQkFaYV9aNVJyRzFLcVFNUk5WSHN6VDktbF9weDQ0S0Q2TjhOOWM5TVVrbU5lUk5sdHBPVnfSAZQBQVVfeXFMTkhJOEdzZVZHa3dDbndyMHpZS2M3V0xLMjRzMU14YWRsTVJkRWRRQ0xSaTg3c2JvUTBBY1hDdkZ4akQ1VkEyWWZEckxrcGJCUmtxdUl3dG9DYmJ3U0VoM2llQ1NIYl9DR3dXYUVLTVRIZHJRaldBaTlfRm9hUWZvWW5JUldvRUtHQ0dMc2NhNEdwVlFTRw?oc=5"
+   "https://news.google.com/rss/articles/CBMiygFBVV95cUxPNUdWM0tUYVlVWUl2b19hUVpiS2xKaGduNnR1Z25TclQxazR0X1A2ZVpUczdLWWI2aDlKUHZZMUlLWkRUUHJHb1B6X1lCTVlkS2Y1QUpiZ2Q2aEtlaHZjNWpIczJQZFRiRW52UE92U3AtOWE5dTZaYks0QjRBYUxOWldGeVo0XzRLNHhvRXNMY2EzalJhNFFVbThfV09jTkpBMWNldFBhaG5MeWZUU0VOYkQtYkJFTEZQQ1hQZ2tCRklVUW80VGRudW9n0gHKAUFVX3lxTE81R1YzS1RhWVVZSXZvX2FRWmJLbEpoZ242dHVnblNyVDFrNHRfUDZlWlRzN0tZYjZoOUpQdlkxSUtaRFRQckdvUHpfWUJNWWRLZjVBSmJnZDZoS2VodmM1akhzMlBkVGJFbnZQT3ZTcC05YTl1NlpiSzRCNEFhTE5aV0Z5WjRfNEs0eG9Fc0xjYTNqUmE0UVVtOF9XT2NOSkExY2V0UGFobkx5ZlRTRU5iRC1iQkVMRlBDWFBna0JGSVVRbzRUZG51b2c?oc=5"
   ],
   [
    "GoogleNewsTNCitiesTA",
    1798708257,
    "மதுரை மத்திய சிறையில் மீண்டும் கலவரம்? அபாய ஒலி எழுப்பிய அதிகாரிகள்! குவியும் போலீசார்! நீடிக்கும் கைதிகள் போராட்டம்! - TamilWire",
    "https://news.google.com/rss/articles/CBMipAFBVV95cUxNZENJNXhZZmtlbndGeEx0VUZtckdNYUxtcGR4d2ZjdWFGZkJTZUV5S0hHVVRXY0VCSS1uQ21BTzVtZno4SDlaVjlnendYMXdodGRyU19IaktQNnNPQlE0dWVTdWhVbU1TcExHeC1HY2NQcmJoOC1sQ05ybndmUzFlcHJFYlhiVFBOSXFZV2VqQklNbnZHcFRLanV3SFNqZFQ5QWV4TA?oc=5"
-  ],
-  [
-   "HinduTN",
-   1798708249,
-   "Former MLA Selva Mohandas Pandian expelled from AIADMK",
-   "https://www.thehindu.com/news/national/tamil-nadu/former-mla-selva-mohandas-pandian-expelled-from-aiadmk/article71875929.ece"
   ],
   [
    "GoogleNewsTNStateTA",
@@ -1210,12 +1486,6 @@
    "https://news.google.com/rss/articles/CBMipAFBVV95cUxPb1U4OVhqRWVZYkRiYzZSYlFTTkFkVkFUOG5UVGZ4RkduQld2VUlFZmpNSjM3bmMzVVZUSFEwaUNWSzY0aXVaMWRlQzJ6ODNMaklicmhWWUY4cE9ZRFc3aVZsVF9jZlc1Qi04UmFkVTYtS1kzNXIteGt5UzZsakpRWFM1V1FkMFRPRlZ0azQyeGdFZUlqZlFrclNDeENtd3ltZExPdtIBqgFBVV95cUxPUFFhRDV1R1BoNzdqRlVMRU5jOHpiRXFGZWQ0cWNBOFZORWVveUZ4SnFsR3hOUHlUNzlsWHlYWlR0YmVCQWpMYXZVcW5yMmtjTFZkVVNXYWNBNjNaT2poSkFhVkNxbUk4c0NNa1FWRnBuSmhuWVBmZUtrVDZUUmVKbVRLWndDdTJlcG1RNjNCTFdBVjVKOHdKMWtheTJQaDZjVk0tOVF4QnQtQQ?oc=5"
   ],
   [
-   "GoogleNewsTNStateTA",
-   1798707934,
-   "சென்னை விமான நிலைய வேட்டை..!\nஒரு வாரத்தில் வெளியாகும் ரிப்போர்ட்..! \n\n#ChennaiSecondAirport #ChennaiAirport #ParandurAirport #Sayyur #Manellur #TamilNadu #TamilNaduNews #ChennaiNews #AirportProject #InfrastructureDevelopment #ChennaiDevelopment #TamilNews #ZeeTamilNews #SpecialStory #சென்னை #விமானநிலையம் #பரந்தூர் - Facebook",
-   "https://news.google.com/rss/articles/CBMimgZBVV95cUxQVGJTWGJDbVk5elVWMU9yTkF2eWlicjMtNmpMZm9KaDlFYk15cDN0V2ZBSDk3Z2xJSjlROGh4VjNmenFkZWhQdGtqMTVTMjFjWTZpQXV1STllUGVKRlpSRWYtMHBERHNJVUMyZk8zUE5CUl9memZqNkZoVGJVZS1DdDlXSHAzdEdUczlnam1hR1NwRkF1ZVNkdDdGUUdEV3BRVmFETi04WjJUdGJvQkozbTE2SVJZWkNrblIyd1c3Yzg1LUZLZG0wbC1oWE1yZmxwTWoxVGt0UmFqNEJUenZQOFYyV2FlelNFZTdXWHpsSjBTTjFQbkpyUGhQSWRIZk4xeXN3WGRNVm1yQ2UxOWl1Sk5pRHpUVHlyNmp3bVEtTHBPTGpPeWNWcjFnWk9nN0xsOG02QzZpN0U5S3AzWUx5Qm5SQkxPaFM3TVdnR1RNVWQ0Z2FtSy1OQTRKa19qZldtZFhZUnprQXRsNmxKVjhCM1RGZzdhd1JaVGoyYU45Y2Q4Mkp2MzQ2Y2RJRmFXZHJ1SUpaU3RaM2dWUk00bXU5ODhlcWJ5ZkZxMDc1VlI0OXVacWRWSVFGUDQxajllaWxSdzRiUHFsTXhlQ0ppRWRaT29PanhSSks3TW5UTWhkck5DTl9JR3lMZ1RSQklmQjJzZnZFU3VFb3QtVExFdW1RaXFFUG5VTlFTdHFCSFhFbU1lMDJ1ZVJMN2c0VE12amJMNUJiT3NvU21oV0M4YjRFU3BIaUcyS1J5TmluNEY2QW55ZFhrNFNJa2NZWkItb1dxT1dfbHZSd3JHOEtfajhjRXJaRXpLSDlyMUw2NWlxc3lFelVhTVBMek5LOHhsV3FOY3oyVFhERGY2WWczOWItRHNqT3F4Z1RzMHJpQ1A2V1JOdGQzTGs3LUJfQy1XMnVSN3J6eFV4TnlfN1FlSllfZUcySjZfRjdiNTl2XzlScWVkTUxPalJkMzFzS0kzSXU3UTI5UWxqYlhFWFg0UVRDWW9GajJwektuWG0tN3NzQTZlLTNMRVowSVg2X0N0eTFzS291OXllWmJ1UQ?oc=5"
-  ],
-  [
    "GoogleNewsTN",
    1798707818,
    "Who are Jhon Arockiasamy and Vishnu Reddy? Tamil Nadu CM Vijay’s close aides appointed as Special Advisers - Livemint",
@@ -1252,10 +1522,10 @@
    "https://www.thehindu.com/news/national/telangana/process-begins-for-release-of-last-installment-for-indiramma-houses-beneficiaries/article71873831.ece"
   ],
   [
-   "GoogleNewsTNCitiesTA",
+   "GoogleNewsTNStateTA",
    1798707720,
    "தேசிய துப்பாக்கி சுடும் போட்டி சென்னை மாணவிக்கு வெள்ளி - Dinamalar",
-   "https://news.google.com/rss/articles/CBMizAFBVV95cUxPakpPVk0wdWVkWHJWTFdXM2gxUGdNaFlrUS1iY19EMGVHZkFUVS14bXJhcmp6bG5OT2E2Vzg1eG4xZGpnbFZTWk8yb2pmWnYyNk91LV9iUmRxUW9lYS02VHA3TXVDZlZQbUtlWUFIN1cxNTZGNDR5dHBDaDJuU1NTSGM5dlVUV2NuZzQzQWFmWXBYUktMeUcwOWNNaG5qcDZzaHp0aldIbHo1ZF9MdGpZOWFxeG9rWFRSUXFPZEE5enc2X2oxOEtHU09jbVM?oc=5"
+   "https://news.google.com/rss/articles/CBMizAFBVV95cUxNblI2czVKUVRNeG5jenprQjR1Q0VYY0NvNUNudnJZWmNlX2tiV3dTZjZidWZ3T29CUlhIUHM1dzBaVHhSMlhveHQwRWNrNmszWXphSUtrNlhjZk9NbmJuelh4Rk9xcks3RlFKaTFVZ3RzY0thWEhjS0VDM2Q2WmkwX281YXo0MVBoTEtNTWNOS0NreENIOE10ZWlZTF9jS2lqaFVJZFZLNEpZODV3VDAyMlBQNEZlV1VwVVh4b2Y1ZHp1VVJVUHdmY1JiUUU?oc=5"
   ],
   [
    "GoogleNewsTNCitiesTA",
@@ -1270,16 +1540,16 @@
    "https://news.google.com/rss/articles/CBMi-wFBVV95cUxPZzVkandGMUFZOE1velQ3c2NNOHpTYzkzLU5QbVd6VmJ2eVRYTHR5S1dwcXpJQzNRQ2RRekdIX1N4cVN2OGxRYUJoaEZNRWVqT0xhRVNqU0c4ZUctZHBSeVBfbWN4VUg2cXlmNW1PbGt4Rlc0SUVLdS1WTklkeExvZ1BORC1XTXcyWFdtZ1VyTTYtTVUzZG1yclhabWVPd2RnU0lpaUZaVm1RME5RR2h5Sk9NaE80WWt2dXVEb3hKY2g0ZWNJUGFiUHFyWnNDRHhMZng1bmtHbWZVcmx6bEwtcFZOTWdwZXV5UFpubDN6X1g2S21JVlhwSW00dw?oc=5"
   ],
   [
+   "DinamalarGN",
+   1798707653,
+   "பத்மாசினி திருவின் தேவி - Dinamalar",
+   "https://news.google.com/rss/articles/CBMijAFBVV95cUxOdXIzOVhsU0JqNDFWT1lRN2QzZE9aRzNyVW9DTkNYRTAtVW5HZGU5bDdSRHkwNEYxc051UGxzQjhwX3ZzVTgxZVNMU1Rra3NxNVQwcmpwYjlOZF9YRVdEYzFTUjRMVEI3eVkxaHNQa0lPYWwzZW1SaFd3VVZ1dEs3Nk9rVXliQWpkT2hIRw?oc=5"
+  ],
+  [
    "News18TamilGN",
    1798707600,
    "“வரலாறு காணாத வகையில்....” - எல் நினோ பற்றி எச்சரித்த நாசா; அடுத்து என்ன நடக்கும்? - News18 Tamil",
    "https://news.google.com/rss/articles/CBMimAFBVV95cUxQMmFDNWljZ2JkUExRNzdoMENpQzY0ZF8xX19CM0Q4ejZ0dlBNWEpVR1Q3TGRBTllSR3dBTDVfV2J3UFFfMjc0dkV1M09qbkpGLTZBV2ZBaVBYcnZ6d2Fsdm5xeUFRdVk2cHFMWVlMdHJqVEdMNDhSQWdlaC1zdlJHX0lnYTYwNWJlTElPMWNLWktDM1c2M2xsMw?oc=5"
-  ],
-  [
-   "HinduTN",
-   1798707572,
-   "Villupuram police shoot murder accused in leg after attack on sub-inspector",
-   "https://www.thehindu.com/news/national/tamil-nadu/villupuram-police-shoot-murder-accused-in-leg-after-attack-on-sub-inspector/article71875495.ece"
   ],
   [
    "DailyThanthiTN",
@@ -1298,12 +1568,6 @@
    1798707498,
    "வறட்சியில் தமிழ்நாடு! 8 விவசாயிகள் உயிர்ப்பலி! ரூ.70 கோடி செலவு, 65 அய்.ஏ.எஸ். அதிகாரிகள் பொறுப்பில் மதுரையில் ஆடம்பர, டாம்பீக விழாவா? - Viduthalai.in",
    "https://news.google.com/rss/articles/CBMixgJBVV95cUxQQ2lnaEVvOVJGOUZ4Q0hicHVubnVfNXFPV1pDSVpwQXE1Z0syXzlZTnVkNTZ2VTZISUQ4bHNabHdGeFU1NXJRSEFaNkoxX0tSMDJaaWlmSERaYk9saTRxNVB6OXFsaEwtSWE3Vm91ZmFjcDZVaEE0WEtocE55dmhpMlE4d2tfbmpsbkJ6dnJMV3psT0NaM1UwX1VMT192Z2lvUWNVZXFOOHhsRm5FM3lNWGJnc091NVNoakFSZTVUVHg2SXItRXBVY0gwNy0xWWxXb1FmRVBSX3ZCZVZXbTVrNzRRcHFuOXJXR18tcE1yWTBDSmJCU2JKeU11UnY3d1c2Ynl0cmV3NEJIOWlyTXFHSUxJWTNCWVphTVBzblhBQ1dZeUdldDlab3EtVkxPejJodUp6MmlJN0pfWDZHdHdQb25DR2R1QQ?oc=5"
-  ],
-  [
-   "GoogleNewsTN",
-   1798707428,
-   "Tamil Nadu floats tender for healthcare infra - Medical Buyer",
-   "https://news.google.com/rss/articles/CBMifkFVX3lxTE0xbGxGUlhGNWRWdGxWT1NMZ0lTUlNObzdrUXU1UVo2QjNRR2ZGLU9XeXVMcW9aNlBISXllTm4zOC1telZqM3N5R3h4WWlKNVQ2M2ZmLVhSTmRDVVVtd28wOVNyWlJXMTFpci1QdFdBSnUzblNpUkwzbDBvUVpfUQ?oc=5"
   ],
   [
    "News18TamilGN",
@@ -1355,27 +1619,21 @@
   ],
   [
    "GoogleNewsTNStateTA",
+   1798707000,
+   "குடிநீர் மாசடையும் அபாயம் - Dinamalar",
+   "https://news.google.com/rss/articles/CBMiogFBVV95cUxQS2ZXTjE5NG05bk5YU1VRZDJ1VXpGMU9QWTVXbmdJSGZXalFsQlRyTm4xNnF5MUZ3LVJqWmF5N3FGX3Flb2g3b1lLV2NWSFZOd3h2Z3NEYzJsM0RPdnZxZUl0LWxMMlhTTUxDQkEwVHd3Ump1ZmtXZ0xoRmRtcUdtMU94Z09VNmpDbDdFNXBQaTNRQnhNVGpqUUpfYmJ6alhqeHc?oc=5"
+  ],
+  [
+   "GoogleNewsTNStateTA",
    1798706937,
    "முதலமைச்சர் வசம் இருந்த இலாக்காக்களை ஆதவ் அர்ஜுனாவிடம் கொடுத்தது அவரின் முடிவு: அமைச்சர் நிர்மல் குமார் - Maalai Malar",
    "https://news.google.com/rss/articles/CBMingFBVV95cUxNaXh1aGsyck5tZ3I1YklPZUhTN05TRTdMblNIZnhCdFdZQnR5ZlRPMWhZWkF0LWZtaEJPV0hlVjVNQlhLeXFIbllISGJjME5aWVlPZG9OTVE4dWZXbDZVU3dkZ0NPUmlfbFFMVmJIQmdaVEdTNXlqS0JhSk1kaUlfZnM5M0pEX0FTNnBQRGJwQ3VtcV9CNjJfVC1XS3BzZ9IBqwFBVV95cUxPZnJqczlQcElqVzNNZmRDWXpMTnpFZnU1bTBweEtULUJObVF4bUhjejJzbklkSTg4c3FldC1FcDhnWmxqZzFhSjVsVjlralZSQmVWWENaNE8tUXpTcWdsLWFEdWlTTzhHd1prQWk2aWo4Ni0zWlU3TEFpNkloRDJsaV9yVGRycjFBZVpGdl9OalV2cjRDTWFCWTJxaV9mSjZIcU5kR01UaE1IbnM?oc=5"
-  ],
-  [
-   "DinamalarGN",
-   1798706910,
-   "Premadaoorali - தினமலர் சினிமா - Dinamalar - Dinamalar",
-   "https://news.google.com/rss/articles/CBMicEFVX3lxTE55VHVOSjBndFh6Rk15dVVjcUNySzJNd2NTd2syc1lTQy1wYW1zNmpEVFE2SURCRlhBWlFpMG93X003Z1lYSnhSX1UyWkhjbVdDM1lUdGFEZ3lVMHRvOU1md1ZhWE11em95NEJPTWdlOFc?oc=5"
   ],
   [
    "News18TamilGN",
    1798706880,
    "ஒருமுறை முதலீடு செய்தால்... மாதம் ரூ.10,500 வரை வருமானம் பெற முடியும்! எந்த திட்டம் தெரியுமா? - News18 Tamil",
    "https://news.google.com/rss/articles/CBMiywFBVV95cUxOSjF1TkdxNEtOeTA1QTZZYzRhQ1R6VThhd3oxcUdJaXFSS0JhZEU4VWlicWoxeXNlUk4yVm5pWkVKZl9KMHpIY1FBVExfbXVMWWtuWHlxYnRtZWo1cVdMUFpUczZFUExVWlN1UW84LVhnQXhIbHFPWk9TOWtBeTg4eXdPZ2dibnl3LVE2ZndteTZJYVhBQUVxNVVWSGVwSWVJTGJZOERhQnVITlB1Yk1Dc3BFTHEtUndzeVZNd0pyNVBjeUp4WlNnZkVhZw?oc=5"
-  ],
-  [
-   "GoogleNewsTNCitiesTA",
-   1798706852,
-   "ZEE Tamil News. . சிறுமியை வைத்து கஸ்டமர்களை பிடித்த தாய்! சிக்கிய தவெக நிர்வாகி! \n\n#Theni #TheniCrime #TamilNaduCrime #CrimeNews #TamilNews #BreakingNews #PoliceInvestigation #ChildSafety #POCSO #ChildProtection #TheniPolice #TVK #TVKNews #TamilNaduNews #ZeeTamilNews - Facebook",
-   "https://news.google.com/rss/articles/CBMimwZBVV95cUxNZjIyXzkxN1hiYkFyLVhjTmgxS3pzMERSNzkwV200UHNqUXYwQ2Q2UGhGOWozMGhyU3hiTllnVU5GSHVvZjhIbV96UjR3bE5GRjBoZDl1TnhEWXRzZkVuV2dYd1ZYMHZoVUcwU1NHc2R6bmJDZXdwYWd0OVdna0NpZUxudDRwbU0ydDMzS2N4ajYxVzV2ZnZGYkpUQTFFazBvTi0wZUFlM0ZWZUlwa3pFM2FTSWFEVWJ0T0JuTUU4X0ZQMEdGeVZEaUJnVEo5Y0JRUElpTmpYejJiZ3B3VEFMMDgzR01uZmpuMUlrLXkxdDNyXzIwbmpmX0dBbG5JTlFteWtjR3JPZkRzX2JKVVhHTDluOEc3c0VtRjlPQ0llbl85X0M5anFlUERidVRJVWhJRlJKSVFNdEpwa1dqWTl5dzlFQWpIc0dMZjh6WkhNUjNMc1hBck5IVFpOQWlaZjFKYkRuMWpfbXU0Rlc1Unc0U0xRY1NKNWdPcTZ6b0tTWXRfRFV0SkxiMlBhZG5hRFM5WEVZMXdRT3NidGl0UWxKWXZXcFZ5cU9TMlh0S0Z6U3c2YTluUDRxb1ZOOXBWSlBLSE9GUGQxZnRCNHBjNTBTeVJYcm5xaVNxWXNhU1hhQkhRUWROb1dLeExHYTVUbkJLazBIajYzQVk0a3VKU1k1c0F4UEZZR1V0NGFXUVBZWXNNeEZmWmZMZDdCNXNHV3FtcDFzMndIM0xrX1BxeC1WYWQwUkxwX2JaVlpUVGNEQzk3QjFIZDBicGtFMXdxRzFScUstMUZBTnBZSTBQSlNrSTNjdU83S21Uc01xMU5tc0FXaTJ2dWNxQTE2aEJubm9WYUo3TEs0OXhNRVZHcl9aS2lzQnJIUXllNjBBVkw0Q0tjcDVTTFhqZU9SaXdvcWdtUzg5MWtnNnRDQk9pYXllZGIxMHVHMHR2QTZLRkRSOWVyZG10Nk04eC1mZFBzWW81UDFkeHpkRUdZS0JhbUJUMlhhTTNoN3RkQlpxXzRVVVVOaGlUNjMyY3dSSEgtNXM1OGtxd2p0WFpzTGM?oc=5"
   ],
   [
    "GoogleNewsTN",
@@ -1469,12 +1727,6 @@
   ],
   [
    "HinduNational",
-   1798706051,
-   "Meem TV presenter Habib Umar arrested over Bhagyalakshmi Temple video",
-   "https://www.thehindu.com/news/cities/Hyderabad/meem-tv-presenter-habib-umar-arrested-over-bhagyalakshmi-temple-video/article71875858.ece"
-  ],
-  [
-   "HinduNational",
    1798706016,
    "Sabarimala pilgrim killed in wild elephant attack on forest route",
    "https://www.thehindu.com/news/national/kerala/sabarimala-pilgrim-killed-in-wild-elephant-attack-on-forest-route/article71875839.ece"
@@ -1484,6 +1736,12 @@
    1798705936,
    "விஜய் நிகழ்ச்சியில் பங்கேற்பு: அதிமுகவில் இருந்து செல்வமோகன்தாஸ் பாண்டியன் நீக்கம்",
    "https://www.dailythanthi.com/news/tamilnadu/participation-in-vijays-event-selvamohandas-pandian-expelled-from-aiadmk"
+  ],
+  [
+   "GoogleNewsTamil",
+   1798705861,
+   "இலாகா மாற்றம்.. CM விஜய்யை சந்தித்த Min.ஆதவ் - Thanthi TV",
+   "https://news.google.com/rss/articles/CBMikwFBVV95cUxOQzVVNXlXTkp4OUxlbm1VMUxTQnc5bHQ1aHlGU2k3WGdaQ2V5R3h6MUx4Q3k4U2J2eE5WOXQ3RVEzTnlUR3hsa3JpSG92MDVTci15TWRUQ1NnUVFJTE1lRDFtYWNXWVNpeFpKTGhpdDNSbzdUUVFwcE42RkQtMDlMTURqam9JeDZYbEFkV0dKQWV2b2PSAaABQVVfeXFMTnZlWlM5Q0hUUUUxazh6Y1RJeC1PdjFfdnFkblJBWmtxUVcyenVmV0lKMHlZMl9Ua21iQjRHUC1fZzJNa3pBWWJEMDdvTVEyVl9UUW1sMGE4SGM2dzVfTlpQclFIa0NZNHRfdWpxME1hOUtEMDYyekg4TnRyWGxMNjMwS2FnU0FWQ2pMMF9hbjROUmpjdFBETzFZSzk1a0pGbg?oc=5"
   ],
   [
    "GoogleNewsTN",
@@ -1750,28 +2008,10 @@
    "https://news.google.com/rss/articles/CBMi_AFBVV95cUxPV0c1REFTS245V3lGUVhYdEZNVFI2a2RDRnhFSm9Tb2w5T1FJMGxnczhHdkZJU3hFdVQ5Mm9xVFdIM0JralFqN1dieGdMRFVZMDFHZkRjN1NmVjl2eFhQZnVSUW41d3Vqa0FOT0lPQUtoMnVhcFI0cHRXX05MRld4UGFlZE5JMGxzblJ6VlRoZEFSQ3c5ajVqQmI2UWRFaVdha096aG1QU1BTd1Z0NW1XU3huNVNNZ21HQnBsVGNBNGxlTERqZnp5alNWTXlJOGxUUGRaTm1KN1FRRVpiRFVSalRzMW9oclVzc05tOThmc2tJU2RkMXo0SlJrY1rSAYMCQVVfeXFMUEdQckN1QW5FNndncWt6UlA1d1hlWWdsaU5kSmpIbUJZSHZnMnNfTVh4OUdkTTZQeGpvUHM0R1VsZUhlOEVJT0Faekw3eHlfVXdJcjJ5MzdYc0pZOWpIU0VhY1MtRUtTYlJxTncwWjk2OUVmdFlFQTRjZVItdVFyMXhTbmtMSG9LZDdxdTRZRWlxXzNwaFotaU1OamNxWkxjN2hZZzRYVjIxcUIzWS1IWGtsdjFiUGRCU1N6dFFqWXpuUWlYQVBFQkhsR0ZjNVpCV3NaMlVjYVNVVG5JRDMxUlRtMFpiSGFBaDZzTmREclNfNzhqWmFMTjU3MFdxeVI0ZEh3WQ?oc=5"
   ],
   [
-   "HinduNational",
-   1798703403,
-   "Beware of roaming tiger, Arunachal town warned",
-   "https://www.thehindu.com/news/national/arunachal-pradesh/beware-of-roaming-tiger-arunachal-town-warned/article71865064.ece"
-  ],
-  [
    "News18TamilGN",
    1798703400,
    "New Rules | ஜன.1 முதல் ரூல்ஸ் மாறுது - சிலிண்டர் விலை முதல் ஆதார் சேவை, யுபிஐ பண பரிவர்த்தனை வரை.. அமலுக்கு வரும் புதிய விதிகள்! - News18 Tamil",
    "https://news.google.com/rss/articles/CBMimgJBVV95cUxNQjR0amV3U0I2SmV0clh3MThJWDhKeVNRUnoyR0JualdRdHlhNjI1b0V6N1VOU1RZV2RXelhqZFFnRUNNQnU4WFk0X0ZoeS1MTHY4NGwyLVFVSnNaTG0zVkZNVS1sdHVOcDNDVjF5ZHh5S1NPUDNMZVNDalUxZWZUalk2QmpPV3dSZXpuVE41X1BGbm82VlFFaTEtYU95WDZ6VEVTY2hnUjZ1cFhJNGYyU1JzQmJ1TEctaE5QMUZwbVBobVdIV2JJU1ducjFxbTJYZ1ltZmJvX2tQVkhYNWhoWDMyZlJpMFZEal9OVC12akdESDh5bXN3WHJRUDV6RHo4OHVMSlpkUGstdG1GRDU3Q21KVHpCM3NoRFE?oc=5"
-  ],
-  [
-   "DinamalarGN",
-   1798703348,
-   "Aadu3 - தினமலர் சினிமா - Dinamalar - Dinamalar",
-   "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9FVVczSUJtZEx6bzBjSEF2Q1ZhMUNCdnhFZm9Gck9zbXBGcW51R0RLdVFFWFRGVUNZZUZLWndhRkNBN0VOdXRRQzdTLWVtTWVWbW41Rzd3NXBfV0ltNDZsTFV3MDRVZw?oc=5"
-  ],
-  [
-   "GoogleNewsTamil",
-   1798703340,
-   "பாக்., அதிபர், ராணுவ தளபதி இடையே மோதல் முற்றியது - Dinamalar",
-   "https://news.google.com/rss/articles/CBMioAFBVV95cUxNUENpdDFfTTNibjdJamo3dllLWUNmMzdVZWo1RzVzWnk1T3M5NU9CX0twQnRKWlY3b1UweG5XQmZDU2kycTZkVDZqWnFnbFRwTmJySGRkWWcyQ1ZKVk9ycXM3SEUxRUxYXzdWM0phUHJza1Z2ZVp3clpDXzY5N1RocW5LS3BDb1BCWmFvVW1JX19hTnhBLVRIaHNVS3dmVUVv?oc=5"
   ],
   [
    "News18TamilGN",
@@ -1798,12 +2038,6 @@
    "https://www.hindutamil.in/news/tamilnadu/sugarcane-growers-association-members-staged-protest-in-thanjavur-demand-drought-relief"
   ],
   [
-   "DinamalarGN",
-   1798703304,
-   "தினமலர் சினிமா - Dinamalar",
-   "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1nNWNPakNzRDdzckFuVlVaaFEybmZyajQ5UGRmeGNROFU4TEp6djVuNmVtQUpORWZJeEdpRk5LQ3hGeHlrNW40VC1VME9SS1htV0Z1Wk44Q28yX2dNM0dhZm1wOA?oc=5"
-  ],
-  [
    "GoogleNewsTNCitiesTA",
    1798703220,
    "மதுரையை தொடர்ந்து திருநெல்வேலி மத்திய சிறையிலும் கைதிகள் மோதல்; 10 பேர் மீது வழக்குப்பதிவு - Dinamalar",
@@ -1828,22 +2062,16 @@
    "https://news.google.com/rss/articles/CBMiggJBVV95cUxNel95d1R0dTc4cV82T2hZYWlYMHBaa0twT0dtb25NYnpFcTZuM3ZkekUxVDVvdmZfdXd6d2x0NndESlI4dkUtR0stS2NFYUhJUDlsT3hiQnlSejFNcjkzaU5hZzZqaTJPbGdoVTZQTEVtTkhxcnItNDhnaTVZcXlPT1pLRHBLWW91Qnl6Z25PSmtiQlVMY2l5RkRucTVOcTBQYmFpTzMwdC1TNlBBYVY0UWdqWE1GakkwUnZPLVkxUzJIUEU3Z09iUU9kVnJTWTVremtrTjdFSmREN29McjEyLUxFd3NrcnRHOVVma01mQjVtQ2dzb0R3NFhlRGFhZzM2d2fSAYcCQVVfeXFMTWVnMURTckNUT1BOT3l4WDczRjhUTllIcTc0bFhqUXd2NllUenNab3lpeFNUa3NGczJwaVZRYWxVWHp6Tl9oV2tkUEFnYmFOZEZLb0QyZ0FCbEoxWHUwRWh0TDZSUkdYX29FZWFqN19DVkl6ODY0QVA0YWhxM1dpa09qRkxBdllwYmpDa2FjRjlsdGMzaHpHaHhZd0RMS0RUVk9FTXNaTzNNcVY0T1ZpalBNeDhXaTE5X1VJVG5PV2JYVmNoU19sX2NpSlRsd2tlMVk3cUxNOWNlbVB0cHdJRWl1NUVZaVA3UkZ2WVd1M3o2Y1NPOC1sUXNSbk5lOFBDNTlFUWZyMmc?oc=5"
   ],
   [
-   "GoogleNewsTN",
-   1798703109,
-   "TN CM Vijay’s two close aides appointed special advisers, reveals RTI response - The News Minute",
-   "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNTWxCdFhaSzZCM29NNmQ4N1BnV0ZKbW05T1p1UjJUZ2J1Q1pDUkxiVGFsSUJlSXBGUTc4c3FjRkVZdjBrYl9TR2V1SW1zcVp1dGVGcWc0cUs5ZVpVbHBDZ01WVlRUc3RnNUI3RGc5YjJhb2t2UWU2MzRxMWcyUjNzUHVuNzZwM3JDbVFxcHB3c21zN1R6ei1aWHVzcWJUVmwyVkRuOVFJRkZyN3FmWlAtQkZzUDF5cFFS?oc=5"
+   "DinamalarGN",
+   1798703145,
+   "பஞ்சராக்ஷரம் ஷூட்டிங் ஸ்பாட் புகைப்படங்கள் - Dinamalar",
+   "https://news.google.com/rss/articles/CBMibEFVX3lxTE9rZllnTy1FaTF1Vi16Rm1jYzlMcDFoZVRBSmFGdXFpTHpQSl9HZldWeGc0MEtEN3pWY21oa00wQ25ZdVNlTUF0b01JZzVFM3o0XzhheFU5S0NzaGxjOThrbi1GeGV4T0FpanRLcg?oc=5"
   ],
   [
    "GoogleNewsTNCitiesTA",
    1798703100,
    "இரண்டு அணிகள் அல்ல.. மூன்று அணிகள்! சென்னையில் உருவான புதிய விளையாட்டு 'பைபால்'! - Kalki Online",
    "https://news.google.com/rss/articles/CBMikgFBVV95cUxNeVZ2Q2JpQktGWFdaZUxCeVJRRVQyWVd3bWRBczZMX29rNEtZU0k3c0FTNkhCMFhyMEt1RmZRbXNpZ0dGZWJrUDl3LXV6Q2M3SWtBbUsyODBmZmpNcHdPc2h0bTBYZ3Vvbkc0RExqY1VoTjgzNmg0N1ZvZXBNSzFjZnBldmd1T0pYSFlRemlFV002Zw?oc=5"
-  ],
-  [
-   "HinduNational",
-   1798703080,
-   "Smothered by crushing traffic, Lucknow residents call for adaptive traffic signals and AI sensors",
-   "https://www.thehindu.com/news/national/uttar-pradesh/lucknow-is-no-longer-a-slow-nawabi-city-it-is-a-fast-growing-capital-with-metro-expressways-it-hubs-and-lakhs-of-new-vehicles-every-year-the-traffic-system-though-still-runs-on-a-20-year-old-model/article71873734.ece"
   ],
   [
    "IndianExpress",
@@ -1998,12 +2226,6 @@
   [
    "DinamalarGN",
    1798701633,
-   "Peddi - தினமலர் சினிமா - Dinamalar - Dinamalar",
-   "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBtaGNBM2YzRW9fUHJOU2lRbnVRbXB1Q01MbnF2bHhndEpuVm9lNThudkZ3VW94SkVhMXNhc1dZeU50c2JxZVhhamxwaU1SX2pHZ0pxczFyMFVpRVV5UERNSWdadDUzUQ?oc=5"
-  ],
-  [
-   "DinamalarGN",
-   1798701633,
    "AakasamloOkatara - தினமலர் சினிமா - Dinamalar - Dinamalar",
    "https://news.google.com/rss/articles/CBMidEFVX3lxTE1NTk91U0tjNUR5NjZnY0NTRGljb3BSMFNzRVBtQjdhOUItdEdvYjQtekxfbHp0VkQ0YXg3dXJONlU0bnJETUh0cktsR183Ym1Pa3ZVNGpkM0VwWExhTXhmczV2VWVJUEpnUi1jUU9SRDdIQ0N1?oc=5"
   ],
@@ -2059,7 +2281,7 @@
    "DinamalarGN",
    1798700836,
    "2026 : தெலுங்கு, மலையாளம், கன்னடப் படங்கள் ரவுண்ட் அப் - Dinamalar",
-   "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQUmI0dHY0RW95M0UxSzFpSV9XMEstc25MV0hXTktRUjVTakFhYjJpRUd0QVVDSUQ3SmFLQzBySG9WMTdsQ29HSVhCMlBEZEZXbG10blo3eDhETWFoa0EyOTMzSnVSU2JjUUc4bXhvVFg3b0dEa2dRSWpzeEFaTS1IbGxSczFnQlhaaTNGcV9VN2ZGczQ2bV9xbkRJNEl3OEZLUS00RXUtY2VmQQ?oc=5"
+   "https://news.google.com/rss/articles/CBMinwFBVV95cUxNMFoyeFp0SjhLaDdsQ3p1VDJVb0dCSGN3Yms1ZW92WWM4NmhwWU94VVZ5U0dKc05MSGFxX242SU5ET2hBS0RBVXhtV0k5UlVwNEtPWHVxUU1yUmlVWmI1UVItMGljaktwTEJLTGpRNnp6c0U3NUV1VnZHclBnNkJ5OE5VaFJJc1gyVWx2eXRaeEV3NkIxdmVULUNrX25qWEU?oc=5"
   ],
   [
    "IndianExpress",
@@ -2140,12 +2362,6 @@
    "https://news.google.com/rss/articles/CBMivwFBVV95cUxQbk9FREZ3MHkwTEFEWlFhV2o4T0VnaHR6OTE1UmVXTUM1MWZoRDdWd21Qb3NwRk1pZUN3S1V0bDRka2VxbVdDTVpzU1FmRGQ0T0F5RVBCdjRENERWYkI5MEdsaUdRTkduNjlXYm45WHlMRXRvUGp6VVVfTHJ1NlQ5LXpwUHBJczlTLTN1dDFBR09uUTAzenV2bkVxQ2MwMDZtUGpDbFhtZTktdUw1UUZoaTYtdHMxZlFBb0JHbno3WQ?oc=5"
   ],
   [
-   "GoogleNewsTNStateTA",
-   1798700377,
-   "அமைச்சர் ஆதவ் அர்ஜுனாவுக்கு எதிராக சபாநாயகரிடம் உரிமை மீறல் புகார் அளித்த திமுகவினர் - Maalai Malar",
-   "https://news.google.com/rss/articles/CBMisgFBVV95cUxQSU1qSnhOeUdQOGZCTGJ3UTZsNF9heWlSNnZ3WVlsWnBkMmNlWGNJcW0xZnR2SGJPUUU5blNxTm43ZVJDV3MxYS16VGdUVk1hTDVPbEhyc1I4VnhMQXFmMmN6QXN6dzFzeFpxeGNMamtDMU5TRkhoVENmRGRFVHJFc09wMmh0QnFkUnRvcmF5azN2b3N2ZnkweDRSd0RKamlfLWZManNtM2ZQZk42cERmX25n0gG_AUFVX3lxTE0xWWFrZUZEdlllYmlNd1hxYUR6UWN3dEMtd0lVT0daSFpzSGxvNW9WcE9XMVM1bHpucnhhejc3ZnFpaUNGQVNjSWRNQ3NYZzZheEhTZUxfUk9xekctcVRmSm1BM0FFdUFQVFRLR2xBRktnYmpBNFZsSFlVcm9PSHFIclhDUFN4VEFURkVzMUF6Y3ppNWJKcllqQWJIVlFuMjVON3kxUWNVdVUweFpIUnlaYlVpV1VYeXMxYjVvbzRj?oc=5"
-  ],
-  [
    "GoogleNewsTNCitiesTA",
    1798700342,
    "உயர் ரக தூய்மையான வைரத்தை ஆய்வகத்தில் உருவாக்கி சென்னை ஐஐடி சாதனை - ETV Bharat",
@@ -2224,12 +2440,6 @@
    "https://news.google.com/rss/articles/CBMiogFBVV95cUxOd3liNjhqRmIxa1RyMUo3bWVLVTM0X2t1ZzBqYTRfaEhlNlBUQUVack9nd2x2a3I3c2FsUVkyNVZPVzB5OVdwNWhoYW0tVTJldzBsakdIb2gtUS1LMmRILXBCcUE2dW8zLUZqcDd5c3NKa2tGbzNyVThwUXZXWTlyZ1hDZTg4LXJZT0IwSFU1Y09HUjlUcUpMU2huakZOR0d0WmfSAaIBQVVfeXFMTnd5YjY4akZiMWtUcjFKN21lS1UzNF9rdWcwamE0X2hIZTZQVEFFWnJPZ3dsdmtyN3NhbFFZMjVWT1cweTlXcDVoaGFtLVUyZXcwbGpHSG9oLVEtSzJkSC1wQnFBNnVvMy1GanA3eXNzSmtrRm8zclU4cFF2V1k5cmdYQ2U4OC1yWU9CMEhVNWNPR1I5VHFKTFNobmpGTkdHdFpn?oc=5"
   ],
   [
-   "DinamalarGN",
-   1798699948,
-   "Vishnu Vishaal - தினமலர் சினிமா - Dinamalar - Dinamalar",
-   "https://news.google.com/rss/articles/CBMidEFVX3lxTE0xeUdiRHViVXQ2TXY4Y3pXbGkxMHFDLTB2bTE2V2E2Yy1Ta1F6LTZNZldxRU05SVVrSk9mQUdvbm1kV1BrSi1CMDJtZmpkM1RRMmJ1Ung1VENGSWxEcjdBWFNlWVNTaG5uaGtOMHdsbE5ua09S?oc=5"
-  ],
-  [
    "HinduTN",
    1798699877,
    "Madurai Central Prison riot: Normality returns, cells unlocked in remand blocks",
@@ -2260,6 +2470,12 @@
    "https://www.thehindu.com/news/national/tamil-nadu/madurai-central-prison-riots-expose-tvk-led-governments-administrative-failure-nainar-nagenthran/article71875244.ece"
   ],
   [
+   "DinamalarGN",
+   1798699728,
+   "பண்டிகை நாட்கள் 2027 - Festival Days 2027 | இந்து, கிறிஸ்தவ, முஸ்லீம் பண்டிகைகள் - Dinamalar",
+   "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5KOHlQeDJ2d2RjZlZhR0NzSWpWYUNVVjV6MHdLQUd1Y1BZalN1dS1MX2NuQ1FEMVhIS0haUVdHRnY1OEpfdlBTTmpaUnNqODZCQXEwbDRPZGFBQQ?oc=5"
+  ],
+  [
    "HinduTamilTN",
    1798699662,
    "மதுரை சிறைக் கலவரம்: அதிகாரிகள் மீது நடவடிக்கை எடுக்க வேல்முருகன் வலியுறுத்தல்",
@@ -2288,12 +2504,6 @@
    1798699349,
    "சென்னை சோழிங்கநல்லூர் பக்கிங்காம் கால்வாய் அருகே உள்ள நீர்நிலைகளில் கூட்டமாக இரை தேடும் நீர்ப் பறவைகள். - Dinamalar",
    "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBfWHlxVWNSbFNnOE1pOWJibjBnM1ExN0NxUzdRajFvTjNpVFZNYXVmcWg0SUVhWUVWLUM4Y2VGNjBFbWstRWo0aHdDaGFVZnBsUnotY0dCeVhBZ2dVWERhZHF3?oc=5"
-  ],
-  [
-   "DinamalarGN",
-   1798699226,
-   "RIPKichas - தினமலர் சினிமா - Dinamalar - Dinamalar",
-   "https://news.google.com/rss/articles/CBMia0FVX3lxTFAtODZ0RkdJWDdOQl9QWTYxNVRLeTB2dk5MYUZ2LTU0QUZUNjFJOGE4WHpKRjNtZVZXRzlnc1dmTHNPa25lR3BaYkw1R0wxX0tqTms3YnUzdDN1RzBPQXVCOTlWR0dfR0hIS1Q4?oc=5"
   ],
   [
    "HinduTN",
@@ -2380,12 +2590,6 @@
    "https://news.google.com/rss/articles/CBMiU0FVX3lxTE00bEVqZ1BiLUN4NVZPVGhaYmNMakhYOHloV0VfSjMtbjFGdksyTnV2NmJNb2pUVGF6andyeE1JSHVldTE4bExzRmlFdlA5WTB1T01N?oc=5"
   ],
   [
-   "GoogleNewsTNCitiesTA",
-   1798698240,
-   "திருவண்ணாமலை – சென்னை தினசரி விரைவு ரயில்... தென் தமிழகத்தை இணைக்கும் புதிய ரயில்கள்: அஸ்வினி வைஷ்ணவ் உறுதி! | Tiruvannamalai–Chennai Daily Expr - Minnambalam",
-   "https://news.google.com/rss/articles/CBMikwFBVV95cUxQOERhUVF2S2tIN1BXWDRJNHJJWXU5cVlXbEs4eFJJWkp2MC16aDRfZEl1N3M5dEU2MVFxR0EyT01JMEdGVGFwRWFVNFFUektESmlfTFZUN1BFbmVZdloyTU1ybmdMUXBvTjVSODB3a3BsSm1hUlBJWVRsWGMwYlJwRFVjbW55bUdIQWk5YWdEdnRvSkE?oc=5"
-  ],
-  [
    "GoogleNewsTN",
    1798697996,
    "Tamil Nadu man started to learn lorry driving in Class 7, his father didn’t want him to become a driver; 1 - The Economic Times",
@@ -2404,66 +2608,6 @@
    "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPWjlsdk0zQ3FFN2pzdkZOVUI3Sk5FMnV2MFl3SXNVcGcwOGNkQjc3OHBkczUwZTJPbEFPV2FpT2NuWDZpNTQtQ01JMEVQa0IwVkZNc1gyVE1wcGdvd3F4OVc5bEpVZk1Ja1g2V2ZGejlxRWdDbmNZQjNwVW4wVURoT2J6NTl2OFJwMVhPeUt5TndPNWZmSm1udzJjdlVwTTlqcVh1d09WYy02SXIwWkR3ejBZZ0pBa3ZKUk42TTMtYkc0NHBNOTBid3RFRWxydmQ2dWlhTlphUkXSAeYBQVVfeXFMTmNxLVB3c01yVlFpNHcyYUNxdURreGI3VUZTRjNZVU5SYU11R3dIZ0RodDhpQnNuMjFmY3pxWkxtN0FFZGliazA3bVhhaXpOeEtnUU04ektWVE9GVFVmWVRFRU1mNEpYNlJmT1JPUmxiSGp4Ui16bWZJMVdmM0VVakxicjdmNVdpZWVnUlNrYXFGX24xVC1lalMwWWlNZVU4VFRUQnRmMHlnenJsalBZQTRhSWptWldLZG1WWlZwa3doY25LOE9sUy1Bd213dFh6eTdSUkhCSVNVM0ppR2JCV0IyRzBxWnc?oc=5"
   ],
   [
-   "GoogleNewsTNCitiesTA",
-   1798697949,
-   "கோவை கர்ப்பிணி கொலை வழக்கு; கைதான பெண் காவலர் `பகீர்' வாக்குமூலம்! - Vikatan",
-   "https://news.google.com/rss/articles/CBMixwFBVV95cUxQUkpIVFZoU195eTlHNEJwdlpiWXdsM043MDAtUFFTdFZROVNUSW13bWtaMWFJRDRmNGJQd0xJU09Xc3VBTmpVRDlwclRwZ1JRZTQxQ3N4ZC1WYndFcXJkejhhV0g4ei1zYWZjTndSVEZXeFNHSVBtdDNjdVNHZ3dKZUZCYzI2LW9Ba2t0dGhUR2tfeTlUdFhjWVRZMkV2YXZNNmp0eGtMT2tqc3EwYzBpalZJUW5PU0NaVWhlTXgycWx3UXk1SURV0gHUAUFVX3lxTFBDWG42bjduUjJUYklLemZrc195aFczSVVZMnRiVjdDbGctLUh1QUVSRWhNVDI0cWFjSEJkQ1dVWGZ3UTNvS2hDZXdqb3RCeEZDZDJvTXRoSVZNQkFBMjdzc3FFLXZjWG9lNUctUU83ZWdtaWlZUlBRdzFKc1hXYUtYS3huWEcybVktT1hhU1l1Nm5PQ05aUzVMRDI5WUlYSF9qbzZRMW5maTVkZ1oyTVFsb210WDM2WkhLWGxSSmpwRkNjUmJ2dlVlR215cjRoLThfM1RV?oc=5"
-  ],
-  [
-   "GoogleNewsTNCitiesTA",
-   1798697946,
-   "கோவையில் ஐடி ஊழியர் கொலை செய்யப்பட்ட வழக்கில் சஞ்சய், சுவாதியின் செல்போன்கள் ஆய்வு! - Dinakaran",
-   "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQZVNhYWhhREN0U0ZFU194VWRFamZGUlJPWHlRdDBSX05TMmdDVEZRQ1ZjQnNtZVktMVB4UkF6X042dmEyY0w5VnQ5OFFzRUN0NV85dGF5OF9ONU45a3c5QmtNVGJvTXVKeHhJLXpzajRjanA0V0E1WnZsMzBkTVhsVnVHZkFpY3paNG8za21SbGRLa0tnTnota3F4dERmcTROWGVPVWhVbXDSAagBQVVfeXFMUGVTYWFoYURDdFNGRVNfeFVkRWpmRlJST1h5UXQwUl9OUzJnQ1RGUUNWY0JzbWVZLTFQeFJBel9ONnZhMmNMOVZ0OThRc0VDdDVfOXRheThfTjVOOWt3OUJrTVRib011Snh4SS16c2o0Y2pwNFdBNVp2bDMwZE1YbFZ1R2ZBaWN6WjRvM2ttUmxkS2tLZ056LWtxeHREZnE0TlhlT1VoVW1w?oc=5"
-  ],
-  [
-   "GoogleNewsTamil",
-   1798697868,
-   "கியூபா மீதான அமெரிக்கத் தாக்குதல்: ம.அ.க. கண்டன உரை! - வினவு",
-   "https://news.google.com/rss/articles/CBMihAFBVV95cUxNeWlOSEc0ZklGSHMwQlA0NnZxVF9IM3d5Ym9EQ0pkbWdGdjRxajRzRkJlMFl1REpZN1BPQ3c0UXNjQjZULWtfVl9tM0prdS1JejBkS1RoUW5WTDdWSzZ5LURuWGxQZVNkUDR0MVhBdVJ4OVJUWDhjbW5MblFWTUdrb0Fza2Y?oc=5"
-  ],
-  [
-   "GoogleNewsTNCitiesTA",
-   1798697828,
-   "சென்னையில் புத்தாண்டு கொண்டாட்டம்: பாதுகாப்பு பணியில் 19 ஆயிரம் போலீசார், நட்சத்திர விடுதிகளில் கடும் கட்டுப்பாடு - ETV Bharat",
-   "https://news.google.com/rss/articles/CBMizAFBVV95cUxPUExXSWNIOEg1WWhYQVJ6WFozb1VmZGxOZ25IbFpIWlk5US1TdDZKZFZPVFQyejlPSWtVMldlS000TE1JYkUzZlhuZ1JReUxhUEZubTZUZV9rdXY1ZldVNDAxTG44WWVvNGZSNF9UazBYZWhqSm9LXzNRTGtoUU1VaVhPSWVQc1lYdFZEdlFBaWl3aU5BS3BJaFBveWp1a0xzS1gyZ0h4NVBhaVpCMWN1ZnNvVWxtOU9zMDdiZ1BHUFM2WEcxLXl0UlM1QjI?oc=5"
-  ],
-  [
-   "GoogleNewsTN",
-   1798697822,
-   "Tamil Nadu CM Inaugurates Works, Distributes Rs. 1.71 bn Aid - Construction World",
-   "https://news.google.com/rss/articles/CBMizAFBVV95cUxOemYzQ0NqZ0g5RUFlNFpWMWstM1hqVmVUeUh0ZFQwdTRSRk1Gcjg5VU5ITVY0UmVxb1lqQ2tiRGo0di0yWTR0UmZ0XzFza0NoSmxCanA0LWlkbUZSeWN6cDBybnE5TG13THlPTFpqdFRpRmE4UEZnTjgzb2VkVm9KNFJUMGtuTXQxX0wzM0JYT0FWX2xJcWIyTnhsV2Ezak1TWGxlalREMWR2bWg1bjR2X2lyR2hleUx4bXhRYWlVTGp2MlR0M0JQbDVKcTA?oc=5"
-  ],
-  [
-   "GoogleNewsTNCitiesTA",
-   1798697766,
-   "முதல்வர் குறித்து அவதூறு பேச்சு! திமுக நிர்வாகி சேலம் சுஜாதாவுக்கு முன்ஜாமீன்! - DinaMani",
-   "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNNGk3c1RDb1JmeVVHYWRGQ0xfa05FQzZiVFE4cTJ4RWpmcUlkTFJsODM2aUtEVHJNOGVLRXVBTXQwbU8tbWp1TFY3OWQ2S3psZVdXMmh3TlpKUXZwMUl4eVFVbXlxVk5PMmZQRWpuc1IzV2pSc1VoSmx3RWd6SUFJaktOVl81Q21CcEtOWkJLa2NVLUJwNjNhMDZPeXNJZUM2SFRDb2gzb0ZNdnlmSi0wQVhRX2Mta245RHJHUUc2aENqVUdlU1JmRXRsei04ZE40VzE3TEpYTk4zRkViSnVZ0gHsAUFVX3lxTFBNUWczN2lBUDBxd0pTUDNJZ2FHbWxzRjVwdWt3aFdVRE5iSlpyaEtvYUpFc0dLSGZ1Rkl2TFBqVlRlV1FMU09Na3BnME9NT1JkNWNPVnlaNTh2OGVQMnZTN1k5aVE0NjJoZEthZS1MUmx1RkNoQ0hranhOME52aGdFOXE2QkdCY3NlOGpxcU55UXduSzBuTkNjeElpQTBfWkZ0SEI5UkJQS1BwcERWVmNXaGx2WldBWm44U2hRQ3UzUUtnR2xYRGNIQW1CODhLckJTOFR4Y0Q3YzVaaGRHcUlXdDBsbnlDRkFGck15?oc=5"
-  ],
-  [
-   "GoogleNewsTN",
-   1798697736,
-   "Tamil Nadu Thermal Stations Hold 593,000 Tonnes of Coal - Construction World",
-   "https://news.google.com/rss/articles/CBMizAFBVV95cUxPT05RSk90V1N5ZGRrRm1QeVozVHB4c0M2dUZmLWk0eElVaDlSbTNwWEpmVUFBSTR2RmI3YldFQTV3VDNpQXZYMzlMSlgwRXdBdEw4TXhVWTd2VkhTTUc2YlRVdTd4dnhTZk1qR0J6OXFmQ0FJVzl5YWdST2FxRUVKSjNOa2dqYVZOMWlMQ2FucUJPYVB2UTB3U3NRSGFFUVlZQlJjSzR3bmpDTHRMMGZ3dXY1UzNuVnd5dnd1a3JEWl9OSDEtaC1BVW43UUk?oc=5"
-  ],
-  [
-   "IndianExpress",
-   1798697720,
-   "From high-speed rail to penalties for linen theft: How the new Bill will change railway laws",
-   "https://indianexpress.com/article/explained/railways-amendment-bill-2026-linen-theft-penalty-high-speed-rail-nia-11027898/"
-  ],
-  [
-   "GoogleNewsTNCitiesTA",
-   1798697719,
-   "மதுரை மத்திய சிறையே அதிர கேட்ட முழக்கம்… யார் அந்த நவீன்?… கலவரம் வெடிக்க காரணம் இதுவா? - TamilWire",
-   "https://news.google.com/rss/articles/CBMingFBVV95cUxQSEJVdmZyd0hOMlNrOFU0MEF1cU93ckxkUG5jc2hHblZXLXE0amxmb2xRZTVhS1d5TXNscktkSmFxVEl3R3F4bDlHazZiNXJUWGpNQ1RZRHp3cDRUZ3ZlcTlBMzFPSDhSSjNDeGNlV1pMd2dlWWw0ODk2YmRDZFNOMGF6eDd2Nl9UQ2pyaW05M1FuNHd5encwOWVGYnoyUQ?oc=5"
-  ],
-  [
-   "IndianExpress",
-   1798697700,
-   "New Year’s Eve: How Mumbai plans to police your parties – 18,000 cops, riot control teams, nakabandis",
-   "https://indianexpress.com/article/cities/mumbai/new-years-eve-parties-mumbai-police-patrolling-18500-cops-riot-control-teams-nakabandis-11027930/"
-  ],
-  [
    "DinamalarGN",
    1798697700,
    "ஐநாவின் தற்காலிக பொதுச்செயலாளராக கயானா நாட்டின் பெண் கேத்ரின் பொல்லார்ட் பொறுப்பேற்பு - Dinamalar",
@@ -2474,12 +2618,6 @@
    1798697627,
    "படப்பை பகுதிகளில் மோட்டார் சைக்கிள் திருடியவர் கைது - Maalai Malar",
    "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPR25iR3NzOWtaYm1SNnZ4aDlSZlhzaEh3UXI5czBRUDJkYmhjaWM2Z0x6ZkNpV1JJZUxpZUl1b0VWZXNGOXJSVFlfTVJ5Tzd5WXpRVFlneVpUNzBUYkRzOXNYNEtoZG9pM3lhSF91amxMR3N0M2xZWnQ4dGRycGpWZnMyUW5YM0lSRUVsa0llNjU2ZjZxSDBTUWVtZjdjTmgwVzMxZUV6NVbSAbYBQVVfeXFMTTNPU3dMZWRzMHhCMEhmbEFRU0I4Yy15eWZBdS04ODBxWUR0c2NnRlpoclA3SnFITm9aaG05bzFET0hTaER4Yk05LTgtYUtTLUJVLXJIV2tlX09KWXIyZFZEanFodlBOTE8wUlhRbVNUOUNLRVR2LTQwMXdoeExHRlU1ZmxRZ2F6enhWazk4M2RJdkgyNnZUN21tWXc4Ty1acFJ5ZkZERFk5N0tFaG5WbWJTNm9aQmc?oc=5"
-  ],
-  [
-   "GoogleNewsTNCitiesTA",
-   1798697583,
-   "கோவில் சொத்து வாடகை பாக்கி ரூ.1,086 கோடி; அறநிலையத்துறை பதிவேட்டில் அதிர்ச்சி தகவல் - Dinamalar",
-   "https://news.google.com/rss/articles/CBMiakFVX3lxTFBuNVNkMTZPT2VuaDlBVjNzd2xXMzZvT3ZrZGxwRHAxM1lKcloxVUZQVkQ4eFFlYndURUZyVkhaS01YakJaWGdBNUZhV1dsNjc2ODVqYUVwTWhPcDR3RnRBN2FTbnBPRTJ1VGc?oc=5"
   ],
   [
    "GoogleNewsTN",
@@ -2518,18 +2656,6 @@
    "https://news.google.com/rss/articles/CBMixwFBVV95cUxNTG00NWNKcTJXc280R2lrNGM4bWJnZkdqaTY3dU5RLXMwamFQd2FNeDc1Qk54RFR4U3BNNWJQNHFMbkV0MFhJREkxeTdYelVfMllDUUFiUk9XcExfR3JqMjhQTlBWRW5tRWFZdEFPb2c5UXJpQUN5U2NiMlprYVU5TEhIUlVUVmc3WXA3eWlsRnY0aThiazJrckd2c0F6UUR0NEpXNkw3dUFEd2NUMl9TRTZRU2g4WXR6aWkyM2tBRkhBNGlnXzI00gHUAUFVX3lxTE5oZnZUVVJiLXhkNjlqaTV4d1ZFYXVpWU5WRmt3UENwb0VNdWo2WDhrZkVXY2tteWwyeTJhV0IzWmMxT09UaTg2WEN1S0ROT0dVNXVWSUxLMXVwVFpVVllWcHRiX0U0SU1mbHVjeEotLXg5cnJTNVZYTmNkcTFJNDEwODdkN0VuRi05cm5KZWp6OGlPYlBQX0EwNmpCVlQ1VW4wT0Nfajl2c3lYTk1fbDg1NmlSclh5eHpRNmo1Y19qcVdhemFFZWtzeGh3ZGxVQ2FDWTNs?oc=5"
   ],
   [
-   "IndianExpress",
-   1798697160,
-   "Punjab and Haryana High Court cracks down on panchayat divorce, orders official probe",
-   "https://indianexpress.com/article/legal-news/punjab-haryana-high-court-panchayat-divorce-official-probe-11027833/"
-  ],
-  [
-   "IndianExpress",
-   1798697128,
-   "US arrests Indian national convicted of child cruelty, sexual battery",
-   "https://indianexpress.com/article/world/us-ice-arrests-indian-national-ankit-california-dhs-record-deportations-2026-11027920/"
-  ],
-  [
    "GoogleNewsTNStateTA",
    1798697116,
    "கல்லூரி மாணாக்கருக்கு வெற்றி லேப்டாப் வழங்கும் திட்டப் பணிகள் தொடக்கம்.. - Polimer News",
@@ -2551,7 +2677,7 @@
    "GoogleNewsTNStateTA",
    1798696765,
    "எல் நினோ தாக்கம்: தமிழகத்தின் அடுத்த சவால் என்ன? - Keetru",
-   "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPcXFxOXNFUWZJM1JqR1VQRFNfZENZNzBKaTlUWmhRSVh5NG9kM05pMS1LbngwLThnUFdIblFkanY5dTI1eW9oTW5FSXJucDFmUXVkUE5wRzh2MmFzbGkyRkZ5OXU5R3otNWpxS0JnQ1RlWkxRck5hM3dhSGM4VXVLU05zczF5bmhiREtsZkJmcjF5djNLb2pYb3JoTVhVUmxqMndnU2NvazFIXzI0M2U1MDNsX0pSb2dpSHlhaVlreUJDVHkxb1BLTkdOQVhEYVdfVTZsOGltTQ?oc=5"
+   "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOblI5MXZDZE9Xb0t0bTg4dFFSTFZJYmVtY0I0N1EwTzFpN2dEVnFHc0JDLVNnVDRwVHNWdkg5cmpYek1mRXpmUWxvTDhCUnI1OUYwbVEtb2tVbVQtUVVrVnQ5M3Rrejl2bjY5eUIzdHdQVm5KejNTd01GSk96bHowSlU1Ym9PYThVSHpMUW1pRUc2RGkyY2o2ZTlYcDRfajlhY1dVUlZGMGg2QTU1amt1V003Q2xaaHk3UHAxR1ZFakJERlV5UDh2MllfRUVGV3l6SmxxWjdxcVllS1ZR?oc=5"
   ],
   [
    "GoogleNewsTN",
@@ -2560,40 +2686,16 @@
    "https://news.google.com/rss/articles/CBMiuAFBVV95cUxObjRWUHVZeXM2UHE2Z3AxUUdtaDBzZXJUU0lQSWxhUVU5dExneVI3LXNlNDRBd3hiel9Tb0pDcTc0YWxKQzdlakllMTd4WHQzck9fMkZEWTlFQXp5NnRWRnRpTmk1QVIyMXVZNDktc25tYUUxeFJmMHhpdl9BSlI0ZEFPV0huUGRpWExuSTY4VjBqamd1WVc3RDM2b2lEdHlITkFtcDQtcVpWal9CbVp2Y2ZiUVdLeVpZ0gG4AUFVX3lxTE42Y1c3Q1JDRk44enozVGlQcDJUOEJHNFRwSXllY1F5endZaW54NlVDY2RmcXplbTkzS2E5V2xRTDhyYmhRYVJjSTNUUnNKY0JTOFNQeU9QcWhycC1WSlpnNlMzOF94RWs4NHV5azdpQ0hxcHZ4dElWdG03M1VwbzJYc1FuRkUwRTNwazAyVVVCaE1pcXJmTmtDS21XamQ3RTRGalRHRlpzQlltOEtFOUp1UXYyOFpVUkI?oc=5"
   ],
   [
-   "GoogleNewsTNCitiesTA",
-   1798696713,
-   "சைதாப்பேட்டையில் 500 நவீன கேமராக்கள்.. | Chennai Saidapet | CCTV | Amalraj IPS - Kumudam",
-   "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1WV21DUWxCRFBXT0RrRk94bnl1SzlZMll4eHgybF9wLXpfTi1vbmJoUHNBWThpdklzQXNkTkM1LU1oamlxZHc0cV9tVTdJNGs4SUNiVXVCQjdYbjQ1eW5tdA?oc=5"
-  ],
-  [
    "GoogleNewsTamil",
    1798696701,
    "ஜெயிலர் - 2 சாதனையை முறியடித்த இரண்டு வானம்! - DinaMani",
    "https://news.google.com/rss/articles/CBMiigFBVV95cUxPV09KV1lNZHRyVDRHWUpEZXFoeDFoTFk3d1VkUUUwd2dVbERWejEteEZfbjJUSzFYbFFFeGNyY3ZRd2RWTjN0QkcxYXBzdS1FTU9mdkVMVUlsTE8zcDM2R1U0Q0RNVm01Q1c0MjRFWnpxc05oZzB1a1JCNE1KVDNoQ1F4TGNVaHJjbGfSAZcBQVVfeXFMUEJlRUx2Q3V1MzNKd05zVXlPVTNNQ2lfdXQwUDVMY0tPbDlmMzdULVNPVmF5eGtSZHM3SGQ3TXRfYXBPM0dxRjQyd0dtRDNoVzZkNEVPVGZjclR1eFVlR0lMN2VPeS0yZEJObFB3T1AyRnI3a0w2dHVPVURLbXkyRGo5ckhWYVN1WFRPUV9SN3VTQXEtRVN2Zw?oc=5"
   ],
   [
-   "GoogleNewsTNCitiesTA",
-   1798696678,
-   "சேலம் ரயில்வே கோட்டத்தை மேம்படுத்தி, கூடுதல் ரயில்களை இயக்க வேண்டும்! - மத்திய அமைச்சருக்கு அன்புமணி கடிதம் - DinaMani",
-   "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOMnFIWXRQRzBMeHFFbExMTW5EZ1RTUDdBeWlEaEJjaW4tZUFRQUxkS0NTVFV3dkNMcnl6MVp4UzNyT3VRNDRwbTFubjV5VlhnaW1tZlY2U3daZWNfQ1VMWi1MN0FFaTcyY2MyOGRWa1hQU1Q0Sld4dkZMeU1vQVhHZzdvY1NxWnMwVVhiTURzMjJ1djU3WWNiaUtwRGg3bnBhczViSmZUbHZNY01hakhqY216OXVCN2RDcG1PcWUwMjBaQU9IczBWTHZnZ2RTU2dyNUlfb24yeVhZeWZWT0ZKRnFFQ3loeVnSAfQBQVVfeXFMUF9DNGk0S2d4czE1NlVyRHhfMWdfRmhCcUhjWVVCc0FZMWJUeW5uaXhHRjlQQl9wUmkwVTY2YWRNWGc3SmtzRUY0WHlTQTc4X0ltMWFfdjVidGFvSENvWTNjYXhKVVpYRmszMUJMMG5HcjFFemtSWmZYd2NKLXdDVUV4ZC1rQTYxaFh4QTMtZmFsQVJMdUFsNEdQUTQzU05yZlp6dlhxOUJfaFRDNVl0ZkJTSHMxdTNsNmlPMkxmbjN0Y2ItMDZfR1hreTR6azVlY1dnVDlwTHlhUWVtYjNRWXVOMTFsZ1k4SUZZUnNBUFJ6NHFseg?oc=5"
-  ],
-  [
-   "IndianExpress",
-   1798696449,
-   "Bengal mine blast: How a methane explosion triggered a chain reaction and calls for better mine safety in India",
-   "https://indianexpress.com/article/upsc-current-affairs/upsc-essentials/bengal-mine-blast-methane-explosion-safety-disaster-preparedness-upsc-11025173/"
-  ],
-  [
    "News18TamilGN",
    1798696320,
    "ஒரே குடும்பத்தில் இரண்டு குட்டி சாதனையாளர்கள்... ஆறு சாதனைகளைப் படைத்து அசத்தல் - News18 Tamil",
    "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOUEFkaEtIcFEzUzF4VncwOWVrbG1nWi1RblF3Y24xZHp6S2ZKRnZYQ00wUXFtWlhMWDNlaUVha2RaZzIwQUR0aUs1dDlkZDZ2cWVLN2h2M1hIcFpSMXZHWWdubEZacTJKUUkwMFdFVTlpdDVrTlQ4R3RmQlYwNXpybDZRSmNfZl94UDFqUkREckN6eUpveWZXRzMwbkN1N2o2a25oUVlWUzlpeEdnZkFWZUd6SlB4aEVoUzdxOHNtWEI3SFNoT0dEOTF5ZXJjVVBvYVE?oc=5"
-  ],
-  [
-   "IndianExpress",
-   1798696268,
-   "IIT Kharagpur placement: 1,560 students bag jobs in phase 1, highest package at Rs 9 crore",
-   "https://indianexpress.com/article/education/iit-kharagpur-records-highest-ever-first-phase-placements-1560-students-bag-jobs-11027877/"
   ],
   [
    "GoogleNewsTN",
@@ -2606,12 +2708,6 @@
    1798696104,
    "புத்தாண்டு வெளியீட்டில் பின்வாங்கிய 3 படங்கள் - Dinamalar",
    "https://news.google.com/rss/articles/CBMiYkFVX3lxTE91UnA4dDVWbVNJVTM5SzRYMmUyVXljdzd1RzNNRzhaNTBydjUtdnY2MXMwdU45Wm1sdHN2ZTcwY1M0M3Jjakk1MFl0UUxkN296WlJoaUNwMDlhbXBVZmw1eEl3?oc=5"
-  ],
-  [
-   "DinamalarGN",
-   1798696080,
-   "சிங்கப்பெண் சிறப்பு படைக்கு ஜீப், ஸ்கூட்டி, பைக் வழங்கினார் முதல்வர் விஜய் - Dinamalar",
-   "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNMmFZLVNWa3pLYUJ4ZnJZaDdFcW04Z2hWdGFSUHBRbHJPSkpWenllY2NIcDBWSjBOdi1WUWhybEVBcW5SNWlKT0RXQ3dyOGZjU3ZaR3hnOVIyLW50U2ZXNGZ4VkJSNnJGaTNGNEdPMGFucGRheDA0VHdwMEpyYVVDeUw2aEZvMXdOQVpLbHJxX3RrQ2lqNTlXSUJnenNtcjAzV1F4MkN0Z2FLM0NOLVhMTjlJZVg3Q1lXYW9wWldPekVTNWlDVEhkZm9uMWNTWDRzM1E?oc=5"
   ],
   [
    "News18TamilGN",
@@ -2650,28 +2746,10 @@
    "https://news.google.com/rss/articles/CBMi9gFBVV95cUxNVVVfQ2ZRMFFMRFhiZFRwQXlMcGtFblJmYXdBQXF2NEwzbFFGQ0dZYUtuWVJzb1hqWWZ2U1J5UExUeHpwSVVjUnFoMnlLVi1yM01RLVJmNVBXZkdsUlA4eFlZMDFYOE1QdEJxSXE4VlFpemloRm5SamxIMUtwdF9jeXBQS0ZyNTMwdm5JeUhaa2NodmR0dUFyWmpCb2ZqVUxXQ0l5RUotM1JvQkFkaDNDd3lJc3c0VVc0bGJITkp2UGk1Ty05SXZDbGY5LTlxWDJ3RU91MDhfSjZlMnc2dXgyQm5XaXFicFhBVk0tR2FDMS1pMDRIUHfSAfsBQVVfeXFMTXJoam5rWTJqa0hrNXFtRXpqSVU4cndSeW0xdFBzY0ZfOF9zYVI4YjZ2WjJrb2o0Ynd4M2lBWkdyZElzRlFhaGhvaGlrMkpoMXNUTVdMTExXMkI5UFQyS2hTTUtiMjFNc2hZc3d1TjJrSkZic2ppVFNoTGRxNWFha3I5R2hGVTJKb3NQMzNzZnhYREpiZVZEeE9EUk4waWl2bHdWYjFxeFZETE0zXzk3M0dXTm14T0JjZS04RG9UbC1uNE9RblQyLUdOVlltUkh2WWYzYkJqUTJFckpGX0ZJYVZEd01QQVVRcEJ0WUoxSVpnckZnQXVaOG5UMDQ?oc=5"
   ],
   [
-   "GoogleNewsTNCitiesTA",
-   1798695735,
-   "மதுரை மீனாட்சி அம்மன் கோயில் தெப்பத் திருவிழா: முகூர்த்தக்கால் நடப்பட்டது - Dinamalar",
-   "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBqdW1rTDRmR1VUTG5GbXNOa18tOXFZNWdEMlE5STJXY1A0RldQSkVnVmdZS0xYZVk3emhUSlFQX0JuZC1rUFc2emRqRVdpakoyemZOSm9n?oc=5"
-  ],
-  [
    "BBCTamil",
    1798695530,
    "ஆன்லைன் ஷாப்பிங் முதல் வாட்ஸ்ஆப் வரை: 2027 ஜனவரி 1 முதல் மாறும் விதிமுறைகள்",
    "https://www.bbc.com/tamil/articles/cw8rrgpn2m40o?at_medium=RSS&at_campaign=rss"
-  ],
-  [
-   "GoogleNewsTNCitiesTA",
-   1798695411,
-   "மதுரை மத்திய சிறையில் வெடித்த கலவரம் - இன்று ரவுண்டப் செய்த எக்கச்சக்க போலீஸ் - Thanthi TV",
-   "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPMjRvbExab1FOSnFkdURTSi1GVG5rakN1MjhMMGFSQlV1alV2NTlxMzY3S0lGbXVIZmpSQmdBa29OeUw1YURSSVhCTHJ6RklWNnZZZW1RcTl0djRZQk03dkVLU0pCa19SYS05UUJsekw4UTlHd1lnUFQ1Vms2WUNtbU9VSURTTHgzcFlFYjFwQXRKY1F5VzBFdUVOR3BhTVc3QnpFQjR6TDMyRFNGU3BoeWVHVkpUMDNpSEdF0gHIAUFVX3lxTE9ndEtoVVRvRkVtdGZ4dDFQYkJ5Y2dpc2dtNVhuU0JYTGJlWHpNY3p1NHJnSkxfejBsTFlvaFJiM3FEay1JX2M0cDF1YmE0Z0FQUjZDOWF6R3lXTTh6bmV3dUVmTDU2bFdXNTRIYlFBUl9BYUcwa0J4OHNYNWtGWU5oalA5NmIxUlhoN1pGYXRNYS1LbkhZbnlab0ljN21XTnhST2JBb0xzbkRibW5nNk1tS0pnMlQyZWROejMyYmZPMDlSWEFvc1pY?oc=5"
-  ],
-  [
-   "IndianExpress",
-   1798695411,
-   "Centre pumps Rs 23,926 crore into Maharashtra railway projects, over 20 times 2009",
-   "https://indianexpress.com/article/cities/mumbai/centre-pumps-rs-23926-crore-maharashtra-railway-projects-20-times-more-11027894/"
   ],
   [
    "GoogleNewsTN",
@@ -2686,40 +2764,16 @@
    "https://www.hindutamil.in/news/tamilnadu/stalin-chief-minister-has-confessed-to-administrative-failure"
   ],
   [
-   "IndianExpress",
-   1798695004,
-   "Happy New Year 2027 LIVE: Countdown begins across the world; celebrations set to unfold",
-   "https://indianexpress.com/article/lifestyle/happy-new-year-2027-live-countdown-begins-across-the-world-celebrations-set-to-unfold-11027866/"
-  ],
-  [
-   "IndianExpress",
-   1798694938,
-   "Gurugram’s Galleria Market eateries hit hard by outdoor seating crackdown, sales fall",
-   "https://indianexpress.com/article/cities/delhi/gurugram-galleria-market-eateries-demolition-drive-sales-loss-11027856/"
-  ],
-  [
    "GoogleNewsTNStateTA",
    1798694891,
    "மக்களே உஷார்… காஞ்சிபுரத்திற்கு பேராபத்து… காலையிலேயே வந்த அபாய எச்சரிக்கை…! - TamilWire",
    "https://news.google.com/rss/articles/CBMipAFBVV95cUxNTlZqWE4wRWF6dThuMVE5ZG1rck5haHVYMElCYmRWR3cxbVY3NGJnUVVlNzhLM1N2cUhNSFc4b2dlTWtiRDhXemtXNDdjZTRhRHdZaDdzTWRDZGhWcEo1T05KZXVHdG1DTGhxZG5lbFM3ZWxFSzJFdkNYVWw4YktSUzFyR0dpcl9qRTVSNHc2TkUxck03YUE5NklhcDNfZFZ0VGFIYw?oc=5"
   ],
   [
-   "IndianExpress",
-   1798694884,
-   "18 days on the run: Thane double murder accused held in UP",
-   "https://indianexpress.com/article/cities/mumbai/dombivli-double-murder-accused-held-uttar-pradesh-11027887/"
-  ],
-  [
    "News18TamilGN",
    1798694820,
    "\"பழியில் இருந்து தப்பிக்கவே அமைச்சரவை மாற்றம்\" - திமுக தலைவர் மு.க.ஸ்டாலின் கடும் விமர்சனம் - News18 Tamil",
    "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNNG1NOWt6Z25uUWJVcDZlQ093RnRmRjIwcjlvcUl3Ykt6RzI1OGRISlVlQ0VzellkTE02WkVJMWJIeHFjYlk1Ul9MQTVQcFUzNG9kcld5SjZVSnNSbkZoVXprdmd0MUk4M3VKSlg4S3hhUkFnaUdlWWttcHVQOTJBYzVLaEpzMEpJOXFKR0Q3dDZQOG9wbGdkcFpoM084Vi1Zbm9IOUtNeU9iZVdwTk55ZUZ5bzg2RGlwUDBScWJkUkhVSFdDVTN5dHNBckItRzZ6dmEtNlBhYnl6Zw?oc=5"
-  ],
-  [
-   "GoogleNewsTNStateTA",
-   1798694711,
-   "புத்தாண்டு விடுமுறை: தமிழகம் முழுவதும் 4,655 சிறப்பு பஸ்கள் அறிவிப்பு - Makkal Kural",
-   "https://news.google.com/rss/articles/CBMivAJBVV95cUxOOVlBbFJrcGFybVAyb3QwOUR5VlFiWTgyLUdPN2FfN05TSHMxSUpSdzZHRUR2SHR5WGVqaW1OWFRfaGJibTN0eDlpaVZpTy1qR29sb0ZSMzFRN2dCLXhmMnF4Mmd4ZVhOdzZpOWJVNXFlU1ZpRmdQTU5NMWRqeDMwUDNTam8xT1Vpa0t6Z1hHaU4wNXJXWWJPWDllTHVLSkpuM3ZCcEFJVXliOEVRa2gwc2g0M0hxSUVvbFl0N0owcUFncHhHbzVVa0k1SXhyMUJrZWZtM2ZqT1hZeHFVazlZT0tELUxqWno5Q0gtQVhXNWdCOXdNUVRNLTd3QkZRQ1psZnVJRUp5ZXZLY2k1NjExY3NVdjNMVHBza3JwemFCb284R0lMN1dPQ3NwTVNXejU3NTBlQVM3ZFhmVU41?oc=5"
   ],
   [
    "GoogleNewsTNStateTA",
@@ -2752,12 +2806,6 @@
    "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQY2N3QlRGTUl4RzQ0RUpWYWhJUUZIQ00xcWtoNTRkYUF4d1hfTUZ2bXNMZ2lhQWNxeklWSHlhdTJwMzJEd1Q3MTdNWU90anFGSnE3OVRCWUtXOFVQelk0dG9UcGM2bUxKYzdkX0VNTXpia1pDRWpLeUVPRnZNU1RQS202WmktVV9qYVFNR2ZYNlU4Rno5b3dmZWxDWWUwUGU3MjgyOGNJaHFBekxrSHZXR0ZkcXZMcEE5U1JEclRNZnhpUDA0M2JEVEdlVHNPMEtG?oc=5"
   ],
   [
-   "DinamalarGN",
-   1798693920,
-   "நேற்று இறக்கம்; இன்று ஏற்றம்; தங்கம் விலை சவரனுக்கு ரூ.520 அதிகரிப்பு; வெள்ளி விலையில் மாற்றமில்லை - Dinamalar",
-   "https://news.google.com/rss/articles/CBMi6gFBVV95cUxNYndqaGhjR2JyM0xPRkdFeFRjbjVKS2RQdnVTeGxQdFp0MlA2Z0hOTi12NDdRVnNhanZocVF3TWtLQ3FhLWNUMlYyYkFyUlFjemhNUE5PVk55S3BKRG1Ec2JNUWZ4eWozeWQzTkpSYVRRR3hSdmFkX3lZRXZ6Rm9pdzV6WTVPdGVoaS1pLXhNUjJjSlJ2MjdhMi1KUWpzS2JpQnJFRkp3eXMzcnZtV204cU84ekNYTTJ4MHRYRkNiQm9yY1J1S1NvWXEtZWpZVzdnbmc0Q2wyMzM4eHYxNmlvbnBYdGw2M2lmSUE?oc=5"
-  ],
-  [
    "News18TamilGN",
    1798693920,
    "2026-27 ஆம் ஆண்டு பருவத்திற்கான பயிர் காப்பீடு... ஊட்டி வட்டார விவசாயிகளுக்கு தோட்டக்கலைத்துறை அழைப்பு..! - News18 Tamil",
@@ -2768,6 +2816,12 @@
    1798693914,
    "ஆங்கிலப்புத்தாண்டு: அரசியல் கட்சி தலைவர்கள் வாழ்த்து",
    "https://www.dailythanthi.com/news/tamilnadu/english-new-year-political-party-leaders-extend-greetings"
+  ],
+  [
+   "News18TamilGN",
+   1798693800,
+   "சேலை முதல் வீட்டு அலங்காரப் பொருட்கள் வரை... மதுரையில் களைகட்டும் ஷாப்பிங் திருவிழா - News18 Tamil",
+   "https://news.google.com/rss/articles/CBMi8wFBVV95cUxNTkg1bDdFU1BycVVtMmRhclVLcVRpNl9VM1NYQ1BYTFdjd1BUd0VyQXByVEdNMmYxVEc4eFNCZjlWT2d4WkFISVl6TDFQMWtxS1dZMUFtcEFqRWZNZkVXbVk1SzVUZFZXNGlNWElmREhhbF9FMTk1aVcwOW1rN05YdkhJQVV3N0tJXzh4WDdkWmtib0lwb0R5T29uNGc2SlFnalk4MzBJdnQyNmxDUHdQWVlieDlZaXpFSUlBdlhxdXU4ajBGc1BHWkg5UWRwQ21mWmVUYV9CbXpLQ2RSUmNrQnY3cGgyV2lvX0lab3llOXVQSW8?oc=5"
   ],
   [
    "GoogleNewsTNStateTA",
@@ -2786,12 +2840,6 @@
    1798693590,
    "தமிழகமே காத்திருந்த.. அறிவித்தார் CM விஜய் - Thanthi TV",
    "https://news.google.com/rss/articles/CBMiugFBVV95cUxOOW9iNG8tX3J1SUE5NmRTQTlBSWw5RXJ3a2tVcTdORmEtWTBIdDkyV1FvTmk4SHlFaW1HT3FMOW9ZMmNmNUVvenFORmRJd21La05JOXJYWkRsZTBVVnppcDNldW9GdXlOU3RUMVp1YzJnN1FYQ2pKd3lVVG5MLWZqb21EMWVKTGJzR0kxSU5JZXJlWlRTM2Npc05zZE5TdUdaamlDVVZtaXVpZjNOalNjTFdORWh5WndaVUHSAccBQVVfeXFMUFZrdTZCSVJOMHQ0TE5TcmRvcVBwV2NNREpsb3pSdWxVOXBXOXBERjF5QWg3MmJoYnpTWEMtLVgwdEdfNXFraWlZOFF3NVBjaU04M2xHYk1haG84VURaMk9BY0hUZWVGUmhpRl9jY3l4YWxRWUpWMm9PNFp5cWEzdVVtY3RuV25xR3BQV1d0aXY4azMtQmxvWFcxMkpxVmZkTDJoN3RrT3dfeUJlRl9ZZHZYYjNDSmdpd2JTS0RiZEVfbVUtb2NFNA?oc=5"
-  ],
-  [
-   "GoogleNewsTNStateTA",
-   1798693587,
-   "தமிழ்நாடு காவல்துறைக்கு புதிய வாகனங்களை வழங்கினார் முதல்வர் விஜய்! - Dinakaran",
-   "https://news.google.com/rss/articles/CBMigwFBVV95cUxNSEFDak95bzROT1ZVbU1hMDZERk00WUtGMDR2ZXFxZjJaTzV6TUdvQkgwaXZ0TEVNS3pCT21ORTd3cnd0cy1pRUc1U3ZFWHMwN25IWG16bk1YN2hJT3FmV19lQ3ZSZHBlM19ZUUdhcWtMWDlsaWhmelFmN0QteHp0SF9nNNIBgwFBVV95cUxNSEFDak95bzROT1ZVbU1hMDZERk00WUtGMDR2ZXFxZjJaTzV6TUdvQkgwaXZ0TEVNS3pCT21ORTd3cnd0cy1pRUc1U3ZFWHMwN25IWG16bk1YN2hJT3FmV19lQ3ZSZHBlM19ZUUdhcWtMWDlsaWhmelFmN0QteHp0SF9nNA?oc=5"
   ],
   [
    "DailyThanthiTN",
@@ -2878,12 +2926,6 @@
    "https://www.dailythanthi.com/news/tamilnadu/chief-minister-vijay-has-handed-over-a-very-important-portfolio-mk-stalins-criticism"
   ],
   [
-   "GoogleNewsTNStateTA",
-   1798692090,
-   "பிரச்சனை என்று வந்தாலே பாதியில் விட்டுவிட்டு ஓடுபவர்கள் ஒருபோதும் தலைவராக முடியாது- மு.க.ஸ்டாலின் - Maalai Malar",
-   "https://news.google.com/rss/articles/CBMizgFBVV95cUxQMnZ5S2lZY0hPUkNXa244ZV9ka3FmNmZBeFNaZzJiT1BLWnF1WUZMQnl1QjJ3MWdKUFByX1p6ZDAtTnpzbEQwMW8wVVdlZFhNaGFrN1NfMGtSMUJidWw5YnZGWGVVZ2Y3TlRxLThwMzE4TEhkdHZzWDhRajRUanN0ckhxRHFYTVpFUGpKcHhsTUNEalJoSmpTWVp5RkRTX19VeWpjWnJBd09zdW9sMjJxOGtWdV9xa0ZyV2lDT21mMkJURVZDanJlb3NIcDJFQdIB2wFBVV95cUxNaUZCOWFBNWlCcHVuYmxGWVhVRFNUcjh0YnpJbk5iaWRBYUZZdFpZc1J5bkNGb1VlN2xfcUNHbnFNck1sVHdXME4tREtEYkVnX3B0MlF6ZkwyRmNRQ1BVOVpUZFk0MWZ5emwzOHAwV0hTLTVqMEhILXduWFM4a0pWRDN6TVJSYVBYSTI4V1YwOTlJVkswdUpnM25PenRvRHRQM1EtZWFkZHU1QWg3bGEzbkljdkRQYWR3N25qeFl4Sk1QclE3Y0ttelMybFF2ckJnQ2h3dXNXeEVhdjA?oc=5"
-  ],
-  [
    "News18TamilGN",
    1798692060,
    "மீனாட்சி அம்மன் அஷ்டமி சப்பர திருவிழா கோலாகலம்.. பசி நீங்க படியளந்த பரமன்.. அரிசி அள்ளி சென்ற மக்கள்.! - News18 Tamil",
@@ -2945,12 +2987,6 @@
   ],
   [
    "GoogleNewsTNStateTA",
-   1798690871,
-   "சென்னை விமான நிலையத்தில் 5-வது முனையம்... 5.2 கி.மீ. உயர்மட்டச் சாலை அமைக்க டெண்டர் - Maalai Malar",
-   "https://news.google.com/rss/articles/CBMiowFBVV95cUxPWVJob0w4V3dSQ3VqZDAzLWFiYlVYNEc4VmlReGtVTVhZS1d6aVZCaGFiWk0xOFJjRHdJVDVNdGhWZTJ6cUltczZVQWdPZzhjcTV4STcxcUJLWUpycDVPWlFwNWpRMmJjTjNqUHlRU09WSjZDS2c5dXNmT0tIYlRDVG5rOElVMlJ4dHZQN1VEWktmYzlMaFVrWWxwR3VFSm55R0Fv0gGwAUFVX3lxTE9aQVVBbmVkN2NFNTNQVGJBbjVwX1g1WmE5Q3EzYXZJOXZTMW1qeTNiby11TWhYVHRQMGp0ZWRkMmhscnJEZ1h6d3JLQ1BTNUVvRUFOcFJQSVgxQkFUU3AzNnJMTG9hOHBuU2FpRmwydVlNbkhvT3puUjR1eDBpcXBJcUFUTy01Z2ZhM0VHRmhmdXptLUNZNk52cTdoR1V3QnR4VXZsSVgtQTBjUDNyLUtX?oc=5"
-  ],
-  [
-   "GoogleNewsTNStateTA",
    1798690461,
    "வறட்சி பாதிப்புகள் : நிவாரணப் பணிகளுக்கு தமிழ்நாடு நிதி கோர வேண்டும் - அன்புமணி! - News 7 Tamil",
    "https://news.google.com/rss/articles/CBMiowFBVV95cUxNM1d2b3l5TEwwQUE2cmRHcjZyUkFxTk03TDJ4V1FjUElBVmE2SWFtTkFWR1U1T3BMU3k1ZG16M3ZvVEdjTkstbHhuQVl4OC0xNm56OGlHb3hGX3RWLUJlWlFiQjF0RFJaUE9ueTV2aGxZWEJ5R3Jocl94c2NUSGZRX0xoWkhUNHZVaWc4d1dIMzdMN2diRFZpNktoaGM5RmxVNU1n?oc=5"
@@ -2986,16 +3022,10 @@
    "https://news.google.com/rss/articles/CBMizAFBVV95cUxPalp6WXBSWmRZUUZlbERUQ0had0Y1VUxWblU4dE1Yc0xvZjJ1WndXbjJBaVNhU3BCeU9xR2QxUWFnS1FDdkZsY0dWQUphU0tESTFpQzgzaEl5RGhBaDV4Z0VyOUlKaWJiWms4NFQ1eTJCSU1tODA4b0lHUkJpZ2tERGFTc2VGZmNuWVhWbFZZVVdUekFPQ3NuV0pra1hQUTZZeUtrRUxYRkZRTG5aeXhwOTJ0ZDBGMEVyMUFxQ1h6MGZ4NnFNbzQtaFVFSDc?oc=5"
   ],
   [
-   "GoogleNewsTN",
-   1798689707,
-   "Tamil Nadu declared drought-hit: ₹6,000 crore relief announced | The Hindu Editorial - The Hindu",
-   "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQQl9WeW1Qc2lyNHV5OFAwNF9kaUZzWGJLbkZGUy1Xc19iZEs1ZHhYWVZuTjJZaTIxa3FvM1hRVFRnbGo4My1xUHJRcnJmcjh0UzduLTZLSDFUQ2JPdU9IN3dDcGVTWGJYdS1DeDN4R2dybE9oYmxGOWNwYkwzZ0d0V1BSVWZiMXFYTXFnOUVfSG5EYnZWeFJ4Yzdaa1EtQmJtVGdWUlZXZ1l0clFLd1VZWmI3QWpnekFKYzBlZE9SaHHSAccBQVVfeXFMTXF5UF9hTk1sckVVWVdYckZZSmYtUFcyUHZyR2pZTUNuQ2xWZTRmaF9Rc1FYWkxPX0RrSWdxUnB3TWFSUTU3MV8xTG83RnAxZUF5bnJtNDJPdWlXMVE5NUdXSHJjMWFmY01MZ0dSQVVVYWtXaS1oQnprWW9VczBJR2Ywd21KZXpDNndnTmNUWk5BZjgzMGhZaHBDVnJaNUR4LVNKTjJDZEtUVUdTSlhVZnljQWQ2WXFkR2JuSmNCNXp5dzhUUThPVQ?oc=5"
-  ],
-  [
    "DinamalarGN",
-   1798689600,
-   "ரூ.17 விலை கொண்ட மாத்திரையை ரூ.800க்கு விற்ற மருத்துவமனைகள்: அம்பலப்படுத்திய துக்காராம் - Dinamalar",
-   "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOY1g0N08taFVKU0hWd0dvcVJCcnVjUGktY3NzRDR3b2tKbzY2TXhycTlLM2Fta3B2ekhpN0N3d2RWQl9ka3pXMDdzMm8wQUhELWxrNDBpZFRDR3ZFUUowMmhpUkxfVmpBRzRKM3FJY2p4Y1ZpM2pFRlI3SWNIY3NQRzF3TUNlSkRwR2Jib1BCZjVwcVdZNkprdTFsRGRpVzJKbm1PdDY1SlNzb2FsUkJtNTUwamZ1YjFVeUNhbVJZLURpSGNwQ3pjZnNvTVphWjU3NjNzRmJUbUJPdGpF?oc=5"
+   1798689652,
+   "TNPSC Group – IV தேர்வு வழிகாட்டி - Dinamalar",
+   "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOOUhjU2dYZnFZNmRIbWZzMUNGMnh5MFJWQlA3TEk0U2FwUmVFaWtXdFhtcnl3dVBjRUlGalFjbUM2aEM1Zk5MNnJJZE1CczFCWHJ1TlRYOFZjRmpBNFNSblFLb2xYRnc3WVdNUGVkdHl3cDlUWjJwRmtWbzVGenVyWk95Nk9tSWxSU3AySnB2c1hucmliUy1RSklHcmIzMHBwTEkwSXFKdllGV1E?oc=5"
   ],
   [
    "GoogleNewsTN",
@@ -3050,6 +3080,12 @@
    1798688003,
    "Tamil Nadu govt. may not favour another crop loan waiver despite State-wide drought",
    "https://www.thehindu.com/news/national/tamil-nadu/tn-govt-may-not-favour-another-crop-loan-waiver-despite-state-wide-drought/article71873237.ece"
+  ],
+  [
+   "GoogleNewsTamil",
+   1798687882,
+   "தமிழகத்தை ரணமாக்கிய சுவாதி கொலை-ஒவ்வொரு நாளும் ஒரு பகீர் வாக்குமூலம் கொடுக்கும் சஞ்சய் - Thanthi TV",
+   "https://news.google.com/rss/articles/CBMi6wFBVV95cUxQdUVIWXpoLWxBM19zcER0TFdpT1RVYkI1Y2p5UHVHNF9va2RvZWNYYThMSlUzX2hURE5ndjAxSjZheHNyaEliTWF2LU9FNnRpb29JSHBXTk1IbDdGZGJ6bmMwem5TY2dYcXNydHgzVWZsT2JXMHZ5X2NNTXZ3VWxHVDRXWjJNa2ZRY1hwM2VQaXpRMWVBQ0hnQmpaWHRkb2tWOEdyRmQ1R3NSYVkzZk5TOGtwMWdNU09EQVhWTi1MWUFMMmwyMWkyNjU1V1VRQ09EajVmQ0cyWTZWSHVOOXJ2UzVUREh6RmhXZjRF0gH4AUFVX3lxTE5WOEl1UDZDdVhQREJDUVVwWEZzc0RPUWl0ZURjQjlEQmZkZEZLcU1velh3bTU4VDdmX1BmS19TRWN3cm51QnJ6bTI3U1VVNlFibzVvcy1ac1VCb3R5MHpIc3JWM3FjSGxLUi1oMnVaVDFsdERfZzBJalRhVGRSSDRocU84Z2hhSWVZcXNfVXZicV9MQUp5VjZfWjk5VlY3ODRWakhTR3haT085UHlWdmgwcGZKOXYwTWlXMDI2ZWJacm12TGNMVzMzQnlUaWdfbFIwekprekJwQjVfVXA5SGVtYWxHME41elVMMHpIczBPYVRLdTRfTDVy?oc=5"
   ],
   [
    "News18TamilGN",
@@ -3142,12 +3178,6 @@
    "https://news.google.com/rss/articles/CBMiXEFVX3lxTE0zNVdvUEdxakpZXy1iZkZ5cXU5UkJCcF8ybFNJUjVjTWdON1B5NjRiQnNSTXVlQUJ6eFRleDRiZWcyX0hsQlRDak1ZOHZtQWlYaWpSNFFtWXRkTFhU0gFiQVVfeXFMTlk4LWxJdUpDU1VkUEtIc2RsWmZjUWlhcDVnYkpvR2d5anBCTDF2SlZXOGIyY3ZYZFdna1plWVVXOEFRa0pGZVJZdTJpZ2M2ekFHeWp3UEk2RTkyVzU3VHc1QVE?oc=5"
   ],
   [
-   "GoogleNewsTNStateTA",
-   1798686603,
-   "இல்லாமை விலகி, இன்பமும், வளமும் பெருக ஆங்கிலப் புத்தாண்டு வாழ்த்துகள்- அன்புமணி - Maalai Malar",
-   "https://news.google.com/rss/articles/CBMihgFBVV95cUxPVldvM0VkOEdKc1I4WTUyc1F1QlllVklZM0tCeC1nVGFnamlxUDhlSDhFV0VKTVZfYkIwalpvNm94WEtHMGpyNUtyZV8ybE91OUhQYW5rYl9NZzUtUVhoa3l2ZnN3aE92c0dGZFdLOWJodnJZbE9Lcy14bm9UbjZXM0pNVU5xZ9IBkwFBVV95cUxQamd6WEhJU3QyMXk5eWU3Tm5na1VzS0d2ZEFMeUVERmJqdjZxMUNqallfVGpEZ1RTR3hjS245VDV1ajB5aXdrU2VPUWtHcXBra1RuZnJFMnlFVGhUa3drQm1pek54V2I5SkRmMUJBWXl5YU5DX3hDTGhBRmxUYTJhNFMtWHhwV1NkRjNrWHdUaGlaaWc?oc=5"
-  ],
-  [
    "HinduTamilTN",
    1798686364,
    "விவசாயிகள் உயிரிழப்பு குறித்து அரசு அறிக்கை தரவேண்டும்: மதுரை உயர் நீதிமன்றம் கிளை உத்தரவு",
@@ -3202,6 +3232,12 @@
    "https://news.google.com/rss/articles/CBMi6gFBVV95cUxOV1RrSG1NaVlqOXJhX2xMTEdYM2NreGhrdEt0czltTUVwWnk3ZFpkUjA5WjQ2ckpRY2NJNW9CTDlRWklsSGppWDhvcmotTFA3UjlMLVQ0akNWSFVldXpQb0dCY2c4VmZjNExpWmRvY1BjMWs4TlFJcUJqVE43anpBRDk2RnhMNE9meW5rX05SakVITm1xbTZKOGVsX2xVYjMwczJ6RW9JTHVkSFFNX0psRHFabUxOOUJsUFlCbnlnTzIwSUJ6SHAxSUJVSHRETW1xanpjQktkckt1OWNxYmFXSjM3bmJMM0s4aFE?oc=5"
   ],
   [
+   "DinamalarGN",
+   1798684538,
+   "1 நிமிட செய்தி | காலை 08 மணி | 31-12-2026 | 1 Minutes News - Dinamalar",
+   "https://news.google.com/rss/articles/CBMilwFBVV95cUxNSl80SWppVURUcEJ2N1MySlM2SG81Y1A5S1J6am9GZzRhcW1TYzFhOTFaU3paTlhwVlQyMWt4Z3BRSGF0eFlPbzhhWUhxajFOUWRZcHcxYUl6T2E4OHg1N1I4WGxlOVk5QTZLNm8tYWFndWRnWkdDSWJubTZNbXlyZGo4N3ZOdWZpcVJLUVR6WDJhWE5WbUNv?oc=5"
+  ],
+  [
    "HinduTamilTN",
    1798684511,
    "சிங்கப்பூர் ‘தமிழ் முரசு’ - ‘இந்து தமிழ் திசை’ நாளிதழ்கள் இடையே புரிந்துணர்வு ஒப்பந்தம்",
@@ -3254,6 +3290,12 @@
    1798683728,
    "DECODE | US Attack On Cuba | வெனிசுலாவுக்கு அடுத்து கியூபா... தாக்குதல் ஏன்? | War - News18 Tamil",
    "https://news.google.com/rss/articles/CBMilAFBVV95cUxPSllkQVE4STJNbXkyYkY3cGZGQzFmeGNuV05tYmlna3ZmU0xsMlhYTlZ1ZUZvN1VzWVRCZ09ZM2dLMjJ5Ri1WbE1kZ1lMOFQwZG5aRkVXNFdpTXBXSWhyZTRSV21MbzRaSk9qQ0tuRjlWcEZabWpfX2twcFdkdnd5SzZzandIN21oelU0NG0xSW04QzA0?oc=5"
+  ],
+  [
+   "DinamalarGN",
+   1798683638,
+   "25 ஜூலை 2027 தினசரி காலண்டர் - நல்ல நேரம், ராகு காலம் - Dinamalar",
+   "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1aTzZlczJPRVNUVlZCY0RITk4tR3VfbmFJRDJpWkJYVEU4dUJySFBqbU4yX01hZVVoWmRKUUNFR0NsV1l0T2NxUHQxeWtTdWRFbVgxODVmYWFxajFtQTFv?oc=5"
   ],
   [
    "DailyThanthiTN",
@@ -3335,12 +3377,6 @@
   ],
   [
    "GoogleNewsTN",
-   1798682394,
-   "Vijay becomes Tamil Nadu Chief Minister as TVK ends 59-year DMK and AIADMK political dominance - Erithazhal News",
-   "https://news.google.com/rss/articles/CBMiU0FVX3lxTE55NWZ4V2dITDd5cXdEQU16RXQzSjFOWmFQTmdnZUl4WUJPLS0tVXg5R2xmbUpwRjc3OThuejRaYVlzMDZfUC1URkIwUzBYZUhnVnVF?oc=5"
-  ],
-  [
-   "GoogleNewsTN",
    1798682387,
    "70K cops to ensure peaceful New Year in Tamil Nadu - The New Indian Express",
    "https://news.google.com/rss/articles/CBMiswFBVV95cUxNaXpMQndNNVJqN2ZhclJUZmp5akpGSzNIdVBmWDNiQUxrVG9nNHNMSVRfLUR5YmZRNG5SaWt5TVZxejh0ZTBndzlvcm04OU9PMExIVENmWkJuQVNsOGpYbXlaYnV0X2Zna2d2UDVWODFZSGRSczdUNWMzME5KSGxCX0h6S0ZscnBVMVVaT2ZjZE5BOXFNRkFMNWZ5SndhTEJzQ05sSy1IQ0xBS3V2ZXl2a2tUONIBwAFBVV95cUxNSl9DeGcyMUZHV3dRME1JdklBUjZSVjctS1ZwQ1d4eFdmaFBjWHVfbjN1WGxGcWtJLXpuZDZnTGlUNVJjQWdZOS04TWdaNXFfSzNfdG9qQ2x0aHhjbVRpcGV3NU5QTVJqTDF1eXdMRlpubzJFZ2VuRHJVU3k0RmptaGVqY19kMmxHNXlIWnZKY1pROVNPRzk0bXVmQUxjQnF3TTBQb2lQak1rcm5xQ0xCQ3kxaFBpeVRfejIyLUd3XzI?oc=5"
@@ -3394,6 +3430,12 @@
    "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQQzd1ZTJQbGFyd1JaUXpLcEExRm11aDA3djFXMzIwZS11QXBmZ0VWdGZxd2lhSEtvMEFrdGVFeER6czJRXzNqZlEydWNqcXg5MXNRS1h0NnZYMGtkWDRVU3Zzam1uZnR2djJVT0lPVjRkb3p4V3hJWFhMRjhXNFIyLVZpT1hIZS1aSU16OEdoRXN3aWJ3QU1PUGlMYVpvdXVRTW1OU1Z0OGFtcVJqbmhuMnI4R055Y2RodE1FTGxPNWY2WGsxS0pYQksyTlRJbzJHeGw1UmFXdGZ0eHFheXl5WV93?oc=5"
   ],
   [
+   "DinamalarGN",
+   1798680819,
+   "1 நிமிட செய்தி | காலை 07 மணி | 31-12-2026 | 1 Minutes News - Dinamalar",
+   "https://news.google.com/rss/articles/CBMiogFBVV95cUxQbHkyVkRvSHg1TkJCbDBuelpOVkRCT1VyU09XeGhxSjhKeVJ2Rkd1RngzZFdZLUMxeGRkQ3pNMnlsSHcxUE14WDRLS3JPQlBqRzhRNkNsMGt5c005VnhCLXhqYkZqRVB4Y2liZkVFR1BldTJmcVVsZHpNTVJlckZhb3R2ZmFsSlNPem55TEd4SnFrckdmNExtY3phaU5ZUUREeVE?oc=5"
+  ],
+  [
    "BBCTamil",
    1798680795,
    "இரண்டு வானம்: ஒரே உலகில் இரண்டு நேரங்கள் சாத்தியமா? அறிவியல் சொல்வது என்ன?",
@@ -3436,12 +3478,6 @@
    "https://www.hindutamil.in/news/tamilnadu/revenue-department-report-for-8-districts-affected-by-moderate-drought"
   ],
   [
-   "DailyThanthiTN",
-   1798679573,
-   "மனைவியை தன்னுடன் சேர்த்து வைக்கக்கோரி.. 60 அடி உயர மின் கோபுரத்தில் ஏறி டிரைவர் மிரட்டல்!",
-   "https://www.dailythanthi.com/news/tamilnadu/driver-climbs-60-foot-tall-electricity-pylon-threatening-to-jump-unless-his-wife-is-reunited-with-him"
-  ],
-  [
    "News18TamilGN",
    1798679520,
    "Weather Update | வங்கக்கடலில் வளிமண்டல சுழற்சி... தமிழ்நாட்டின் இன்றைய வானிலை நிலவரம் இதோ! - News18 Tamil",
@@ -3452,12 +3488,6 @@
    1798679295,
    "Labour shortage hits MSMEs in Tiruppur and Coimbatore",
    "https://www.thehindu.com/news/cities/Coimbatore/labour-shortage-hits-msmes-in-tiruppur-and-coimbatore/article71871764.ece"
-  ],
-  [
-   "GoogleNewsTN",
-   1798679174,
-   "Gold Rate Today, December 31: Check Gold Prices In Hyderabad, Bengaluru, Chennai, Vizag; City-Wise Rates In Telangana, Karnataka, Tamil Nadu, Andhra & Kerala - NDTV Profit",
-   "https://news.google.com/rss/articles/CBMimgJBVV95cUxQdzdvdV9mTFNMN08wbHcyTU1aTTdLcEJRdHRLeTY4WkQ3aEZETEFhWnpXSzd4Tl96YWwzMFRLWGlmS1Rud1QyanQ3WkRNNHpyRjFiSXQydzBTZFJiQ1czenZKZERYZHotdFpidzYxVEVmbVpaRlYxMTdoY3dVS0FXeldMaGQtTFBmNndQU01ZVFMwbUhpd1FsTThPNW80M2YtQlFhbHJ3cDk0azJ3eWpxVHNOOWNCQk96Wm1waVZ2VWY1MUNybk02YUthUE9BZHFORWJLcUx2T2VteGN4YkVTNk1HSUtUT3lCSnEydF9aTkdhMDEwZTVhRnNGQzNuNmJ6YTR2d0doaGFCVXA2MXpXZmdvTUpUQ3E3blHSAaICQVVfeXFMTk1XMXFCNFdUWTRhbXlVbHU3SDhONkFhdDdlZWRkWTFKU21CLWdXLVl2blFmOGhyd2pFekNGVnlNV29pWXllT1lSZlNsZGZRbjQzV09NS0lsQ1VfZkZXYVAtelhnc2xtV3R1OXAyVk9fUUxqdV9QVjBqU3pDdFRSWUZKMFRhUEVEbFVUa2VVdkZmSTBYVzV0WjI3YU1reXAzS0FzT0xfOWxCR3ZWOVVUTHdsLW1IaXFEb0hRR2VOX09CTEdzdm1VNWdXMVhXcU9Bd3liZERjWm05U3NRLWFSUnZUekNOS3NTb0JTNlRzRG9fWnpkT3IxemlqaUlvM2pHM3dLaWFRc0xsemgxVVlDZEs2QUhYbDRGWnVwU01IQXZPX2c?oc=5"
   ],
   [
    "HinduTamilTN",
@@ -3478,10 +3508,22 @@
    "https://news.google.com/rss/articles/CBMisAFBVV95cUxOMTNTNVpmSXNoMVBVZnBNOTBrVndwZHJxaDB6T1U4cU9kVmZsMnY2UmZsMGkwTm9HVmNCUlRjNmU4MkdJcFpqcmtSajdpdzctQWpqUGR2ZTctZzJMT2hwa255N1BEOTRldlJOTFc2c2JITTJKUHpKQXlwMzVHTUdaaS1ZRlRMT2hzamFDUWhnSG1wNnNQcFdvZU5TT1lsRURTRVcycXBjWDhub3UtdUxZU9IBvgFBVV95cUxNa0tHV3lCOW1YX3I5ZHE0VExvRExYRVgwTmNkR05CR3JCQnhGd0hmUXF0bGo1QVdzS0Y1OU9TeDR5MHh6cFk4ZHZETHR0M1lackt2UGJqTGtnZnFTc1B6V2lXemI3VzlRZWplR0FBMVdsb0Y3RThWZzIyRVE1UmZQcHBRWUE1RC1RNjdLallaUTlMR2JHUzgyRTlKZXV6OWlyT3FOa2hWSnp5Z01abFEyU1BQdjQxakYxR2hUZkVR?oc=5"
   ],
   [
-   "DailyThanthiTN",
-   1798678504,
-   "அரசு ஊழியர்களுக்கு புதிய கட்டுப்பாடு.. லஞ்சத்தை ஒழிக்க வழிகாட்டு நெறிமுறை வெளியீடு..!",
-   "https://www.dailythanthi.com/news/tamilnadu/new-restrictions-for-government-employees-guidelines-issued-to-eradicate-bribery"
+   "DinamalarGN",
+   1798677935,
+   "குறள் வழி! - Dinamalar",
+   "https://news.google.com/rss/articles/CBMiakFVX3lxTFBJaVJiNUF3dExuUU1reG5qNThmX25wbEZMMHFLd3RhQXcyUmZYcF9DRS0wYmZ3a2h5ZVBiYTlMOXc2RmZ3a0hxM2g2cW9ROWMwRndqNXJWaUZ2azJiemNrTm5RMXNaV3VtdWc?oc=5"
+  ],
+  [
+   "DinamalarGN",
+   1798677934,
+   "இன்றைய கோவில் - Dinamalar",
+   "https://news.google.com/rss/articles/CBMiakFVX3lxTE9zdThMNmJQT09UcVdlY1JfWFM0NzBiUVk5X2lPdVdVNHI2bEo5b1F5V0p5VlBnelozTlRXWkF2V2pQN2ZGMW9LbE1ic0JQUVpNOVNtMXJEV24yZGlUb2MtWmVTZXVKVkRIUFE?oc=5"
+  ],
+  [
+   "DinamalarGN",
+   1798677163,
+   "1 நிமிட செய்தி | காலை 6 மணி | 31-12-2026 | 1 Minutes News - Dinamalar",
+   "https://news.google.com/rss/articles/CBMioAFBVV95cUxORDhFMDY0SGctNEdqZ0dnandxMGFENDhtU1pZenNaS2tSdnhUckhsaGwtYUtkckoxUzZ3X2hVb05XVjZsRXdISmFjUzJtSGxVZDFEaWRmMDhtOEZ1RE5zcTU2RkhoQ0ZUNlcwcEdBXzFtY1U1X3BPN3VHWkZaZmZrYWRKZXQ0QmJ5SDBySVFJY2xweEdMS0h3TE1xdW1pTWM4?oc=5"
   ],
   [
    "GoogleNewsTamil",
@@ -3490,16 +3532,16 @@
    "https://news.google.com/rss/articles/CBMikAFBVV95cUxQRDg2Zm9JdWpxSHdkU0hLRmI4dDRPQk44QWtPXzMtUXFTOFZBZzU1Z0FtWG00Zk81VDZiOVdIQy1xSUFjakNfSVNFSUtnQnFTWVNPazc0blU3RGg2UUhxRE83Q1l0bkJCLUpLUUhZb0pTMjdEYmpCbWpRcWRKd05XSWdTbVZ5Y3QyV3BucXRhV2zSAZ4BQVVfeXFMTlh0SnRXQlU5Q3RTakpibzJYb1V1MTJxUWZiZWpyRkpTNnhRUjV4STYxUFVyaHpYWC1RNGNYY2NsV1BMT2xWeWx3eGs0NVAwRjhxZ3pqeEcxVE8tSlVMWkVPNEpHYWcyS19SS0xJd2U3TEl2dkVqTklHcEV0cHdFMmlqUkxNNkltRzc4QlNUVE9WMjlYMEJsOTBnbU9YZHc?oc=5"
   ],
   [
+   "DinamalarGN",
+   1798673400,
+   "இன்றைய ராசிபலன் - Dinamalar",
+   "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPb29UeVU4S1RVc3A5cXVwa2YzRHJiaEZNRkVvWVJKTWZrcHc1MFgyeHJjb1FEMExZaWF4ZDJKNlNqanRYMGgyVXdwem9iYzFsUGRBR093MEZGc2w2d2lHRGRoVEpXYnV0YUlwVjVobHdFdUdCdjFfUHlLVTNsTEtTU3JPbWMxYW9y?oc=5"
+  ],
+  [
    "GoogleNewsTN",
    1798670812,
    "Four Tamil Nadu college students drown in Bhavani river in Palakkad - News On AIR",
    "https://news.google.com/rss/articles/CBMimAFBVV95cUxQNmMwTi1KTU40dlVUbUlXbUI5U19ua1pockRDYTFrTkRDUHJMRjhEMXg4Zlk0Ym8xd3FtUW02YldEZTF0a0pxemNOQktkdk0xaWFCbktlWUxQM05hRnRFV1BDcGVWSzNuLVFZVjRTZE1FbTFGVmlPYWZITFZuMllmeFZsa18wZllqTFREZVpRQlMxcGtFWDd4Ug?oc=5"
-  ],
-  [
-   "GoogleNewsTNStateTA",
-   1798669304,
-   "தமிழகத்திற்கு 10 டிஎம்சி காவிரி நீர் திறங்க! கர்நாடகாவுக்கு காவிரி மேலாண்மை ஆணையம் அதிரடி உத்தரவு! - TamilWire",
-   "https://news.google.com/rss/articles/CBMipwFBVV95cUxNTVljU1ZuMnNHSG85SUs0YnZoQnB4ZGdfb0UzM01HYkVXRjBqNHhrUzJtSVl5MFkyRmFwMkhKMmtKUEtqcG5yYmYwY3QtcDVkd2tLYU5kUDQtdUVQUnc1Vlo5X1V2SzNNNllld2dCN0lfUHotcWwwYVJqSDFudzloZnd5dmVwSXdLanFodjhJWFF6NWU2VTlldUFJRjdrNzZhb0tLRndIQdIBpwFBVV95cUxNTVljU1ZuMnNHSG85SUs0YnZoQnB4ZGdfb0UzM01HYkVXRjBqNHhrUzJtSVl5MFkyRmFwMkhKMmtKUEtqcG5yYmYwY3QtcDVkd2tLYU5kUDQtdUVQUnc1Vlo5X1V2SzNNNllld2dCN0lfUHotcWwwYVJqSDFudzloZnd5dmVwSXdLanFodjhJWFF6NWU2VTlldUFJRjdrNzZhb0tLRndIQQ?oc=5"
   ],
   [
    "GoogleNewsTNStateTA",
@@ -3518,6 +3560,12 @@
    1798664400,
    "பணியின் போது கையில் ரொக்கமாக ரூ.10,000 மட்டுமே வைத்திருக்கலாம்: அரசு ஊழியர்களுக்கு திடீர் கட்டுப்பாடு",
    "https://www.hindutamil.in/news/tamilnadu/government-employees-maximum-carry-rupees-10000-in-cash-while-on-duty-in-tn"
+  ],
+  [
+   "DinamalarGN",
+   1798662176,
+   "இன்று இதை செய்ய மறக்காதீங்க.. லட்சம் பேருக்கு போஜனம் செய்த பலன் கிடைக்கும்! - Dinamalar",
+   "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQY2tRSW9hWkZveFd0Sm5YNWg2NUZLWnhXSXl2TTVGNHZMVGc5dFlxVDhQeFRZck0xVjE3VW1FN3NpcWxvM05TU2tfbnZ3Ty03QmRsN0ZTeEJmS29qQTBNNnBXN1VkOUxaejJYSVVQS0hwWGNEVVNSQVVXZG9FSzhVUy1HN1V3S21ZdV9VeExuYnVaY21uVWRRMUN4SjFTaU5UMHJzdjBGbmJLUnpmT0gwRlM5VFJjdXU1Q2dUWEJ5eG5BT3pYSVNRYzM2bWtIWmxHdFUtNnhTQ0xWMDhwTE5iRVJzNGJna00?oc=5"
   ],
   [
    "GoogleNewsTNStateTA",
@@ -3556,10 +3604,10 @@
    "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOTEpRaUl3RHloZlRyYV9uNi1FaEk0cy1PeExSMzN3SmlObDc0QktlOVZaS0VQVkhsVGFwcUU4M0JsTWRDWWlaMkVLSl9BR0k1OFVYRlRxNHhtcDQzRHpsNjJmS3FiQktzeXNGdFFWalJYSGVLblBPVkc0X3REWVhJX29HNFZEN2wyZ0FwMzhKb3o3UDJUMlEzcXl0b0VKdzd2M3BXS0dIZlJfY1Vhanh0bmdzOXE1THlWUXdqUHc0NU5USVRMcjhUa9IB1gFBVV95cUxPUjNtZzhFNnBWWDZTUXpYaU40NGtlV1NseTN0ZGpYSFh3V043WUtDUWtfOUxRMGd5YmdPc2hOSFRodTZGNEdTY2lVdVpjUjA5YVkyMGF3Y3pWdkJoZkF1Rm9ZZGp4cGxRRHdhX0tKWmQwM01jZnNkZ3RmbThxUlFRUGhhSktlUWVxOXp5T05USURZZGZ0Vk0tRHktMndBRVVDZDVFWGN1aHFBY3RKUXljelc2Z1dlZFB4NGw0WmFMQWZwMGs0Uk1TVTZjMmJkeTdaSHBCWmJ3?oc=5"
   ],
   [
-   "HinduTamilTN",
-   1798658322,
-   "மதுரை மத்திய சிறையில் கைதிகள் கலவரம்: கல்வீச்சில் 6 போலீஸார் காயம், துணிகளுக்கு தீ வைப்பு",
-   "https://www.hindutamil.in/news/tamilnadu/riot-by-inmates-at-madurai-central-prison-6-police-personnel-injured"
+   "DinamalarGN",
+   1798658436,
+   "இன்றைய தினமலர் கார்ட்டூன் - Today Dinamalar Cartoon - Dinamalar",
+   "https://news.google.com/rss/articles/CBMicEFVX3lxTE95aWFjRi1ZeUdXUlo5MWgyci1XRk85Z1pQbVdyRzBZeUJsLUp2bmdZV3B2RFI3YXFubF82NlBMWm5VMjgwM2xtSmJZLVJXLWxCbFRUX09kZzUyRlpINGRXZThldXVtWFY0bnowNXlzeHc?oc=5"
   ],
   [
    "GoogleNewsTNStateTA",
@@ -3572,12 +3620,6 @@
    1798658224,
    "Tamil Nadu govt transfers 7 IPS officers of Superintendent of Police rank - Whispers in the Corridors",
    "https://news.google.com/rss/articles/CBMiswFBVV95cUxQNEpTS3h1ODQtQTJVTEtSSXRRVDduazhoODMyWTBvdlRFOFloOWRuUjNEdWo0U2NLUjZ4NTNuamozcksxSW9pQ09jSWU4Q3l3QktOUkRtMnZqR3NzS2c0dFBFYzlsNkE3RVpXRG0tM0VoNVdkbFlQUkFWaWdpRGY5WDF3eGdkUTZZbXh3dGR6NjVSSVMwb0NtbFp1NVVpblhIVWFLVDMxWm45eFZlelpkSmczcw?oc=5"
-  ],
-  [
-   "GoogleNewsTN",
-   1798658074,
-   "5 Asst Superintendent of Police rank IPS officers promoted in Tamil Nadu - Whispers in the Corridors",
-   "https://news.google.com/rss/articles/CBMisAFBVV95cUxOc2lWb2hEQ25JV1VSR2tLMjhVdWlBbEluVmZqWloyZ0NuWUFyRUc1VTZpRXFvcjFteTA1R3RHZ19mOEE3Q1FJamI1Sk10bGpNblFqd1lBbGtIdUJfMzBTaFpDRjM1QXB2YW9keXZXT2hsanFQaVFxdnRPdm5mQUJReDVrNlA4WEhURjZvdUl5WkY2aVM5LWFHWjdNcm96a09HNFFRS1JFdTZtVWlqQVltbw?oc=5"
   ],
   [
    "HinduTN",
@@ -3604,16 +3646,22 @@
    "https://www.thehindu.com/news/cities/chennai/tnmsc-blacklists-dexamethasone-injection-after-it-fails-quality-tests/article71873530.ece"
   ],
   [
-   "HinduTamilTN",
-   1798657371,
-   "தமிழகத்தில் 2.26 கோடி குடும்ப அட்டைதாரர்களுக்கு பொங்கல் பரிசுத் தொகுப்புடன் ரூ.1,000: முதல்வர் விஜய் அறிவிப்பு",
-   "https://www.hindutamil.in/news/tamilnadu/rs-1000-along-with-pongal-gift-hamper-in-tn-cm-vijay-announces"
-  ],
-  [
    "GoogleNewsTNStateTA",
    1798657371,
    "தமிழகத்தில் 2.26 கோடி குடும்ப அட்டைதாரர்களுக்கு பொங்கல் பரிசுத் தொகுப்புடன் ரூ.1,000: முதல்வர் விஜய் அறிவிப்பு - Hindu Tamil Thisai",
    "https://news.google.com/rss/articles/CBMipgFBVV95cUxPWGl3d19STXJkMFZpYVpzY1pQYmRHYUhxWk5KRURwU1A1eEFlaF9xY0IzV2lmSEtWZ0hIdi1sTzhQWTBPenhleFk5TDhFS0N6VFlLc1lrOXVxUlUwYUg3UTdLYU5OZUdrNnAzX2JyemZYdHZBcExSSWxzRkYzN0kxZnZsd25JRzdhS20yMmJFLVpNTmZtWUZTV3NTZ01CRzR0dFk3ZWpR0gGzAUFVX3lxTE1rN1JPZ0RVWnUwMTJYY1dJUkNmT3FSOXV4SW9EVGtUVDRvX3Y4b2FjWnJqMHRNdXF3d2o1d1BOb0dMajR6UWk3bHdKUGs1N2RpQ1Z0ZTFuX2RUVndvVzhtTEZ4ZVRLa1ZWZWJjLVlBV3o0ZzBJc25hd2JjMlJUQzNQWG9PTW5GUTJtMTlZcS1hcXZUOWRBWVZyRHdRZnJkOGxjOHV6QUlaaEZiQ3piNmR0R040?oc=5"
+  ],
+  [
+   "DinamalarGN",
+   1798656500,
+   "Kingtrailer - தினமலர் சினிமா - Dinamalar - Dinamalar",
+   "https://news.google.com/rss/articles/CBMibkFVX3lxTFBEd1pIMFgwWFk0REJnSHpjeFlfaEpLcGtZeXZGVDZwdHAwenlkX21wZndOQWdYTHV5cGNQLWZaMnJncjdVM3p0OTR1Zi14VE1BbW13T2ZLWjNZRVhQU0FTQzlTMGlkVjB4d3ltSGl3?oc=5"
+  ],
+  [
+   "DinamalarGN",
+   1798656500,
+   "Hindi - தினமலர் சினிமா - Dinamalar - Dinamalar",
+   "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBtUURYRU9OYTg0ZnFPMjV0R1NxLU9ZRHRBb0puR2ZqeHhId0tFaXZnQ3h5a2ZGRXJXZ2VqOTRYRVJwaGtHbnM2SU1vV082NzF0OW5iYm05N0JLUExuejJ5RmZoWEFhdw?oc=5"
   ],
   [
    "GoogleNewsTN",
@@ -3676,12 +3724,6 @@
    "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQZ0dST3ltazA3MXE4REdXRmQ0dlk2WWtmc09xT25saUI3c3J1eGJnM1luRjNFXzhHelVlRWN2VDZiSkg3OEJmZnptMWdvbHpCSXcyaHZORDYzaU5nNDFqSkN0cjN5NnJMUGJ1YXJjLUZiSlRfZXYxbm0tcUY3SUFWWC00dnNra2RZTEJWcXJuaFRxb1BjLVlacG81N1hZVzJueG1Dc1kzMDZRUmpaX3NhQ2JPSm5DZkZnaE9lZW9zaFhxb1pkb1VpekVCZWVUZEhtM25sTWtZMA?oc=5"
   ],
   [
-   "GoogleNewsTNStateTA",
-   1798651801,
-   "தமிழகத்தில் 486 போலி ஏஜென்சிகள்; வெளிநாடு செல்வோரே உஷார் - Dinamalar",
-   "https://news.google.com/rss/articles/CBMisgFBVV95cUxOUThBVHhYTVVsVlJnV1JTTjQ3clhJZU5wd0lDRVZFNGJacTZoRXJxdHY3ZjZoUlRBU2JObWdYdzFYSU5yQnAyMzV1ZzZvcDhDYkM2ZFB1akRxYVpXOHZmMkw5ckZ6cW15RFZmY2NlSzF2eWp6MXdrNjhJQS1zVG9wc3dWWktBOU1QNEpaR0NFMUZCM09iVi1XM2U0YnYxWUkwNlJFcFlPQlZpYWs3VTJMdVln?oc=5"
-  ],
-  [
    "GoogleNewsTN",
    1798651658,
    "Chief Minister Vijay allocates Municipal Administration portfolio to Aadhav Arjuna - The Hindu",
@@ -3706,22 +3748,16 @@
    "https://www.thehindu.com/news/national/tamil-nadu/farmer-three-boys-die-as-tractor-falls-into-well-near-thanjavur/article71873897.ece"
   ],
   [
-   "HinduTamilTN",
-   1798650633,
-   "முதல்வர் விஜய் வசமிருந்த நகராட்சி நிர்வாகம், குடிநீர் வழங்கல் துறை அமைச்சர் ஆதவ் அர்ஜுனாவுக்கு மாற்றம்",
-   "https://www.hindutamil.in/news/tamilnadu/additional-portfolio-allocated-to-minister-aadhav-arjuna-previously-held-by-cm-vijay"
+   "DinamalarGN",
+   1798650791,
+   "காரில் வந்த கஞ்சா மூட்டை... சோதனையில் சிக்கிய மூவர்! - Dinamalar",
+   "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9NQ3pFcWpEVWM2M0FwQ1FrTHFIY210QWhidUpTRXU4X2dlMUtGSjVtNGl4elpDa2l2Q0dqRDdLOVFCclQ5LXhvWDVQT0lUWjJWU2t3QUF5UTVUS2RYZTF4SWlscW1RRzQ?oc=5"
   ],
   [
    "HinduTN",
    1798650154,
    "Karnataka told to ensure flows to T.N. as per Tribunal award and SC order till January 19",
    "https://www.thehindu.com/news/national/karnataka-told-to-ensure-flows-to-tn-as-per-tribunal-award-and-sc-order-till-january-19/article71873350.ece"
-  ],
-  [
-   "DinamalarGN",
-   1798650060,
-   "அமெரிக்காவிடம் சரணடைவது நடக்கவே நடக்காது: கியூபா அதிபர் பேட்டி - Dinamalar",
-   "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPdi1YSC1adWdUR0o0LUxjdG9qcnJsUXlLWkVWWE1Rbzl4QnhFamZWSE0wbXlFb3lyOUFfTUpoUzBBb09NQzI2MHI4b2pzaGVhXzIybWF6QzlTMUFvVWU0R2dKaFBxdkRfcnVEWkhFbnhqbm03WVB2S3Z3ajhlZmN1d2lGR0VJaDJ0ZjhOOTVuMi0ybkNPdTFnb1gwUzI2SHVubkg5VUZwcno?oc=5"
   ],
   [
    "GoogleNewsTN",
@@ -3778,10 +3814,10 @@
    "https://www.thehindu.com/news/cities/chennai/chennai-police-commissioner-amalraj-promoted-as-dgp-10-ips-officers-elevated-in-tamil-nadu/article71873301.ece"
   ],
   [
-   "DinamalarGN",
-   1798647600,
-   "உற்பத்தியில் கவனம் வேண்டும்: அமைச்சர்களுக்குப் பிரதமர் மோடி அறிவுறுத்தல் - Dinamalar",
-   "https://news.google.com/rss/articles/CBMioAFBVV95cUxNUmR4a042QnBUMU4zX2xhZGYxSGdUSkRXR1doNmUzLWdwd1Z5VjNRT0lFbkJLRHFWR1lFWF9fYlI1VWVRSDZEcFgyc3dmVDB5T0ZpdURfU2RsTEFFNUZtdnBZSFprSENGVllFMnNWcWY1MV80NXVENlNaYUlMM0RsclRvZjM3b1ZHemRpLUNuMXMwejNzeTh2QVVVOFF6ZWNL?oc=5"
+   "GoogleNewsTN",
+   1798647500,
+   "Tamil Nadu Approaches Supreme Court Against Fishers' Quota Strikedown - NDTV",
+   "https://news.google.com/rss/articles/CBMivAFBVV95cUxQYVlROFdsV1VVOGs4eWxfVUI2QWZ0ZjhSLXpmOWZacG00UmtYUVdFeWV6ZGNwelE4R2xueEx6VEU3NndkYzVrR3RPdVcxdzg0T183bGdZR3ZTZ3dEQ2hla0VYR0ptTjVNdE9RbnNHWU11WGRxQnFnR0NnZXFtSjM2c1dRVzlJc08wYk9GVWR0YnB6d3I2eDdMQ1Nwcms2Ui1sMERyb0FXdGRxUzdScFJVRnFiaDV3elZzaVNEeNIBxAFBVV95cUxQcjFMX2wwRDFSM24zVFcxX0o3cmNuSG5NUklkUHdHOENQTE9LUGlmTzBjS1QyYTlLUlhDOW9CbkF4a2V3cTByeFVMbi1oVE1MMGdXSjV6OUpoT3FRQkxkR3dvbzFWbk5DdlZzYXN3Z2wzTHVnci0yeUdiTlBlS1c2cEFqOEpzZjVfUjNLeTBuN3RlWU9Na0QwQ3V1aEpHSVhWSlVSNHE5bFMzWUZWdnpUNVNKNHBnUUJhZGhYRWs5dkgxNjVm?oc=5"
   ],
   [
    "GoogleNewsTNStateTA",
@@ -3820,12 +3856,6 @@
    "https://news.google.com/rss/articles/CBMitwFBVV95cUxPY2dXcTB2eGJPa0VKd2RpR3VaS2VDNEhWeVRKSEM4OWxsb2ZlU3N1WDhndjRPYnZ1bmRLaEFCc3UyRWhoMmFCaVZqSWs2WW4wRVJ6dko5cFZXNUF3Z2IwcUc0VDc1cmJJOFJGV3JpS3c0VkhTZHFzZDNCX08xaEdRVkQtQURQQjEwNW9NQS1NOXJ0MDRtdFUtaWh6eTdWMTA0TWhyYzQ4WkdjS1dpNUdhRFBtblJFWGc?oc=5"
   ],
   [
-   "GoogleNewsTN",
-   1798646378,
-   "Tamil Nadu moves Supreme Court to challenge High Court order ending Christian BC quotas - The Hindu",
-   "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOZWNVLWpNMTlVQ084TkpndnhWSHV2NUdhdVR0OHFfTW1Pa2E3VDgzeWRMeGczTG5ZaWFPaXpNSUNra0lOYTY5Vm5UdnV1YUVRV0tVcGtuUEFITlprMy0zczJydjZqank5di1zemFMODYxRm04MWh0aHlXeFJVZmVvdVFfaE94YnY3a1A3OWlFMkVZZlFDUUpPS2FQOFJMSzJMNm9mLWpyZVNYc0tscDBwR0xOVFU1T1pSVGwxLUdvVnF5bVlZTm94UDN5bGpfaWJabDU4TUVn0gHcAUFVX3lxTE5CYkNqaFJPZWpZZ3F5T3pmeG1UcTVkUTdsTWdTeVUtM2tqa0czOGpOalZHeTI4QzlfTHdPeTMwNWhVVXpFX3gwekpxb2h5VmJ1S1JJVGtMSkNvaWdKbGNiVEJPVFRPQlFaMzIxSktLcWhFWkZ0akg3a2h6OXNrVFJjeTZMcTc5TndYVlFuUmJlYWY0a2RVZWVmS1B2M0Itd3E4enVPWGkyZjNiMml0NFFzYW1OaHdieEUxd3psRWx4NDJyRjgwUXBrVUNMaDNhUGtyX0pCV2xnUGliNHE?oc=5"
-  ],
-  [
    "News18TamilGN",
    1798645440,
    "வாய் துர்நாற்றம் உங்கள் சங்கடத்தை ஏற்படுத்துகிறதா.? அப்போ, வீட்டிலேயே செய்யக்கூடிய இந்த 5 தீர்வுகளைப் பின்பற்றுங்கள்! - News18 Tamil",
@@ -3842,6 +3872,18 @@
    1798644851,
    "Iranduvaanam - தினமலர் சினிமா - Dinamalar - Dinamalar",
    "https://news.google.com/rss/articles/CBMib0FVX3lxTFA4Q2lNdW16TmhCXzZOZnF2MnJDcXYwcUdiOUlPN0R0SXBSd3cxb01tOVRQUWNpR3Y5MGZpZVNxYmdXcjFnWm82N2hkeGF3T2xDWHNoMV9Qa2tPX3BOaUxQNkphUWs5aElITkFDOEs5RQ?oc=5"
+  ],
+  [
+   "DinamalarGN",
+   1798644820,
+   "இன்றைய காலை முக்கியச் செய்திகள் | தாராபுரத்தில் முதல்வர் விஜய் பிரசாரம் - Dinamalar",
+   "https://news.google.com/rss/articles/CBMif0FVX3lxTFA2a2o0NExPcEVRcmV2NzdFX2xadVJsdDBMM25lY19LZGMzQkI4azBabEdRT0x5dnBDVURUV3lSeVc4VU9NZHFkRkZ2a1VtVm5vZmNBRTkyWGhtNWNUZEtXeEM2SnRyanlVVWtiM2NpXzQxZmJROVVqaUpSUFMydUE?oc=5"
+  ],
+  [
+   "DinamalarGN",
+   1798644759,
+   "1 நிமிட செய்தி | இரவு 9 மணி | 30-12-2026 | 1 Minutes News - Dinamalar",
+   "https://news.google.com/rss/articles/CBMilgFBVV95cUxPNkg3RzRTUzZZOTMwUnplQjBWOUR5Zk82dUp5aTdZeEctYXdiS1d0a0NxQkRnMUZGUjRZSVFYZHQ4OGVXOGRaQ2p5S2pLMGNFSkJTb05sU2dybGFEOU9KN3pzeGpJUUZhR0VZMEU0blF1U2g1clRzaWV4OEtJbFJQS21hellkR0tYT1FoRVhCeW1EZmg1cUE?oc=5"
   ],
   [
    "News18TamilGN",
@@ -3882,8 +3924,8 @@
   [
    "DinamalarGN",
    1798643860,
-   "Farmer - தினமலர் சினிமா - Dinamalar - Dinamalar",
-   "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9xeUJQb2xZT1h3VDlyY2wzWEZHZE0wcnFKUldKZFlvTHpzR2FPS1hrd24ybVF6U05RTVdrTlBtLTVrUVRQQk1BVUVuenFZczZLeXVmcjAwX0twM3BXZ1QzTTFkWTEzRlE?oc=5"
+   "Agriculture - தினமலர் சினிமா - Dinamalar - Dinamalar",
+   "https://news.google.com/rss/articles/CBMibkFVX3lxTE5OeFRCYWZpSTA4NjVWZ005d0NYODlpQS1FN0dva2FRaGVJbnNNYUdsa3pkcVZHeDAwM0ZucEhERUhxM3AwRnZVUk9HTDZnN0J1UXV2Y0ZaNXFmRzlnd2VYeGM5a1dIX2lsdTU2SFZB?oc=5"
   ],
   [
    "News18TamilGN",
@@ -3916,16 +3958,22 @@
    "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOSnRFWGZVS1ZMSjNEaTkzUEl6dU9rYWJkV0gwME4yNHlwZEZzbEJrUTBFRXp0YmV6T0RWdGRoZkhWMVU4cTNCZTAyLWRwMVByYU11SUt1TTFaaVVKeFAyR3U5Z2NITkszZC1YUGxRbVg3WDRjOHBlQ3F3QWMtME9MWkEwcGNBWXgxc0hTdFV0QWh1UXhuNVR0Y2VDSlV2dDhJdE9TNWxGeWRUNkN6aEsySUxRd2d3RGJRMjdaYkJZdU5RUVVRVXZUWTBhWXFoNGNJQk5TckdPY2NhdDg?oc=5"
   ],
   [
-   "GoogleNewsTNStateTA",
-   1798641604,
-   "‘ஜல்ஜீவன் மிஷன்’ திட்டம் செயலாக்கம் தமிழகத்திற்கு விருது - Dinamalar",
-   "https://news.google.com/rss/articles/CBMirgFBVV95cUxPRlRLZkNHTDEtcHhyak5qajZ3cC1UQXZHRTE2UmFtcWdEeVUxNE9JUzRId2xaZXRPQ1FzMVg5NjlGMGNGdWQ0U1RPSkJTRmJJQ2Jncm8zc3NlejhjeUI2VWZiakVWZTFrUXM5X3NjMGlFcXlra0pJZE5SZ21ySEt5Q2p5QnlMRVhWR1AwRzBFeHQ1bm1IdnlOMmdSZ1BuMHlQNC1DZE9aWC1KejJ0eVE?oc=5"
+   "DinamalarGN",
+   1798641549,
+   "1 நிமிட செய்தி | இரவு 8 மணி | 30-12-2026 | 1 Minutes News - Dinamalar",
+   "https://news.google.com/rss/articles/CBMilgFBVV95cUxQUy1CTTdHRGhZbzNtQnFkZmUyakRLTm1sMVZRejZuXzZYNzVjeDVwandYb0xVd180NGx4VVRuaWVpZnBXQU12enNlVmtMVmVvUW4xMW9OU2VNdUJYYlZYLVJ1MDB6emh2Qm16YzZkM1Nvb0dRcGViRkhMQUhZMGdsaGJ4aVFhZWljVEdKYVgyQXRtV0NqR2c?oc=5"
   ],
   [
    "GoogleNewsTN",
    1798641511,
    "Tamil Nadu announces Rs 1,000 Pongal cash gift for 2.26 crore rice ration cardholders - The New Indian Express",
    "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNY093eUgzXzR0bXBmeTJHTXJmM2RwaHVUMXlfX2tFdnBVdjhzWTRiMTR5V3ZaUS1DWkJGUFRhc0ZSSU9yWWZNZEQ1cUlGY2oyNjkxTk5WUi14NW1YbE1MaF84VTV1bjdQLVp5NkRsTmhTT0pDUFdLSFdpS3Fha3dHXzhyMEtvdnE3U1lzaGI5eDA2VUpjbFp3VVZhdnpsUk1FRm1lTDRYbWNXbWh4YVRZenBJVlI4dl94T3dpZlVidzFUTjJTQ3Njak84OWt1SFRHTlJWSFJxTXp3MjdhRldn0gHsAUFVX3lxTFA3eGJNZDJodG1NMTZBNTFSWVg5UWp0Y0laZUVwbFdxUkJKTGU4UVJudi0wQ0JwVHhxaVJyU2dRSTZIOWtVR1o1ckhDQkZ3ZGtCeWZ5bFdubm51MG5qTkpIaEJERkw1WV9ERFAxLWZMbjhQWkpOY1JEb1o2eTFCbkszM08wTFJsVzRwTjNlOUJwVmtZUmdsUm9QeUtaMjBBUHFOS0prSzJoeVZpVFlER2RLdU0tbUtuMHIwejUwRTgxalNuZGhhVENSTHgyRko0SWtoSXZUUXJSV2ZiNld1UWxLSExvaWwzTkthY3FM?oc=5"
+  ],
+  [
+   "DinamalarGN",
+   1798641299,
+   "Tamilfilms2026 - தினமலர் சினிமா - Dinamalar - Dinamalar",
+   "https://news.google.com/rss/articles/CBMickFVX3lxTE5yWUpHMHBlVHJ0ZHVxcUhMcDJSSGF6bDJvaUwyTVgtQ3ljSXZKeTk3d0ZOZjhaOWUwWXdLY2xxRndBLTVud28zb2dXeXdFSEc5UnNleThvRGg3YnVVaF9xVkpFS1RoOEV2bjJyNkZ1T2Q5dw?oc=5"
   ],
   [
    "DinamalarGN",
@@ -3947,54 +3995,6 @@
   ],
   [
    "DinamalarGN",
-   1798641066,
-   "Jailer - தினமலர் சினிமா - Dinamalar - Dinamalar",
-   "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE80MnJ4cVpMTTdWUHUyYXlLdktUSDJVRDRUN25zYkhPZW9OQURpRldhUmdqYnJ1RUpyUUoyTFMyQ2JnWExwVHZ5aFNkdHBCSnBvNUNJVXl3OTA1UlZvbUY4SkU4WUwzYVU?oc=5"
-  ],
-  [
-   "DinamalarGN",
-   1798640855,
-   "Madhavan - தினமலர் சினிமா - Dinamalar - Dinamalar",
-   "https://news.google.com/rss/articles/CBMiakFVX3lxTE1fM1VEVU9uZTVRS0k1RlU3N1lyeG9vOG5reWNnZXlHN0dQaXpVNjBqV0lFdlNHVXF1WG9CSjhzd2puMWI1bFJYemtCekJTM0JVV25jSXFCbV9HWmprMnVWWXM0RkVfZUMwZEE?oc=5"
-  ],
-  [
-   "DinamalarGN",
-   1798640855,
-   "Kanganaranuat - தினமலர் சினிமா - Dinamalar - Dinamalar",
-   "https://news.google.com/rss/articles/CBMicEFVX3lxTE51d2VybFBUbHVjSUNFa2w3cnJmcUJpWGg5RFdqOFhETU50ZmNFTl9YdjYzTkxMZDNYLWVZbGhENDUyTzM4QWV3TFY3Ri1WYV84VEZfNUpLdVUxU1FjcEFPMUVnVDhaVmd4Tng2dldrTC0?oc=5"
-  ],
-  [
-   "DinamalarGN",
-   1798640855,
-   "King - தினமலர் சினிமா - Dinamalar - Dinamalar",
-   "https://news.google.com/rss/articles/CBMiZEFVX3lxTE8wWkp1b0NzTl90SHlkZFZnelZuTkJiSkNadHR3b1BjcjdDeVBpMFQ2ZDZBSGtMazdBeTlRenNacEVuU0FjbFEzU3oyRTJQcldmYnY2OHdfSTFKSWdmODFzcjNjamk?oc=5"
-  ],
-  [
-   "DinamalarGN",
-   1798640855,
-   "Shahrukhkhan - தினமலர் சினிமா - Dinamalar - Dinamalar",
-   "https://news.google.com/rss/articles/CBMib0FVX3lxTE5DLU1tM1VjRzVlRFRSd2tPeHl2Z1RmenhwdTBPdElFY0JwMHdLRG9VOG9UOEpIWFZSR1dIZi1QT2gxc2h3T0N1WmtGQlhlcnhtU2hvTkJ0ZzFKN2RZakZPZkhkQ2Mxam55UnBGOW83WQ?oc=5"
-  ],
-  [
-   "DinamalarGN",
-   1798640855,
-   "Fariaabdullah - தினமலர் சினிமா - Dinamalar - Dinamalar",
-   "https://news.google.com/rss/articles/CBMicEFVX3lxTE9aeTJ4QkJiMnU4dXROLTMzUWdLQlg5TURTY1ZqUHlQNTN2ZmJIaldTakpRSWVHWnl6TXpHTDBULVFqR2ZDbmt0c0tuMEFxdWxDa2RKMVotd0NFOWV4UjgtcllNN0h1VmZCWmdvMGFhazg?oc=5"
-  ],
-  [
-   "DinamalarGN",
-   1798640855,
-   "AlluArjun - தினமலர் சினிமா - Dinamalar - Dinamalar",
-   "https://news.google.com/rss/articles/CBMia0FVX3lxTFBsU1BUcFNGUmhSNXlPNXdWaHlIdXB6OU9aVHY5ajhYR05pWUc1VWhyODFsZkx5ZkJWcVZvTmd4aVFaRE1acTFkbFF0bFZSYnlaRGRqQjRjblFTT0dVb3EtOUhsYUJHUEFoMTNR?oc=5"
-  ],
-  [
-   "DinamalarGN",
-   1798640855,
-   "KaKa - தினமலர் சினிமா - Dinamalar - Dinamalar",
-   "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBRWkpadE9DZ1lEZXNBWGk2TjIxbW5Vcl9pZUJTbVJVQ1YtVWx1d3VqTXAtSEVjd3JpS0U0NzBtcURTamdqd284ZjdRdGs2blB6ZHRWeEFIdFRUdDMyRWxTaGhOZjc?oc=5"
-  ],
-  [
-   "DinamalarGN",
    1798640855,
    "Movies - தினமலர் சினிமா - Dinamalar - Dinamalar",
    "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1ZUG5sZG8za3VjV2tMUmEzWEFHanEtUlpGa25zdkM2QW5NcWs5c1lBNjRzOEFPcVFCS251c19qaWZDMko1dHlVTjdFWEk2WVN4TUNHdXJKMTl0azVJN0ljZ0N4empJeGc?oc=5"
@@ -4002,14 +4002,44 @@
   [
    "DinamalarGN",
    1798640855,
-   "Cinemaworkers - தினமலர் சினிமா - Dinamalar - Dinamalar",
-   "https://news.google.com/rss/articles/CBMicEFVX3lxTE0xUGtGZDk1cG9QcllXR3c1N3ZxcHRxSWZ3eldrTU5fTXV4Y1RCdm1hckx5NmtGS0pIdW1EcnJiVlVkbVV4ZnVRU0lzcHU0RFFkQ2NwT3FTRXEtUzBqXy1RQi1aU1FHUE4wYjc5dS1qcWQ?oc=5"
+   "Tamilcinema - தினமலர் சினிமா - Dinamalar - Dinamalar",
+   "https://news.google.com/rss/articles/CBMibkFVX3lxTE45OGV5Mk05enVtVERoSEF1N01sRWRidXlWNFZ4Q19Wd1BPM1Y0MXc4SnB4MWVlWE5WeTdFVC1YTXh5SzF5elFfSGRndklaR3dZRS1BbVc1TmVBY1pzeEJYVnhRdUxTdTFVYS1ySEdn?oc=5"
   ],
   [
    "DinamalarGN",
    1798640855,
-   "Kollywood - தினமலர் சினிமா - Dinamalar - Dinamalar",
-   "https://news.google.com/rss/articles/CBMia0FVX3lxTE1kMHJSS2RkZXJmSHN4SzNkTkxwbVkxbmxaZHRIZWtVTDZkaUtDa0hET0oyWlpLdzlGOW1WSzQ0Rm94WlBqLVNqRTR2Zm1waGpXNzRwYmY3djB3TWpyQmUyQ1NtNGUzUjl0NGNj?oc=5"
+   "Bobbykolli - தினமலர் சினிமா - Dinamalar - Dinamalar",
+   "https://news.google.com/rss/articles/CBMibEFVX3lxTFByWTR2akw4dnpLT0pDR2tYcDdmeXZVMXlfWTJzMjBWczg4WDEtdzk0Y2VZVjlTNENkV2RuMVBpelQ4b1lORnhzV3MyN2M5aWZrZ1BIdFVMcmlsQjJBZXRVVWUyOXJjWHRySnU5Ug?oc=5"
+  ],
+  [
+   "DinamalarGN",
+   1798640855,
+   "Circle - தினமலர் சினிமா - Dinamalar - Dinamalar",
+   "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBBOU80Ulo1djk0UkhfUHhiVDY4VmstbDlWQV9FLVJkd3ZLSzUyRG4xQ0FyZXZ6Wjc2S29lNmFkaVRLaFZhM0ZTOUE5SUd3Wk1mQkxDZkR5NmdIU05ZQkViak1nUFF0OUU?oc=5"
+  ],
+  [
+   "DinamalarGN",
+   1798640855,
+   "NewYear - தினமலர் சினிமா - Dinamalar - Dinamalar",
+   "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1KSWxSLWczTUpFZ0NpbURkV3pBc2VESjl4RXFCa29wV1NiWjYxRzQ5X2xMZF8tTFNzMU5rRmo5Y1FxNHRzWFZBRE52V2FEZEE3S2N0dVVKempUUklvS2xicnZwZUN1UjhF?oc=5"
+  ],
+  [
+   "DinamalarGN",
+   1798640855,
+   "Controversy - தினமலர் சினிமா - Dinamalar - Dinamalar",
+   "https://news.google.com/rss/articles/CBMibkFVX3lxTE9icU80LV91ZVBtcmNvel9Wc1JXRnZtZUdUMlRqZkJxVWxUMjNrUGNzREJ3RTAxRnhsbmdwRHZsVWdlVVVhazRjT2o0amo4UXcxNy1WaXlqOXFoMW5FSy1pUWdob0t4LTFrZV9PUWpB?oc=5"
+  ],
+  [
+   "DinamalarGN",
+   1798640855,
+   "Movies2026 - தினமலர் சினிமா - Dinamalar - Dinamalar",
+   "https://news.google.com/rss/articles/CBMibEFVX3lxTE4zb2Y5WFJydHdtZkJhU2hRTmRXYnI0a0Q1VlJOWU9uUHE3Z2pOcnFBZ3psQ0RuamxVNEJVNTRqbWNHWUJReTFvZnoxN2NxU256NHRBdGd4cXpQS2Mtc2dDTEVac0NVM0hNNENzNg?oc=5"
+  ],
+  [
+   "DinamalarGN",
+   1798640855,
+   "Prithviraj - தினமலர் சினிமா - Dinamalar - Dinamalar",
+   "https://news.google.com/rss/articles/CBMibEFVX3lxTE82RDR4TUxpU3V4U0V5YjVjSzFSSVpGTDNmeXpaZ0MycVZtRFdOMWFrRkN5TUF1QkZNY1dkb0pWVDIzbkoxaVBfblNGOGJJOEpIbDVIYmtselpTZlVyTmZ5S1BXMFZpS3RYUTgzUg?oc=5"
   ],
   [
    "BBCTamil",
@@ -4070,12 +4100,6 @@
    1798638802,
    "ChiefMinister - தினமலர் சினிமா - Dinamalar - Dinamalar",
    "https://news.google.com/rss/articles/CBMicEFVX3lxTE43TE5vaEd5SldNZF9HZXBNbHlOZzEzVzRVemt4OTVOY0NoY18tMnNMU3ptdXprNHVQbHo4cTBpdDgxR01GdUtnRTZONzl6OVV0U1lJNEh6bWd5UmxjOFRBaWJNWm5RZU1UZ2IyZERGWXM?oc=5"
-  ],
-  [
-   "DinamalarGN",
-   1798638802,
-   "Swathimurder - தினமலர் சினிமா - Dinamalar - Dinamalar",
-   "https://news.google.com/rss/articles/CBMib0FVX3lxTE9PNmFWNHJpdThHcTZtR1UxZWFpal94UEw2aVAxWEFfLXIzd05XclNOOE1sNzFxc1A1QmlHeV9nQkdxb0xaN3lETmUtdWN4TE4xNkYwbkh6S0VKQ0hYeTNfcmlLdXlWNmRHTl9KMHhjYw?oc=5"
   ],
   [
    "DinamalarGN",
@@ -4205,9 +4229,9 @@
   ],
   [
    "DinamalarGN",
-   1798635242,
-   "ஜவஹர்லால் நேரு பல்கலை விடுதியில் ஆந்திர இன்ஜினியரிங் மாணவர் கொலை - Dinamalar",
-   "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPcFhIaFlmVmZJb2FTUl9GVGNHM2dvTVFxWlZWZ2syTmFLYUM5bDJnWjNLU3lMTm1SSVNBZHJSUXptVFRqZE5MaG9CbW1UOU5QbnlVTDVSbXJSUzJoSlRlVW5jRWhyRm5Hb3J4MnRyOUNJdzFIbGd6MVR4T2t0ZFNTZDFWc3BKenBlTDRkVW8zZzIyeVktOVVBcjR4UnhmUnpkQkZxakZ3ZGRRV3RjbWJSSTZzQlA1aU51V3hJRHpOYXRwakZvemFaeTVranZQRFNTbUZj?oc=5"
+   1798635191,
+   "UnitedStates - தினமலர் சினிமா - Dinamalar - Dinamalar",
+   "https://news.google.com/rss/articles/CBMib0FVX3lxTE96dHJuT05tZUhSQ0hyWGNhT21DMFNJRzlzTHV2R21yVFMwbkR6WnNiRzN2b3lOS1pNX0czVldjczdmVHgxMUwyc3BtZFg1Q1ZndjlpSnIzejFTUmF3cHRSMzVRV0ZNc3lxa19PVGxBZw?oc=5"
   ],
   [
    "News18TamilGN",
@@ -4252,12 +4276,6 @@
    "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQaG9yWVA3NUFTenZhWVRGWGJvdVV6WEMzblM5MjBfQ3FuQ2trRm8zcUJtQk16OFVGemV4WnJuOVNjVmFlQ3dRak56bDVQb2h4SVE1Tk5YeXREZEdBdUdvY0ZYMlBUWlhkaW9lcTBqTVhzZDkwM2FfRWtpUXN3Q2FmcGpYWGxqMUNaS0FPaUpxU3BhYXc2a3lacHR5RlpZempJZ19xWFRRRklTSWxQWXNVODBncHRPckQ1a0o0?oc=5"
   ],
   [
-   "GoogleNewsTNStateTA",
-   1798634160,
-   "‘வெற்றித் தமிழ்நாடு திருவிழா’வுக்காக மதுரையில் மின்கோபுரங்கள் மாற்றம்: ரூ.பல கோடி வீண் என அதிருப்தி - Dinamalar",
-   "https://news.google.com/rss/articles/CBMi9wFBVV95cUxQSlNreC1aZXZjQ1ZmVjlMdkMtbk85Q1FoRkxxZVhCRlhNU2FqbzN2YlA4RFB5Unh5Ynd0U2pEaGpkZzMwNjJDVTBwc295UTM1Mkpia0VCbGIwekZBYVAyX0xxTV82Wk5KMzFMZW5yeDEteFhkck5Idkc1QTlBS1Z6R1FMa2JyZHNYZVBtZGRoSDBnSVN1cTRMTmtvNm42Q2hXTGxUWkw2dlIwdk56c3VqU0w1RVItSDY2dXZSRlY3NGZNRUE0YkVGYnF1anNaVS1UdDJ0a3RFNUpPNmtpYm4zZDhLTnBIX2dMdnBxZ0VvY05lNUE0aG4w?oc=5"
-  ],
-  [
    "DinamalarGN",
    1798634132,
    "சிரஞ்சீவி பரிசளித்த காரை பெற மறுத்தது ஏன்? மனம் திறந்த இயக்குநர் பாபி கொல்லி - Dinamalar",
@@ -4276,12 +4294,6 @@
    "https://news.google.com/rss/articles/CBMipAFBVV95cUxOemFBdEQ5c2Y0blM1NEFMWUdRZ0w0c3dKMmM2TThiV3k3RDhEV2FqYTd6MXFRZHlMQkxnLTVCeGtRSERETVVodHptMUhWQkMzTWhQWkJtUUNrSkxxbjBIWXVLbzlzVWNwdnZlcUJxVzgtOUpDM01sOE02NEpiOGREdTZHbGUtSTBpN1pDMWVMSHpjeTdRX3MtYzlDeGtoU2dGYTVpNQ?oc=5"
   ],
   [
-   "GoogleNewsTNStateTA",
-   1798633563,
-   "தங்கப் பதக்கங்களை வென்ற கூடைப்பந்து அணிகளுக்கு தலா ரூ. 30 லட்சம் வழங்கிய முதல்வர்! - DinaMani",
-   "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOS0p2U0NfQXZ2Xy1lRDl0U2lPYVJ4M2tkMHdoVk0taEtCUkxWSlVpY1BlQTJvU2FrMUptZ2hSZXhrOThzbHVwa19XRlhlOTVCRVlvZUlHeEhrTWVDamozalFuMU9sMF8xbmJ4U2xMdDd2b250cmtySkNsNUhOR0NoMHVaSmMxSG8yVWNzXzVQb1d2SVA0X28tREtRTXozRE96bm5qNjc0cThSd9IBtwFBVV95cUxOTWxyTS1qRkZNRGJDY3oyTUV1WUhsQjRUeUNOaTN4Sy0wS3lBMVp3WDNzWUtzZjNZd2ZuTnQzY2pCTmhiRVlZSnRMQWZFeTRvT05IMk5ST0FaWHBCdmRwV04wY1ItaXpyNzZfXzRKUG5UajR4TVRPUFBlQmZGZlJ2blVKYnRZdWtPZWpEQTZfT1c3MThDajRocHc3bU0xX3VDRXhrcm9QNEFBTVc4WFNuVmtrT0twRVk?oc=5"
-  ],
-  [
    "News18TamilGN",
    1798633500,
    "5 நிமிடங்களில் 5 கிலோ பட்டாணி உரிக்கணுமா? இந்த சிம்பிள் ட்ரிக்ஸ் மட்டும் தெரிஞ்சா போதுமாம்! - News18 Tamil",
@@ -4294,154 +4306,16 @@
    "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOMTFfV2ZMT3hBLWxwcmRrNlRnQ3ZmdGZSTnJJdUN2UU9WRThKYi15X2o1V3JBQU5zVjZiZ09OanBhc2liNkdBUUVRVGRlWUxVay1BRFU2NEtyaUp4ZmtpYTJ6QlJkM2NUN3pnRFE4MXZBRnY0R3VES2R3amFEdlQybzktUmtiSkw0eWFQa3c5QXFWcWEwdldDTkpJYjFaakNkQ29SNFc1Z0d5aV8xWUpldThFV0JHODJudmVZRFJFRGk?oc=5"
   ],
   [
-   "DinamalarGN",
-   1798633105,
-   "கோவாவில் தமன்னா, ரகுல் ப்ரீத் சிங்குடன் பார்ட்டி கொண்டாடிய அல்லு அர்ஜுன் - Dinamalar",
-   "https://news.google.com/rss/articles/CBMisAFBVV95cUxPelRlT0tRRFk1V245SnFPQ3JfTF9iVEVMR0NtYVFKeTBBNS1nNVA2Zlhtc3NkTGNKMXYzYlRIT2ZxbEZIME1IZzBxQWtDM0k4Nl9GSmN5ck1CaG9qQVI2aDJWM255VWw5RmtKZUxkTDEtU1FQcG9HU2Q1RnA2MXY1Qk04QlNfWncyeWwyTnlORGlzajhGMDBnbUlQOG5iUktMSjBCU3hYbmxKcGZHM0RldQ?oc=5"
-  ],
-  [
-   "DinamalarGN",
-   1798632811,
-   "சிரஞ்சீவியின் காகா படத்தின் பங்காரு ராவணம்மா பாடல் வீடியோ வெளியானது! - Dinamalar",
-   "https://news.google.com/rss/articles/CBMivgFBVV95cUxQdG96OFNpMXVraHJnRHNOMElZRmRLUVpvN0dmQi1CS08tOEFBdXhPRTJvcmdhRklFMG9lSnZHUTBZY2FXTmRZckppbUxCd3RWakVya18xQnNGN1ZIUHRhUGw0TEtZNDZMN3B1VkhHSGlDVS1lVWxNVXFWbEVVczhiUXhWRktPeXZJNzR2OVNzSjlsbWloWjBnNjY2S3F6RUlISURjUHJZVDRicV9ZQlBWNEJzS0ZyczctSnBnb21R?oc=5"
-  ],
-  [
-   "News18TamilGN",
-   1798632660,
-   "ஜவுளித் தொழில்நுட்பக் கல்வி: தமிழகத்தின் 15 நிறுவனங்களுக்கு ரூ.54.80 கோடி நிதி ஒப்புதல்! - News18 Tamil",
-   "https://news.google.com/rss/articles/CBMizwFBVV95cUxOOUZEcVR0Sm9LS1dvY1gzRDB1QVlNbXY2alNWUjM5TjBHQ3ZqUlA2Z09EZVNHWUlLQjhiWnFmQmxHZENnVnc0TlVrRTYyOERqcFBGMzBDWFNWWmRqcnBhV1FJLVByY3FHQmRIN0FwY25yNFA5djFmbUFzV2pyYWNnbmpNcTlWSlVHV25CbXBTd1NHU2ttVWMzZEF1U1ZRclc0cm5mWUxBQzdnVUlVVXRyWHVqX3p4c3Y0Y05jLUhHQlFkellHS1VfWGZ1MWxnM2M?oc=5"
-  ],
-  [
-   "DinamalarGN",
-   1798632659,
-   "GladiatorsTrailer - தினமலர் சினிமா - Dinamalar - Dinamalar",
-   "https://news.google.com/rss/articles/CBMidkFVX3lxTE1XTzBTS3dtYk9FQnBaM3BvaENPbEhqU3g2eThEREpkc0FWeHBKTlU5anpPOU5SWDhBRTZ1NERKY2FPWmZtVWxqeldUMnd4UzJxdXRKdF9nWlhSODVVQ1N5TlRnek90azRrVm5UeDdkM3RmMEExbGc?oc=5"
-  ],
-  [
-   "DinamalarGN",
-   1798632659,
-   "AK - தினமலர் சினிமா - Dinamalar - Dinamalar",
-   "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5MMkV1Z2lKZGZVYUthS0lvTkpFanAyUGJZekNqLWdxdEFnZEJpLVAyVGpfT2xJOGE0RG9FYUdPOW1ZeF9HTlFVZGJZa2NlMmZrWk5FYWNwRWlubDI5a1dXQTV3?oc=5"
-  ],
-  [
-   "DinamalarGN",
-   1798632659,
-   "ShaliniAjithKumar - தினமலர் சினிமா - Dinamalar - Dinamalar",
-   "https://news.google.com/rss/articles/CBMidkFVX3lxTE13QWFxZE5EVERYSlB0SmNMSE5CbDVVSWYyVlo3ZENtTENsZ3V3ak9QSlByZG4tUjN4ZksxMWtsTlR5TnZaQjcydE4wWTM2dVpDa0hadW5LTG93cnBPTGkxbjA4cE4ydUl5WURuZVdtR0JFTEZaR0E?oc=5"
-  ],
-  [
-   "DinamalarGN",
-   1798632554,
-   "கிங் படத்தின் சர்ச்சைக்குரிய பர்தா கதாபாத்திரம் : நடிகை கொடுத்த விளக்கம் - Dinamalar",
-   "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBNTHhTMW9vU2plOFBoZ0lwd0ZUUGJXdEV1amN0bWcycHNFdE9ZQTMxLWpSZFNaaDVMXzM2UnhwN0Fxb1VkSFU4TkZlejZfQjdCRi1USWpQallCX1J1RW9NMFZB?oc=5"
-  ],
-  [
    "HinduTN",
    1798632473,
    "NLCIL signs MoU with Paradip Port for captive coal berth",
    "https://www.thehindu.com/news/national/tamil-nadu/nlcil-signs-mou-with-paradip-port-for-captive-coal-berth/article71871513.ece"
   ],
   [
-   "DinamalarGN",
-   1798632418,
-   "Dhanush - தினமலர் சினிமா - Dinamalar - Dinamalar",
-   "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5Td3ZiQlk1OVM0RFpnejdVaS1zVWFmRFV1V2RNZEtBSVZxUDlxNmVKYzVxWU5DSVJCU2Z2X2lXOWZkS0hVc181UzFRdm5VTURreTVCM0RLMUx6OXl3WGxrQjd5dFNuNHVK?oc=5"
-  ],
-  [
-   "DinamalarGN",
-   1798632418,
-   "Pongal - தினமலர் சினிமா - Dinamalar - Dinamalar",
-   "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE80WXp2a3lxU3Jwbmd6T1RKLVY2ajFadXVpbEp1MnpxVVFFQkdjYjFmOXpaZTJmSDVZUldtcDN2ZEV3c0pkc0E5Qy1JNW5qVTNUNzJuMi05Qkg3d3ZlOE5RYThwSXJUbkk?oc=5"
-  ],
-  [
-   "DinamalarGN",
-   1798632418,
-   "Madurai - தினமலர் சினிமா - Dinamalar - Dinamalar",
-   "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5XekU4NkdSLXM5VXZvUk04Um1uTVpHS2pWMFMwWlhaaXZrbFlSQ3FZdGRaX1FGd3FFVUN2WG9KdjBRQzFvZDEtVlBNamZKQWFnZUpXNVdLZ0huT2NWNjhUNlJFXzJwOFdq?oc=5"
-  ],
-  [
-   "DinamalarGN",
-   1798632177,
-   "Balakrishna - தினமலர் சினிமா - Dinamalar - Dinamalar",
-   "https://news.google.com/rss/articles/CBMibkFVX3lxTE9xRVJqVFpod1VaRXRmQVM0bjNwMFdLcEJiMWRHUE1kX0I5cXlQNkxJZGtndXdjaDZIaThDLU9tUEM2XzA3Qy04ajRqaUVZWXFYSHFoSWF4WmNrS2RJWFlwaE5BQjh6MzdIeG5Pd2t3?oc=5"
-  ],
-  [
-   "GoogleNewsTNStateTA",
-   1798632090,
-   "தமிழகத்தில் பொது விநியோக திட்டத்துக்காக லாரிகளை பணியமர்த்தும் டெண்டருக்கு இடைக்கால தடை - Hindu Tamil Thisai",
-   "https://news.google.com/rss/articles/CBMitgFBVV95cUxNMUxDcTh2VmxrcS10enhkODZ0QkRWZ0l3NFN2SGZ5THZrcFdUUHdkaUZIY1RUYXRKY1N4a3dlMEtpVGo0NkJrSWlOanM5aTZLMlh4Tk5Mb0lhRUlEamlWaU1FQVh2UGJOa3dINlRpNF9ZMHkxMFJBRklhcnJhbUtmampJUWdxUHN5Uk81R2xfTjE4VUs5ejJRWFNyN2k3emF3cmtMQ2x1aktkbVNBeC1GcXNMSXRLUdIBwwFBVV95cUxNZWtXYzdqLVlibkk1eGx2VkdXMmNPbnJ4cmNiUzU1ckZrbmFQZ0pfVmhxcDY3dkRscGNfbE9ZTUFMVDEtTW1sMjNDN3M4VmFmNU1ETEg1VGlWUmM1QlB2dUg3MmpaSXNXYjJUSzlybVhxak5KV1ltTHZwbi1tQ3FkQmxGUi1BNlRPV3NqZTRIeWQ2MnY2VmtoYzVoaktRRXFHOWpRUE9BdlpNREtSaV9UdjROWFlUMG9HMHRjMFBWQWwtQ3c?oc=5"
-  ],
-  [
    "HinduTN",
    1798632036,
    "1,300 police personnel to be deployed for New Year celebrations in Villupuram",
    "https://www.thehindu.com/news/national/tamil-nadu/1300-police-personnel-to-be-deployed-for-new-year-celebrations-in-villupuram/article71872465.ece"
-  ],
-  [
-   "DinamalarGN",
-   1798631573,
-   "Jenipriya - தினமலர் சினிமா - Dinamalar - Dinamalar",
-   "https://news.google.com/rss/articles/CBMia0FVX3lxTFBPZTFtSS03SjJKNENEcGx4VDhPUmdHUjl2aE56RlU2cHExaFVGbHRiWWs5VUJXNGd5OGJtVDFHM0lYSUZXRjI5V0dBOWZsX2lENTQ0Qi12LW13ZUF5MUVXTXl4UDJPWVFIS2xV?oc=5"
-  ],
-  [
-   "GoogleNewsTNStateTA",
-   1798631488,
-   "தமிழகத்தில் ரூ.53 கோடி ஆற்றங்கரை சுற்றுலா மேம்பாட்டுத் திட்டம் - Tamil Murasu",
-   "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOS0QwWnl3aE5hWjducVVPeUgwV2puejF2Smc0SGJNOVM5MHJ6QzI2ckVUQ1pZaGREQVRzOEtTU3gzVWgzZUpjZkhVc2FnSEQtZmlnV2dUbkJKNDVsWU5NT3l6VzB4dnF3LUtnZ3FzbmdvejNQblI1SDlPdTAtMlBBWS1FY1VZVzB2MzMyWUx6TW01N0prTFRsbzh6aFJYWUxLOGdoZlNfZ3hEMDJYUzlrM25XekRQdzRfTGFj?oc=5"
-  ],
-  [
-   "GoogleNewsTNStateTA",
-   1798631434,
-   "தமிழகத்திற்கு நீர் திறக்க கர்நாடகாவுக்கு காவிரி ஆணையம் உத்தரவு - Tamil Murasu",
-   "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNSDliZHEwZE16Ym1YMjBBNXVvQ2l4VUl5SHZOLU14WmlLcEY4V3U3M1N5ejhXMVBVVWhWVzVFc19RS2FZRTl0UlBzdTVSNjR0MC1UOERwMXFNQU9qenRVeGtRNFRRYWpRX3lMZ0I4S09HQjdkckN6THZBSkZta3NRNW5QZE5WcldfQzZxU25MalZkTDZ5Q2JMLVF4UjNNTkMzMDB0TlkyUGdadk0?oc=5"
-  ],
-  [
-   "DinamalarGN",
-   1798631210,
-   "Gitanjali - தினமலர் சினிமா - Dinamalar - Dinamalar",
-   "https://news.google.com/rss/articles/CBMia0FVX3lxTFBFd0tidmVaZU5hcmxlWmNIQThEUUtGM2lUeXZZSEdiWlNmUFNlcWlnRW0wVXdNdWZvN011VGx6Z0tnUUNJNVlDLVhCa3c5T3lRMlJ2N1R3eWJjY1VvbVIwb0J4cGhkbFB2SWRN?oc=5"
-  ],
-  [
-   "News18TamilGN",
-   1798631100,
-   "புத்தாண்டுக்கு சொந்த ஊர் போறீங்களா.? - இரண்டு சிறப்பு ரயில்களை அறிவித்த தெற்கு ரயில்வே - News18 Tamil",
-   "https://news.google.com/rss/articles/CBMi8gFBVV95cUxPNWFGc1NpRmdJemo2VExBckhDT1cyN3pZZWR5TWppVXp2M19ubTFyaUdEdWhKWTJ6Yktqa2cyUFNMX1BTTGdoYWJWUlBhbjBKVXpfLTRzRExNQy1uZ19aZDVKUnlFU3ZidU8xb1hxamFfeDFWSUtldGdUSkhOaGNKb1BvRWZaaW9sOFNiMU04Rm9SWnBhYl9ORHQ2WE40T09DYUlRcXQzYWJSeUphVzFxalBudTRndTBydjFKekNTZ3JsejBOaWdhemVULUszUUxwUzg0b0tTeFZBOW1BeFlqZHBveHh6MXBiUFVhVlNPUW9yZw?oc=5"
-  ],
-  [
-   "News18TamilGN",
-   1798630680,
-   "Irandu Vaanam | ‘ஜனநாயகன்’ படத்தில் மிஸ்ஸானது... ‘இரண்டு வானம்’ படத்தில் க்ளிக் ஆனது எப்படி? - News18 Tamil",
-   "https://news.google.com/rss/articles/CBMizgFBVV95cUxOektUTXlhR25saThrN3RPaERsU29CVVFsLVBucHdteF9fektHY3FJOTJkRmI2WnRZbkVIZ2JmQ2xITnVuamxRTVlRZWROWWVYdENLWHhISDZ0X1FUZVg3TUdrTEdlTGs2dVJmZkpwalJiUW5NTDcxRUhsLXZJNi1FdWtVZ1JfRS1uTjhqSDYyNmo4MGEwUW5FLVhwSVVXdWxhanFhZm9FTGh4cG5QQTdqUUhJZkQ3MFBqT29EUEJvUnh1SERpc2gzd1NkQk1XUQ?oc=5"
-  ],
-  [
-   "News18TamilGN",
-   1798630680,
-   "குளிர்காலத்தில் தினமும் கீரை சாப்பிடுவது நல்லதா? கெட்டதா? அவசியம் தெரிஞ்சுக்கோங்க! - News18 Tamil",
-   "https://news.google.com/rss/articles/CBMivwFBVV95cUxOMk9qVHk5UVFuWHN3TnMyeXlheUk1VHNIMDRRblQ4cVhvdWpLenA2M29PRWIyQ0Nkazh4VWlocTZMT19MTnV2ZjRDZzdpbDZPYmpkQngzaUNFN2Nkbi1GTzU4bEdCNGhFMGdEQWViYUlveXNKZnBJbFVOdWpqWVJBb3RkYmxfRjNwd1NkYmVoS2pVaS1HOEtnLW1WMVhrdWp5U2hrSDlYcjVPWm9DM2Frdi04U0R6VmxjN3Y5ZzdCUQ?oc=5"
-  ],
-  [
-   "News18TamilGN",
-   1798630380,
-   "வடம் பிடிக்கத் தயாராகும் பக்தர்கள்... மதுரையில் அஷ்டமி சப்பரத் திருவிழா கோலாகலம் - News18 Tamil",
-   "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQZHI4QVY4NWFJa240NnE2RTRjaVVXYzROTkdkLVVTMTUwR2x3eGhsck91SFV5Uzd4eDJPME1ob0dGanRCeHU1LUI1djZaVm0yLXZjMHdjZEVxYnJ5ZUlMcnRqcTN0NXZJRDJMNHhQOW9ZVTc5UUdEZU9xUFhkd3Y2MlJSVkJmSmNrNlo4Zkd2SUoxVzRwbWlqTUQtanV1YnJCRzB5WWJaUUx1YVFwVkV5N2ZobUZSa1AwT1dhZGcwelFtZ0loY1NsbE9hbk9MN203M3BCdXMzV0NCZw?oc=5"
-  ],
-  [
-   "GoogleNewsTNStateTA",
-   1798630161,
-   "அரசு ஊழியர்கள் பணியின் போது ரூ.10,000 வரை மட்டுமே வைத்திருக்க அனுமதி: தமிழக அரசு புதிய கட்டுப்பாடு - ETV Bharat",
-   "https://news.google.com/rss/articles/CBMiugFBVV95cUxPU0dnR3lxX29BTnRZcWhkVXBpeHhLQVB4XzNSWEZtc2ctbTEtSlJId0tIT0xfUmRLYmJTMmdxWE5IOUZiUFFfV0twc1NITG9DQjJUZHQ5eW9IQmN0MUxzVUc2ZmNqbWVvSElYWDZvRFViUkRhQ0N2bXBEend5T1hieElQQ1hCSV9HaHFvT0lTaHlnci1RUXVNWW1PVkZQdGNnczFyREFOaUt6clJHRHFQMlQ1V2trRnlhYUHSAb8BQVVfeXFMTTJrakRoVWZxLUJGOC1mNWYtbHRwZVFfdFprNXpKNGZrd1lla1pUbVFINUhYNFNTQmpnVTBBRUF2SWVUbVdreThRVzB3YXBRRktjTGo0WHlwUFAyOXNRTGhvWkZKUnVqdTVpSkVzMVBWZW1kSGwwaFhnWFhrOVhxN2dhbkNlQVA2TUtHUzd0b2tfTUJYSDJSYzJibEZMcldTODE4cFBFVFNUVEQzN2Utb1Vjb1RFTzRIVWU5RmhIRGs?oc=5"
-  ],
-  [
-   "DinamalarGN",
-   1798630131,
-   "selvi - தினமலர் சினிமா - Dinamalar - Dinamalar",
-   "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBadGFnSU04THhrWllKNkR4NG5va0M1WFRacWxHdGZfQnUtckF1ZHJsZGF4c3JfWUx2Zl93WGI2dVg1UUhheWlTRG9VZUxWNGxPNEMzVGVxRGdxYTBqODJCQWxjOEZRUQ?oc=5"
-  ],
-  [
-   "News18TamilGN",
-   1798630020,
-   "பொங்கல் பண்டிகை முன்னிட்டு பொதுமக்களுக்கு வழங்கப்படும் சேலைகளில் குளறுபடி - டிடிவி தினகரன் - News18 Tamil",
-   "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPSkJYTlB3UXJkdTVReGJhWmFsOEFuSThxMHNnUU53c3A3bTJFQUpTUzlXdkM2Z0phV2FmWW9LSVByNkhqNVMtbFNrU3MwQzZlU3dKVU41QnF1ZEREMEhjUnk5MEdrNVhULVliZW1jOU94U2lYVTl5UHh1V1ZqOW1mMHdpQm1FSkpPdXdkNUU1NTBHUGk5TUlYSVliNkxoaUpySnZnMmstT0ZyeVo1NmdoanlqSldraTl3cnA3d01kQXdfU2RRQnpsTVExR2dmVV8xUjktMzdwZTRqQQ?oc=5"
   ],
   [
    "HinduTN",
@@ -4454,12 +4328,6 @@
    1798629012,
    "Moderate rains likely in Tenkasi, Thoothukudi, and Kanniyakumari on Dec. 30",
    "https://www.thehindu.com/news/national/tamil-nadu/moderate-rains-likely-in-tenkasi-thoothukudi-and-kanniyakumari-on-dec-30/article71870114.ece"
-  ],
-  [
-   "GoogleNewsTamil",
-   1798628094,
-   "கோவை பெண் கொலை: கைதானவருக்கு ஆதரவாக சமூக ஊடகங்களில் கருத்துக் கூறும் மனநிலைக்கு என்ன காரணம்? - BBC",
-   "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1vOTgzTHR5ajRTbFVOYVlvWDMzRWdEbHowbnZwM3FfallxNzJmTzZoV3pzTUJreDF4bkYxcEVOZUtvZG9oU19MYnBvc0dpRW1CT0N3TTJabTdaR2la0gFiQVVfeXFMT3pWeTJYNmEtUDRvZnZSY3Q4Y1hhdEQ5Ry1kRzE0c2FXc3M4Um91NnNsMFl6TW5laVB0alZUS2NnNzNYb0lHTmlJSElwbnV5Ny1lMDZ0TFBHQjRzblJoVVE5YkE?oc=5"
   ],
   [
    "BBCTamil",
@@ -4490,6 +4358,12 @@
    1798618706,
    "WTC 2027 Final: இந்திய அணி தகுதிக்கான வாய்ப்புகள் என்னென்ன? - Daily Thanthi",
    "https://news.google.com/rss/articles/CBMilwFBVV95cUxQWHlpeXdvRlpiLTVGUzMxYXB6X3VTLXpXMHZza3NXZ3F4TUFEZ1pLWmxhd1QwUlM2MG1lSFhncDNDUnpYUUhZejkyMy1oV0poNXhZdEJrajg0bTVvb1JydUw4TXVSLXlOMjM1ZFJjYi1UUFNvN2lDTkxUXzlwVDN4b29wOVFHaGpiZ0t2aF84cVg5NF85aUtR0gGkAUFVX3lxTE9SZEQtQ0lLVFNBVnkwbFczRmhHLTRVUlRHYWwtQ3I2VW04c0VudW5tWXZ4c1dVbkJUb2V6dGhWUTJvVjZHbEJDNEI3Wm50ZWI5WXllcE5mYXFkQ1MwMHVSTmVrNTlJZmlhbTB4RV8yOV8wdFRuSHp6SXlMdTZNNzdlLTFyQU0xMnV4MUEtQzV3bTFoWDl6RllVRXJmWjVxRTBiTlBD?oc=5"
+  ],
+  [
+   "GoogleNewsTamil",
+   1798617228,
+   "கவனத்திற்குரிய முக்கியச் செய்திகள் 30.12.2026 - Viduthalai.in",
+   "https://news.google.com/rss/articles/CBMixwJBVV95cUxOOUgzUEFEb3ZkR21ZOS10R3BXUmt5c2syTjhFell0c1RETlBJV1Zpb2dsR0l4LXV3dS13VmY5QnFaU2VYdUR1RFdRTFJFMXRLNk80RE5ZT0pWOG8yUXpWYUUtX3otUlVCbThRTHdlWXNOV1NucTF0cFB2MVJ4U1Awcl93WXdBektvZm1BNkpZN0FUb2VYNkVZektpRjdYOW9UUGxMdTduVmlvRzVieDlZTmtPR1pKbWZKdEpVUm1GRjkwSXFScGc4UlB5aHRubnY2WXZBZGRWUFg0YS15R04xNVNDbXBXUzZkRW0tWTBmUGpwcExyanBkMTgweUh0VjRKeDFyTHY5Z2Z2MW9nakxkRGc4RUFXaXVmRktaaERMVDI1S2k2RFFqSmpYRkZKeG16aENDTjRRNjJuRjJ4eDdUN0lWVHJhZjg?oc=5"
   ],
   [
    "HinduTN",
@@ -4558,12 +4432,6 @@
    "https://www.thehindu.com/news/national/tamil-nadu/sap-annamalai-the-trailblazing-editor-of-tamil-weekly-kumudam/article71869976.ece"
   ],
   [
-   "HinduTN",
-   1798561984,
-   "Officials inspect preparations for Vettri Tamil Nadu Thiruvizha",
-   "https://www.thehindu.com/news/national/tamil-nadu/officials-inspect-preparations-for-vettri-tamil-nadu-thiruvizha/article71869981.ece"
-  ],
-  [
    "BBCTamil",
    1798553985,
    "அம்பை: விஜய் சந்தித்த காணி பழங்குடிகள் யார்? தமிழ்நாட்டில் எத்தனை பேர் உள்ளனர்?",
@@ -4574,6 +4442,12 @@
    1798474121,
    "எல்லை வரை சென்றும் வங்கதேசத்திற்குள் நுழையாத ஷேக் ஹசீனா - என்ன நடந்தது?",
    "https://www.bbc.com/tamil/articles/cqm229rmxd1no?at_medium=RSS&at_campaign=rss"
+  ],
+  [
+   "GoogleNewsTamil",
+   1798471385,
+   "Special Report | Cuba Vs Trump | USன் திடீர் ஸ்டிரைக்.. | எதற்கும் துணிந்த கியூபா - Thanthi TV",
+   "https://news.google.com/rss/articles/CBMivwFBVV95cUxQb2pqYUFqMmFQRUlIWTQ3WFlNNTJnWW9zYXdxb2Y5VURqblEtMnJRM2o1V3hsNjhwTEhoTlQyM0hDQkdCWFJpWklPV1VLeUtmR2dCQURLU2lsc3JLT193Q2VFSnNUOFJQa2Z4UGVVOUVwUEZrZ3ZCWUI1QmlwUkJRRjlOTTg3Ny10YTMxMGVRWjV0LVk2dDZPbGNidGh0cllqRFdPZVV2MFVYV2EzZ1A2eDg0dFNKS2ZaRDJuZWtDMNIBzAFBVV95cUxOcWc0ZnJWNS1FTDNmUVRYd0JjUzRGYzF0SVA3RUhqdG1SRGljSnZWRUxJUmstVVdGS3daY1JrZkNERkVBVEdSTVdrbDE5MEkyU29rX01vSDJjQ01XR2FvOGtBNF9xVENDaUJTSUYtaDZSaFpZMzlZNkU4X2lTc0MtX0pDSXJmb3VTR0NGR3dUMVhDWlk2OHNBd09haXVKcEhWREFEY2diTVM3TmMzZzNXQUIxdkwzMXVLSTlwa2ZLQWt2eVZtSXNGdGNjLXg?oc=5"
   ],
   [
    "BBCTamil",
@@ -4628,6 +4502,30 @@
    1798165628,
    "சிவரஞ்சனி சந்தோஷ்: குழந்தைகளைக் காப்பாற்ற இந்தியாவின் பெரும் சுகாதார நிறுவனங்களுடன் மோதும் மருத்துவர்",
    "https://www.bbc.com/tamil/articles/cwddd03dp3z0o?at_medium=RSS&at_campaign=rss"
+  ],
+  [
+   "DinamalarGN",
+   1711021166,
+   "விருச்சிகம்: வார ராசிபலன் - Dinamalar",
+   "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5LV3AtUExnVVo3aHJnakVGc0RkMHhIRmFyTkx5WlZuamFhWkJGeXhfN3c1NkdpTVUwSUpZTG9qcDhaU3F2RFdKSDBJaHRhUDEwMFpDVVhXU3JpMG9VQm5BWUpsM2Q0TTJp?oc=5"
+  ],
+  [
+   "DinamalarGN",
+   1711009016,
+   "சிவகங்கை | தினமலர் - Dinamalar",
+   "https://news.google.com/rss/articles/CBMidEFVX3lxTE54TUk4TVp3Wk5GLURPTUxOSHJpcGg2U2dLdk9lSm5XbjNCQS1SV3VnUTNYZEpITDNhdkN5dDAyNWNNZFN5QUkxT3VoVTdSLVZaT0NlVUdoeU5abGdnQW02TkJHVjdZSzdMLXdpWjAxUi1ac1U0?oc=5"
+  ],
+  [
+   "DinamalarGN",
+   1711009009,
+   "விழுப்புரம் மாவட்ட செய்திகள் | Viluppuram District News in Tamil | விழுப்புரம் செய்திகள் | Today Viluppuram city news - Dinamalar",
+   "https://news.google.com/rss/articles/CBMidEFVX3lxTE83TEV0REdlaWNWTUJwNWZGZW1IR1RkTXkzYks1aEN6Qk1JQVpxQVJEeTl0LTBZVmFURDJlLU9EamJwSUtwbEIxMms1Y1FYbnp4MThyYi1jc21aUlFDWThVNlc5bFk2WFA3alNrcXNyMGtPZUJy?oc=5"
+  ],
+  [
+   "DinamalarGN",
+   1711008736,
+   "செங்கல்பட்டு மாவட்ட செய்திகள் | Chengalpattu District News in Tamil | செங்கல்பட்டு செய்திகள் | Today Chengalpattu city news - Dinamalar",
+   "https://news.google.com/rss/articles/CBMid0FVX3lxTE1iaF9iUVJNcE9fNnNKV1BObWVMdWx0RDlnZDYtOGFhbTNnYV83ZV9uLU90RGxQZnJ5LUxLVFZ2VkQ0RlhpM2IxMEpDT1NLZmtLX244eElFUl9GTGRVSExIdkxLQmh0eHVDdGRQLThlczhuelNTMDFN?oc=5"
   ]
  ]
 }
