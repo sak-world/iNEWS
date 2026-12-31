@@ -2348,12 +2348,14 @@ function selectDirection(id, scroll){
       if (view !== session || !dialog.open) return;
       rows.forEach(function(row){
         if (row.title) row.title = districtText(row.title);
-        if (row.summary) row.summary = districtText(row.summary);
+        if (row.summary) row.summary = districtText(row.summary).trim();
       });
       var now = Date.now()/1000;
       rows = rows.filter(function(row){
         return !row.suppressed && row.title && row.published <= now && now-row.published < 7*86400;
-      }).sort(function(a,b){ return b.published-a.published; }).slice(0,50);
+      }).sort(function(a,b){
+        return Number(Boolean(b.summary)) - Number(Boolean(a.summary)) || b.published - a.published;
+      }).slice(0,50);
       if (view.loaded && JSON.stringify(view.rows) === JSON.stringify(rows)) return;
       view.rows = rows;
       view.loaded = true;

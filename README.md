@@ -92,7 +92,11 @@ for conflicting locations. Stories with no named district can still appear.
 Search coverage and indexing times vary.
 
 Each successful run merges unique headlines, keeps available descriptions
-and retains up to 50 stories per district for seven days. Failed requests leave
+and ranks eligible stories from the last seven days. The popup shows up to
+50 per district, with summaries first and newest first within each group.
+District JSON retains the union of the 50 selected stories and the newest
+50 candidates (at most 100) so new headlines can still gain summaries.
+Admin measures coverage against the visible selection. Failed requests leave
 the prior file intact. A rate limit pauses further requests for that run.
 The UI hides expired stories even if collection has failed. For all 38 districts,
 Dinamani headlines from Google News can receive a complete description
@@ -141,7 +145,7 @@ hidden headlines. Repeated stories can share one lookup across districts.
 
 The collector marks unanswered questions and incomplete price, weather,
 outage and restriction notices as suppressed when no description is available.
-These rows still count toward the 50 stored stories. Admin reports the hidden
+These rows can remain among the newest candidates. Admin reports the hidden
 count. The popup filters them before pagination. A later summary restores visibility.
 
 Kanniyakumari requires a district or known local place name in the headline

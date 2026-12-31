@@ -52,9 +52,9 @@
           (result.reused ? '<small>Reusing ' + result.reused + ' recent stories</small>' : '');
       }
       else if (result && !result.count) status = "No recent stories";
-      else if (result) status = '<b>' + result.count + ' stories</b><small>Newest ' + fmtTime(result.newest) + ' IST</small>';
+      else if (result) status = '<b>' + result.count + (districts[f.id] ? ' stored stories' : ' stories') + '</b><small>Newest ' + fmtTime(result.newest) + ' IST</small>';
       if (Number.isInteger(result?.visibleSummaries)) {
-        const visible = result.count - result.suppressed;
+        const visible = result.visibleCount ?? Math.min(50, result.count - result.suppressed);
         status += visible ? '<small>' + result.visibleSummaries + ' of ' + visible +
           ' visible with summaries · ' + Math.round(100 * result.visibleSummaries / visible) + '% coverage</small>'
           : '<small>No visible stories</small>';
