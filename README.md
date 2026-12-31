@@ -79,6 +79,9 @@ a district ID, `failed` or `all`.
 
 Five separate 15-minute schedules target North, South, West, East and Central
 at offsets of 0, 3, 6, 9 and 12 minutes. Actual start times depend on GitHub.
+When a Live Wire file or the district workflow is updated on main, a fallback
+checks only enabled districts last checked at least 15 minutes ago or never
+checked. It uses the same rate limits and does not read the Live Wire stories.
 The Live Wire collector skips district IDs. District news runs independently
 of Muse. Successful checks within five minutes are skipped. Each checkout
 keeps its own times, failures and retry deadlines in `admin/district-status.json`.

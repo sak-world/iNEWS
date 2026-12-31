@@ -174,6 +174,26 @@ class BatchTests(unittest.TestCase):
         self.assertEqual(list(self.batch("GN-TA-01")), ["GN-TA-01"])
         self.assertEqual(self.fetch.call_count, 39)
 
+    def test_overdue_catches_up_only_stale_districts(self, _):
+        self.batch("north")
+        self.clock.return_value += 600
+        self.assertEqual(len(self.batch("overdue")), 29)
+        self.clock.return_value += 299
+        self.assertEqual(self.batch("overdue"), {})
+        self.clock.return_value += 1
+        result = self.batch("overdue")
+        self.assertEqual(len(result), 9)
+        self.assertTrue(all(DISTRICTS[k]["direction"] == "north" for k in result))
+        self.assertEqual(self.fetch.call_count, 47)
+
+    def test_overdue_obeys_rate_limit(self, _):
+        self.fetch.side_effect = self.limit
+        self.batch("north")
+        self.clock.return_value += 600
+        result = self.batch("overdue")
+        self.assertTrue(all(r.get("skipped") == "rate_limit" for r in result.values()))
+        self.assertEqual(self.fetch.call_count, 1)
+
     def test_failed_and_invalid(self, _):
         self.fetch.side_effect = ValueError("Offline")
         self.batch("GN-TA-02")
