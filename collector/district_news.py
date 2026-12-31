@@ -161,13 +161,22 @@ def mark_suppressed(rows, slug=None):
     return sum(bool(row.get("suppressed")) for row in rows)
 
 
+DISPLAY_LIMIT = 50
+
+
+def popup_rows(rows):
+    eligible = (row for row in rows if not row.get("suppressed"))
+    return sorted(eligible, key=lambda r: (not bool(clean(r.get("summary"))), -r["published"]))[:DISPLAY_LIMIT]
+
+
 def coverage(rows, slug):
     hidden = mark_suppressed(rows, slug)
-    return {"suppressed": hidden, "summaries": sum(bool(r.get("summary")) for r in rows),
-            "visibleSummaries": sum(bool(r.get("summary")) for r in rows if not r.get("suppressed"))}
+    visible = popup_rows(rows)
+    return {"visibleCount": len(visible), "suppressed": hidden, "summaries": sum(bool(r.get("summary")) for r in rows),
+            "visibleSummaries": sum(bool(clean(r.get("summary"))) for r in visible)}
 
 
-def merge_history(previous, fresh, now):
+def merge_history(previous, fresh, now, slug=None):
     """Prefer the newest occurrence and keep any useful summary for an exact repeat."""
     kept = []
     for story in sorted(previous + fresh, key=lambda x: x["published"], reverse=True):
@@ -184,9 +193,13 @@ def merge_history(previous, fresh, now):
                     and SequenceMatcher(None, old, key, autojunk=False).ratio() >= .78):
                 break
         else:
-            if len(kept) < 50:
-                kept.append((key, dict(story)))
-    return [row for _, row in kept]
+            kept.append((key, dict(story)))
+    rows = [row for _, row in kept]
+    mark_suppressed(rows, slug)
+    # Keep the newest candidates in the enrichment queue even when the
+    # entire popup is filled by older summaries. Preserve chronological storage.
+    selected = {id(row) for row in popup_rows(rows)}
+    return [row for i, row in enumerate(rows) if i < DISPLAY_LIMIT or id(row) in selected]
 
 
 DIRECTIONS = ("north", "south", "west", "east", "central")
@@ -233,7 +246,7 @@ def collect_districts(feeds, root=ROOT, *, target):
             items, _ = fetcher.fetch(feed)
             now = time.time()
             fresh = district_news(items, now, slug, places, previous=previous, defer=True)
-            rows = merge_history(previous, fresh, now)
+            rows = merge_history(previous, fresh, now, slug)
             remember(root, slug, items, rows)
             metrics = coverage(rows, slug)
             if rows != previous or not path.exists():

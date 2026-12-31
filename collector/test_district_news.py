@@ -7,7 +7,7 @@ from unittest.mock import patch
 from urllib.parse import urlsplit
 
 from collect import collect
-from district_news import collect_districts, district_news, mark_suppressed, merge_history
+from district_news import collect_districts, coverage, district_news, mark_suppressed, merge_history, popup_rows
 from feeds import DISTRICTS, ROOT, load_feeds, validate
 
 PLACES = {"ariyalur": {"அரியலூர்"}, "chennai": {"சென்னை"}}
@@ -70,6 +70,26 @@ class DistrictNewsTests(unittest.TestCase):
         self.assertEqual(mark_suppressed(rows, "kanniyakumari"), 2)
         self.assertEqual([r for r in rows if r.get("suppressed")], rows[:2])
         self.assertEqual(mark_suppressed(rows, "chennai"), 0)
+
+    def test_summary_first_and_recent_candidates(self):
+        fresh = [dict(title=f"மாவட்டச் செய்தி {i}", published=1000-i) for i in range(50)]
+        old = [dict(title=f"மாவட்டச் செய்தி {i}", published=1000-i, summary="முழு விவரம்.")
+               for i in range(50, 105)]
+        rows = merge_history(old, fresh, 1000)
+        self.assertEqual(len(rows), 100)
+        self.assertEqual(rows[:50], fresh)
+        self.assertEqual(popup_rows(rows), old[:50])
+        rows[0]["summary"] = "புதிய விவரம்."
+        self.assertEqual(popup_rows(rows), [rows[0]] + old[:49])
+        stats = coverage(rows, "chennai")
+        self.assertEqual((stats["visibleCount"], stats["visibleSummaries"]), (50, 50))
+
+    def test_fills_gaps_after_suppression(self):
+        rows = [dict(title=f"மாவட்டச் செய்தி {i}", published=1000-i) for i in range(55)]
+        rows[0]["title"] += "?"
+        rows[-1]["summary"] = "முழு விவரம்."
+        stored = merge_history([], rows, 1000)
+        self.assertEqual(popup_rows(stored), [rows[-1]] + rows[1:50])
 
     def test_retention_sort_limit_and_summary_fill(self):
         now = 1000000
