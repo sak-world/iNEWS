@@ -1,13 +1,6 @@
 name: Tamil district news
 on:
-  # A publication or workflow update can catch up overdue feeds. District
-  # output files are deliberately excluded so publishing cannot retrigger it.
-  push:
-    branches: [main]
-    paths:
-      - tn-ta/livewire.json
-      - tn-ta/district-livewire.json
-      - .github/workflows/district-news.yml
+  # Cloudflare and manual runs use the same dispatch input.
   workflow_dispatch:
     inputs:
       target:
@@ -15,12 +8,6 @@ on:
         required: true
         default: failed
         type: string
-  schedule:
-    - cron: '0,15,30,45 * * * *'
-    - cron: '3,18,33,48 * * * *'
-    - cron: '6,21,36,51 * * * *'
-    - cron: '9,24,39,54 * * * *'
-    - cron: '12,27,42,57 * * * *'
 permissions:
   contents: write
 concurrency:
@@ -44,30 +31,14 @@ jobs:
           key: district-state-v1-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
             district-state-v1-${{ github.ref_name }}-
-      - name: Collect scheduled, overdue or manually selected districts
+      - name: Collect selected districts
         env:
-          EVENT: ${{ github.event_name }}
-          SCHEDULE: ${{ github.event.schedule }}
           TARGET: ${{ inputs.target }}
-        run: |
-          # Choose by trigger, even if the runner starts late.
-          case "$SCHEDULE" in
-            '0,15,30,45 * * * *') TARGET=north ;;
-            '3,18,33,48 * * * *') TARGET=south ;;
-            '6,21,36,51 * * * *') TARGET=west ;;
-            '9,24,39,54 * * * *') TARGET=east ;;
-            '12,27,42,57 * * * *') TARGET=central ;;
-            '') if [ "$EVENT" = push ]; then TARGET=overdue; fi ;;
-            *) exit 1 ;;
-          esac
-          python3 collector/district_news.py --target "$TARGET"
-      - name: Publish district files only
-        if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
-        run: bash collector/publish_districts.sh
-      - name: Enrich missing summaries after publishing headlines
+        run: python3 collector/district_news.py --target "$TARGET"
+      - name: Enrich missing summaries
         timeout-minutes: 3
         continue-on-error: true
         run: python3 collector/district_worker.py
-      - name: Publish updated summaries
+      - name: Publish district headlines and summaries together
         if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
         run: bash collector/publish_districts.sh

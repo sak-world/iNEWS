@@ -77,11 +77,10 @@ the dropdown makes no requests. The CLI requires an explicit selection, e.g.
 in GitHub Actions manual runs with `north`, `south`, `west`, `east`, `central`,
 a district ID, `failed` or `all`.
 
-Five separate 15-minute schedules target North, South, West, East and Central
-at offsets of 0, 3, 6, 9 and 12 minutes. Actual start times depend on GitHub.
-When a Live Wire file or the district workflow is updated on main, a fallback
-checks only enabled districts last checked at least 15 minutes ago or never
-checked. It uses the same rate limits and does not read the Live Wire stories.
+Cloudflare dispatches the district workflow every three minutes, rotating
+through North, South, West, East and Central once per 15-minute cycle.
+GitHub accepts manual and API dispatches only. If Cloudflare is paused,
+use a manual dispatch to collect districts until it resumes.
 The Live Wire collector skips district IDs. District news runs independently
 of Muse. Successful checks within five minutes are skipped. Each checkout
 keeps its own times, failures and retry deadlines in `admin/district-status.json`.
@@ -132,8 +131,10 @@ Headline collection writes Google News article references to the ignored
 or URL. Keep that directory out of static deployments. The local Admin server
 wakes a single worker after a successful district batch and every 15 minutes
 while running. On the command line, run `python3 collector/district_worker.py`
-after district collection. GitHub Actions publishes headlines first and then
-runs the worker, using the Actions cache for best-effort persistence. Cache
+after district collection. GitHub Actions runs enrichment after collection and
+publishes headlines and summaries in a single commit when files change.
+If enrichment fails, collected headlines can still be published.
+The Actions cache provides best-effort persistence. Cache
 eviction can lose pending retries. New collection rebuilds references.
 
 The worker uses the publisher, original Google URL, cleaned headline and
