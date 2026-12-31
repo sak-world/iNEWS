@@ -9,13 +9,17 @@ from collect import collect_pool
 from district_news import collect_districts
 from district_worker import run as enrich_districts
 from feeds import DISTRICTS
-from feeds import CONFIG, ROOT, fetch_feed, load_feeds, source_type, validate, write_json
+from feeds import ROOT, fetch_feed, load_feeds, source_type, validate
+from registry import apply_edits, configured, read_registry, save_registry
 from livewire import publish
 
 FILES = {
     "/": "index.html",
     "/admin/": "admin/index.html",
     "/admin/index.html": "admin/index.html",
+    "/admin/directory.js": "admin/directory.js",
+    "/admin/feed-health.json": "admin/feed-health.json",
+    "/collector/feed-directory.json": "collector/feed-directory.json",
     "/admin/feeds.js": "admin/feeds.js",
     "/admin/feeds.css": "admin/feeds.css",
     "/admin/snapshot.json": "admin/snapshot.json",
@@ -134,22 +138,27 @@ class Handler(BaseHTTPRequestHandler):
                     COLLECTION_LOCK.release()
 
             feeds = validate(request.get("feeds"))
-            current = load_feeds()
+            rows = read_registry()
+            current = configured(rows, editor=True)
             if current != request.get("original"):
                 return self.reply(409, {"error": "Feeds changed elsewhere. Reload before editing."})
+            updated = apply_edits(rows, feeds)
             active = {(f["id"], f["url"], source_type(f)) for f in current if f["enabled"]}
+            # Existing Samayam URLs can be region-blocked on an editor's network.
+            # Re-enabling one still requires its validated district mapping.
+            active.update((r["configured"], r["url"], "rss") for r in rows if r["route"] == "samayam")
             for feed in feeds:
                 if feed["enabled"] and (feed["id"], feed["url"], source_type(feed)) not in active:
                     fetch_feed(feed)
             with SAVE_LOCK:
-                if current != load_feeds():
+                if rows != read_registry():
                     return self.reply(409, {"error": "Feeds changed elsewhere. Reload before editing."})
-                write_json(CONFIG, feeds)
+                save_registry(updated)
             self.reply(200, feeds)
         except ValueError as exc:
             self.reply(400, {"error": str(exc)})
         except OSError:
-            self.reply(500, {"error": "Could not read or save collector/feeds.json."})
+            self.reply(500, {"error": "Could not read or save the feed registry."})
 
 
 if __name__ == "__main__":

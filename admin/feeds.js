@@ -4,6 +4,8 @@
   const dialog = byId("editor");
   const form = byId("feedForm");
   let districts = {}, districtStats = {};
+  let publishers = new Set();
+  const protectedFeed = id => !!districts[id] || publishers.has(id);
   let feeds = [], editable = false, editing = -1;
   let snapshot, newest, refreshing = false, saving = false;
 
@@ -31,7 +33,8 @@
     }
     const failed = [...stats.values()].filter(f => f.error).length;
     byId("feedCount").textContent = enabled.length + " of " + feeds.length + " enabled · " +
-      enabled.filter(f => f.livewire).length + " on Live Wire · " + enabled.filter(f=>districts[f.id]).length + " districts" +
+      enabled.filter(f => f.livewire).length + " on Live Wire · " + enabled.filter(f=>districts[f.id]).length + " districts · " +
+      enabled.filter(f => publishers.has(f.id)).length + " Samayam" +
       (failed ? " · " + failed + " failed last run" : "");
     byId("manage").disabled = false;
     byId("collectDistricts").hidden = !editable;
@@ -42,7 +45,7 @@
     byId("addFeed").hidden = !editable;
     byId("access").innerHTML = editable
       ? "Local editing · Changes apply to the next collection on this checkout."
-      : 'Read only · Use the local editor or <a href="https://github.com/sak-world/iNEWS/blob/main/collector/feeds.json" target="_blank" rel="noopener">review feeds on GitHub ↗</a>.';
+      : 'Read only · Use the local editor or <a href="https://github.com/sak-world/iNEWS/blob/main/collector/feed-directory.json" target="_blank" rel="noopener">review feeds on GitHub ↗</a>.';
     byId("feedList").innerHTML = feeds.map((f, i) => {
       const result = stats.get(f.id);
       let status = '<span class="muted">No run yet</span>';
@@ -63,9 +66,10 @@
       if (Number.isInteger(result?.queued) && result.queued > 0)
         status += '<small>' + result.queued + ' awaiting summary lookup or retry</small>';
       if (result?.checked) status += '<small>Checked ' + fmtTime(result.checked) + ' IST</small>';
+      if (publishers.has(f.id)) status = "District workflow";
       const domain = new URL(f.url).hostname;
       return '<div class="feed-row"><div><strong>' + esc(f.name) + '</strong>' +
-        '<small>' + (districts[f.id] ? "District RSS" : f.type === "website" ? "Website" : "RSS") + ' · <a href="' + articleLink(f.url) + '" target="_blank" rel="noopener noreferrer">' + esc(domain) + ' ↗</a></small></div>' +
+        '<small>' + (publishers.has(f.id) ? "District supplement" : districts[f.id] ? "District RSS" : f.type === "website" ? "Website" : "RSS") + ' · <a href="' + articleLink(f.url) + '" target="_blank" rel="noopener noreferrer">' + esc(domain) + ' ↗</a></small></div>' +
         '<div><span class="age ' + (f.enabled ? 'a1">Enabled' : '">Disabled') + '</span>' +
         (f.livewire && f.enabled ? ' <span class="age a2">Live Wire</span>' : '') + '</div>' +
         '<div><small>Last run</small>' + status + '</div>' +
@@ -102,7 +106,7 @@
     showTime("newest", "storyAge", newest);
     try {
       if (dialog.open || saving) return;
-      const result = await fetch("../collector/feeds.json", {cache: "no-cache"});
+      const result = await fetch("../collector/feed-directory.json", {cache: "no-cache"});
       if (!result.ok) throw new Error("Configuration unavailable");
       const config = await result.json();
       const catalog = await fetch("../collector/districts.json", {cache:"no-cache"})
@@ -111,7 +115,11 @@
       districtStats = await fetch("district-status.json", {cache:"no-cache"}).then(r=>r.json()).catch(()=>({}));
       if (dialog.open || saving) return;
       editable = !!catalog && location.hostname === "127.0.0.1" && result.headers.get("X-iNEWS-Editor") === "local";
-      feeds = config;
+      publishers = new Set(config.filter(r => r.route === "samayam").map(r => r.configured));
+      feeds = config.filter(r => r.configured).map(r => ({
+        id:r.configured, name:r.name, url:r.url, enabled:r.enabled, livewire:r.livewire,
+        ...(r.type ? {type:r.type} : {})
+      }));
       renderFeeds();
       if (!catalog) {
         byId("feedCount").textContent = feeds.length + " sources · District configuration unavailable. Read only until the next successful refresh.";
@@ -243,9 +251,9 @@
     updateType();
     byId("feedUrl").value = feed?.url || "";
     byId("feedEnabled").checked = feed?.enabled ?? true;
-    byId("feedType").disabled = byId("feedWire").disabled = !!districts[feed?.id];
+    byId("feedType").disabled = byId("feedWire").disabled = protectedFeed(feed?.id);
     byId("feedWire").checked = feed?.livewire ?? false;
-    byId("deleteFeed").hidden = !feed;
+    byId("deleteFeed").hidden = !feed || protectedFeed(feed.id);
     byId("testResult").textContent = "";
     byId("formError").textContent = "";
     byId("saved").hidden = true;
@@ -291,7 +299,7 @@
     } finally {
       saving = false;
       for (const input of form.elements) input.disabled = false;
-      byId("feedType").disabled = byId("feedWire").disabled = !!districts[feeds[editing]?.id];
+      byId("feedType").disabled = byId("feedWire").disabled = protectedFeed(feeds[editing]?.id);
     }
   }
 
@@ -309,10 +317,11 @@
     byId("testResult").textContent = "";
     if (!result) return;
     feeds = result;
+    window.dispatchEvent(new Event("registrySaved"));
     dialog.close();
     renderFeeds();
     byId("collectionStatus").hidden = true;
-    byId("saved").textContent = "Saved locally in collector/feeds.json. Select Collect now to refresh the stories.";
+    byId("saved").textContent = "Saved locally in collector/feed-directory.json. Changes apply on the next relevant collection.";
     byId("saved").hidden = false;
   }
 

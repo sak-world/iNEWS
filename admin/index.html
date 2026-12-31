@@ -96,6 +96,30 @@ td{border:0;padding:2px 0}td.when small{display:inline;margin-left:6px}
   </div>
 </header>
 <p id="snapshotWarning" class="warning" role="status" hidden></p>
+<details class="card feed-panel" id="directory">
+  <summary>Feed directory <span class="sub"> · Quality and availability</span></summary>
+  <div class="toolbar">
+    <p class="sub" id="directoryTime" role="status">Loading inventory…</p>
+    <button class="btn" id="reloadDirectory">Reload report</button>
+  </div>
+  <div class="stats" id="directoryStats"></div>
+  <div class="controls">
+    <input id="directoryQuery" type="search" aria-label="Search directory" placeholder="Publisher, district or ID">
+    <select id="directoryGroup" aria-label="Category"><option value="">All categories</option></select>
+    <select id="directoryStatus" aria-label="Availability"><option value="">All statuses</option></select>
+    <select id="directoryFilter" aria-label="Source filter">
+      <option value="">All sources</option><option value="ta">Tamil</option>
+      <option value="configured">Configured</option><option value="repaired">Repaired URLs</option>
+      <option value="new">New matches</option>
+    </select>
+  </div>
+  <p class="sub">Summary and duplicate rates use stories from the last 24 hours. New matches have a usable Tamil summary and a district keyword. They exclude repeated titles within the feed and titles already in the matching district history. Counts across feeds can overlap.</p>
+  <div class="toolbar">
+    <span id="directoryCount" aria-live="polite"></span>
+    <div><button class="btn" id="directoryPrev">Previous</button> <button class="btn" id="directoryNext">Next</button></div>
+  </div>
+  <div id="directoryRows"></div>
+</details>
 <section class="card feed-panel" aria-label="News sources">
   <div class="toolbar">
     <div><h2>News sources</h2><p id="feedCount" class="sub">Checking configuration…</p></div>
@@ -642,4 +666,4 @@ function showPublished(items){
   return dates.length?Math.max.apply(null,dates):null;
 }
 </script>
-<script src="feeds.js"></script></body></html>
+<script src="directory.js"></script><script src="feeds.js"></script></body></html>

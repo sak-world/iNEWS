@@ -5,6 +5,22 @@ Interactive newspaper. i = interactive.
 - `shared/` shared astro/icons/styles
 - `archive/` dated editions
 
+## Feed registry
+
+Edit sources through Admin DB or `collector/feed-directory.json`. The registry holds one entry per URL. The inventory ID links health reports to each source. The configured ID preserves the ID used in collection history. Keep both stable.
+
+| Route | Collection |
+| --- | --- |
+| main | Enabled sources contribute to the existing pool. The Live Wire flag controls candidate selection. |
+| district | Tamil Google searches run for the selected districts. |
+| samayam | Enabled district supplements run in GitHub Actions for selected, enabled districts. |
+| review | Discovery and manual evaluation only. |
+| reference | Informational links only. |
+
+Admin updates the registry and generates `collector/feeds.json` for legacy readers. Never edit the generated file by hand. After a manual change run `python3 collector/registry.py --export` and review both files. Run `python3 collector/registry.py` to verify compatibility without writing. The district catalog still defines geographic mappings. Markdown and OPML imports do not override saved settings.
+
+Samayam and unconfigured sources never enter the main pool. Disable a district supplement to pause it without affecting the Google search. Disabling the district search also stops its supplements. Re-enabling a previously configured Samayam URL skips the local network probe because access can differ by region. A changed URL still requires validation.
+
 ## Local source editor
 
 From the repository root, run `python3 collector/dev_server.py` and open
@@ -16,7 +32,7 @@ the standard library.
    past collections. Only use public HTTPS URLs without secrets.
 2. **Test feed** checks for headlines with article links and publication dates.
    Saving checks new or changed sources before enabling them. Edits write to
-   `collector/feeds.json` in this checkout. Review the diff before committing.
+   `collector/feed-directory.json` in this checkout. Review the diff before committing.
 3. Select **Collect main feeds** to refresh Admin DB. This does not change Live Wire.
    The dashboard checks for updated files every minute. Its two clocks
    distinguish collection time from the publication time of the newest
@@ -59,7 +75,7 @@ Run offline tests with `python3 -m unittest discover -s collector/tests -t colle
 Choose **Manage feeds → Add feed → Website (HTML)** for a public listing
 you have permission to collect. Enter its HTTPS URL and use **Test website**
 to check the count, newest publication time and a sample title before saving.
-Website sources use `"type": "website"` in `collector/feeds.json`. An omitted
+Website sources use `"type": "website"` in `collector/feed-directory.json`. An omitted
 type or `"type": "rss"` uses the existing RSS reader.
 
 The reader makes one listing request and follows normal redirects. It reads
@@ -86,7 +102,7 @@ of Muse. Successful checks within five minutes are skipped. Each checkout
 keeps its own times, failures and retry deadlines in `admin/district-status.json`.
 The collector spaces requests to Google by at least three seconds.
 
-The district catalog maps the 38 Tamil search feeds in `collector/feeds.json`
+The district catalog maps the 38 Tamil search feeds in `collector/feed-directory.json`
 to files under `tn-ta/district/`. District IDs run from `GN-TA-01` through `GN-TA-38`. These are Google News
 searches for the previous 24 hours. Alternate names and OR terms can produce
 ambiguous matches. The collector checks titles and available descriptions

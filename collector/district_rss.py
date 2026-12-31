@@ -13,7 +13,8 @@ from district_places import district_names, locality
 from feeds import Busy, DISTRICTS, ROOT, download, load_feeds, published, write_json
 from summary_quality import candidates
 
-SAMAYAM = json.loads((ROOT / "collector/samayam.json").read_text())
+from registry import read_registry, samayam_urls
+
 FAILURES = (ValueError, HTTPException, OSError, ET.ParseError, LookupError)
 
 
@@ -34,18 +35,19 @@ def match(items, names, now, scoped):
 
 
 def samayam(slugs, names, fetch=download):
+    urls = samayam_urls(read_registry())
     deadline = time.monotonic() + 180
     last = 0
     failures = 0
     for slug in slugs:
-        if slug not in SAMAYAM or slug not in names:
+        if slug not in urls or slug not in names:
             continue
         if time.monotonic() >= deadline:
             print("Samayam time budget reached")
             break
         time.sleep(max(0, last + 3 - time.monotonic()))
         try:
-            items = publisher_rows(fetch(SAMAYAM[slug]), "Samayam")
+            items = publisher_rows(fetch(urls[slug]), "Samayam")
             found, metrics = match(items, {slug: names[slug]}, time.time(), True)
         except FAILURES as exc:
             print("Samayam", slug, str(exc)[:90], flush=True)

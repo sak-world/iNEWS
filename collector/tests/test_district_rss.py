@@ -6,8 +6,12 @@ import time
 import unittest
 from unittest.mock import Mock, patch
 
-from district_rss import SAMAYAM, match, samayam, supplement
+from registry import read_registry, samayam_urls
+from district_rss import match, samayam, supplement
 from feeds import Busy, DISTRICTS, load_feeds
+
+
+SAMAYAM = {r["district"]: r["url"] for r in read_registry() if r["route"] == "samayam"}
 
 
 class PublisherTests(unittest.TestCase):
@@ -27,7 +31,8 @@ class PublisherTests(unittest.TestCase):
         self.assertFalse(rows["chennai"])
         self.assertEqual(rows["coimbatore"][0]["summary"], item["summary"])
 
-    def test_rate_limit_and_disabled(self):
+    @patch("district_rss.samayam_urls", return_value=SAMAYAM)
+    def test_rate_limit_and_disabled(self, urls):
         fetch = Mock(side_effect=Busy(429, "60"))
         self.assertEqual(list(samayam(["chennai", "madurai", "salem"],
                                       {"madurai": [], "salem": []}, fetch)), [])

@@ -60,3 +60,15 @@ body:has(dialog[open]){overflow:hidden}
 #districtPanel label{font-weight:600;font-size:14px}
 #districtTarget{flex:1 1 260px;min-width:0;max-width:100%;background:var(--bg);color:var(--ink);font:inherit;border:1px solid var(--line);border-radius:9px;padding:9px 12px;min-height:44px}
 #districtPanel .toolbar{margin:8px 0}
+
+#directory summary{font-weight:700;cursor:pointer;padding:6px 0}
+#directory summary span{font-weight:400;color:var(--mut)}
+#directory .controls{position:static;background:transparent}
+#directory .controls>*{max-width:100%}
+#directory .toolbar{margin:10px 0}
+#directoryRows article{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:12px;border-top:1px solid var(--line);padding:14px 0;overflow-wrap:anywhere}
+#directoryRows small{display:block;color:var(--mut);margin-top:3px;font-size:13px}
+#directoryRows [data-status=Fresh]{color:var(--green)}
+#directoryRows [data-status=Failed]{color:var(--red)}
+#directory button:disabled{cursor:default}
+@media(max-width:760px){#directoryRows article{grid-template-columns:1fr;gap:5px}#directory .stat{min-width:0;padding:10px}}

@@ -18,7 +18,6 @@ from website_reader import parse_website
 
 ROOT = Path(__file__).resolve().parents[1]
 DISTRICTS = json.loads((ROOT / "collector/districts.json").read_text(encoding="utf-8"))
-CONFIG = ROOT / "collector/feeds.json"
 POOL = ROOT / "collector/pool.json"
 MAX_BYTES = 5 * 1024 * 1024
 # Publishers challenge clients that pretend to be a browser. Say what this is.
@@ -92,7 +91,8 @@ def validate(feeds):
 
 
 def load_feeds():
-    return validate(json.loads(CONFIG.read_text(encoding="utf-8")))
+    from registry import configured, read_registry
+    return configured(read_registry())
 
 
 def source_type(feed):
