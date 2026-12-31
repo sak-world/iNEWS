@@ -8,7 +8,7 @@ from feeds import POOL, ROOT, published, write_json
 # These feeds carry only Tamil Nadu news, so a headline need not name a place.
 TN_ONLY = {"DailyThanthiTN", "HinduTamilTN"}
 
-# Keep in step with the place names in WIRE_STRONG_TA on the edition pages.
+# Keep in step with the place names in WIRE_STRONG_TA in admin/index.html.
 PLACES = """
 சென்னை செங்கல்பட்டு காஞ்சிபுரம் திருவள்ளூர் வேலூர் இராணிப்பேட்டை திருப்பத்தூர்
 திருவண்ணாமலை விழுப்புரம் மதுரை தேனி சிவகங்கை விருதுநகர் இராமநாதபுரம் தூத்துக்குடி
@@ -73,7 +73,7 @@ def unique(items):
 
 def select(pool):
     # Use the enabled sources from this run, even if the configuration has
-    # changed since collection. The edition applies its final relevance filter.
+    # changed since collection.
     wire = {feed["id"] for feed in pool["feeds"] if feed["livewire"]}
     cutoff = datetime.fromisoformat(pool["collected_at"]).timestamp() + 30 * 60
     candidates = [

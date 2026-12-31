@@ -172,8 +172,8 @@ class PublicationTests(unittest.TestCase):
                 self.assertTrue(livewire.relevant(title))
         self.assertFalse(livewire.relevant("குழந்தைக்கு உணவு ஊட்டிய பெண்"))
 
-    def test_edition_places_are_covered(self):
-        page = (feeds.ROOT / "tn-ta/index.html").read_text(encoding="utf-8")
+    def test_admin_places_are_covered(self):
+        page = (feeds.ROOT / "admin/index.html").read_text(encoding="utf-8")
         for name in ("WIRE_DISTRICTS_TA", "WIRE_STRONG_TA"):
             block = page.split("var " + name, 1)[1].split(";\n", 1)[0]
             for place in re.findall('"([^"]+)"', block):
