@@ -1,15 +1,29 @@
 name: LiveWire collector
 on:
+  # Main trigger: each Live Wire publish refreshes the stories for the next one.
+  # This workflow never writes these files, so it cannot start itself.
+  push:
+    branches: [main]
+    paths:
+      - tn-ta/livewire.json
+      - tn-ta/district-livewire.json
+  # Backup for when nothing is being published.
   schedule:
     - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
 permissions:
   contents: write
+# One run at a time; a waiting run starts when the current one ends.
+concurrency:
+  group: livewire-${{ github.ref }}
 jobs:
   collect:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # The latest commit on the branch, not the one that queued this run.
+          ref: ${{ github.ref }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -22,4 +36,11 @@ jobs:
           git config user.name iNEWS
           git config user.email inews@users.noreply.github.com
           git add admin/snapshot.json
-          git diff --cached --quiet || (git commit -m "Admin DB snapshot" && git push)
+          git diff --cached --quiet && exit 0
+          git commit -m "Admin DB snapshot"
+          # Someone may have published while this run was collecting.
+          for attempt in 1 2 3; do
+            git push && exit 0
+            git pull --rebase
+          done
+          git push
