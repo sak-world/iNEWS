@@ -1,4 +1,5 @@
 import json
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -86,6 +87,40 @@ class PublicationTests(unittest.TestCase):
         for title in ("தமிழகத்தில் புதிய அறிவிப்பு", "தமிழ்நாடு புதிய அறிவிப்பு"):
             self.pool["items"] = [{**self.item, "title": title}]
             self.assertEqual(livewire.select(self.pool), self.pool["items"])
+
+    def test_publisher_is_not_a_tamil_nadu_signal(self):
+        google = "https://news.google.com/rss/articles/x"
+        for title, link, expected in (
+                ("மும்பை புல்லட் ரயில் - News18 Tamil", google, False),
+                ("சென்னையில் கனமழை - News18 Tamil", google, True),
+                ("மும்பை - சென்னை ரயில்", "https://example.org/a", True)):
+            with self.subTest(title=title):
+                self.assertEqual(livewire.relevant(livewire.headline({"title": title, "link": link})), expected)
+
+    def test_topics(self):
+        for title in ("சென்னை இன்றைய ராசிபலன்", "சென்னை ராசி பலன்", "தமிழக மேஷம் ராசியினருக்கான வார பலன்கள்",
+                      "சென்னை திரைப்படத்தால் பிரபலமான பாறை", "சென்னையின் வரலாறு"):
+            with self.subTest(blocked=title):
+                self.assertFalse(livewire.relevant(title))
+        for title in ("தமிழக பயிர்க்கடன் தள்ளுபடி", "கோவை சாக்கடை கால்வாய் பணிகள்",
+                      "தமிழகத்தில் வரலாறு காணாத வறட்சி", "ராசிபுரம் அருகே விபத்து"):
+            with self.subTest(kept=title):
+                self.assertTrue(livewire.relevant(title))
+
+    def test_places_with_case_endings(self):
+        for title in ("சேலத்தில் விபத்து", "பெரம்பூரில் புதிய மருத்துவமனை", "கடலூரில் கனமழை",
+                      "செங்கல்பட்டில் விபத்து", "ஊட்டியில் உறைபனி"):
+            with self.subTest(title=title):
+                self.assertTrue(livewire.relevant(title))
+        self.assertFalse(livewire.relevant("குழந்தைக்கு உணவு ஊட்டிய பெண்"))
+
+    def test_edition_places_are_covered(self):
+        page = (feeds.ROOT / "tn-ta/index.html").read_text(encoding="utf-8")
+        for name in ("WIRE_DISTRICTS_TA", "WIRE_STRONG_TA"):
+            block = page.split("var " + name, 1)[1].split(";\n", 1)[0]
+            for place in re.findall('"([^"]+)"', block):
+                with self.subTest(place=place):
+                    self.assertTrue(livewire.TN.search(place))
 
     def test_snapshot_indexes_and_published_files_untouched(self):
         with tempfile.TemporaryDirectory() as tmp:
