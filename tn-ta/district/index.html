@@ -187,25 +187,19 @@ h1.masthead{margin:2px 0 0;line-height:1}
 .lw-chev{position:absolute;right:4px;top:50%;transform:translateY(-50%);
   color:#cf142b;font-size:22px;font-weight:700;line-height:1}
 .lw-btn:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
-/* Pagination: two sets of five. Range on the left, prev/next
-   arrows and numbered page buttons (44px targets) on the
-   right; shown only when there are more than five items. */
-.lw-pager{display:flex;align-items:center;gap:6px;min-width:0;
-  padding:8px 14px 12px;border-top:1px solid #efe8d8}
+/* Match the main edition's centered Live Wire ranges. */
+.lw-pager{display:flex;align-items:center;justify-content:center;gap:6px;
+  padding:8px 14px 10px;border-top:1px solid #efe8d8;
+  font-family:"Noto Sans Tamil","Segoe UI",system-ui,sans-serif}
 .lw-pager[hidden]{display:none}
-.lw-range{margin-right:auto;white-space:nowrap;color:var(--muted);
-  font-family:"Noto Sans Tamil",system-ui,sans-serif;
-  font-size:12.5px;font-weight:700}
-.lw-page-btn{flex:none;min-width:44px;height:44px;padding:0 10px;
-  border:1.5px solid var(--line);border-radius:0;background:#fff;
-  color:var(--ink);font-family:"Noto Sans Tamil",system-ui,sans-serif;
-  font-weight:800;font-size:15px;line-height:1;cursor:pointer}
-.lw-page-arrow{font-size:22px;padding:0 6px}
+.lw-page-btn{min-height:44px;min-width:44px;padding:8px 16px;border-radius:999px;
+  border:1.5px solid var(--line);background:#fff;color:var(--ink);font:inherit;
+  font-weight:800;font-size:14.5px;cursor:pointer;
+  -webkit-tap-highlight-color:transparent}
+.lw-page-btn.arrow{padding:8px 0;font-size:20px;line-height:1;color:#a31621;
+  border-color:#e3b7ba}
 .lw-page-btn.on{background:#cf142b;border-color:#cf142b;color:#fff}
-.lw-page-btn:hover,.lw-page-btn:focus-visible{border-color:#cf142b;color:#a31621}
-.lw-page-btn.on:hover,.lw-page-btn.on:focus-visible{color:#fff}
 .lw-page-btn:disabled{opacity:.35;cursor:default}
-.lw-page-btn:disabled:hover{border-color:var(--line);color:var(--ink)}
 .lw-page-btn:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 /* News bubble: bottom sheet on phones, floating bubble on
    wider screens (same as main). */
@@ -237,6 +231,8 @@ h1.masthead{margin:2px 0 0;line-height:1}
 .lw-summary{margin:12px 0 0;font-size:16.5px;line-height:1.68;color:#2c2c2c;
   overflow-wrap:break-word}
 .lw-summary-empty{color:var(--muted);font-size:15px}
+.lw-original{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;
+  font-size:14px;font-weight:700;color:var(--red);text-underline-offset:3px}
 .lw-sheet-foot{display:flex;align-items:center;gap:8px;margin-top:18px;
   padding-top:14px;border-top:1px solid #efe8d8}
 .lw-nav{flex:none;min-height:44px;padding:8px 16px;border-radius:999px;
@@ -247,9 +243,9 @@ h1.masthead{margin:2px 0 0;line-height:1}
 .lw-nav:disabled{opacity:.35;cursor:default}
 .lw-nav:focus-visible,.lw-close:focus-visible{outline:2px solid var(--red);
   outline-offset:2px}
-.lw-dots{display:flex;align-items:center;gap:3px;margin:0 auto;min-width:0}
-.lw-dots i{width:5px;height:5px;border-radius:999px;background:#ddd6c6;flex:none}
-.lw-dots i.on{width:12px;background:#cf142b}
+.lw-dots{display:flex;align-items:center;gap:4px;margin:0 auto;min-width:0}
+.lw-dots i{width:6px;height:6px;border-radius:999px;background:#ddd6c6;flex:none}
+.lw-dots i.on{width:14px;background:#cf142b}
 .lw-count{flex:none;font-size:13px;color:var(--muted);font-weight:700;
   white-space:nowrap}
 @media(min-width:641px){
@@ -274,11 +270,13 @@ h1.masthead{margin:2px 0 0;line-height:1}
   .lw-sheet h3{font-size:20px}
   .lw-summary{font-size:16px}
   .lw-nav{padding:8px 11px;font-size:13.5px}
-  .lw-pager{padding:8px 12px 10px}
-  .lw-range{font-size:12px}
-  .lw-dots{gap:2px}
-  .lw-dots i{width:4px;height:4px}
-  .lw-dots i.on{width:10px}
+  .lw-pager{padding:7px 12px 9px}
+  .lw-dots{display:none}
+  .lw-count{margin:0 auto}
+}
+@media(max-width:360px){
+  .lw-sheet-foot{gap:4px}
+  .lw-nav{padding-inline:6px}
 }
 @media(prefers-reduced-motion:reduce){
   .lw-live i,.lw-item,.lw-item.lw-first .lw-node{animation:none}
@@ -299,6 +297,13 @@ h1.masthead{margin:2px 0 0;line-height:1}
 .dist-tag{display:inline-flex;align-items:center;gap:5px;color:var(--red);font-weight:800;
   max-width:100%;overflow-wrap:anywhere}
 .dist-tag svg{flex:none}
+a.dist-tag,.district-directory{text-underline-offset:3px;text-decoration-thickness:1px}
+a.dist-tag{min-height:32px;margin-block:-4px;scroll-margin-top:60px}
+@media (pointer:coarse){
+  a.dist-tag{min-height:44px;margin-block:-7px}
+}
+a.dist-tag:hover,.district-directory:hover{text-decoration-thickness:2px}
+a.dist-tag:focus-visible,.district-directory:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 .cat{color:var(--muted);font-weight:700}
 .cat::before{content:"·";margin-right:8px;color:var(--hair)}
 .card h3{font-family:"Noto Serif Tamil",serif;font-weight:700;font-size:1.16rem;
@@ -339,6 +344,8 @@ footer .end .ic{width:14px;height:14px;vertical-align:-2px}
   min-height:42px;background:#fff}
 .footer-main a:hover,.footer-main a:focus-visible{background:#eef4fb}
 .footer-main .ic{color:#0b6bcb}
+.district-directory{display:inline-flex;align-items:center;gap:6px;min-height:44px;
+  color:var(--red);font-family:"Noto Sans Tamil",system-ui,sans-serif;font-weight:600}
 
 /* Direction picker sheet — same square boxes and serif
    headings as the body; centred column on wide screens.
@@ -360,20 +367,28 @@ footer .end .ic{width:14px;height:14px;vertical-align:-2px}
 #directionList{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;
   -webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:12px;
   padding:2px 18px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-.dir{flex:none;border:1.5px solid var(--line);background:#fff;text-align:left;border-radius:0;padding:14px 16px;
-  display:block;width:100%;min-width:0;color:var(--ink)}
-.dir .drow{display:flex;align-items:center;gap:8px;min-width:0}
+.dir-group{flex:none;border:1.5px solid var(--line);background:#fff;min-width:0}
+.dir{display:flex;align-items:center;gap:8px;width:100%;padding:10px 14px;
+  border:0;background:transparent;color:var(--ink);text-align:left}
 .dir .dname{font-family:"Noto Serif Tamil",serif;font-size:20px;line-height:1.35;font-weight:800;white-space:nowrap}
 .dir .dcount{margin-left:auto;font-family:"Noto Sans Tamil",system-ui,sans-serif;font-size:12.5px;font-weight:700;
   color:#fff;background:var(--ink);padding:3px 8px;white-space:nowrap;flex:none}
-.dir .dlist{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.dir .dchip{font-family:"Noto Sans Tamil",system-ui,sans-serif;font-size:14px;font-weight:600;
+.dir .chev{color:var(--red);font:700 22px/1 system-ui}
+.dlist{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 14px}
+.dchip{display:inline-flex;align-items:center;gap:5px;min-height:36px;max-width:100%;
+  font-family:"Noto Sans Tamil",system-ui,sans-serif;font-size:14px;font-weight:600;
   line-height:1.45;color:#453e30;background:#faf8f2;border:1px solid var(--line);
-  padding:4px 9px;white-space:nowrap}
-.dir.on{border-color:var(--red);background:#fdf3f3}
-.dir.on .dname{color:var(--red)}
-.dir.on .dchip{background:#fff;border-color:#e3b7ba}
-.dir:active{background:#faf3e3}
+  padding:4px 9px;text-decoration:none;overflow-wrap:anywhere}
+.dchip span{color:var(--red)}
+.dir-group.on{border-color:var(--red);background:#fdf3f3}
+.dir-group.on .dname{color:var(--red)}
+.dir-group.on .dchip{background:#fff;border-color:#e3b7ba}
+.dir:hover,.dir:active{background:#faf3e3}
+.dir-group a.dchip:hover{color:var(--red);border-color:currentColor}
+.dir:focus-visible,.dchip:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+@media (pointer:coarse),(max-width:640px){
+  .dchip{min-height:44px}
+}
 @media(max-width:640px){
   #sheet{top:0;height:100vh;height:100dvh;max-height:none;max-width:none;border-top:0}
   #sheet .head{padding:calc(14px + env(safe-area-inset-top,0px)) 16px 6px;gap:8px}
@@ -381,9 +396,50 @@ footer .end .ic{width:14px;height:14px;vertical-align:-2px}
   #sheet .head span{display:none}
   #sheet .hint{padding:0 16px 12px;font-size:14.5px}
   #directionList{gap:12px;padding:2px 16px calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-  .dir{padding:14px}
+  .dir{padding-inline:10px}
   .dir .dname{font-size:21px}
-  .dir .dchip{font-size:14.5px;padding:4px 9px}
+  .dlist{padding:0 10px 10px}
+  .dchip{font-size:14.5px}
+}
+
+/* Desktop only. Match the main edition's header and navigation gutter. */
+@media screen and (min-width:1200px){
+  :root{--edition-width:1440px;--edition-gap:18px}
+  .wrap,.ms-mini-in{max-width:var(--edition-width);padding-inline:72px}
+  .ms-fab{right:max(12px,calc((100% - var(--edition-width))/2 + 12px))}
+  .topline{grid-template-columns:1fr auto 1fr}
+
+  /* Split the first row of news 7:5, then show three cards per row. */
+  .wrap{
+    display:grid;gap:var(--edition-gap);
+    grid-template-columns:repeat(12,minmax(0,1fr));
+    grid-template-rows:auto auto auto [feature] auto;
+  }
+  .topline,.masthead-row,.selrow,footer{grid-column:1/-1}
+  .masthead-row,.selrow{margin:0}
+  #livewire{
+    grid-row:feature;grid-column:8/-1;margin:0;
+    display:flex;flex-direction:column}
+  .lw-head h2{white-space:normal}
+  .lw-head-line{display:block}
+  .lw-pager{margin-top:auto;flex-wrap:wrap}
+  #cards{display:contents}
+  .card{grid-column:span 4;padding:var(--edition-gap)}
+  #cards .card.lead{
+    grid-row:feature;grid-column:1/8;
+    padding:calc(var(--edition-gap) + 6px);border-top:3px solid var(--ink)}
+  .card.lead h3{font-size:1.9rem;text-wrap:balance;margin:14px 0}
+  .card.lead p{font-size:1.125rem;line-height:1.75}
+  .card.lead ul{margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+  .card.lead li{font-size:1rem;line-height:1.65}
+  footer{margin-top:12px}
+}
+
+@media screen and (min-width:1600px){
+  :root{--edition-width:1600px;--edition-gap:24px}
+  .card.lead h3{font-size:2rem}
+  .card h3{font-size:1.3rem}
+  .card p{font-size:1.06rem}
 }
 
 </style>
@@ -449,19 +505,22 @@ footer .end .ic{width:14px;height:14px;vertical-align:-2px}
   <footer>
     <p><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="14" height="14" rx="1.5"/><path d="M17.5 9.5h1a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-1M7 9h7M7 12.5h7M7 16h4.5"/></svg> <strong>iNEWS</strong> · மாவட்டப் பதிப்பு · <span id="footerDate">செவ்வாய், 29 டிசம்பர் 2026 (மார்கழி 14, பராபவ ஆண்டு)</span></p>
     <p class="footer-main"><a href="../"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.5S5 15.6 5 9.8A7 7 0 0 1 19 9.8C19 15.6 12 21.5 12 21.5Z"/><circle cx="12" cy="9.8" r="2.6"/></svg>தமிழ்நாடு செய்திகள் →</a></p>
+    <a class="district-directory" href="https://lokbhavan.tn.gov.in/districts-of-tamil-nadu/"
+       target="_blank" rel="noopener noreferrer"
+       aria-label="38 மாவட்டங்களின் அரசு இணையதளங்கள் (புதிய தாவலில் திறக்கும்)">38 மாவட்டங்களின் அரசு இணையதளங்கள் <span aria-hidden="true">↗</span></a>
     <p class="end"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8L3.5 9.6l5.9-.8Z"/></svg> இதழ் நிறைவு <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8L3.5 9.6l5.9-.8Z"/></svg></p>
   </footer>
 </main>
 
 <!-- Direction picker -->
-<div id="sheetWrap" role="dialog" aria-modal="true" aria-label="திசை தேர்வு">
+<div id="sheetWrap" role="dialog" aria-modal="true" aria-label="திசை தேர்வு" aria-describedby="directionHint">
   <div id="backdrop"></div>
   <div id="sheet">
     <div class="head">
       <h2>மாவட்ட செய்திகள்</h2><span>5 திசைகள்</span>
       <button id="closeSel" aria-label="மூடு">✕</button>
     </div>
-    <div class="hint">திசையைத் தேர்வு செய்யவும். அந்தத் திசையில் உள்ள மாவட்டங்கள் ஒவ்வொரு திசையின் கீழும் காட்டப்படும்.</div>
+    <div class="hint" id="directionHint">செய்திகளைப் படிக்கத் திசையைத் தேர்வு செய்யவும். மாவட்டப் பெயரைத் தேர்வு செய்தால் அதன் அரசு இணையதளம் புதிய தாவலில் திறக்கும்.</div>
     <div id="directionList"></div>
   </div>
 </div>
@@ -579,6 +638,50 @@ var DIRECTIONS = [
  {id:"central", name:"மத்திய", districts:["கள்ளக்குறிச்சி","அரியலூர்","பெரம்பலூர்","கரூர்","திருச்சிராப்பள்ளி","திண்டுக்கல்","புதுக்கோட்டை"]}
 ];
 var DIR = {}; DIRECTIONS.forEach(function(d){ DIR[d.id] = d; });
+
+/* Official sites from https://lokbhavan.tn.gov.in/districts-of-tamil-nadu/ */
+var DISTRICT_SITES = {
+  "அரியலூர்": "https://ariyalur.nic.in/",
+  "செங்கல்பட்டு": "https://chengalpattu.nic.in/",
+  "சென்னை": "https://chennai.nic.in/",
+  "கோயம்புத்தூர்": "https://coimbatore.nic.in/",
+  "கடலூர்": "https://cuddalore.nic.in/",
+  "தருமபுரி": "https://dharmapuri.nic.in/",
+  "திண்டுக்கல்": "https://dindigul.nic.in/",
+  "ஈரோடு": "https://erode.nic.in/",
+  "கள்ளக்குறிச்சி": "https://kallakurichi.nic.in/",
+  "காஞ்சிபுரம்": "https://kancheepuram.nic.in/",
+  "கரூர்": "https://karur.nic.in/",
+  "கிருஷ்ணகிரி": "https://krishnagiri.nic.in/",
+  "மதுரை": "https://madurai.nic.in/",
+  "மயிலாடுதுறை": "https://mayiladuthurai.nic.in/",
+  "நாகப்பட்டினம்": "https://nagapattinam.nic.in/",
+  "கன்னியாகுமரி": "https://kanniyakumari.nic.in/",
+  "நாமக்கல்": "https://namakkal.nic.in/",
+  "பெரம்பலூர்": "https://perambalur.nic.in/",
+  "புதுக்கோட்டை": "https://pudukkottai.nic.in/",
+  "இராமநாதபுரம்": "https://ramanathapuram.nic.in/",
+  "இராணிப்பேட்டை": "https://ranipet.nic.in/",
+  "சேலம்": "https://salem.nic.in/",
+  "சிவகங்கை": "https://sivaganga.nic.in/",
+  "தென்காசி": "https://tenkasi.nic.in/",
+  "தஞ்சாவூர்": "https://thanjavur.nic.in/",
+  "தேனி": "https://theni.nic.in/",
+  "திருவள்ளூர்": "https://tiruvallur.nic.in/",
+  "திருவாரூர்": "https://tiruvarur.nic.in/",
+  "தூத்துக்குடி": "https://thoothukudi.nic.in/",
+  "திருச்சிராப்பள்ளி": "https://tiruchirappalli.nic.in/",
+  "திருநெல்வேலி": "https://tirunelveli.nic.in/",
+  "திருப்பத்தூர்": "https://tirupathur.nic.in/",
+  "திருப்பூர்": "https://tiruppur.nic.in/",
+  "திருவண்ணாமலை": "https://tiruvannamalai.nic.in/",
+  "நீலகிரி": "https://nilgiris.nic.in/",
+  "வேலூர்": "https://vellore.nic.in/",
+  "விழுப்புரம்": "https://viluppuram.nic.in/",
+  "விருதுநகர்": "https://virudhunagar.nic.in/"
+};
+/* The direction picker and story cards use different spellings. */
+DISTRICT_SITES["மயிலாடுத்துறை"] = DISTRICT_SITES["மயிலாடுதுறை"];
 
 /* 29 Dec 2026 district edition: 75 verified cards, 15 per direction. */
 var DATA = {
@@ -1499,16 +1602,30 @@ var $ = function(id){ return document.getElementById(id); };
 function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;"); }
 var PIN = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>';
 
+function districtTag(name, inPicker){
+  var url = DISTRICT_SITES[name];
+  var css = inPicker ? "dchip" : "dist-tag";
+  var text = (inPicker ? "" : PIN) + esc(name);
+  if (typeof url !== "string") return '<span class="' + css + '">' + text + '</span>';
+  var label = esc(name) + ' மாவட்டத்தின் அதிகாரப்பூர்வ இணையதளம் (புதிய தாவலில் திறக்கும்)';
+  return '<a class="' + css + '" href="' + url + '" target="_blank" rel="noopener noreferrer"'
+    + ' aria-label="' + label + '" title="' + label + '">' + text
+    + '<span aria-hidden="true">↗</span></a>';
+}
+
 function renderDirectionList(){
   $("directionList").innerHTML = DIRECTIONS.map(function(d){
-    return '<button class="dir'+(d.id===current?" on":"")+'" data-id="'+d.id+'">'
-      + '<span class="drow"><span class="dname">'+esc(d.name)+'</span>'
-      + '<span class="dcount">'+DATA[d.id].length+' செய்திகள்</span></span>'
-      + '<span class="dlist">'+d.districts.map(function(name){
-          return '<span class="dchip">'+esc(name)+"</span>";
-        }).join("")+"</span></button>";
+    var active = d.id === current;
+    return '<div class="dir-group'+(active?" on":"")+'">'
+      + '<button type="button" class="dir" data-id="'+d.id+'" aria-current="'+active+'">'
+      + '<span class="dname">'+esc(d.name)+'</span>'
+      + '<span class="dcount">'+DATA[d.id].length+' செய்திகள்</span>'
+      + '<span class="chev" aria-hidden="true">›</span></button>'
+      + '<div class="dlist">'+d.districts.map(function(name){
+          return districtTag(name, true);
+        }).join("")+"</div></div>";
   }).join("");
-  Array.prototype.forEach.call($("directionList").children,function(b){
+  $("directionList").querySelectorAll("button.dir").forEach(function(b){
     b.onclick=function(){ closeSheet(); selectDirection(b.getAttribute("data-id"),true); };
   });
 }
@@ -1567,6 +1684,7 @@ function wireEnRe(words){
   return new RegExp("\\b(?:" + words.map(wireEscRe).join("|") + ")\\b", "i");
 }
 var WIRE_TN_SOURCES = {
+  "GoogleNewsTNStateTA":1, "GoogleNewsTNCitiesTA":1,
   "GoogleNewsTN":1, "HinduTN":1, "DinamalarGN":1,
   "HinduTamilGN":1, "News18TamilGN":1
 };
@@ -1826,7 +1944,7 @@ function cleanSummary(raw, title){
   var ta = (s.match(/[\u0B80-\u0BFF]/g) || []).length;
   var en = (s.match(/[A-Za-z]/g) || []).length;
   if (ta < 20 || ta <= en) return ""; /* Tamil only, real summary */
-  var sentences = s.match(/[^.!?…]+[.!?…]+["”']?/g) || [s];
+  var sentences = s.replace(/([.!?…])\s+(?=[^\d\s])/g, "$1\n").split("\n");
   var out = "";
   for (var i = 0; i < sentences.length && i < 5; i++) {
     var next = (out + " " + sentences[i].trim()).trim();
@@ -1875,18 +1993,17 @@ function wireItem(raw){
   title = wireTamilTitle(title); /* English discarded */
   if (!title) return null;
   if (!wireRelevant(title, raw.source)) return null;
-  var summary = cleanSummary(
-    raw.summary || raw.brief || raw.description || raw.excerpt || raw.body || "",
-    title);
+  var summary = cleanSummary(raw.summary || raw.brief || raw.description || raw.excerpt || raw.body || "", title);
+  var link = !summary && /^https?:\/\/[^/\s]/i.test(raw.link || "") ? raw.link : "";
   var district = wireDistrictLabel(raw, title + " " + summary);
-  return { title: title, summary: summary, ts: ts,
+  return { title: title, link: link, summary: summary, ts: ts,
            id: raw.id || title, district: district,
            dirs: wireDirectionsOf(title + " " + summary) };
 }
 
 function wireSignature(items){
   return items.map(function(x){
-    return x.id + "@" + x.ts + ":" + (x.summary ? x.summary.length : 0);
+    return x.id + "@" + x.ts + ":" + JSON.stringify([x.title, x.summary, x.link]);
   }).join("|");
 }
 /* Pick the district wire from the parsed feed: newest
@@ -1911,7 +2028,7 @@ function pickWireItems(){
 function renderLiveWire(){
   if (wireItems === null) {
     $("lwList").innerHTML = '<li class="lw-empty">நேரடிச் செய்திகள் ஏற்றப்படுகிறது…</li>';
-    renderWirePager(0, 0, 0);
+    renderWirePager(0);
     return;
   }
   if (!wireItems.length) {
@@ -1922,7 +2039,7 @@ function renderLiveWire(){
         : "மாவட்ட நேரடிச் செய்திகள் இப்போது கிடைக்கவில்லை.")
       + '<button type="button" class="lw-retry" id="lwRetry">மீண்டும் முயற்சி</button></li>';
     $("lwRetry").onclick = function(){ refreshLiveWire(true); };
-    renderWirePager(0, 0, 0);
+    renderWirePager(0);
     return;
   }
   /* one set of five at a time; a feed refresh keeps the
@@ -1953,33 +2070,28 @@ function renderLiveWire(){
       openWireBubble(parseInt(b.getAttribute("data-wire"), 10), b);
     };
   });
-  renderWirePager(wireItems.length, start, end);
+  renderWirePager(wireItems.length);
 }
-/* Pagination controls under the list: range (e.g. 6–10 / 10),
-   prev/next arrows and numbered pages. Hidden when the wire
-   fits on one page of five. */
-function renderWirePager(total, start, end){
+/* Label each page with the actual range available in the district feed. */
+function renderWirePager(total){
   var pager = $("lwPager");
   if (!pager) return;
   var pages = Math.ceil(total / WIRE_PAGE_SIZE);
   if (pages < 2) { pager.hidden = true; pager.innerHTML = ""; return; }
   pager.hidden = false;
-  var html = '<span class="lw-range" aria-label="செய்திகள் '
-    + (start + 1) + " முதல் " + end + " வரை, மொத்தம் " + total + '">'
-    + (start + 1) + "–" + end + " / " + total + "</span>"
-    + '<button type="button" class="lw-page-btn lw-page-arrow" data-lw-step="-1"'
+  var html = '<button type="button" class="lw-page-btn arrow" data-lw-step="-1"'
     + (wirePage <= 0 ? " disabled" : "")
     + ' aria-label="முந்தைய ஐந்து செய்திகள்">‹</button>';
   for (var p = 0; p < pages; p++) {
+    var from = p * WIRE_PAGE_SIZE + 1;
+    var to = Math.min(total, (p + 1) * WIRE_PAGE_SIZE);
     html += '<button type="button" class="lw-page-btn'
       + (p === wirePage ? " on" : "") + '" data-lw-page="' + p + '"'
-      + ' aria-label="பக்கம் ' + (p + 1) + ": செய்திகள் "
-      + (p * WIRE_PAGE_SIZE + 1) + " முதல் "
-      + Math.min(total, (p + 1) * WIRE_PAGE_SIZE) + ' வரை"'
       + (p === wirePage ? ' aria-current="page"' : "")
-      + ">" + (p + 1) + "</button>";
+      + ' aria-label="செய்திகள் ' + from + " முதல் " + to + ' வரை">'
+      + from + "–" + to + "</button>";
   }
-  html += '<button type="button" class="lw-page-btn lw-page-arrow" data-lw-step="1"'
+  html += '<button type="button" class="lw-page-btn arrow" data-lw-step="1"'
     + (wirePage >= pages - 1 ? " disabled" : "")
     + ' aria-label="அடுத்த ஐந்து செய்திகள்">›</button>';
   pager.innerHTML = html;
@@ -2068,7 +2180,7 @@ function renderWireBubble(){
   var c = wireItems && wireItems[wireSheetIdx];
   if (!c || !wireSheetEl) return;
   wireSheetSig = c.id + ":" + wireSheetIdx + "/" + wireItems.length + ":" +
-                 (c.summary ? c.summary.length : 0);
+                 JSON.stringify([c.title, c.summary, c.link]);
   var dots = wireItems.map(function(_, j){
     return '<i class="' + (j === wireSheetIdx ? "on" : "") + '"></i>';
   }).join("");
@@ -2086,7 +2198,9 @@ function renderWireBubble(){
     + (c.summary
         ? '<p class="lw-summary">' + esc(c.summary) + "</p>"
         : '<p class="lw-summary lw-summary-empty">'
-          + "இந்தச் செய்தியின் சுருக்கம் இன்னும் வரவில்லை.</p>")
+          + "இந்தச் செய்திக்குக் கூடுதல் விவரங்கள் கிடைக்கவில்லை.</p>")
+    + (c.link ? '<a class="lw-original" href="' + esc(c.link)
+       + '" target="_blank" rel="noopener noreferrer">முழுச் செய்தியைப் படிக்க ↗</a>' : "")
     + '<div class="lw-sheet-foot">'
     + '<button type="button" class="lw-nav prev"'
     + (wireSheetIdx <= 0 ? " disabled" : "")
@@ -2144,7 +2258,7 @@ function syncWireBubble(){
   ensureWirePageFor(idx);
   var c = wireItems[idx];
   var sig = c.id + ":" + idx + "/" + wireItems.length + ":" +
-            (c.summary ? c.summary.length : 0);
+            JSON.stringify([c.title, c.summary, c.link]);
   if (sig !== wireSheetSig) renderWireBubble();
 }
 function tickWireAgo(){
@@ -2173,6 +2287,9 @@ var WIRE_SOURCES_URLS = [
   "../district-livewire.json",
   "./district-livewire.json"
 ];
+if (location.hostname !== 'sak-world.github.io') {
+  WIRE_SOURCES_URLS = ["../district-livewire.json", "./district-livewire.json"];
+}
 function loadWireFrom(i, anyLoaded){
   if (i >= WIRE_SOURCES_URLS.length) {
     wireFetching = false;
@@ -2239,7 +2356,7 @@ function selectDirection(id, scroll){
   $("cards").innerHTML = cards.map(function(c,i){
     return '<article class="card'+(i===0?" lead":"")+'" data-district="'+esc(c.district)+'" data-idx="'+i+'">'
       + '<div class="meta"><span class="num">'+(i+1)+'</span>'
-      + '<span class="dist-tag">'+PIN+esc(c.district)+'</span>'
+      + districtTag(c.district)
       + '<span class="cat">'+esc(c.cat)+'</span>'
       + "</div>"
       + "<h3>"+esc(c.head)+"</h3><p>"+esc(c.body)+"</p>"
@@ -2263,6 +2380,15 @@ function closeSheet(){ if(!$("sheetWrap").classList.contains("open")) return; $(
 $("openSel").onclick = openSheet;
 $("closeSel").onclick = closeSheet;
 $("backdrop").onclick = closeSheet;
+$("sheetWrap").addEventListener("keydown",function(e){
+  if(e.key !== "Tab") return;
+  var controls = this.querySelectorAll("button, a[href]");
+  var first = controls[0], last = controls[controls.length - 1];
+  if(e.target === (e.shiftKey ? first : last)){
+    e.preventDefault();
+    (e.shiftKey ? last : first).focus();
+  }
+});
 document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeSheet(); });
 
 /* Medium-style scrolling, same as main edition: progress bar,
