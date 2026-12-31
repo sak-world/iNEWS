@@ -40,7 +40,8 @@
       let status = '<span class="muted">No run yet</span>';
       if (result?.error) {
         const message = result.error === "HTTP 429" ? "Rate limited (HTTP 429)" : result.error;
-        status = '<span class="danger">' + esc(message) + '</span>';
+        status = '<span class="danger">' + esc(message) + '</span>' +
+          (result.reused ? '<small>Reusing ' + result.reused + ' recent stories</small>' : '');
       }
       else if (result) status = '<b>' + result.count + ' stories</b><small>Newest ' + fmtTime(result.newest) + ' IST</small>';
       const domain = new URL(f.url).hostname;

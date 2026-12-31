@@ -1,6 +1,7 @@
 import json
 import re
 import tempfile
+import time
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -46,6 +47,7 @@ class FeedTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 feeds.parse_rss(data, "Example")
 
+    @patch("collect.PAUSE", 0)
     @patch("feeds.download", side_effect=[rss(), rss(), b"<broken"])
     def test_disabled_feeds_errors_and_duplicate_preference(self, download):
         pool = collect.collect([source("General", livewire=False), source("Off", enabled=False),
@@ -65,6 +67,48 @@ class FeedTests(unittest.TestCase):
         write.assert_not_called()
 
 
+@patch("collect.time.sleep")
+class BusySiteTests(unittest.TestCase):
+    def test_retry_once_then_succeed(self, sleep):
+        with patch("feeds.download", side_effect=[feeds.Busy(429, "5"), rss()]):
+            pool = collect.collect([source("Google")])
+        self.assertEqual(pool["feeds"][0]["count"], 1)
+        self.assertIn(5, [call.args[0] for call in sleep.call_args_list])
+
+    def test_no_retry_when_asked_to_wait_too_long(self, sleep):
+        with patch("feeds.download", side_effect=[feeds.Busy(429, "3600")]) as download, \
+                patch("collect.recent_stories", return_value=[]):
+            collect.collect([source("Google")])
+        self.assertEqual(download.call_count, 1)
+
+    def test_stop_retrying_a_site_that_keeps_refusing(self, sleep):
+        with patch("feeds.download", side_effect=feeds.Busy(429, None)) as download, \
+                patch("collect.recent_stories", return_value=[]):
+            collect.collect([source("One"), source("Two")])
+        self.assertEqual(download.call_count, 3)
+
+    def test_reuse_only_recent_stories_from_the_same_feed(self, sleep):
+        now = int(time.time())
+        rows = [["Google", now - 3600, "சென்னை செய்தி", "https://example.org/1"],
+                ["Google", now - 7 * 3600, "பழைய செய்தி", "https://example.org/2"],
+                ["Other", now - 60, "வேறு செய்தி", "https://example.org/3"]]
+        with tempfile.TemporaryDirectory() as tmp:
+            snapshot = Path(tmp) / "snapshot.json"
+            snapshot.write_text(json.dumps({"rows": rows}))
+            with patch("collect.SNAPSHOT", snapshot), \
+                    patch("feeds.download", side_effect=feeds.Busy(429, "3600")):
+                pool = collect.collect([source("Google")])
+                self.assertEqual([x["title"] for x in pool["items"]], ["சென்னை செய்தி"])
+                self.assertEqual(feeds.published(pool["items"][0]), now - 3600)
+                self.assertEqual(pool["feeds"][0]["error"], "HTTP 429")
+                self.assertEqual(pool["feeds"][0]["reused"], 1)
+                # Every feed failed, so the old snapshot must stay in place.
+                with patch("collect.load_feeds", return_value=[source("Google")]), \
+                        patch("collect.write_json") as write, self.assertRaises(ValueError):
+                    collect.collect_pool()
+                write.assert_not_called()
+
+
 class PublicationTests(unittest.TestCase):
     def setUp(self):
         self.item = feeds.parse_rss(rss(), "TN")[0]
@@ -78,7 +122,7 @@ class PublicationTests(unittest.TestCase):
                         {"published": "Thu, 31 Dec 2026 00:30:00 GMT"}):
             self.pool["items"].append({**self.item, **changed})
         self.assertEqual(livewire.select(self.pool), [self.item])
-        self.pool["items"] += [{**self.item, "id": str(i), "published": "Wed, 30 Dec 2026 20:01:00 GMT"}
+        self.pool["items"] += [{**self.item, "id": str(i), "title": f"சென்னை செய்தி {i}", "published": "Wed, 30 Dec 2026 20:01:00 GMT"}
                                 for i in range(22)]
         self.assertEqual(len(livewire.select(self.pool)), 20)
         self.assertEqual(livewire.select(self.pool)[0], self.item)
@@ -96,6 +140,20 @@ class PublicationTests(unittest.TestCase):
                 ("மும்பை - சென்னை ரயில்", "https://example.org/a", True)):
             with self.subTest(title=title):
                 self.assertEqual(livewire.relevant(livewire.headline({"title": title, "link": link})), expected)
+
+    def test_tamil_nadu_feeds_need_no_place_but_still_block_topics(self):
+        title = "பள்ளி கட்டுமானப் பணி: தொழிலாளி உயிரிழப்பு"
+        self.assertTrue(livewire.relevant(title, "DailyThanthiTN"))
+        self.assertFalse(livewire.relevant(title, "GoogleNewsTN"))
+        self.assertFalse(livewire.relevant("இன்றைய ராசிபலன்", "HinduTamilTN"))
+        self.assertLessEqual(livewire.TN_ONLY, {f["id"] for f in feeds.load_feeds()})
+
+    def test_prefer_the_publisher_copy(self):
+        google = {**self.item, "id": "g", "title": self.item["title"] + " - Daily Thanthi",
+                  "link": "https://news.google.com/rss/articles/x"}
+        for items in ([google, self.item], [self.item, google]):
+            self.pool["items"] = items
+            self.assertEqual(livewire.select(self.pool), [self.item])
 
     def test_topics(self):
         for title in ("சென்னை இன்றைய ராசிபலன்", "சென்னை ராசி பலன்", "தமிழக மேஷம் ராசியினருக்கான வார பலன்கள்",

@@ -18,6 +18,16 @@ ROOT = Path(__file__).resolve().parents[1]
 CONFIG = ROOT / "collector/feeds.json"
 POOL = ROOT / "collector/pool.json"
 MAX_BYTES = 5 * 1024 * 1024
+# Publishers challenge clients that pretend to be a browser. Say what this is.
+USER_AGENT = "iNEWS-RSS-Reader/1.0"
+
+
+class Busy(ValueError):
+    """The server asked for fewer requests. retry_after is in seconds, if given."""
+
+    def __init__(self, status, retry_after):
+        super().__init__(f"HTTP {status}")
+        self.retry_after = int(retry_after) if (retry_after or "").isdigit() else None
 
 
 def write_json(path, data, *, indent=2):
@@ -92,11 +102,13 @@ def download(url):
                 target = parts.path or "/"
                 if parts.query:
                     target += "?" + parts.query
-                conn.request("GET", target, headers={"User-Agent": "Mozilla/5.0"})
+                conn.request("GET", target, headers={"User-Agent": USER_AGENT})
                 with conn.getresponse() as response:
                     if response.status in (301, 302, 303, 307, 308) and response.getheader("Location"):
                         url = urljoin(url, response.getheader("Location"))
                         continue
+                    if response.status in (429, 503):
+                        raise Busy(response.status, response.getheader("Retry-After"))
                     if response.status != 200:
                         raise ValueError(f"HTTP {response.status}")
                     data = response.read(MAX_BYTES + 1)

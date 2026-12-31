@@ -40,6 +40,12 @@ Run offline tests with `python3 -m unittest discover -s collector`.
   separate publisher (the Muse agent). Do not write those files here.
 - The snapshot contains feed results, headlines, links, publication times
   and candidate indexes. The full pool stays local.
+- Requests identify themselves as `iNEWS-RSS-Reader/1.0` and are spaced out per
+  site. A busy site (HTTP 429 or 503) gets one retry. If a feed still fails, its
+  stories from the last snapshot are reused for up to six hours. Admin DB shows
+  the error and the number reused.
+- Feeds listed in `TN_ONLY` in `collector/livewire.py` carry only Tamil Nadu
+  news. Their headlines skip the place check but not the topic filter.
 - If all feeds fail, the collection exits with an error and keeps the
   previous snapshot.
 - The workflow requests collection every 15 minutes. Only a run on the default
