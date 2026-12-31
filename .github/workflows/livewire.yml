@@ -27,7 +27,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python3 -m unittest discover -s collector
+      - run: python3 -m unittest discover -s collector/tests -t collector
       - name: Collect RSS and build Admin DB
         run: python3 collector/collect.py && python3 collector/livewire.py
       - name: Publish the Admin DB snapshot on the default branch

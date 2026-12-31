@@ -30,7 +30,7 @@ published files are public. No browser password or repository token is used.
 
 Run the same pipeline as the workflow with
 `python3 collector/collect.py && python3 collector/livewire.py`.
-Run offline tests with `python3 -m unittest discover -s collector`.
+Run offline tests with `python3 -m unittest discover -s collector/tests -t collector`.
 
 - Enabled feeds contribute to the deduplicated pool. The Live Wire option
   makes a feed eligible for Tamil news selection. The main edition applies
