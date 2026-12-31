@@ -49,7 +49,12 @@
       add(health, "strong", r.status).dataset.status = r.status;
       if (r.checked) add(health, "small", r.ms + " ms · " + date(r.checked));
       if (r.reason) add(health, "small", r.reason);
-      if (r.latest) {
+      if (r.latest && r.route === "regional") {
+        add(health, "small", "Newest · " + date(r.latest));
+        const metrics = add(row, "div", "");
+        add(metrics, "strong", r.matched + " district matches");
+        add(metrics, "small", r.fresh + " fresh of " + r.items + " · " + r.accepted + " accepted summaries");
+      } else if (r.latest) {
         add(health, "small", "Newest · " + date(r.latest));
         const metrics = add(row, "div", "");
         add(metrics, "strong", r.new + " new matches");
@@ -66,6 +71,34 @@
     select.value = saved;
     if (select.selectedIndex < 0) select.selectedIndex = 0;
   }
+  function editions(report) {
+    el("editionImpact").hidden = !report?.publishers;
+    if (!report?.publishers) return;
+    const districts = Object.values(report.districts);
+    const sum = field => districts.reduce((total,r) => total + r[field],0);
+    el("editionTime").textContent = date(report.generated) + " · " + districts.length +
+      " districts · Visible summaries " + sum("before") + " → " + sum("after") +
+      " of " + sum("visible") + " stories after collection";
+    const list = el("editionRows");
+    list.replaceChildren();
+    for (const [publisher, data] of Object.entries(report.publishers).sort((a,b) => b[1].unique - a[1].unique)) {
+      const btn = add(list, "button", "");
+      btn.type = "button";
+      add(btn, "strong", publisher);
+      add(btn, "span", data.read + "/" + data.pages + " pages read");
+      add(btn, "span", data.fresh + " fresh · " + data.accepted + " accepted");
+      add(btn, "span", data.matched + " district matches");
+      add(btn, "b", data.unique + " unique summaries");
+      btn.onclick = () => {
+        query.value = publisher;
+        group.value = "Regional editions";
+        filter.value = status.value = "";
+        page = 0;
+        draw();
+        query.focus();
+      };
+    }
+  }
   async function load() {
     loaded = true;
     el("reloadDirectory").disabled = true;
@@ -75,12 +108,15 @@
       const inventory = await response.json();
       const report = await fetch("feed-health.json", {cache:"no-store"})
         .then(r => r.ok ? r.json() : null).catch(() => null);
+      const regional = await fetch("regional-health.json", {cache:"no-store"})
+        .then(r => r.ok ? r.json() : null).catch(() => null);
+      editions(regional);
       rows = inventory.map(r => ({...r, status:r.kind === "reference" ? "Reference" : "Untested",
-        ...report?.results?.[r.id], ...(r.configured && !r.enabled ? {status:"Disabled"} : {})}));
+        ...report?.results?.[r.id], ...regional?.results?.[r.id], ...(r.configured && !r.enabled ? {status:"Disabled"} : {})}));
       rows.sort((a,b) => (b.new || 0) - (a.new || 0) || (b.fresh || 0) - (a.fresh || 0) ||
         Number(!!b.checked) - Number(!!a.checked));
       el("directoryTime").textContent = report ? "Read-only sample · " + date(report.generated) :
-        "Inventory only · No local health report available";
+        regional ? "Regional sample · " + date(regional.generated) : "Inventory only · No local health report available";
       const stats = el("directoryStats");
       stats.replaceChildren();
       for (const [label, test] of [["Configured sources",r => r.configured],

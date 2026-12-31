@@ -103,6 +103,12 @@ td{border:0;padding:2px 0}td.when small{display:inline;margin-left:6px}
     <button class="btn" id="reloadDirectory">Reload report</button>
   </div>
   <div class="stats" id="directoryStats"></div>
+  <section id="editionImpact" hidden aria-labelledby="editionTitle">
+    <h2 id="editionTitle">Regional editions</h2>
+    <p class="sub" id="editionTime"></p>
+    <div id="editionRows"></div>
+    <p class="sub">Unique summaries are new to the popup and disappear when this publisher is left out. Shared stories count toward overall coverage only. New summaries can replace older ones in the top 50, so unique counts can exceed the net increase. Select a publisher to see its listings.</p>
+  </section>
   <div class="controls">
     <input id="directoryQuery" type="search" aria-label="Search directory" placeholder="Publisher, district or ID">
     <select id="directoryGroup" aria-label="Category"><option value="">All categories</option></select>

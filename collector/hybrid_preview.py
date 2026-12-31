@@ -7,20 +7,19 @@ import json
 from pathlib import Path
 import re
 import time
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import urlsplit
 from xml.etree import ElementTree as ET
 
 from dev_server import Handler
-from district_descriptions import publisher_rows
+from district_descriptions import Descriptions, publisher_rows
+from district_rss import discover
+from district_places import PLACES, district_names, locality
 from summary_quality import candidate, candidates
-from district_news import clean, merge_history, normalize, popup_rows
-from district_publishers import (cards, dinamalar_cards, dinamalar_listing, district_cards,
+from district_news import merge_history, normalize, popup_rows, usable_summary
+from district_publishers import (dinamani, cards, dinamalar_cards, dinamalar_listing, district_cards,
                                  listing_url, page_data)
 from feeds import DISTRICTS, ROOT, download, feed_url, load_feeds, published
 
-PLACES = json.loads(Path(__file__).with_name("localities.json").read_text())
-AMBIGUOUS = set("Mettupalayam Sulur Chidambaram Palani Bhavani Bargur Melur Thirumangalam "
-                "Gudalur Attur Papanasam Cumbum Srirangam Arani".split())
 PILOT = "chengalpattu,dindigul,nilgiris,tirunelveli"
 
 
@@ -40,58 +39,6 @@ def subscriptions(data):
                 continue
             urls.add(url)
     return urls
-
-
-def district_names(feeds):
-    result = {}
-    for f in feeds:
-        if f["enabled"] and f["id"] in DISTRICTS:
-            d = DISTRICTS[f["id"]]
-            query = parse_qs(urlsplit(f["url"]).query)["q"][0]
-            result[d["slug"]] = [d["name"], *query.removesuffix(" when:1d").split(" OR ")]
-    return result
-
-
-def locality(text, slug, names, scoped=False):
-    text = re.sub(r"^\s*[஀-௿]+\s*[:：]\s*", "", text.replace("ா்", "ர்"))
-    for name in set(names):
-        if name.endswith("ம்"):
-            pattern = re.escape(name[:-2]) + "(?:ம்|த்தி[லன]்|த்தை|த்திற்கு)"
-        elif name.endswith(("ர்", "ல்")):
-            pattern = re.escape(name[:-1]) + "(?:்|ில்|ின்|ுக்கு|ை)"
-        elif name.endswith("டு"):
-            pattern = re.escape(name[:-2]) + "(?:டு|ட்டில்|ட்டின்|ட்டுக்கு|ட்டை)"
-        else:
-            pattern = re.escape(name) + "(?:யில்|யின்|யை|க்கு|யிலிருந்து)?"
-        if re.search(r"(?<![஀-௿])" + pattern + r"(?![஀-௿])", text):
-            return slug
-    for town, variants in PLACES.get(slug, {}).items():
-        if town in AMBIGUOUS and not scoped:
-            continue
-        if re.search(r"(?<![஀-௿])(?:" + variants + r")(?:ம்|த்தி[லன]்?|த்தை|யில்|யை|ல்|லில்|ன்|னை|ட்டு|ில்|ிற்கு|ுக்கு|க்கு|லிருந்து|யிலிருந்து|ருக்கு|லுக்கு)?(?![஀-௿])", text):
-            return town
-    return None
-
-
-def dinamani(html, path):
-    decoder = json.JSONDecoder()
-    for match in re.finditer(r'self\.__next_f\.push\(\[1,(")', html):
-        try:
-            chunk, _ = decoder.raw_decode(html, match.start(1))
-        except ValueError:
-            continue
-        for marker in re.finditer(r'"_raw":', chunk):
-            try:
-                obj, _ = decoder.raw_decode(chunk, marker.end())
-            except ValueError:
-                continue
-            if not isinstance(obj, dict):
-                continue
-            slug = "/" + str(obj.get("slug", ""))
-            stamp = obj.get("first-published-at") or obj.get("last-published-at")
-            if slug.startswith(path + "/") and isinstance(stamp, int):
-                yield dict(title=obj.get("headline"), summary=obj.get("subheadline"),
-                           stamp=stamp // 1000, link="https://www.dinamani.com" + slug)
 
 
 def approved_sources(feeds, extra):
@@ -164,12 +111,16 @@ def measure(rows):
 
 def preview(selected, feeds, urls, allowed):
     fresh, stats = collect(selected, feeds, urls, allowed)
+    return comparison({slug: list(items.values()) for slug, items in fresh.items()}, stats)
+
+
+def comparison(fresh, stats):
     results, report = {}, {}
     now = int(time.time())
-    for slug in selected:
+    for slug, stories in fresh.items():
         path = "/tn-ta/district/" + slug + ".json"
         baseline = json.loads((ROOT / path[1:]).read_text())
-        combined = merge_history(baseline, list(fresh[slug].values()), now, slug)
+        combined = merge_history(baseline, stories, now, slug) if stories else baseline
         results[path] = combined
         report[slug] = dict(before=measure(baseline), candidates=len(fresh[slug]), after=measure(combined))
     results["/report.json"] = dict(districts=report, sources=stats)
@@ -197,6 +148,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--opml", type=Path)
+    mode.add_argument("--direct", action="store_true", help="Sample the two enabled Tamil Nadu publisher feeds")
     mode.add_argument("--admin-only", action="store_true", help="Serve local reports without collecting")
     parser.add_argument("--districts", default=PILOT)
     parser.add_argument("--approve-url", action="append", default=[], help="Additional reviewed public RSS URL")
@@ -211,11 +163,16 @@ if __name__ == "__main__":
     selected = list(district_names(feeds)) if args.districts == "all" else args.districts.split(",")
     if set(selected) - district_names(feeds).keys():
         parser.error("Unknown or disabled district")
-    with args.opml.open("rb") as stream:
-        urls = subscriptions(stream.read(2**20 + 1))
-    approved = approved_sources(feeds, args.approve_url)
-    print(len(urls & approved.keys()), "configured subscriptions selected,", len(urls - approved.keys()), "unapproved")
     with ThreadingHTTPServer(("127.0.0.1", args.port), Preview) as server:
-        server.results = preview(selected, feeds, urls, approved)
-        print(server.results["/report.json"]["districts"], flush=True)
+        if args.direct:
+            keys = [key for key, d in DISTRICTS.items() if d["slug"] in selected]
+            reader = Descriptions(feeds, usable_summary)
+            server.results = comparison(*discover(reader, feeds, keys, {}, int(time.time())))
+        else:
+            with args.opml.open("rb") as stream:
+                urls = subscriptions(stream.read(2**20 + 1))
+            approved = approved_sources(feeds, args.approve_url)
+            print(len(urls & approved.keys()), "configured subscriptions selected,", len(urls - approved.keys()), "unapproved")
+            server.results = preview(selected, feeds, urls, approved)
+        print(server.results["/report.json"]["sources"], flush=True)
         server.serve_forever()

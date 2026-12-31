@@ -11,10 +11,10 @@ AMBIGUOUS = set("Mettupalayam Sulur Chidambaram Palani Bhavani Bargur Melur Thir
                 "Gudalur Attur Papanasam Cumbum Srirangam Arani".split())
 
 
-def district_names(feeds):
-    result = {}
+def district_names(feeds, *, include_disabled=False):
+    result = {d["slug"]: [d["name"]] for d in DISTRICTS.values()} if include_disabled else {}
     for f in feeds:
-        if f["enabled"] and f["id"] in DISTRICTS:
+        if (include_disabled or f["enabled"]) and f["id"] in DISTRICTS:
             d = DISTRICTS[f["id"]]
             query = parse_qs(urlsplit(f["url"]).query)["q"][0]
             result[d["slug"]] = [d["name"], *query.removesuffix(" when:1d").split(" OR ")]

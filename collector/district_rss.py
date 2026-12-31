@@ -4,18 +4,67 @@ from collections import Counter
 from pathlib import Path
 from http.client import HTTPException
 import json
+import re
 import time
 from xml.etree import ElementTree as ET
 
 from district_descriptions import publisher_rows
 from district_news import coverage, merge_history, popup_rows
 from district_places import district_names, locality
-from feeds import Busy, DISTRICTS, ROOT, download, load_feeds, published, write_json
+from feeds import Busy, DISTRICTS, ROOT, download, load_feeds, published, source_type, write_json
 from summary_quality import candidates
 
 from registry import read_registry, samayam_urls
 
 FAILURES = (ValueError, HTTPException, OSError, ET.ParseError, LookupError)
+
+
+STATEWIDE = ("DailyThanthiTN", "HinduTamilTN")
+
+
+def locations(story, names):
+    # Decide across all districts before filtering to the current rotation.
+    # A headline prefix such as "சென்னை:" is more specific than a byline.
+    title = story["title"].replace(":", " ").replace("：", " ")
+    hits = {slug for slug, aliases in names.items() if locality(title, slug, aliases)}
+    if hits:
+        return hits
+    lead = re.sub(r"^\s*[஀-௿]+\s*[:：]\s*", "", story["summary"])
+    if re.search(r"தமிழகம் முழுவதும்|தமிழ்நாடு முழுவதும்|மாநிலம் முழுவதும்", title + " " + lead):
+        return set()
+    # Later places often describe background events or an interview location.
+    opening = " ".join(lead.split()[:18])
+    hits = {slug for slug, aliases in names.items() if locality(opening, slug, aliases)}
+    return hits if len(hits) == 1 else set()
+
+
+def discover(reader, feeds, selection, pauses, now):
+    enabled = district_names(feeds)
+    names = district_names(feeds, include_disabled=True)
+    selected = {DISTRICTS[k]["slug"] for k in selection if k in DISTRICTS}
+    found = {slug: [] for slug in enabled if slug in selected}
+    stats = {}
+    if not found:
+        return found, stats
+    for source in STATEWIDE:
+        feed = reader.feeds.get(source)
+        if not feed or source_type(feed) != "rss" or pauses.get(source, 0) > now:
+            continue
+        try:
+            # Prime the enrichment index too. Later exact matches reuse this download.
+            items = reader.load(source, feed["url"])
+            matches, counts = match(items, names, now, scoped=False)
+        except FAILURES as error:
+            if isinstance(error, Busy):
+                pauses[source] = now + max(900, error.retry_after or 0)
+            stats[source] = {"error": str(error)[:100]}
+            continue
+        counts["selected"] = 0
+        for slug in found:
+            found[slug].extend(matches[slug])
+            counts["selected"] += len(matches[slug])
+        stats[source] = dict(counts)
+    return found, stats
 
 
 def match(items, names, now, scoped):
@@ -27,10 +76,14 @@ def match(items, names, now, scoped):
         if not story:
             continue
         counts["accepted"] += 1
-        for slug, aliases in names.items():
-            if any(locality(story[field], slug, aliases, scoped) for field in ("title", "summary")):
-                found[slug].append(story)
-                counts["matched"] += 1
+        if scoped:
+            hits = {slug for slug, aliases in names.items()
+                    if any(locality(story[field], slug, aliases, True) for field in ("title", "summary"))}
+        else:
+            hits = locations(story, names)
+        for slug in hits:
+            found[slug].append(story)
+            counts["matched"] += 1
     return found, counts
 
 

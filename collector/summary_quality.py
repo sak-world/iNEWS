@@ -44,6 +44,8 @@ def informative(title, body):
     for cue in ("ஒத்திவை", "ரத்து", "நீக்க", "முடிவ", "கண்காணி", "துப்பாக்கி"):
         if cue in title and cue not in body:
             return False
+    if "காயம்" in title and "காய" not in body:
+        return False
     if re.search(r"மேற்கண்ட|அவரது|அவர்களின்|இச்சம்பவம்", body):
         return False
     related = any(not term.isdigit() for term in overlap)

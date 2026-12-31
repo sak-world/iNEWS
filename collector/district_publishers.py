@@ -113,3 +113,24 @@ def dinamalar_cards(html):
             continue
         yield dict(title=row["newstitle"], stamp=stamp, summary=clean(row.get("newsdescription")),
                    link="https://www.dinamalar.com" + path)
+
+
+def dinamani(html, path):
+    decoder = json.JSONDecoder()
+    for match in re.finditer(r'self\.__next_f\.push\(\[1,(")', html):
+        try:
+            chunk, _ = decoder.raw_decode(html, match.start(1))
+        except ValueError:
+            continue
+        for marker in re.finditer(r'"_raw":', chunk):
+            try:
+                obj, _ = decoder.raw_decode(chunk, marker.end())
+            except ValueError:
+                continue
+            if not isinstance(obj, dict):
+                continue
+            slug = "/" + str(obj.get("slug", ""))
+            stamp = obj.get("first-published-at") or obj.get("last-published-at")
+            if slug.startswith(path + "/") and isinstance(stamp, int):
+                yield dict(title=obj.get("headline"), summary=obj.get("subheadline"),
+                           stamp=stamp // 1000, link="https://www.dinamani.com" + slug)

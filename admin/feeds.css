@@ -72,3 +72,9 @@ body:has(dialog[open]){overflow:hidden}
 #directoryRows [data-status=Failed]{color:var(--red)}
 #directory button:disabled{cursor:default}
 @media(max-width:760px){#directoryRows article{grid-template-columns:1fr;gap:5px}#directory .stat{min-width:0;padding:10px}}
+#editionImpact{margin:16px 0;padding:14px;border-radius:12px;background:var(--bg)}
+#editionRows{margin:10px 0}
+#editionRows button{display:grid;width:100%;grid-template-columns:1fr 1fr 1.4fr 1.3fr 1.2fr;gap:8px;align-items:center;text-align:left;font:inherit;font-size:14px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:12px;margin:5px 0;cursor:pointer}
+#editionRows button:hover{border-color:var(--gold)}
+#editionRows b{color:var(--green)}
+@media(max-width:820px){#editionRows button{grid-template-columns:1fr 1fr;font-size:13px}#editionRows b{grid-column:1/-1}}

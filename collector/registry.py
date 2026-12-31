@@ -4,12 +4,14 @@ import json
 import re
 from urllib.parse import parse_qsl, quote, urlencode, urlsplit, urlunsplit
 
+from regional import HOSTS
 from feeds import DISTRICTS, ROOT, feed_url, source_type, validate, write_json
 
 DIRECTORY = ROOT / "collector/feed-directory.json"
 EXPORT = ROOT / "collector/feeds.json"
 SLUGS = {d["slug"] for d in DISTRICTS.values()}
-COLLECTED = ("main", "district", "samayam")
+COLLECTED = ("main", "district", "samayam", "regional")
+EDITOR_LIMIT = 250
 
 
 def canonical(url):
@@ -59,6 +61,14 @@ def check(rows):
             raise ValueError("District search IDs are reserved.")
         if route == "district" and row["district"] != DISTRICTS[source]["slug"]:
             raise ValueError("District mapping does not match the feed ID.")
+        if route == "regional":
+            publisher, slug = row["publisher"], row["district"]
+            statewide = publisher in ("MaalaiMalar", "MaalaiMurasu")
+            valid_scope = slug is None if statewide else slug in SLUGS
+            if (HOSTS.get(publisher) != url.hostname or row["livewire"] or row["language"] != "ta"
+                    or source_type(row) != "website" or row["kind"] != "website"
+                    or not valid_scope):
+                raise ValueError(f"Invalid regional edition for {key}.")
         if route == "samayam":
             slug = row["district"]
             if (slug not in SLUGS or slug in slugs or row["livewire"] or source_type(row) != "rss"
@@ -66,7 +76,8 @@ def check(rows):
                     or not re.fullmatch(r"/tamil-nadu/[a-z-]+/rssfeed/\d+\.xml", url.path)):
                 raise ValueError("Samayam requires a unique district, Tamil RSS URL and Live Wire off.")
             slugs.add(slug)
-    validate(configured(rows, editor=True))
+    validate(configured(rows, editor=True), limit=EDITOR_LIMIT)
+    validate(configured(rows))
     return rows
 
 
@@ -76,7 +87,7 @@ def read_registry():
 
 def apply_edits(rows, feeds):
     """Only change configured entries. Review metadata is never supplied by the browser."""
-    validate(feeds)
+    validate(feeds, limit=EDITOR_LIMIT)
     old = {r["configured"]: r for r in rows if r["configured"]}
     inactive = {canonical(r["url"]): r for r in rows if not r["configured"]}
     result = []
@@ -91,8 +102,11 @@ def apply_edits(rows, feeds):
             prior = dict(prior or dict(id=key, category="Main sources", district=slug,
                                        language="und", repaired=False),
                          configured=key, route="district" if slug else "main")
+        if prior["route"] == "regional" and prior["url"] != feed["url"]:
+            raise ValueError("Edition URLs must be verified before changing the district mapping.")
         row = dict(prior)
-        row.pop("type", None)
+        if "type" not in feed:
+            row.pop("type", None)
         row.update({k: v for k, v in feed.items() if k != "id"})
         if prior.get("url") != row["url"] or source_type(prior) != source_type(row):
             host = urlsplit(row["url"]).hostname

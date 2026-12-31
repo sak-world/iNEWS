@@ -4,8 +4,8 @@
   const dialog = byId("editor");
   const form = byId("feedForm");
   let districts = {}, districtStats = {};
-  let publishers = new Set();
-  const protectedFeed = id => !!districts[id] || publishers.has(id);
+  let publishers = new Set(), editions = new Set();
+  const protectedFeed = id => !!districts[id] || publishers.has(id) || editions.has(id);
   let feeds = [], editable = false, editing = -1;
   let snapshot, newest, refreshing = false, saving = false;
 
@@ -34,7 +34,8 @@
     const failed = [...stats.values()].filter(f => f.error).length;
     byId("feedCount").textContent = enabled.length + " of " + feeds.length + " enabled · " +
       enabled.filter(f => f.livewire).length + " on Live Wire · " + enabled.filter(f=>districts[f.id]).length + " districts · " +
-      enabled.filter(f => publishers.has(f.id)).length + " Samayam" +
+      enabled.filter(f => publishers.has(f.id)).length + " Samayam · " +
+      enabled.filter(f => editions.has(f.id)).length + " regional listings" +
       (failed ? " · " + failed + " failed last run" : "");
     byId("manage").disabled = false;
     byId("collectDistricts").hidden = !editable;
@@ -66,10 +67,10 @@
       if (Number.isInteger(result?.queued) && result.queued > 0)
         status += '<small>' + result.queued + ' awaiting summary lookup or retry</small>';
       if (result?.checked) status += '<small>Checked ' + fmtTime(result.checked) + ' IST</small>';
-      if (publishers.has(f.id)) status = "District workflow";
+      if (publishers.has(f.id) || editions.has(f.id)) status = "District workflow";
       const domain = new URL(f.url).hostname;
       return '<div class="feed-row"><div><strong>' + esc(f.name) + '</strong>' +
-        '<small>' + (publishers.has(f.id) ? "District supplement" : districts[f.id] ? "District RSS" : f.type === "website" ? "Website" : "RSS") + ' · <a href="' + articleLink(f.url) + '" target="_blank" rel="noopener noreferrer">' + esc(domain) + ' ↗</a></small></div>' +
+        '<small>' + (editions.has(f.id) ? "Regional listing" : publishers.has(f.id) ? "District supplement" : districts[f.id] ? "District RSS" : f.type === "website" ? "Website" : "RSS") + ' · <a href="' + articleLink(f.url) + '" target="_blank" rel="noopener noreferrer">' + esc(domain) + ' ↗</a></small></div>' +
         '<div><span class="age ' + (f.enabled ? 'a1">Enabled' : '">Disabled') + '</span>' +
         (f.livewire && f.enabled ? ' <span class="age a2">Live Wire</span>' : '') + '</div>' +
         '<div><small>Last run</small>' + status + '</div>' +
@@ -115,6 +116,7 @@
       districtStats = await fetch("district-status.json", {cache:"no-cache"}).then(r=>r.json()).catch(()=>({}));
       if (dialog.open || saving) return;
       editable = !!catalog && location.hostname === "127.0.0.1" && result.headers.get("X-iNEWS-Editor") === "local";
+      editions = new Set(config.filter(r => r.route === "regional").map(r => r.configured));
       publishers = new Set(config.filter(r => r.route === "samayam").map(r => r.configured));
       feeds = config.filter(r => r.configured).map(r => ({
         id:r.configured, name:r.name, url:r.url, enabled:r.enabled, livewire:r.livewire,
@@ -250,6 +252,7 @@
     byId("feedType").value = feed?.type || "rss";
     updateType();
     byId("feedUrl").value = feed?.url || "";
+    byId("feedUrl").readOnly = editions.has(feed?.id);
     byId("feedEnabled").checked = feed?.enabled ?? true;
     byId("feedType").disabled = byId("feedWire").disabled = protectedFeed(feed?.id);
     byId("feedWire").checked = feed?.livewire ?? false;
@@ -306,7 +309,7 @@
   byId("testFeed").onclick = async () => {
     if (!byId("feedUrl").reportValidity()) return;
     byId("testResult").textContent = "Checking source…";
-    const stats = await request("test", {type: byId("feedType").value, url: byId("feedUrl").value.trim()});
+    const stats = await request("test", {edition: editions.has(feeds[editing]?.id) ? feeds[editing].id : undefined, type: byId("feedType").value, url: byId("feedUrl").value.trim()});
     byId("testResult").textContent = stats
       ? stats.count + " stories · Newest " + fmtTime(stats.newest) + " IST" + (stats.sample ? " · " + stats.sample : "") : "";
   };

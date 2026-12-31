@@ -58,9 +58,9 @@ def feed_url(url):
     return parts
 
 
-def validate(feeds):
-    if not isinstance(feeds, list) or not 1 <= len(feeds) <= 100:
-        raise ValueError("Configure between 1 and 100 feeds.")
+def validate(feeds, *, limit=100):
+    if not isinstance(feeds, list) or not 1 <= len(feeds) <= limit:
+        raise ValueError(f"Configure between 1 and {limit} feeds.")
     ids, urls = set(), set()
     for f in feeds:
         if not isinstance(f, dict) or set(f) - {"type"} != {"id", "name", "url", "enabled", "livewire"}:

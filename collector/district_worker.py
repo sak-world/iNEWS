@@ -1,11 +1,14 @@
 """Bounded district enrichment. Only the final merge locks local collection."""
+import argparse
+from pathlib import Path
 from contextlib import nullcontext
 from copy import deepcopy
 from http.client import HTTPException
 import time
 
 from district_descriptions import BY_NAME, Descriptions
-from district_news import coverage, publisher_descriptions, usable_summary
+from district_news import coverage, merge_history, publisher_descriptions, usable_summary
+from district_rss import discover
 from district_publishers import listing_url
 from district_queue import STATE, WEEK, identity, job_id, read
 from feeds import Busy, DISTRICTS, ROOT, load_feeds, write_json
@@ -23,11 +26,11 @@ def linked_rows(root, slug, rows, now):
             yield job_id(ref), ref, row
 
 
-def district_files(root):
+def district_files(root, include=()):
     for key, district in DISTRICTS.items():
         slug = district["slug"]
         path = root / "tn-ta/district" / (slug + ".json")
-        if path.exists():
+        if path.exists() or slug in include:
             yield key, slug, path
 
 
@@ -36,16 +39,20 @@ def source_for(ref):
     return "Dinamani" if name == "dinamani" else BY_NAME.get(name)
 
 
-def run(root=ROOT, *, lock=None, now=None, limit=80, seconds=60):
+def run(root=ROOT, *, lock=None, now=None, limit=80, seconds=60, selection=()):
     now = int(time.time()) if now is None else now
-    deadline = time.monotonic() + seconds
     folder = root / STATE
     folder.mkdir(parents=True, exist_ok=True)
     path = folder / "jobs.json"
     state = read(path, {})
     jobs = {k: v for k, v in state.get("jobs", {}).items() if 0 <= now-v["published"] < WEEK}
     pauses = {k: v for k, v in state.get("pauses", {}).items() if v > now}
-    reader = Descriptions(load_feeds(), usable_summary, limit=3)
+    feeds = load_feeds()
+    reader = Descriptions(feeds, usable_summary, limit=3)
+    discovered, stats = discover(reader, feeds, selection, pauses, now)
+    if stats:
+        print("Direct district RSS", stats, flush=True)
+    deadline = time.monotonic() + seconds
     pending = {}
     saved = {}
     stamps = {}
@@ -127,9 +134,13 @@ def run(root=ROOT, *, lock=None, now=None, limit=80, seconds=60):
         status_path = root / "admin/district-status.json"
         status = read(status_path, {})
         original = deepcopy(status)
-        for district, slug, file in district_files(root):
+        for district, slug, file in district_files(root, {s for s, rows in discovered.items() if rows}):
             rows = read(file, [])
             changed = False
+            if discovered.get(slug):
+                merged = merge_history(rows, discovered[slug], now, slug)
+                changed = merged != rows
+                rows = merged
             waiting = 0
             for key, ref, row in linked_rows(root, slug, rows, now):
                 text = jobs.get(key, {}).get("summary")
@@ -143,6 +154,7 @@ def run(root=ROOT, *, lock=None, now=None, limit=80, seconds=60):
                 status[district]["queued"] = waiting
             if changed:
                 metrics = coverage(rows, slug)
+                metrics.update(count=len(rows), newest=rows[0]["published"] if rows else None)
                 write_json(file, rows)
                 if district in status:
                     status[district].update(metrics)
@@ -153,4 +165,7 @@ def run(root=ROOT, *, lock=None, now=None, limit=80, seconds=60):
 
 
 if __name__ == "__main__":
-    print(run())
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--selection", type=Path, help="District IDs selected for direct publisher discovery")
+    args = parser.parse_args()
+    print(run(selection=read(args.selection, []) if args.selection else ()))

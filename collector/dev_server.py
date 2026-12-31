@@ -1,6 +1,7 @@
 """Local preview and feed editor. Only the loopback server supports writes."""
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
+import time
 from threading import Event, Lock, Thread
 import traceback
 from urllib.parse import urlsplit
@@ -10,7 +11,8 @@ from district_news import collect_districts
 from district_worker import run as enrich_districts
 from feeds import DISTRICTS
 from feeds import ROOT, fetch_feed, load_feeds, source_type, validate
-from registry import apply_edits, configured, read_registry, save_registry
+from regional import fetch_group
+from registry import EDITOR_LIMIT, apply_edits, configured, read_registry, save_registry
 from livewire import publish
 
 FILES = {
@@ -18,6 +20,7 @@ FILES = {
     "/admin/": "admin/index.html",
     "/admin/index.html": "admin/index.html",
     "/admin/directory.js": "admin/directory.js",
+    "/admin/regional-health.json": "admin/regional-health.json",
     "/admin/feed-health.json": "admin/feed-health.json",
     "/collector/feed-directory.json": "collector/feed-directory.json",
     "/admin/feeds.js": "admin/feeds.js",
@@ -111,6 +114,17 @@ class Handler(BaseHTTPRequestHandler):
             if not isinstance(request, dict):
                 raise ValueError("Expected a JSON object.")
             if self.path.endswith("/test"):
+                if request.get("edition"):
+                    row = next((r for r in read_registry() if r["route"] == "regional"
+                                and r["configured"] == request["edition"]), None)
+                    if row is None:
+                        raise ValueError("Unknown edition.")
+                    result = fetch_group([row], time.monotonic()+30)[row["id"]]
+                    stories = result.get("stories")
+                    if not stories:
+                        raise ValueError(result.get("reason", "No dated stories on this edition."))
+                    return self.reply(200, dict(count=len(stories), newest=max(r["stamp"] for r in stories),
+                                                sample=stories[0]["title"][:180]))
                 items, stats = fetch_feed({"id": "Test", "url": request.get("url"),
                                            "type": source_type(request)})
                 stats["sample"] = items[0]["title"][:180]
@@ -137,7 +151,7 @@ class Handler(BaseHTTPRequestHandler):
                 finally:
                     COLLECTION_LOCK.release()
 
-            feeds = validate(request.get("feeds"))
+            feeds = validate(request.get("feeds"), limit=EDITOR_LIMIT)
             rows = read_registry()
             current = configured(rows, editor=True)
             if current != request.get("original"):
@@ -147,6 +161,7 @@ class Handler(BaseHTTPRequestHandler):
             # Existing Samayam URLs can be region-blocked on an editor's network.
             # Re-enabling one still requires its validated district mapping.
             active.update((r["configured"], r["url"], "rss") for r in rows if r["route"] == "samayam")
+            active.update((r["configured"], r["url"], "website") for r in rows if r["route"] == "regional")
             for feed in feeds:
                 if feed["enabled"] and (feed["id"], feed["url"], source_type(feed)) not in active:
                     fetch_feed(feed)

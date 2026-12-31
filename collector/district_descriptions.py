@@ -119,6 +119,7 @@ class Descriptions:
         else:
             items = publisher_rows(data, source)
         self.add(url if source == "Dinakaran" else source, items)
+        return items
 
     def matches(self, source, key):
         index = self.index.get(source, {})

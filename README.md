@@ -14,6 +14,7 @@ Edit sources through Admin DB or `collector/feed-directory.json`. The registry h
 | main | Enabled sources contribute to the existing pool. The Live Wire flag controls candidate selection. |
 | district | Tamil Google searches run for the selected districts. |
 | samayam | Enabled district supplements run in GitHub Actions for selected, enabled districts. |
+| regional | Verified Tamil newspaper listing pages support district discovery only. |
 | review | Discovery and manual evaluation only. |
 | reference | Informational links only. |
 
@@ -108,6 +109,45 @@ searches for the previous 24 hours. Alternate names and OR terms can produce
 ambiguous matches. The collector checks titles and available descriptions
 for conflicting locations. Stories with no named district can still appear.
 Search coverage and indexing times vary.
+
+The district worker also checks DailyThanthiTN and HinduTamilTN once per nonempty
+batch. It reuses their enabled registry URLs and shares the downloads with
+summary enrichment. A local headline takes precedence over place names in a
+summary. Without a headline location, the opening of the summary must identify
+a single district. Only Tamil stories with an accepted summary from the last
+24 hours can enter through this path. The worker writes to selected districts
+only for discovery. Its existing summary queue still covers all districts.
+Run `python3 collector/hybrid_preview.py --direct --districts all --port 8008`
+to compare a read-only sample at `http://127.0.0.1:8008/report.json`.
+Without a selection file, the standalone district worker only enriches existing stories.
+
+### Regional newspaper discovery
+
+The regional collector reads enabled `regional` routes from the registry.
+Dinamani, Dinamalar and Dinakaran have district listings. Maalai Malar and
+Maalai Murasu provide broader pages, whose stories require local evidence.
+One worker handles each publisher sequentially with three seconds between
+requests. Busy responses pause that publisher and preserve the retry deadline
+in the existing district cache. Other publishers and earlier stages can finish.
+
+The workflow passes the same selected district IDs to all discovery stages.
+A normal direction has a 90-second fetch budget for regional pages. Timed-out
+or unavailable sources do not clear existing stories. Admin shows each page's
+most recent check and the last batch's publisher comparison. Each unique count
+measures which new summarized headlines drop out of the visible top 50 when
+one publisher is omitted. This is headline-level attribution, not a count of
+distinct real-world events. Shared and displaced headlines mean these totals
+can differ from the net increase.
+
+Start a read-only all-district sample with
+`python3 collector/regional_collect.py --preview --port 8009`. Allow a few
+minutes for collection. Open [Admin](http://127.0.0.1:8009/admin/#directory)
+or [district popups](http://127.0.0.1:8009/tn-ta/district/). This preview
+uses local history plus the direct RSS sample as the baseline. No publication
+or scheduled collection is triggered. The website checks confirm parsing,
+not permission to republish. Review publisher terms before public deployment.
+
+### District history
 
 Each successful run merges unique headlines, keeps available descriptions
 and ranks eligible stories from the last seven days. The popup shows up to
