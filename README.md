@@ -4,3 +4,44 @@ Interactive newspaper. i = interactive.
 - `world-en/` Worldwide English edition (future)
 - `shared/` shared astro/icons/styles
 - `archive/` dated editions
+
+## Local RSS editor
+
+From the repository root, run `python3 collector/dev_server.py` and open
+[Admin DB](http://127.0.0.1:8001/admin/). Python 3.12 or newer works with
+the standard library.
+
+1. Open **Manage feeds**. Add a feed or choose **Edit** to change, disable
+   or remove one. Keep the feed ID stable so the dashboard can connect it to
+   past collections. Only use public HTTPS RSS URLs without secrets.
+2. **Test feed** checks for headlines with article links and publication dates.
+   Saving checks new or changed sources before enabling them. Edits write to
+   `collector/feeds.json` in this checkout. Review the diff before committing.
+3. Select **Collect now** to refresh Admin DB. This does not change Live Wire.
+   The dashboard checks for updated files every minute. Its two clocks
+   distinguish collection time from the publication time of the newest
+   story in the published Live Wire file.
+
+The editor listens on the local loopback interface. Use it on a trusted machine.
+Static hosting serves the dashboard and feed configuration read-only. The
+published files are public. No browser password or repository token is used.
+
+## Collector
+
+Run the same pipeline as the workflow with
+`python3 collector/collect.py && python3 collector/livewire.py`.
+Run offline tests with `python3 -m unittest discover -s collector`.
+
+- Enabled feeds contribute to the deduplicated pool. The Live Wire option
+  makes a feed eligible for Tamil news selection. The main edition applies
+  its own relevance and duplicate checks to the published stories.
+- The collector writes only `admin/snapshot.json`. Live Wire copy in
+  `tn-ta/livewire.json` and `tn-ta/district-livewire.json` is written by a
+  separate publisher (the Muse agent). Do not write those files here.
+- The snapshot contains feed results, headlines, links, publication times
+  and candidate indexes. The full pool stays local.
+- If all feeds fail, the collection exits with an error and keeps the
+  previous snapshot.
+- The workflow requests collection every 15 minutes. Only a run on the default
+  branch commits the snapshot. Launching it on a feature branch tests
+  the pipeline without publishing changes.

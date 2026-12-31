@@ -1,28 +1,46 @@
-import urllib.request, xml.etree.ElementTree as ET, json, hashlib, datetime, pathlib
-FEEDS={
-'GoogleNewsTamil':'https://news.google.com/rss?hl=ta&gl=IN&ceid=IN:ta',
-'GoogleNewsTN':'https://news.google.com/rss/search?q=Tamil+Nadu+when:1d&hl=en-IN&gl=IN&ceid=IN:en',
-'HinduTN':'https://www.thehindu.com/news/national/tamil-nadu/feeder/default.rss',
-'HinduNational':'https://www.thehindu.com/news/national/feeder/default.rss',
-'IndianExpress':'https://indianexpress.com/feed/',
-'BBCTamil':'https://feeds.bbci.co.uk/tamil/rss.xml',
-'DinamalarGN':'https://news.google.com/rss/search?q=site:dinamalar.com+when:1d&hl=ta&gl=IN&ceid=IN:ta',
-'HinduTamilGN':'https://news.google.com/rss/search?q=site:hindutamil.in+when:1d&hl=ta&gl=IN&ceid=IN:ta',
-'News18TamilGN':'https://news.google.com/rss/search?q=site:tamil.news18.com+when:1d&hl=ta&gl=IN&ceid=IN:ta',
-}
-out=[]
-for src,url in FEEDS.items():
- try:
-  d=urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'}),timeout=20).read()
-  root=ET.fromstring(d)
-  for it in root.findall('.//item'):
-   title=(it.findtext('title') or '').strip(); link=(it.findtext('link') or '').strip(); pub=(it.findtext('pubDate') or '').strip(); desc=(it.findtext('description') or '').strip()
-   if title: out.append({'source':src,'title':title,'link':link,'published':pub,'summary':desc,'id':hashlib.md5(title.lower().encode()).hexdigest()})
-  print(src,'ok')
- except Exception as e: print(src,'ERR',e)
-# dedupe title id keep first, sort published desc string fallback
-seen={}; 
-for x in out: seen.setdefault(x['id'],x)
-items=list(seen.values())
-p=pathlib.Path('collector/pool.json'); p.write_text(json.dumps({'collected_at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'count':len(items),'items':items},ensure_ascii=False,indent=1))
-print('pool',len(items),p)
+from datetime import datetime, timezone
+
+from feeds import POOL, fetch_feed, load_feeds, write_json
+
+
+def collect(feeds):
+    seen, report = {}, []
+    wire = {f["id"] for f in feeds if f["livewire"]}
+    for feed in feeds:
+        if not feed["enabled"]:
+            continue
+        source = feed["id"]
+        status = {key: feed[key] for key in ("id", "name", "livewire")}
+        report.append(status)
+        try:
+            items, stats = fetch_feed(feed)
+        except ValueError as exc:
+            status.update(count=0, error=str(exc))
+            print(source, "ERR", exc)
+            continue
+        status.update(stats)
+        print(source, stats["count"], "items")
+        for item in items:
+            # A copy from a general feed must not hide a Live Wire source.
+            old = seen.get(item["id"])
+            if not old or (old["source"] not in wire and source in wire):
+                seen[item["id"]] = item
+
+    return {"collected_at": datetime.now(timezone.utc).isoformat(),
+            "feeds": report, "count": len(seen), "items": list(seen.values())}
+
+
+def collect_pool():
+    pool = collect(load_feeds())
+    if not pool["count"]:
+        raise ValueError("No feeds delivered stories. Keeping the previous publication.")
+    write_json(POOL, pool, indent=1)
+    print("pool", pool["count"], POOL)
+    return pool
+
+
+if __name__ == "__main__":
+    try:
+        collect_pool()
+    except ValueError as exc:
+        raise SystemExit(str(exc)) from None
