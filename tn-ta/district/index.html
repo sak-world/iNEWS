@@ -1639,13 +1639,10 @@ function districtTag(name, inPicker){
   var css = inPicker ? "dchip" : "dist-tag";
   var text = (inPicker ? "" : PIN) + esc(name);
   if (typeof url !== "string") return '<span class="' + css + '">' + text + '</span>';
-  if (inPicker) {
-    return '<a class="dchip" data-local="' + esc(name) + '" href="' + url + '" aria-haspopup="dialog">' + text + '<span aria-hidden="true">›</span></a>';
-  }
-  var label = esc(name) + ' மாவட்டத்தின் அதிகாரப்பூர்வ இணையதளம் (புதிய தாவலில் திறக்கும்)';
-  return '<a class="' + css + '" href="' + url + '" target="_blank" rel="noopener noreferrer"'
-    + ' aria-label="' + label + '" title="' + label + '">' + text
-    + '<span aria-hidden="true">↗</span></a>';
+  var label = esc(name) + " செய்திகள்";
+  return '<a class="' + css + '" data-local="' + esc(name) + '" href="' + url + '"'
+    + ' aria-haspopup="dialog" aria-controls="localNews" aria-label="' + label + '" title="' + label + '">' + text
+    + '<span aria-hidden="true">›</span></a>';
 }
 
 function renderDirectionList(){
@@ -2374,7 +2371,9 @@ function selectDirection(id, scroll){
     session = null;
   };
   document.addEventListener("visibilitychange",refresh);
-  $("directionList").addEventListener("click", function(event){
+  $("directionList").addEventListener("click", openDistrict);
+  $("cards").addEventListener("click", openDistrict);
+  function openDistrict(event){
     var chip = event.target.closest("[data-local]");
     if (!chip || !dialog.showModal || event.ctrlKey || event.metaKey || event.shiftKey) return;
     event.preventDefault();
@@ -2388,7 +2387,7 @@ function selectDirection(id, scroll){
     dialog.showModal();
     session.timer = setInterval(refresh, 300000);
     refresh();
-  });
+  }
 })();
 
 /* Picker sheet */
