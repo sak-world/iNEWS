@@ -140,7 +140,7 @@ td{border:0;padding:2px 0}td.when small{display:inline;margin-left:6px}
 <section class="stats" id="stats"></section>
 
 <section class="card audit"><h2>Headline relevance audit</h2>
-<p class="sub">This audit applies the edition’s relevance rules to the entire pool, including English headlines. A kept story still needs to pass the collector’s Live Wire selection to become a candidate. Live Wire copy is published separately.</p>
+<p class="sub">This audit applies Tamil Nadu relevance rules to the entire pool, including English headlines. A kept story still needs to pass the collector’s Live Wire selection to become a candidate. Live Wire copy is published separately.</p>
 <div class="funnel" id="audit"></div>
 <p class="check" id="auditCheck"></p></section>
 
@@ -196,11 +196,10 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;
 function fmtTime(ts){var d=new Date(ts*1000);return d.toLocaleString("en-IN",{timeZone:"Asia/Kolkata",day:"numeric",month:"short",hour:"numeric",minute:"2-digit",hour12:true}).replace(","," ·")}
 function ageLabel(r){var a=ageH(r);if(a<0)return "future-dated";if(a<1)return Math.max(1,Math.round(a*60))+"m old";if(a<48)return (Math.round(a*10)/10)+"h old";return Math.round(a/24)+"d old"}
 
-/* ===== Same Live Wire relevance filter as Main & District =====
-   Copied verbatim from the main edition (district is identical):
-   strong/weak TN signals, other-state list, blocked topics,
-   near-duplicate suppression. The verdict wrapper below only
-   reports which rule fired — it does not change any decision. */
+/* ===== Tamil Nadu relevance audit =====
+   Strong/weak TN signals, other-state list, blocked topics and
+   near-duplicate suppression, applied to the collected pool. The
+   editions share only the blocked topics and duplicate check. */
 /* --- Live Wire relevance filter --- */
 function wireEscRe(s){ return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
 function wireTaRe(words){ return new RegExp(words.map(wireEscRe).join("|")); }
@@ -619,7 +618,7 @@ render();
 // Show what readers receive, independently of the collector's candidates.
 function showPublished(items){
   document.getElementById("publishedStats").textContent =
-    items.length+" stories in tn-ta/livewire.json. The edition applies its own relevance and duplicate checks before display.";
+    items.length+" stories in tn-ta/livewire.json. The edition hides only blocked topics and near-duplicates.";
   document.getElementById("wirePreview").innerHTML=items.map(function(item,i){
     var doc=new DOMParser().parseFromString(String(item.summary||""),"text/html");
     var summary=doc.body.textContent.replace(/\s+/g," ").trim();

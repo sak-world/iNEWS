@@ -1001,7 +1001,7 @@
      Same box as the district edition: red top rule, red
      நேரடி pill + உடனடிச் செய்திகள் header (no count, time
      or place in the header), red-dot timeline, latest 10
-     Tamil Nadu-relevant feed items in two sets of five
+     published feed items in two sets of five
      (1–5 / 6–10 pager under the list). No source is shown:
      tapping a headline opens a bottom-sheet news bubble
      with a crisp 3–5 line summary, close and next. */
@@ -1265,8 +1265,8 @@
 
   <!-- Live Wire (Elite, 30 Dec 2026): same box as the district
        edition — நேரடி pill + உடனடிச் செய்திகள், no count, time
-       or place in the header. Latest 10 Tamil Nadu-relevant items
-       from the collector feed (same relevance filter as district),
+       or place in the header. Latest 10 published items
+       from the collector feed (same topic filter as district),
        newest first, real published timestamps, no source shown,
        paged as two sets of five (1–5 / 6–10) under the list.
        Tapping a headline opens the bottom-sheet news bubble
@@ -1310,97 +1310,7 @@
   (function(){
     var list = document.getElementById('lwList');
     if (!list) return;
-/* --- Live Wire relevance filter --- */
-function wireEscRe(s){ return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
-function wireTaRe(words){ return new RegExp(words.map(wireEscRe).join("|")); }
-function wireEnRe(words){
-  return new RegExp("\\b(?:" + words.map(wireEscRe).join("|") + ")\\b", "i");
-}
-var WIRE_TN_SOURCES = {
-  "GoogleNewsTN1hTA":1, "GoogleNewsTNStateTA":1, "GoogleNewsTNCitiesTA":1,
-  "GoogleNewsTN":1, "HinduTN":1, "DinamalarGN":1,
-  "HinduTamilGN":1, "News18TamilGN":1
-};
-var WIRE_TN_SOURCE_RE = /^(Dinamalar|Dinakaran|DailyThanthi|Maalaimalar|HinduTamil|News18Tamil|Polimer|ThanthiTV|PuthiyaThalaimurai)/;
-var WIRE_DISTRICTS_TA = ["சென்னை", "செங்கல்பட்டு", "காஞ்சிபுரம்", "திருவள்ளூர்", "வேலூர்", "இராணிப்பேட்டை", "திருப்பத்தூர்", "திருவண்ணாமலை", "விழுப்புரம்", "மதுரை", "தேனி", "சிவகங்கை", "விருதுநகர்", "இராமநாதபுரம்", "தூத்துக்குடி", "தென்காசி", "திருநெல்வேலி", "கன்னியாகுமரி", "கிருஷ்ணகிரி", "தருமபுரி", "சேலம்", "நாமக்கல்", "ஈரோடு", "திருப்பூர்", "கோயம்புத்தூர்", "நீலகிரி", "கடலூர்", "மயிலாடுத்துறை", "நாகப்பட்டினம்", "திருவாரூர்", "தஞ்சாவூர்", "கள்ளக்குறிச்சி", "அரியலூர்", "பெரம்பலூர்", "கரூர்", "திருச்சிராப்பள்ளி", "திண்டுக்கல்", "புதுக்கோட்டை"];
-var WIRE_STRONG_TA = wireTaRe(WIRE_DISTRICTS_TA.concat([
-  /* TN towns / common short forms */
-  "திருச்சி","கோவை","நெல்லை","தஞ்சை","கும்பகோணம்","சிதம்பரம்","வேளாங்கண்ணி",
-  "இராமேஸ்வரம்","பழனி","கொடைக்கானல்","ஊட்டி","ஏற்காடு","ஒசூர்","சிவகாசி",
-  "ஸ்ரீபெரும்புதூர்","தாம்பரம்","ஆவடி","அம்பத்தூர்","பொள்ளாச்சி","மேட்டுப்பாளையம்",
-  "அரக்கோணம்","காட்பாடி","ஆம்பூர்","வாணியம்பாடி","திண்டிவனம்","நெய்வேலி",
-  "சீர்காழி","மன்னார்குடி","பட்டுக்கோட்டை","காரைக்குடி","பரமக்குடி","சாத்தூர்",
-  "கோவில்பட்டி","திருச்செந்தூர்","நாகர்கோவில்","அம்பாசமுத்திரம்","சங்கரன்கோவில்",
-  "பத்தமடை","பெரியகுளம்","கம்பம்","ஆண்டிப்பட்டி","உசிலம்பட்டி","திருமங்கலம்",
-  "நிலக்கோட்டை","ஒட்டன்சத்திரம்","காங்கேயம்","தாராபுரம்","பல்லடம்","அவினாசி",
-  "சத்தியமங்கலம்","கோபிசெட்டிபாளையம்","பெருந்துறை","ராசிபுரம்","திருச்செங்கோடு",
-  "குமாரபாளையம்","ஆத்தூர்","மேட்டூர்","ஓமலூர்","சங்ககிரி","அரூர்","பாலக்கோடு",
-  "பென்னாகரம்","ஒகேனக்கல்",
-  /* state, institutions, TN parties */
-  "தமிழ்நாடு","தமிழக","மெட்ராஸ் உயர் நீதிமன்றம்","சென்னை உயர் நீதிமன்றம்",
-  "சட்டப்பேரவை","சென்னை மெட்ரோ",
-  "திமுக","அதிமுக","தவெக","நாம் தமிழர்","விசிக","பாமக","தேமுதிக","அமமுக"
-]));
-var WIRE_STRONG_EN = wireEnRe([
-  "Tamil Nadu","Tamilnadu","Madras High Court","Madras HC","Chennai Metro",
-  "TNSTC","TANGEDCO","CMRL","DMK","AIADMK","TVK","NTK","VCK","PMK","DMDK","AMMK",
-  "Chennai","Madras","Chengalpattu","Kanchipuram","Tiruvallur","Vellore",
-  "Ranipet","Tirupattur","Tiruvannamalai","Villupuram","Madurai","Theni",
-  "Sivaganga","Virudhunagar","Ramanathapuram","Thoothukudi","Tuticorin",
-  "Tenkasi","Tirunelveli","Kanniyakumari","Kanyakumari","Krishnagiri",
-  "Dharmapuri","Namakkal","Erode","Tiruppur","Coimbatore","Kovai","Nilgiris",
-  "Cuddalore","Mayiladuthurai","Nagapattinam","Tiruvarur","Thanjavur",
-  "Kallakurichi","Ariyalur","Perambalur","Karur","Tiruchirappalli","Trichy",
-  "Dindigul","Pudukkottai","Kumbakonam","Chidambaram","Velankanni",
-  "Rameswaram","Palani","Kodaikanal","Ooty","Yercaud","Hosur","Sivakasi",
-  "Sriperumbudur","Tambaram","Avadi","Ambattur","Pollachi","Mettupalayam",
-  "Arakkonam","Katpadi","Ambur","Vaniyambadi","Tindivanam","Neyveli",
-  "Sirkazhi","Mannargudi","Pattukkottai","Karaikudi","Paramakudi","Sattur",
-  "Kovilpatti","Tiruchendur","Nagercoil","Ambasamudram","Sankarankovil",
-  "Pathamadai","Periyakulam","Cumbum","Andipatti","Usilampatti",
-  "Thirumangalam","Nilakottai","Oddanchatram","Kangeyam","Dharapuram",
-  "Palladam","Avinashi","Sathyamangalam","Gobichettipalayam","Perundurai",
-  "Rasipuram","Tiruchengode","Kumarapalayam","Attur","Mettur","Omalur",
-  "Sankagiri","Harur","Palacode","Pennagaram","Hogenakkal","Nellai","Thanjai"
-]);
-/* Weak signals count only from a TN-oriented feed: TN leaders,
-   the (TN) Chief Minister, district administration. */
-var WIRE_WEAK_TA = wireTaRe([
-  "ஸ்டாலின்","உதயநிதி","எடப்பாடி","பழனிசாமி","சீமான்","அண்ணாமலை",
-  "திருமாவளவன்","வைகோ","ராமதாஸ்","அன்புமணி","சசிகலா","தினகரன்",
-  "கனிமொழி","துரைமுருகன்","செந்தில் பாலாஜி","பொன்முடி","முதல்வர்",
-  "மாவட்ட","ஆட்சியர்","வட்டாட்சியர்","மாநகராட்சி","நகராட்சி","ஊராட்சி",
-  "அமைச்சரவை","சென்னை சூப்பர் கிங்ஸ்"
-]);
-var WIRE_WEAK_EN = wireEnRe([
-  "Stalin","Udhayanidhi","Edappadi","Palaniswami","Seeman","Annamalai",
-  "Thirumavalavan","Vaiko","Ramadoss","Anbumani","Sasikala","Dhinakaran",
-  "Kanimozhi","Salem","CSK","CM Vijay","Chief Minister Vijay"
-]);
-/* Another state/country named with no strong TN signal is
-   not district news, however the feed labelled it. */
-var WIRE_OTHER_TA = wireTaRe([
-  "கேரள","கர்நாடக","ஆந்திர","தெலங்கானா","புதுச்சேரி","டெல்லி","மும்பை",
-  "கொல்கத்தா","மேற்கு வங்க","உத்தரப் பிரதேச","பீகார்","குஜராத்","மகாராஷ்டிர",
-  "ராஜஸ்தான்","மத்தியப் பிரதேச","பஞ்சாப்","ஹரியானா","அசாம்","ஒடிசா",
-  "ஜார்க்கண்ட்","சத்தீஸ்கர்","உத்தராகண்ட்","ஹிமாசல","காஷ்மீர்","கோவா",
-  "மணிப்பூர்","திரிபுரா","மேகாலயா","நாகாலாந்து","அருணாசல","மிசோரம்",
-  "சிக்கிம்","இலங்கை","பாகிஸ்தான்","வங்கதேசம்","நேபாளம்","மம்தா","யோகி",
-  "கேஜ்ரிவால்","சித்தராமையா","ரேவந்த்","பினராயி","நிதீஷ்","சந்திரபாபு"
-]);
-var WIRE_OTHER_EN = wireEnRe([
-  "Kerala","Karnataka","Andhra Pradesh","Telangana","Puducherry","Delhi",
-  "Mumbai","Kolkata","West Bengal","Uttar Pradesh","Bihar","Gujarat",
-  "Maharashtra","Rajasthan","Madhya Pradesh","Punjab","Haryana","Assam",
-  "Odisha","Jharkhand","Chhattisgarh","Uttarakhand","Himachal","Kashmir",
-  "Goa","Manipur","Tripura","Meghalaya","Nagaland","Arunachal","Mizoram",
-  "Sikkim","Sri Lanka","Pakistan","Bangladesh","Nepal","Chandigarh",
-  "Hyderabad","Bengaluru","Bangalore","Thiruvananthapuram","Kochi","Pune",
-  "Ahmedabad","Jaipur","Lucknow","Patna","Guwahati","Bhubaneswar","Raipur",
-  "Ranchi","Dehradun","Shimla","Panaji","Imphal","Agartala","Shillong",
-  "Kohima","Aizawl","Gangtok","Itanagar","Vijayawada","Visakhapatnam",
-  "Mysuru","Mangaluru","Kozhikode","Thrissur"
-]);
+/* --- Live Wire topic filter --- */
 /* Blocked outright, even with a TN word in the headline:
    trivia/evergreen features, astrology, entertainment
    promos, recipes, finance advice, commodity prices. */
@@ -1430,18 +1340,6 @@ function wireBlocked(title){
     return true;
   }
   return false;
-}
-function wireRelevant(title, sourceCode){
-  if (!title || title.length < 12) return false;
-  if (wireBlocked(title)) return false;
-  var strong = WIRE_STRONG_TA.test(title) || WIRE_STRONG_EN.test(title);
-  if (!strong && (WIRE_OTHER_TA.test(title) || WIRE_OTHER_EN.test(title))) {
-    return false;
-  }
-  if (strong) return true;
-  var tnFeed = !!(WIRE_TN_SOURCES[sourceCode] ||
-                  WIRE_TN_SOURCE_RE.test(sourceCode || ""));
-  return tnFeed && (WIRE_WEAK_TA.test(title) || WIRE_WEAK_EN.test(title));
 }
 /* Near-duplicate suppression: the same story from two
    publishers must not take two of the ten slots. */
@@ -1536,7 +1434,8 @@ function wireItem(raw){
   /* "| India News" / "| HT Explainers" section suffixes too */
   var pipe = title.match(/^(.*\S)\s*\|\s*[^|.!?]{2,40}$/);
   if (pipe && pipe[1].length >= 12) title = pipe[1].trim();
-  if (!wireRelevant(title, raw.source)) return null;
+  // The feed is already selected for Tamil Nadu. Only block unwanted topics here.
+  if (title.length < 12 || wireBlocked(title)) return null;
   var summary = cleanSummary(raw.summary || raw.brief || raw.description || raw.excerpt || raw.body || "", title);
   var link = /^https?:\/\/[^/\s]/i.test(raw.link || "") ? raw.link : "";
   return { title: title, link: link, summary: summary, ts: ts, id: raw.id || title };
@@ -1782,7 +1681,7 @@ function wireItem(raw){
       var raw = Array.isArray(data) ? data : (data.items || data.stories || []);
       var seen = {}, items = [];
       raw.forEach(function(x){
-        var item = wireItem(x); /* relevance filter inside */
+        var item = wireItem(x); /* topic filter inside */
         if (!item) return;
         var key = item.title.toLowerCase().replace(/\s+/g, ' ');
         if (seen[item.id] || seen[key]) return;
@@ -1809,7 +1708,7 @@ function wireItem(raw){
     function loadFrom(i, anyLoaded){
       if (i >= SOURCES.length) {
         fetching = false;
-        /* A live source answered but nothing was relevant: say so,
+        /* A live source answered but nothing was usable: say so,
            like district. Total failure keeps what is on screen. */
         if (anyLoaded && wireItems.length) { wireItems = []; wireSig = ''; renderLiveWire(); }
         return;

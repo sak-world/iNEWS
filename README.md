@@ -34,7 +34,7 @@ Run offline tests with `python3 -m unittest discover -s collector`.
 
 - Enabled feeds contribute to the deduplicated pool. The Live Wire option
   makes a feed eligible for Tamil news selection. The main edition applies
-  its own relevance and duplicate checks to the published stories.
+  only its topic block and duplicate check to the published stories.
 - The collector writes only `admin/snapshot.json`. Live Wire copy in
   `tn-ta/livewire.json` and `tn-ta/district-livewire.json` is written by a
   separate publisher (the Muse agent). Do not write those files here.
