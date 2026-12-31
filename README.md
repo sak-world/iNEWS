@@ -48,6 +48,8 @@ Run offline tests with `python3 -m unittest discover -s collector`.
   news. Their headlines skip the place check but not the topic filter.
 - If all feeds fail, the collection exits with an error and keeps the
   previous snapshot.
-- The workflow requests collection every 15 minutes. Only a run on the default
-  branch commits the snapshot. Launching it on a feature branch tests
-  the pipeline without publishing changes.
+- The workflow runs whenever a Live Wire file is published on `main`, so each
+  publish refreshes the stories for the next one. A 15-minute schedule is the
+  backup, and it can also be started by hand. Runs on a branch never overlap.
+- Only a run on the default branch commits the snapshot. Launching it on a
+  feature branch tests the pipeline without publishing changes.
