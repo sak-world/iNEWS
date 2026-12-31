@@ -2,6 +2,7 @@
 from difflib import SequenceMatcher
 from html import unescape
 import argparse
+from pathlib import Path
 import re
 import json
 import time
@@ -272,5 +273,9 @@ def collect_districts(feeds, root=ROOT, *, target):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--target", required=True, choices=(*DIRECTIONS, "failed", "all", "overdue", *DISTRICTS))
-    results = collect_districts(load_feeds(), target=parser.parse_args().target)
+    parser.add_argument("--selection", type=Path)
+    args = parser.parse_args()
+    results = collect_districts(load_feeds(), target=args.target)
+    if args.selection:
+        write_json(args.selection, [key for key, row in results.items() if "skipped" not in row])
     print("Selected", len(results), "skipped", sum("skipped" in r for r in results.values()))

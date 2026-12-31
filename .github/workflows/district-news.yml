@@ -34,7 +34,11 @@ jobs:
       - name: Collect selected districts
         env:
           TARGET: ${{ inputs.target }}
-        run: python3 collector/district_news.py --target "$TARGET"
+        run: python3 collector/district_news.py --target "$TARGET" --selection "$RUNNER_TEMP/selected.json"
+      - name: Supplement selected districts with Samayam RSS
+        continue-on-error: true
+        timeout-minutes: 4
+        run: python3 collector/district_rss.py --selection "$RUNNER_TEMP/selected.json"
       - name: Enrich missing summaries
         timeout-minutes: 3
         continue-on-error: true
