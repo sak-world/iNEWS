@@ -55,6 +55,23 @@ class PublisherTests(unittest.TestCase):
         self.assertEqual(len(self.reader.matches("Dinamalar", (TITLE, STAMP))), 2)
         self.assertFalse(self.reader.matches("Dinamalar", (TITLE, STAMP+60)))
 
+    def test_dinamalar_statewide_article(self):
+        self.reader.limit = 1
+        self.reader.loaded.add(listing_url("Dinamalar", None))
+        def page(payload):
+            data = {"props": {"pageProps": payload}}
+            return ('<script id="__NEXT_DATA__">'+json.dumps(data)+'</script>').encode()
+        card = {"newstitle": TITLE, "nshow_from": "2026-12-31 19:32:03",
+                "slug": "/news/tamil-nadu-news/example/123"}
+        article = {"newstitle": TITLE, "descriptions": [BODY]}
+        self.request.side_effect = [
+            page({}), page({"responseListingMain": {"newlist": {"data": [card]}}}),
+            page({"responseListingMainValue": {"detailnews": {"detailpage": [article]}}})]
+        row = dict(title=TITLE, published=1798725723)
+        self.reader.lookup("Dinamalar", row, "chengalpattu")
+        self.assertEqual(row.get("summary"), BODY)
+        self.request.assert_called_with("Dinamalar", "https://www.dinamalar.com"+card["slug"])
+
     def test_lead_places_event_elsewhere(self):
         row = dict(title="புதிய பேருந்து நிலையம் திறப்பு", summary="மதுரையில் புதிய பேருந்து நிலையம் திறக்கப்பட்டது.")
         self.assertFalse(locally_relevant(row, "chengalpattu"))

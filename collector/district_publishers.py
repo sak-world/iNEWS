@@ -59,7 +59,10 @@ def dinamalar_intro(html, title):
     for key in ("props", "pageProps", "responseListingMain", "detailnews", "detailpage"):
         if not isinstance(data, dict):
             return ""
-        data = data.get(key)
+        if key == "responseListingMain":
+            data = data.get("responseListingMainValue") or data.get(key)
+        else:
+            data = data.get(key)
     if isinstance(data, list) and data and isinstance(data[0], dict):
         paragraphs = data[0].get("descriptions")
         if clean(data[0].get("newstitle")) == clean(title) and isinstance(paragraphs, list) and paragraphs:
@@ -74,9 +77,21 @@ def dinamalar_listing(slug):
     return "https://www.dinamalar.com/news/tamil-nadu-district-news-" + names.get(slug, slug)
 
 
+DINAMALAR_TN = "https://www.dinamalar.com/news/tamil-nadu-news"
+
+
 def dinamalar_cards(html):
     data = page_data(html, "__NEXT_DATA__")
-    for key in ("props", "pageProps", "responseapidata", "districtlisting", "data"):
+    for key in ("props", "pageProps"):
+        if not isinstance(data, dict):
+            return
+        data = data.get(key)
+    if not isinstance(data, dict):
+        return
+    statewide = "responseListingMain" in data
+    path_keys = (("responseListingMain", "newlist", "data") if statewide else
+                 ("responseapidata", "districtlisting", "data"))
+    for key in path_keys:
         if not isinstance(data, dict):
             return
         data = data.get(key)
@@ -89,9 +104,11 @@ def dinamalar_cards(html):
         if not path.startswith("/news/") or not clean(row.get("newstitle")):
             continue
         try:
-            # The listing supplies IST seconds. Google records only the minute.
-            local = datetime.strptime(clean(row.get("newsdate")), "%Y-%m-%d %H:%M:%S")
-            stamp = int(local.replace(second=0, tzinfo=timezone(timedelta(minutes=330))).timestamp())
+            # Statewide news preserves seconds. District cards use minute precision.
+            local = datetime.strptime(clean(row.get("nshow_from" if statewide else "newsdate")), "%Y-%m-%d %H:%M:%S")
+            if not statewide:
+                local = local.replace(second=0)
+            stamp = int(local.replace(tzinfo=timezone(timedelta(minutes=330))).timestamp())
         except (ValueError, OverflowError):
             continue
         yield dict(title=row["newstitle"], stamp=stamp, summary=clean(row.get("newsdescription")),
