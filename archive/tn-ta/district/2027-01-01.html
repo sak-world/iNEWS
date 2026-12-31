@@ -1,0 +1,2519 @@
+<!doctype html>
+<html lang="ta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>iNEWS District — மாவட்ட செய்திகள்</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Noto+Serif+Tamil:wght@500;700;800;900&family=Noto+Sans+Tamil:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#a31621; --ink:#17130c; --muted:#5d5546; --line:#d9d4c7;
+  --hair:#c9bda0; --paper:#ffffff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Noto Serif Tamil","Source Serif 4",Georgia,serif;
+  padding-bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 84px);
+  overflow-x:hidden}
+button{font:inherit;cursor:pointer;min-height:44px}
+.wrap{max-width:1180px;margin:0 auto;padding:18px clamp(16px,4vw,48px) 34px;width:100%}
+@media(max-width:640px){.wrap{padding:14px 16px 28px}}
+
+/* ===== Medium-style scrolling, same as main edition =====
+   1) reading progress bar, 2) floating mini-header once the
+   masthead scrolls away, 3) card reveal fade-in, 4) floating
+   back-to-top / next-story buttons. */
+.ms-progress{position:fixed;top:0;left:0;width:100%;height:3px;z-index:60;pointer-events:none}
+.ms-progress i{display:block;height:100%;background:#cf142b;transform:scaleX(0);transform-origin:0 50%}
+.ms-mini{position:fixed;top:0;left:0;right:0;z-index:59;background:rgba(255,255,255,.96);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--hair);transform:translateY(-110%);visibility:hidden;
+  transition:transform .32s ease,visibility 0s .32s}
+.ms-mini.ms-show{transform:none;visibility:visible;transition:transform .32s ease}
+.ms-mini-in{max-width:1180px;margin:0 auto;height:46px;padding:0 clamp(16px,4vw,48px);
+  display:flex;align-items:center;gap:14px;min-width:0}
+.ms-logo{flex:0 0 auto;display:flex;align-items:center;gap:7px;border:0;background:none;
+  padding:4px 2px;cursor:pointer;min-height:0}
+.ms-logo .ms-i{width:24px;height:24px;border-radius:5px;background:#cf142b;color:#fff;
+  display:grid;place-items:center;font-family:"Playfair Display",Georgia,serif;
+  font-weight:900;font-size:16px;line-height:1}
+.ms-logo b{font-family:"Playfair Display",Georgia,serif;font-weight:900;
+  letter-spacing:.06em;font-size:17px;color:#14181d}
+.ms-date{color:var(--muted);font-size:13.5px;white-space:nowrap;overflow:hidden;
+  text-overflow:ellipsis;min-width:0}
+.ms-section{margin-left:auto;max-width:42%;white-space:nowrap;overflow:hidden;
+  text-overflow:ellipsis;text-align:right;font-family:"Noto Serif Tamil",serif;
+  font-weight:700;font-size:14.5px;color:var(--red)}
+.ms-fab{position:fixed;z-index:59;overflow:hidden;
+  right:max(14px,calc((100vw - 1180px)/2 + 14px));
+  bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  display:flex;flex-direction:column;background:#fff;border:1px solid var(--hair);
+  border-radius:999px;box-shadow:0 6px 20px rgba(23,19,12,.14)}
+.ms-fab button{width:46px;height:46px;border:0;background:none;color:var(--ink);
+  display:grid;place-items:center;cursor:pointer;padding:0}
+.ms-fab button+button{border-top:1px solid #eee5d2}
+.ms-fab button:active{background:#faf3e3}
+.ms-fab button[disabled]{opacity:.28;cursor:default}
+.ms-fab svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;
+  stroke-linecap:round;stroke-linejoin:round}
+.ms-logo:focus-visible,.ms-fab button:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+.ms-reveal.ms-in{animation:ms-rise .55s ease both}
+@keyframes ms-rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.card{scroll-margin-top:60px}
+@media(max-width:640px){.ms-date{display:none}.ms-section{max-width:58%}}
+@media(prefers-reduced-motion:reduce){.ms-mini{transition:none}.ms-reveal.ms-in{animation:none}}
+@media print{.ms-progress,.ms-mini,.ms-fab{display:none!important}}
+
+/* ===== Header exactly as main iNEWS TN =====
+   topline location/date/count, big iNEWS logo, QUICK ROUNDUP,
+   date line. Not the compact variant. */
+.topline{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;
+  gap:6px 14px;font-family:"Noto Sans Tamil",system-ui,sans-serif;
+  font-size:.92rem;font-weight:400;letter-spacing:0;text-transform:none;
+  color:#5d5546;line-height:1.4;
+  border-bottom:1px solid #c9bda0;padding:0 0 8px;min-width:0}
+.topline>span{display:inline-flex;align-items:center;gap:6px;min-width:0}
+.topline .top-left{justify-self:start;white-space:nowrap}
+.topline .top-centre{justify-self:center;text-align:center;justify-content:center}
+.topline .top-centre>span{min-width:0;overflow-wrap:break-word}
+.topline .top-right{justify-self:end;white-space:nowrap}
+.topline .nw{white-space:nowrap}
+.topline b{color:inherit;font-weight:400}
+.topline svg{color:#a31621;width:16px;height:16px;flex:0 0 auto}
+.masthead-row{display:block;border-bottom:1px solid #c9bda0;
+  padding-bottom:10px;margin:14px 0 12px;min-width:0}
+.mast-centre{min-width:0;text-align:center;margin-bottom:10px}
+h1.masthead{margin:2px 0 0;line-height:1}
+.inews-logo{display:block;margin:0 auto;width:min(280px,34vw);height:auto}
+.tagline{text-align:center;font-family:"Noto Sans Tamil",system-ui,sans-serif;
+  font-size:13px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;
+  color:#5b6470;margin:4px 0 0;padding-left:.3em}
+.tagline::before,.tagline::after{content:"";display:inline-block;vertical-align:middle;
+  width:34px;border-top:2px solid #cf142b;margin:0 12px}
+.mast-dates-mobile{display:none}
+@media(max-width:960px){
+  .topline{display:flex;justify-content:space-between;align-items:center;gap:10px;
+    font-size:clamp(12px,3.6vw,14px);line-height:1.4;padding-bottom:8px}
+  .topline .top-centre{display:none}
+  .topline .top-left,.topline .top-right{white-space:nowrap;max-width:none}
+  .topline .top-right{text-align:right}
+  .topline>span{align-items:center;gap:5px}
+  .topline svg{width:15px;height:15px;margin-top:0}
+  .mast-centre{margin-bottom:8px}
+  .inews-logo{width:min(270px,76vw)}
+  .tagline{font-size:12px;letter-spacing:.28em;padding-left:.28em;margin:6px 0 8px}
+  .tagline::before,.tagline::after{width:28px;margin:0 10px}
+  .mast-dates-mobile{display:block;margin:0 0 6px;text-align:center;
+    font-family:"Noto Sans Tamil",system-ui,sans-serif;
+    font-size:clamp(10.5px,3.3vw,13.5px);font-weight:400;line-height:1.45;color:#5d5546}
+  .mast-dates-mobile>span{display:block;white-space:nowrap}
+  .mast-dates-mobile svg{color:#a31621;width:1.1em;height:1.1em;vertical-align:-2px;margin-right:6px}
+}
+@media(min-width:641px) and (max-width:960px){
+  .topline{font-size:15px}
+  .inews-logo{width:min(320px,60vw)}
+  .mast-dates-mobile{font-size:15px}
+}
+
+/* Direction selector row — main edition cat-head system:
+   serif section title, double rule filling the row, square
+   bordered selector button (no blue underline, no pills) */
+.selrow{display:flex;align-items:center;gap:8px 14px;margin:18px 0 16px;scroll-margin-top:60px;min-width:0}
+.selrow h1{order:1;margin:0;font-family:"Noto Serif Tamil",serif;font-weight:800;
+  font-size:clamp(1.3rem,3.4vw,1.6rem);line-height:1.3;white-space:nowrap;min-width:0}
+.selrow::after{content:"";order:2;flex:1 1 24px;min-width:0;border-top:3px double var(--ink)}
+#openSel{order:3;flex:none;white-space:nowrap;background:#fff;border:1.5px solid var(--line);
+  border-radius:0;padding:8px 14px;font-family:"Noto Sans Tamil",system-ui,sans-serif;
+  font-size:15px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:8px}
+#openSel:hover,#openSel:focus-visible{border-color:var(--red);color:var(--red)}
+#openSel .chev{font-size:14px;color:var(--red)}
+@media(max-width:640px){.selrow h1{font-size:20px}}
+@media (max-width:430px){
+  #openSel{font-size:14px;padding:8px 10px}
+  .selrow{gap:6px 10px}
+}
+
+
+/* District Live Wire — independent of the main edition and
+   of the direction selector: red நேரடி pill + மாவட்ட
+   உடனடிச் செய்திகள் header, red-dot timeline, latest 10
+   Tamil-only district-specific items from the separate
+   district-livewire.json feed, paginated as two sets of five
+   (1–5, then 6–10). No source is shown: tapping a headline
+   opens a bottom-sheet news bubble with a short title and a
+   short story, close and prev/next across all 10. */
+#livewire{border:1.5px solid var(--line);border-top:3px solid #cf142b;
+  background:#fff;margin:0 0 14px;min-width:0;scroll-margin-top:58px}
+.lw-head{display:flex;align-items:center;flex-wrap:wrap;gap:3px 10px;padding:8px 14px 6px;min-width:0}
+.lw-live{flex:none;display:inline-flex;align-items:center;gap:6px;background:#cf142b;
+  color:#fff;font-family:"Noto Sans Tamil",system-ui,sans-serif;font-weight:800;
+  font-size:12.5px;letter-spacing:.04em;padding:3px 9px;border-radius:999px}
+.lw-live i{width:7px;height:7px;border-radius:50%;background:#fff;flex:none;
+  animation:lw-pulse 1.6s ease-in-out infinite}
+@keyframes lw-pulse{0%,100%{opacity:1}50%{opacity:.25}}
+.lw-head h2{margin:0;font-family:"Noto Serif Tamil",serif;font-weight:800;
+  font-size:18px;line-height:1.3;white-space:nowrap;min-width:0}
+.lw-list{list-style:none;margin:0;padding:1px 14px 5px;position:relative}
+.lw-list::before{content:"";position:absolute;left:19px;top:12px;bottom:16px;
+  border-left:2px solid #e8dcc4}
+.lw-item{position:relative;padding-left:26px;animation:lw-in .45s ease both}
+.lw-item:nth-child(2){animation-delay:.07s}
+.lw-item:nth-child(3){animation-delay:.14s}
+.lw-item:nth-child(4){animation-delay:.21s}
+.lw-item:nth-child(5){animation-delay:.28s}
+@keyframes lw-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.lw-item+.lw-item{border-top:1px solid #efe8d8}
+.lw-node{position:absolute;left:0;top:13px;width:11px;height:11px;border-radius:50%;
+  background:#cf142b;border:2.5px solid #fff;box-shadow:0 0 0 1.5px #e3b7ba;z-index:1}
+.lw-item.lw-first .lw-node{animation:lw-ring 1.8s ease-out infinite}
+@keyframes lw-ring{0%{box-shadow:0 0 0 1.5px #e3b7ba,0 0 0 0 rgba(207,20,43,.35)}
+  100%{box-shadow:0 0 0 1.5px #e3b7ba,0 0 0 9px rgba(207,20,43,0)}}
+.lw-btn{display:block;width:100%;text-align:left;background:none;border:0;
+  padding:7px 24px 7px 2px;position:relative;color:var(--ink);min-height:44px}
+.lw-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;
+  font-family:"Noto Sans Tamil",system-ui,sans-serif;font-size:12.5px;line-height:1.35}
+.lw-ago{color:#cf142b;font-weight:800;white-space:nowrap}
+.lw-dist{color:var(--red);font-weight:800;white-space:nowrap}
+.lw-dist::before{content:"·";margin-right:8px;color:var(--hair)}
+.lw-head-line{display:block;font-family:"Noto Serif Tamil",serif;font-weight:700;
+  font-size:16px;line-height:1.38;margin-top:2px;overflow-wrap:break-word;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lw-chev{position:absolute;right:4px;top:50%;transform:translateY(-50%);
+  color:#cf142b;font-size:22px;font-weight:700;line-height:1}
+.lw-btn:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+/* Match the main edition's centered Live Wire ranges. */
+.lw-pager{display:flex;align-items:center;justify-content:center;gap:6px;
+  padding:8px 14px 10px;border-top:1px solid #efe8d8;
+  font-family:"Noto Sans Tamil","Segoe UI",system-ui,sans-serif}
+.lw-pager[hidden]{display:none}
+.lw-page-btn{min-height:44px;min-width:44px;padding:8px 16px;border-radius:999px;
+  border:1.5px solid var(--line);background:#fff;color:var(--ink);font:inherit;
+  font-weight:800;font-size:14.5px;cursor:pointer;
+  -webkit-tap-highlight-color:transparent}
+.lw-page-btn.arrow{padding:8px 0;font-size:20px;line-height:1;color:#a31621;
+  border-color:#e3b7ba}
+.lw-page-btn.on{background:#cf142b;border-color:#cf142b;color:#fff}
+.lw-page-btn:disabled{opacity:.35;cursor:default}
+.lw-page-btn:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+/* News bubble: bottom sheet on phones, floating bubble on
+   wider screens (same as main). */
+.lw-backdrop{position:fixed;inset:0;z-index:70;background:rgba(20,24,29,.48);
+  opacity:0;transition:opacity .25s ease}
+.lw-backdrop.show{opacity:1}
+.lw-sheet{position:fixed;left:0;right:0;bottom:0;z-index:71;margin:0 auto;
+  width:100%;max-width:640px;max-height:86dvh;overflow-y:auto;overflow-x:hidden;
+  overscroll-behavior:contain;background:#fff;border-top:3px solid #cf142b;
+  border-radius:18px 18px 0 0;box-shadow:0 -12px 40px rgba(20,24,29,.28);
+  padding:10px 20px calc(16px + max(env(safe-area-inset-bottom,0px),
+    var(--bottom-padding,0px)));
+  font-family:"Noto Sans Tamil",system-ui,sans-serif;color:var(--ink);
+  transform:translateY(103%);transition:transform .32s cubic-bezier(.32,.72,.24,1)}
+.lw-sheet.show{transform:none}
+.lw-grab{width:44px;height:5px;border-radius:999px;background:#ddd6c6;
+  margin:2px auto 12px}
+.lw-sheet-top{display:flex;align-items:center;gap:9px;min-width:0}
+.lw-sheet .lw-live{font-size:11.5px;padding:2px 8px}
+.lw-sheet-time{font-size:12.5px;color:var(--muted);font-weight:600;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lw-sheet-time b{color:#cf142b;font-weight:800}
+.lw-close{margin-left:auto;flex:none;width:44px;height:44px;border-radius:50%;
+  border:1.5px solid var(--line);background:#fff;color:var(--ink);
+  font-size:21px;line-height:1;cursor:pointer}
+.lw-close:hover,.lw-close:focus-visible{border-color:#cf142b;color:#cf142b}
+.lw-sheet h3{margin:10px 0 0;font-family:"Noto Serif Tamil",serif;
+  font-weight:800;font-size:22px;line-height:1.42;overflow-wrap:break-word}
+.lw-summary{margin:12px 0 0;font-size:16.5px;line-height:1.68;color:#2c2c2c;
+  overflow-wrap:break-word}
+.lw-summary-empty{color:var(--muted);font-size:15px}
+.lw-original{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;
+  font-size:14px;font-weight:700;color:var(--red);text-underline-offset:3px}
+.lw-sheet-foot{display:flex;align-items:center;gap:8px;margin-top:18px;
+  padding-top:14px;border-top:1px solid #efe8d8}
+.lw-nav{flex:none;min-height:44px;padding:8px 16px;border-radius:999px;
+  border:1.5px solid #cf142b;background:#fff;color:#a31621;
+  font-family:"Noto Sans Tamil",system-ui,sans-serif;
+  font-weight:800;font-size:14.5px;cursor:pointer}
+.lw-nav.next{background:#cf142b;color:#fff}
+.lw-nav:disabled{opacity:.35;cursor:default}
+.lw-nav:focus-visible,.lw-close:focus-visible{outline:2px solid var(--red);
+  outline-offset:2px}
+.lw-dots{display:flex;align-items:center;gap:4px;margin:0 auto;min-width:0}
+.lw-dots i{width:6px;height:6px;border-radius:999px;background:#ddd6c6;flex:none}
+.lw-dots i.on{width:14px;background:#cf142b}
+.lw-count{flex:none;font-size:13px;color:var(--muted);font-weight:700;
+  white-space:nowrap}
+@media(min-width:641px){
+  .lw-sheet{bottom:22px;width:calc(100% - 40px);border-radius:18px}
+}
+.lw-clock{color:var(--muted);font-weight:600;white-space:nowrap}
+.lw-empty{position:relative;padding:10px 2px 12px 26px;color:var(--muted);
+  font-family:"Noto Sans Tamil",system-ui,sans-serif;font-size:14.5px;font-weight:600}
+.lw-retry{margin-left:10px;background:#fff;border:1.5px solid var(--line);border-radius:0;
+  padding:5px 12px;font-family:"Noto Sans Tamil",system-ui,sans-serif;
+  font-size:13.5px;font-weight:700;color:var(--ink);min-height:36px}
+.lw-retry:hover,.lw-retry:focus-visible{border-color:var(--red);color:var(--red)}
+@media(max-width:640px){
+  .lw-head{padding:8px 12px 5px;gap:2px 8px}
+  .lw-head h2{font-size:17px}
+  .lw-list{padding:1px 12px 4px}
+  .lw-list::before{left:17px}
+  .lw-head-line{font-size:15.5px}
+  .lw-btn{padding:6px 22px 6px 2px}
+  .lw-meta{font-size:12px}
+  .lw-sheet{padding-left:16px;padding-right:16px}
+  .lw-sheet h3{font-size:20px}
+  .lw-summary{font-size:16px}
+  .lw-nav{padding:8px 11px;font-size:13.5px}
+  .lw-pager{padding:7px 12px 9px}
+  .lw-dots{display:none}
+  .lw-count{margin:0 auto}
+}
+@media(max-width:360px){
+  .lw-sheet-foot{gap:4px}
+  .lw-nav{padding-inline:6px}
+}
+@media(prefers-reduced-motion:reduce){
+  .lw-live i,.lw-item,.lw-item.lw-first .lw-node{animation:none}
+  .lw-backdrop,.lw-sheet{transition:none}
+}
+@media print{#livewire{border-top-color:#000}.lw-chev,.lw-pager,.lw-backdrop,.lw-sheet{display:none}}
+
+/* Cards — main edition story boxes: square 1.5px hairline
+   boxes, gap 10, serif headings, kicker meta line */
+#cards{display:grid;gap:10px;margin:0;grid-template-columns:minmax(0,1fr)}
+@media (min-width:700px){#cards{grid-template-columns:repeat(2,minmax(0,1fr))}#cards .card.lead{grid-column:1/-1}}
+@media (min-width:1020px){#cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card{border:1.5px solid var(--line);background:#fff;padding:14px;min-width:0;overflow-wrap:break-word}
+.card .meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;
+  color:var(--red);font-weight:700;font-size:.85rem;letter-spacing:.04em}
+.num{display:inline-block;background:var(--ink);color:#fff;font-weight:700;font-size:.8rem;
+  min-width:1.7em;text-align:center;padding:2px 5px;flex:none}
+.dist-tag{display:inline-flex;align-items:center;gap:5px;color:var(--red);font-weight:800;
+  max-width:100%;overflow-wrap:anywhere}
+.dist-tag svg{flex:none}
+a.dist-tag,.district-directory{text-underline-offset:3px;text-decoration-thickness:1px}
+a.dist-tag{min-height:32px;margin-block:-4px;scroll-margin-top:60px}
+@media (pointer:coarse){
+  a.dist-tag{min-height:44px;margin-block:-7px}
+}
+a.dist-tag:hover,.district-directory:hover{text-decoration-thickness:2px}
+a.dist-tag:focus-visible,.district-directory:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.cat{color:var(--muted);font-weight:700}
+.cat::before{content:"·";margin-right:8px;color:var(--hair)}
+.card h3{font-family:"Noto Serif Tamil",serif;font-weight:700;font-size:1.16rem;
+  line-height:1.4;margin:8px 0 7px;overflow-wrap:break-word;hyphens:none}
+.card.lead h3{font-size:clamp(1.25rem,3.6vw,1.55rem);line-height:1.35}
+.card p{margin:0;font-size:.99rem;line-height:1.65;text-align:left;hyphens:none}
+.card.lead p{font-size:1.02rem;line-height:1.7}
+.card ul{margin:8px 0 0;padding-left:1.15rem}
+.card li{font-size:.95rem;line-height:1.5;margin-bottom:5px}
+.card li::marker{color:var(--red)}
+@media(max-width:640px){
+  .card{padding:12px 13px}
+  .card h3{font-size:19px;line-height:1.35}
+  .card.lead h3{font-size:20px}
+  .card p{font-size:15.5px;line-height:1.58}
+  .card.lead p{font-size:16px;line-height:1.6}
+  .card li{font-size:15px}
+}
+
+
+
+/* Footer same as main edition: edition/date line, blue pill
+   link (here back to the main edition), star-flanked end line. */
+footer{margin-top:30px;border-top:3px double var(--ink);padding-top:12px;
+  color:var(--muted);font-size:.85rem;line-height:1.6;text-align:center}
+footer p{margin:0}
+footer .ic{width:16px;height:16px;display:inline-block;vertical-align:-3px;
+  fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;
+  color:var(--red)}
+footer .end{font-family:"Playfair Display",serif;color:var(--ink);
+  letter-spacing:.2em;text-transform:uppercase;font-size:.8rem;white-space:nowrap}
+footer .end .ic{width:14px;height:14px;vertical-align:-2px}
+.footer-main{margin:12px 0 6px}
+.footer-main a{display:inline-flex;align-items:center;gap:7px;
+  font-family:"Noto Sans Tamil","Segoe UI",system-ui,sans-serif;
+  font-weight:800;font-size:16px;color:#0b6bcb;text-decoration:none;
+  border:1.5px solid #bcd6ef;border-radius:999px;padding:8px 18px;
+  min-height:42px;background:#fff}
+.footer-main a:hover,.footer-main a:focus-visible{background:#eef4fb}
+.footer-main .ic{color:#0b6bcb}
+.district-directory{display:inline-flex;align-items:center;gap:6px;min-height:44px;
+  color:var(--red);font-family:"Noto Sans Tamil",system-ui,sans-serif;font-weight:600}
+
+/* Direction picker sheet — same square boxes and serif
+   headings as the body; centred column on wide screens.
+   On phones it takes the full height so no direction is
+   trimmed by a capped sheet, and each district gets its
+   own label instead of running together in one line. */
+#sheetWrap{position:fixed;inset:0;z-index:70;display:none}
+#sheetWrap.open{display:block}
+#backdrop{position:absolute;inset:0;background:rgba(23,19,12,.45)}
+#sheet{position:absolute;left:0;right:0;bottom:0;margin:0 auto;max-width:760px;
+  background:#fff;border-top:3px double var(--ink);
+  max-height:92dvh;display:flex;flex-direction:column}
+#sheet .head{flex:none;display:flex;align-items:center;gap:10px;padding:16px 18px 8px}
+#sheet .head h2{margin:0;font-family:"Noto Serif Tamil",serif;font-size:1.35rem;font-weight:800;white-space:nowrap;min-width:0}
+#sheet .head span{color:var(--muted);font-family:"Noto Sans Tamil",system-ui,sans-serif;font-size:13.5px;font-weight:700;white-space:nowrap}
+#closeSel{margin-left:auto;border:1.5px solid var(--line);background:#fff;border-radius:0;width:44px;height:44px;font-size:17px;flex:none;color:var(--ink)}
+#closeSel:hover,#closeSel:focus-visible{border-color:var(--red);color:var(--red)}
+#sheet .hint{flex:none;padding:0 18px 12px;color:var(--muted);font-family:"Noto Sans Tamil",system-ui,sans-serif;font-size:14px;line-height:1.55}
+#directionList{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:12px;
+  padding:2px 18px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.dir-group{flex:none;border:1.5px solid var(--line);background:#fff;min-width:0}
+.dir{display:flex;align-items:center;gap:8px;width:100%;padding:10px 14px;
+  border:0;background:transparent;color:var(--ink);text-align:left}
+.dir .dname{font-family:"Noto Serif Tamil",serif;font-size:20px;line-height:1.35;font-weight:800;white-space:nowrap}
+.dir .dcount{margin-left:auto;font-family:"Noto Sans Tamil",system-ui,sans-serif;font-size:12.5px;font-weight:700;
+  color:#fff;background:var(--ink);padding:3px 8px;white-space:nowrap;flex:none}
+.dir .chev{color:var(--red);font:700 22px/1 system-ui}
+.dlist{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 14px}
+.dchip{display:inline-flex;align-items:center;gap:5px;min-height:36px;max-width:100%;
+  font-family:"Noto Sans Tamil",system-ui,sans-serif;font-size:14px;font-weight:600;
+  line-height:1.45;color:#453e30;background:#faf8f2;border:1px solid var(--line);
+  padding:4px 9px;text-decoration:none;overflow-wrap:anywhere}
+.dchip span{color:var(--red)}
+.dir-group.on{border-color:var(--red);background:#fdf3f3}
+.dir-group.on .dname{color:var(--red)}
+.dir-group.on .dchip{background:#fff;border-color:#e3b7ba}
+.dir:hover,.dir:active{background:#faf3e3}
+.dir-group a.dchip:hover{color:var(--red);border-color:currentColor}
+.dir:focus-visible,.dchip:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+@media (pointer:coarse),(max-width:640px){
+  .dchip{min-height:44px}
+}
+@media(max-width:640px){
+  #sheet{top:0;height:100vh;height:100dvh;max-height:none;max-width:none;border-top:0}
+  #sheet .head{padding:calc(14px + env(safe-area-inset-top,0px)) 16px 6px;gap:8px}
+  #sheet .head h2{font-size:21px;flex:none}
+  #sheet .head span{display:none}
+  #sheet .hint{padding:0 16px 12px;font-size:14.5px}
+  #directionList{gap:12px;padding:2px 16px calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .dir{padding-inline:10px}
+  .dir .dname{font-size:21px}
+  .dlist{padding:0 10px 10px}
+  .dchip{font-size:14.5px}
+}
+
+/* Desktop only. Match the main edition's header and navigation gutter. */
+@media screen and (min-width:1200px){
+  :root{--edition-width:1440px;--edition-gap:18px}
+  .wrap,.ms-mini-in{max-width:var(--edition-width);padding-inline:72px}
+  .ms-fab{right:max(12px,calc((100% - var(--edition-width))/2 + 12px))}
+  .topline{grid-template-columns:1fr auto 1fr}
+
+  /* Split the first row of news 7:5, then show three cards per row. */
+  .wrap{
+    display:grid;gap:var(--edition-gap);
+    grid-template-columns:repeat(12,minmax(0,1fr));
+    grid-template-rows:auto auto auto [feature] auto;
+  }
+  .topline,.masthead-row,.selrow,footer{grid-column:1/-1}
+  .masthead-row,.selrow{margin:0}
+  #livewire{
+    grid-row:feature;grid-column:8/-1;margin:0;
+    display:flex;flex-direction:column}
+  .lw-head h2{white-space:normal}
+  .lw-head-line{display:block}
+  .lw-pager{margin-top:auto;flex-wrap:wrap}
+  #cards{display:contents}
+  .card{grid-column:span 4;padding:var(--edition-gap)}
+  #cards .card.lead{
+    grid-row:feature;grid-column:1/8;
+    padding:calc(var(--edition-gap) + 6px);border-top:3px solid var(--ink)}
+  .card.lead h3{font-size:1.9rem;text-wrap:balance;margin:14px 0}
+  .card.lead p{font-size:1.125rem;line-height:1.75}
+  .card.lead ul{margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+  .card.lead li{font-size:1rem;line-height:1.65}
+  footer{margin-top:12px}
+}
+
+@media screen and (min-width:1600px){
+  :root{--edition-width:1600px;--edition-gap:24px}
+  .card.lead h3{font-size:2rem}
+  .card h3{font-size:1.3rem}
+  .card p{font-size:1.06rem}
+}
+
+#localNews{width:min(94vw,680px);max-height:88dvh;padding:0;border:0;border-top:4px solid var(--red);background:white;color:var(--ink);overscroll-behavior:contain}
+#localNews[open]{display:flex;flex-direction:column}
+#localNews::backdrop{background:rgba(23,19,12,.54)}
+#localNews header{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line)}
+#localNews h2{margin:0;font-size:1.15rem;line-height:1.45}
+#localClose{margin-left:auto;background:white;border:1px solid var(--line);min-width:44px;font:22px system-ui;color:var(--ink)}
+#localList{overflow:auto;overscroll-behavior:contain;padding:0 18px}
+#localList article{padding:14px 0;border-bottom:1px solid var(--line)}
+#localList article:last-child{border:none}
+#localList time{color:var(--red);font:700 13px system-ui}
+#localList h3{font-size:1rem;line-height:1.6;margin:4px 0 0;overflow-wrap:anywhere}
+#localList p{line-height:1.65;margin:8px 0}
+#localList summary{cursor:pointer;color:var(--red);font:700 14px/44px "Noto Sans Tamil",sans-serif}
+#localList details p{margin:0 0 6px;color:#453e30;font-size:15px;overflow-wrap:anywhere}
+#localNews .local-foot{text-align:center;padding:10px;border-top:1px solid var(--line)}
+#localSite{display:inline-flex;align-items:center;min-height:44px;border-radius:24px;padding:6px 16px;color:white;background:var(--red);text-decoration:none;font:700 14px "Noto Sans Tamil",system-ui}
+a.dchip[data-local]{min-height:44px}
+#localPages{display:flex;justify-content:center;align-items:center;gap:14px;padding:5px;border-top:1px solid var(--line)}
+#localPages[hidden]{display:none}
+#localPages button{border-radius:50%;width:44px;color:var(--red);border:1px solid #e3b7ba;background:white;font-size:22px}
+#localPages button:disabled{opacity:.35}
+#localRange{background:#cf142b;color:white;border-radius:22px;padding:7px 16px;font:700 14px system-ui}
+#localHeading{overflow-wrap:anywhere}
+#localNews header,#localNews .local-foot,#localPages{flex:none}
+</style>
+</head>
+<body>
+<!-- Medium-style scrolling, same as main edition: progress bar,
+     floating mini-header, floating back-to-top / next-story. -->
+<div class="ms-progress" aria-hidden="true"><i id="msBar"></i></div>
+<div class="ms-mini" id="msMini">
+  <div class="ms-mini-in">
+    <button type="button" class="ms-logo" id="msHome" aria-label="iNEWS — மேலே செல்"><span class="ms-i" aria-hidden="true">i</span><b>NEWS</b></button>
+    <span class="ms-date" id="msDate"></span>
+    <span class="ms-section" id="msSection"></span>
+  </div>
+</div>
+<div class="ms-fab" id="msFab">
+  <button type="button" id="msTop" aria-label="மேலே செல்" title="மேலே"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button>
+  <button type="button" id="msNext" aria-label="அடுத்த செய்தி" title="அடுத்த செய்தி"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
+</div>
+
+<main class="wrap">
+  <!-- Header exactly as main iNEWS TN: topline location/date/count,
+       big iNEWS logo, QUICK ROUNDUP, date line -->
+  <div class="topline">
+    <span class="top-left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21.5S5 15.6 5 9.8A7 7 0 0 1 19 9.8C19 15.6 12 21.5 12 21.5Z"/><circle cx="12" cy="9.8" r="2.6"/></svg><span><span class="nw"><b id="locName">வடக்கு</b> ·</span> <span class="nw">தமிழ்நாடு</span></span></span>
+    <span class="top-centre"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span id="topCentreDate">1 Jan 2027, Friday | 1 ஜன. 2027, வெள்ளி | மார்கழி 17 பராபவ ஆண்டு</span></span>
+    <span class="top-right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3.5" y="5" width="14" height="14" rx="1.5"/><path d="M17.5 9.5h1a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-1M7 9h7M7 12.5h7M7 16h4.5"/></svg><span><span class="nw" id="countLabel">15 செய்திகள்</span></span></span>
+  </div>
+  <div class="masthead-row">
+    <div class="mast-centre" id="mast">
+      <h1 class="masthead" aria-label="iNEWS — Quick roundup"><svg class="inews-logo" viewBox="0 0 276 92" role="img" aria-label="iNEWS" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="8" width="62" height="62" rx="10" fill="#cf142b"/><circle cx="37" cy="28" r="7" fill="#ffffff"/><rect x="31" y="42" width="12" height="20" rx="3" fill="#ffffff"/><text x="82" y="62" font-family="'Playfair Display',Georgia,serif" font-size="58" font-weight="900" letter-spacing="2" fill="#14181d">NEWS</text><rect x="6" y="82" width="264" height="3" fill="#14181d"/><rect x="6" y="82" width="62" height="3" fill="#cf142b"/></svg></h1>
+      <p class="tagline">Quick roundup</p>
+      <p class="mast-dates-mobile"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span id="mastDateMobile">1 Jan 2027 Friday · மார்கழி 17 பராபவ ஆண்டு</span></span></p>
+    </div>
+  </div>
+
+  <!-- Selector row: direction name + selector button -->
+  <div class="selrow" id="selrow">
+    <h1 id="directionTitle">வடக்கு</h1>
+    <button id="openSel" aria-haspopup="dialog">மாவட்ட செய்திகள் <span class="chev">⌄</span></button>
+  </div>
+
+
+  <!-- District Live Wire, independent of main and of the
+       direction selector below/above: latest 10 Tamil-only
+       district-specific items from district-livewire.json,
+       shown five at a time with pagination (1–5 / 6–10),
+       real published timestamps, no source; tap a headline
+       for the short-story bubble. Choosing a direction
+       changes only the cards, never this wire. The feed
+       auto-refreshes every 60 seconds. -->
+  <section id="livewire" aria-label="மாவட்ட உடனடிச் செய்திகள்">
+    <div class="lw-head">
+      <span class="lw-live"><i aria-hidden="true"></i>நேரடி</span>
+      <h2>மாவட்ட உடனடிச் செய்திகள்</h2>
+    </div>
+    <ol class="lw-list" id="lwList"><li class="lw-empty">நேரடிச் செய்திகள் ஏற்றப்படுகிறது…</li></ol>
+    <nav class="lw-pager" id="lwPager" aria-label="மாவட்ட உடனடிச் செய்திகள் பக்கங்கள்" hidden></nav>
+  </section>
+
+  <section id="cards" aria-live="polite"></section>
+
+  <footer>
+    <p><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="14" height="14" rx="1.5"/><path d="M17.5 9.5h1a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-1M7 9h7M7 12.5h7M7 16h4.5"/></svg> <strong>iNEWS</strong> · மாவட்டப் பதிப்பு · <span id="footerDate">வெள்ளி, 1 ஜனவரி 2027 (மார்கழி 17, பராபவ ஆண்டு)</span></p>
+    <p class="footer-main"><a href="../"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.5S5 15.6 5 9.8A7 7 0 0 1 19 9.8C19 15.6 12 21.5 12 21.5Z"/><circle cx="12" cy="9.8" r="2.6"/></svg>தமிழ்நாடு செய்திகள் →</a></p>
+    <a class="district-directory" href="https://lokbhavan.tn.gov.in/districts-of-tamil-nadu/"
+       target="_blank" rel="noopener noreferrer"
+       aria-label="38 மாவட்டங்களின் அரசு இணையதளங்கள் (புதிய தாவலில் திறக்கும்)">38 மாவட்டங்களின் அரசு இணையதளங்கள் <span aria-hidden="true">↗</span></a>
+    <p class="end"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8L3.5 9.6l5.9-.8Z"/></svg> இதழ் நிறைவு <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8L3.5 9.6l5.9-.8Z"/></svg></p>
+  </footer>
+</main>
+
+<dialog id="localNews" aria-labelledby="localHeading" lang="ta">
+  <header><h2 id="localHeading">மாவட்ட செய்திகள்</h2><button id="localClose" autofocus aria-label="மூடு">×</button></header>
+  <div id="localList" aria-live="polite" tabindex="0"></div>
+  <nav id="localPages" hidden aria-label="மாவட்டச் செய்திப் பக்கங்கள்">
+    <button id="localPrev" aria-label="முந்தைய பக்கம்">‹</button>
+    <span id="localRange" aria-live="polite"></span>
+    <button id="localNext" aria-label="அடுத்த பக்கம்">›</button>
+  </nav>
+  <div class="local-foot"><a id="localSite" target="_blank" rel="noopener noreferrer">மாவட்ட இணையதளம் ↗</a></div>
+</dialog>
+<!-- Direction picker -->
+<div id="sheetWrap" role="dialog" aria-modal="true" aria-label="திசை தேர்வு" aria-describedby="directionHint">
+  <div id="backdrop"></div>
+  <div id="sheet">
+    <div class="head">
+      <h2>மாவட்ட செய்திகள்</h2><span>5 திசைகள்</span>
+      <button id="closeSel" aria-label="மூடு">✕</button>
+    </div>
+    <div class="hint" id="directionHint">செய்திகளைப் படிக்கத் திசையைத் தேர்வு செய்யவும். உள்ளூர் செய்திகளைப் படிக்க மாவட்டத்தின் பெயரைத் தேர்வு செய்யவும்.</div>
+    <div id="directionList"></div>
+  </div>
+</div>
+
+<script>
+/* Always load at the top, same as main edition: scroll
+   restoration must not jump the page down on refresh.
+   The ?direction= choice in the address is kept. */
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+if (location.hash) {
+  history.replaceState(null, "", location.pathname + location.search);
+}
+window.scrollTo(0, 0);
+window.addEventListener("load", function () { window.scrollTo(0, 0); });
+
+/* Header date: always today in IST (Asia/Kolkata), whatever
+   timezone the reader is in — never a hard-coded edition date,
+   so the masthead cannot lag a day behind. The Tamil date uses
+   the standard Tamil month-start dates (Margazhi 1 = 16 Dec,
+   so 29 Dec 2026 = Margazhi 14, 30 Dec = Margazhi 15) and the
+   60-year cycle anchored on Parabhava for the Tamil year that
+   began Chithirai 2026. Re-checked every minute and whenever
+   the page becomes visible again, so an open page rolls over
+   at IST midnight. */
+var TAMIL_WEEKDAYS = ["ஞாயிறு","திங்கள்","செவ்வாய்","புதன்","வியாழன்","வெள்ளி","சனி"];
+var TAMIL_MONTHS_SHORT = ["ஜன.","பிப்.","மார்ச்","ஏப்.","மே","ஜூன்","ஜூலை","ஆக.","செப்.","அக்.","நவ.","டிச."];
+var TAMIL_MONTHS_LONG = ["ஜனவரி","பிப்ரவரி","மார்ச்","ஏப்ரல்","மே","ஜூன்","ஜூலை","ஆகஸ்ட்","செப்டம்பர்","அக்டோபர்","நவம்பர்","டிசம்பர்"];
+/* [Tamil month, Gregorian month (1-12), start day] in Tamil-year order */
+var TAMIL_MONTH_STARTS = [
+  ["சித்திரை",4,14],["வைகாசி",5,15],["ஆனி",6,15],["ஆடி",7,17],
+  ["ஆவணி",8,17],["புரட்டாசி",9,17],["ஐப்பசி",10,18],["கார்த்திகை",11,17],
+  ["மார்கழி",12,16],["தை",1,14],["மாசி",2,13],["பங்குனி",3,15]
+];
+var TAMIL_YEAR_NAMES = [
+  "பராபவ","பிலவங்க","கீலக","சௌமிய","சாதாரண","விரோதிகிருது","பரிதாபி","பிரமாதீச",
+  "ஆனந்த","ராட்சச","நள","பிங்கள","காளயுக்தி","சித்தார்த்தி","ரௌத்திரி","துன்மதி",
+  "துந்துபி","ருத்ரோத்காரி","ரக்தாட்சி","குரோதன","அட்சய","பிரபவ","விபவ","சுக்ல",
+  "பிரமோதூத","பிரஜோத்பத்தி","ஆங்கீரச","ஸ்ரீமுக","பவ","யுவ","தாது","ஈஸ்வர",
+  "பகுதான்ய","பிரமாதி","விக்ரம","விஷு","சித்திரபானு","சுபானு","தாரண","பார்த்திவ",
+  "வியய","சர்வஜித்","சர்வதாரி","விரோதி","விகிருதி","கர","நந்தன","விஜய",
+  "ஜய","மன்மத","துன்முகி","ஹேவிளம்பி","விளம்பி","விகாரி","சார்வரி","பிலவ",
+  "சுபகிருது","சோபகிருது","குரோதி","விசுவாவசு"
+];
+function istTodayParts(now){
+  var parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Kolkata", weekday: "long",
+    day: "numeric", month: "numeric", year: "numeric"
+  }).formatToParts(now || new Date());
+  var out = {};
+  parts.forEach(function(p){ out[p.type] = p.value; });
+  out.day = parseInt(out.day, 10);
+  out.month = parseInt(out.month, 10);
+  out.year = parseInt(out.year, 10);
+  out.weekdayIndex = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"].indexOf(out.weekday);
+  return out;
+}
+function tamilDateParts(g){
+  /* Find the most recent Tamil month start on/before the
+     Gregorian (IST) date, checking this year then last year. */
+  var best = null;
+  [g.year, g.year - 1].forEach(function(y){
+    TAMIL_MONTH_STARTS.forEach(function(m){
+      var start = Date.UTC(y, m[1] - 1, m[2]);
+      var cur = Date.UTC(g.year, g.month - 1, g.day);
+      if (start <= cur && (!best || start > best.start)) {
+        best = { name: m[0], start: start, startYear: y, month: m[1] };
+      }
+    });
+  });
+  var day = Math.round((Date.UTC(g.year, g.month - 1, g.day) - best.start) / 86400000) + 1;
+  /* Tamil year begins at Chithirai (mid-April): dates in
+     Jan–mid-Apr belong to the Tamil year begun last April. */
+  var tamilYearBegin = (g.month > 4 || (g.month === 4 && g.day >= 14)) ? g.year : g.year - 1;
+  var idx = ((tamilYearBegin - 2026) % 60 + 60) % 60;
+  return { monthName: best.name, day: day, yearName: TAMIL_YEAR_NAMES[idx] };
+}
+var headerDateKey = "";
+function renderHeaderDate(){
+  var g, t;
+  try { g = istTodayParts(); t = tamilDateParts(g); } catch (e) { return; }
+  var key = g.year + "-" + g.month + "-" + g.day;
+  if (key === headerDateKey) return;
+  headerDateKey = key;
+  var monShort = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][g.month - 1];
+  var tamilDate = t.monthName + " " + t.day + " " + t.yearName + " ஆண்டு";
+  var set = function(id, text){
+    var el = document.getElementById(id);
+    if (el) el.textContent = text;
+  };
+  set("topCentreDate",
+    g.day + " " + monShort + " " + g.year + ", " + g.weekday + " | " +
+    g.day + " " + TAMIL_MONTHS_SHORT[g.month - 1] + " " + g.year + ", " +
+    TAMIL_WEEKDAYS[g.weekdayIndex] + " | " + tamilDate);
+  set("mastDateMobile",
+    g.day + " " + monShort + " " + g.year + " " + g.weekday + " · " + tamilDate);
+  set("msDate",
+    g.day + " " + monShort + " " + g.year + " " + g.weekday + " · " + tamilDate);
+  set("footerDate",
+    TAMIL_WEEKDAYS[g.weekdayIndex] + ", " + g.day + " " +
+    TAMIL_MONTHS_LONG[g.month - 1] + " " + g.year +
+    " (" + t.monthName + " " + t.day + ", " + t.yearName + " ஆண்டு)");
+}
+renderHeaderDate();
+setInterval(renderHeaderDate, 60000);
+document.addEventListener("visibilitychange", function(){
+  if (!document.hidden) renderHeaderDate();
+});
+
+/* 38 districts grouped into 5 directions (9 + 9 + 8 + 5 + 7 = 38). */
+var DIRECTIONS = [
+ {id:"north", name:"வடக்கு", districts:["சென்னை","செங்கல்பட்டு","காஞ்சிபுரம்","திருவள்ளூர்","வேலூர்","இராணிப்பேட்டை","திருப்பத்தூர்","திருவண்ணாமலை","விழுப்புரம்"]},
+ {id:"south", name:"தெற்கு", districts:["மதுரை","தேனி","சிவகங்கை","விருதுநகர்","இராமநாதபுரம்","தூத்துக்குடி","தென்காசி","திருநெல்வேலி","கன்னியாகுமரி"]},
+ {id:"west",  name:"மேற்கு", districts:["கிருஷ்ணகிரி","தருமபுரி","சேலம்","நாமக்கல்","ஈரோடு","திருப்பூர்","கோயம்புத்தூர்","நீலகிரி"]},
+ {id:"east",  name:"கிழக்கு", districts:["கடலூர்","மயிலாடுதுறை","நாகப்பட்டினம்","திருவாரூர்","தஞ்சாவூர்"]},
+ {id:"central", name:"மத்திய", districts:["கள்ளக்குறிச்சி","அரியலூர்","பெரம்பலூர்","கரூர்","திருச்சிராப்பள்ளி","திண்டுக்கல்","புதுக்கோட்டை"]}
+];
+var DIR = {}; DIRECTIONS.forEach(function(d){ DIR[d.id] = d; });
+
+/* Official sites from https://lokbhavan.tn.gov.in/districts-of-tamil-nadu/ */
+var DISTRICT_SITES = {
+  "அரியலூர்": "https://ariyalur.nic.in/",
+  "செங்கல்பட்டு": "https://chengalpattu.nic.in/",
+  "சென்னை": "https://chennai.nic.in/",
+  "கோயம்புத்தூர்": "https://coimbatore.nic.in/",
+  "கடலூர்": "https://cuddalore.nic.in/",
+  "தருமபுரி": "https://dharmapuri.nic.in/",
+  "திண்டுக்கல்": "https://dindigul.nic.in/",
+  "ஈரோடு": "https://erode.nic.in/",
+  "கள்ளக்குறிச்சி": "https://kallakurichi.nic.in/",
+  "காஞ்சிபுரம்": "https://kancheepuram.nic.in/",
+  "கரூர்": "https://karur.nic.in/",
+  "கிருஷ்ணகிரி": "https://krishnagiri.nic.in/",
+  "மதுரை": "https://madurai.nic.in/",
+  "மயிலாடுதுறை": "https://mayiladuthurai.nic.in/",
+  "நாகப்பட்டினம்": "https://nagapattinam.nic.in/",
+  "கன்னியாகுமரி": "https://kanniyakumari.nic.in/",
+  "நாமக்கல்": "https://namakkal.nic.in/",
+  "பெரம்பலூர்": "https://perambalur.nic.in/",
+  "புதுக்கோட்டை": "https://pudukkottai.nic.in/",
+  "இராமநாதபுரம்": "https://ramanathapuram.nic.in/",
+  "இராணிப்பேட்டை": "https://ranipet.nic.in/",
+  "சேலம்": "https://salem.nic.in/",
+  "சிவகங்கை": "https://sivaganga.nic.in/",
+  "தென்காசி": "https://tenkasi.nic.in/",
+  "தஞ்சாவூர்": "https://thanjavur.nic.in/",
+  "தேனி": "https://theni.nic.in/",
+  "திருவள்ளூர்": "https://tiruvallur.nic.in/",
+  "திருவாரூர்": "https://tiruvarur.nic.in/",
+  "தூத்துக்குடி": "https://thoothukudi.nic.in/",
+  "திருச்சிராப்பள்ளி": "https://tiruchirappalli.nic.in/",
+  "திருநெல்வேலி": "https://tirunelveli.nic.in/",
+  "திருப்பத்தூர்": "https://tirupathur.nic.in/",
+  "திருப்பூர்": "https://tiruppur.nic.in/",
+  "திருவண்ணாமலை": "https://tiruvannamalai.nic.in/",
+  "நீலகிரி": "https://nilgiris.nic.in/",
+  "வேலூர்": "https://vellore.nic.in/",
+  "விழுப்புரம்": "https://viluppuram.nic.in/",
+  "விருதுநகர்": "https://virudhunagar.nic.in/"
+};
+
+/* 29 Dec 2026 district edition: 75 verified cards, 15 per direction. */
+var DATA = {
+ "north": [
+  {
+   "district": "சென்னை",
+   "cat": "குற்றம்",
+   "head": "ரேஷன் கடத்தலில் 938 வழக்குகள், 958 பேர் கைது",
+   "body": "2026ஆம் ஆண்டில் சென்னையில் ரேஷன் பொருள் கடத்தல் தொடர்பாக 938 வழக்குகள் பதிவு செய்யப்பட்டு 958 பேர் கைது செய்யப்பட்டதாகக் குடிமைப் பொருள் வழங்கல் குற்றப்புலனாய்வுத் துறை தெரிவித்துள்ளது. 480 டன் ரேஷன் அரிசி, 1,064 டன் மானிய யூரியா, 1,113 சமையல் எரிவாயு உருளைகள் மற்றும் 77 வாகனங்கள் பறிமுதல் செய்யப்பட்டன.",
+   "pts": [
+    "மீண்டும் மீண்டும் குற்றம் புரிந்த நான்கு பேர் தடுப்புக் காவலில் வைக்கப்பட்டுள்ளனர்.",
+    "கடத்தல் குறித்து 1800 599 5950 என்ற எண்ணில் தகவல் தெரிவிக்கலாம்; தகவல் தருவோர் அடையாளம் ரகசியமாக வைக்கப்படும்."
+   ],
+   "src": "ஆஸ்திரேலியா தமிழ் செய்திகள்",
+   "url": "https://aussitamilnews.com/2026/12/29/chennai-ration-smuggling-938-cases-958-arrested-2026/"
+  },
+  {
+   "district": "சென்னை",
+   "cat": "பாதுகாப்பு",
+   "head": "புத்தாண்டு கொண்டாட்டங்களுக்கு காவல்துறை வழிகாட்டுதல்",
+   "body": "டிசம்பர் 31 இரவு புத்தாண்டு கொண்டாட்டங்களை முன்னிட்டு நட்சத்திர விடுதிகள், மன்றங்கள் மற்றும் மது விடுதிகளின் உரிமையாளர்களுடன் காவல் ஆணையர் அமல்ராஜ் டிசம்பர் 29 மாலை வேப்பேரி ஆணையர் அலுவலகத்தில் கலந்தாய்வு நடத்தினார். கொண்டாட்டங்களின் போது பின்பற்ற வேண்டிய பாதுகாப்பு வழிகாட்டுதல்கள் அப்போது வழங்கப்பட்டன.",
+   "pts": [
+    "பொதுமக்கள் பாதுகாப்பை உறுதி செய்ய விடுதி நிர்வாகங்கள் காவல்துறையுடன் ஒத்துழைக்க வேண்டும் என்று அறிவுறுத்தப்பட்டது.",
+    "டிசம்பர் 31 இரவு நிகழ்ச்சிகள் வழிகாட்டுதல்களின்படி நடத்தப்பட வேண்டும்."
+   ],
+   "src": "நக்கீரன் (செய்திகள் தளம் வழியாக)",
+   "url": "https://seithigal.com/news/157141-story"
+  },
+  {
+   "district": "சென்னை",
+   "cat": "வறட்சி நிவாரணம்",
+   "head": "வறட்சிப் பட்டியலில் சென்னை உள்பட மேலும் 14 மாவட்டங்கள்",
+   "body": "சென்னை உள்பட மேலும் 14 மாவட்டங்களை வறட்சியால் பாதிக்கப்பட்டவையாக அரசு டிசம்பர் 29 அன்று அறிவித்ததால் தமிழகத்தின் 38 மாவட்டங்களும் வறட்சிப் பட்டியலில் இடம்பெற்றுள்ளன. பயிர் நிவாரணம், குடிநீர் மற்றும் ஊரக வேலைவாய்ப்புக்காக மொத்தம் ரூ.6,000 கோடி ஒதுக்கப்பட்டுள்ளது.",
+   "pts": [
+    "துறைத் தலைவர்கள் 10 நாள்களுக்குள் நிதி முன்மொழிவுகளை மாநில நிவாரண ஆணையருக்கு அனுப்ப வேண்டும்.",
+    "ஏக்கருக்கு எவ்வளவு நிவாரணம் என்பது இன்னும் அறிவிக்கப்படவில்லை."
+   ],
+   "src": "வெற்றி தமிழ்",
+   "url": "https://vetritamil.com/ta/post/131/tamil-nadu-all-districts-drought-hit-6000-crore-relief"
+  },
+  {
+   "district": "செங்கல்பட்டு",
+   "cat": "பாதுகாப்பு",
+   "head": "கிழக்குக் கடற்கரைச் சாலை விடுதிகளுக்கு புத்தாண்டுக் கட்டுப்பாடுகள்",
+   "body": "புத்தாண்டை முன்னிட்டு கிழக்குக் கடற்கரைச் சாலையில் உள்ள விடுதிகள் மற்றும் தங்கும் விடுதிகளில் கண்காணிப்புக் கேமராக்கள் கட்டாயம் என்றும் விருந்தினர்களின் பெயர், முகவரி மற்றும் அடையாளச் சான்று பதிவு செய்யப்பட வேண்டும் என்றும் காவல்துறை அறிவுறுத்தியுள்ளது. இரவு 12.30 மணிக்குப் பிறகு கொண்டாட்டங்களுக்கும் இரவில் கடலில் குளிக்கவும் தடை விதிக்கப்பட்டுள்ளது.",
+   "pts": [
+    "600க்கும் மேற்பட்ட காவலர்கள், 10 கார்கள் மற்றும் 30 இருசக்கர வாகனங்களுடன் ரோந்து மேற்கொள்ளப்படும்.",
+    "விதிகளை மீறினால் கடும் நடவடிக்கை எடுக்கப்படும் என்று காவல் கண்காணிப்பாளர் அய்மான் ஜமால் எச்சரித்துள்ளார்."
+   ],
+   "src": "தினமாலை",
+   "url": "https://www.dinamaalai.com/news/ecr-hotels-cctv-mandatory-new-year-2027-police-restrictions/cid19782409.htm"
+  },
+  {
+   "district": "செங்கல்பட்டு",
+   "cat": "சாலைப் பாதுகாப்பு",
+   "head": "தலைக்கவசம் அணியாதவர்களுக்கு கண்காணிப்பாளர் தலைக்கவசம் வழங்கினார்",
+   "body": "மதுராந்தகம் அருகே அச்சிறுபாக்கம் காவல் நிலையத்தை டிசம்பர் 29 அன்று ஆய்வு செய்த காவல் கண்காணிப்பாளர் அய்மான் ஜமால், தலைக்கவசம் அணியாமல் வந்த இருசக்கர வாகன ஓட்டிகளை நிறுத்தி தலைக்கவசங்கள் வழங்கினார். காவல் நிலையப் பதிவுகள் மற்றும் உபகரணங்களையும் அவர் ஆய்வு செய்தார்.",
+   "pts": [
+    "வளாகத்தில் மரக்கன்று ஒன்றும் நடப்பட்டது.",
+    "துணைக் கண்காணிப்பாளர் தீபக் ரஜினி, ஆய்வாளர் தன்ராஜ் உடனிருந்தனர்."
+   ],
+   "src": "எஸ் எஸ் செய்திகள்",
+   "url": "https://ssnews.digital/tamilnadu/district-sp-stops-his-two-wheeler-in-maduranthagam-and-thats-where-the-twist-lies/"
+  },
+  {
+   "district": "காஞ்சிபுரம்",
+   "cat": "போக்குவரத்து",
+   "head": "பரந்தூர் மெட்ரோ நீட்டிப்பு தள்ளிவைப்பு",
+   "body": "சுங்குவார்சத்திரம்–பரந்தூர் மெட்ரோ நீட்டிப்பை பின்னர் எடுத்துக்கொள்ளுமாறு தமிழக அரசு மத்திய அரசிடம் கேட்டுள்ளது; முதலில் பூந்தமல்லி–சுங்குவார்சத்திரம் பகுதி முன்னெடுக்கப்படும். ரூ.24,000 கோடி பரந்தூர் விமான நிலையத் திட்டம் கைவிடப்பட்டதைத் தொடர்ந்து இந்த முடிவு எடுக்கப்பட்டுள்ளது.",
+   "pts": [
+    "மெட்ரோ இரண்டாம் கட்டத்திற்கு மத்திய அரசு ரூ.17,846 கோடி விடுவித்துள்ளது; மதிப்பீடு ரூ.63,246 கோடி.",
+    "நான்காவது வழித்தடப் பணிகள் நவம்பர் 2026 நிலவரப்படி 74.19 சதவீதம் நிறைவடைந்துள்ளன."
+   ],
+   "src": "தி இந்து பிசினஸ் லைன்",
+   "url": "https://www.thehindubusinessline.com/news/national/chennai-metros-parandur-extension-deferred-state-prioritises-poonamallee-sunguvarchatram-stretch/article71867672.ece"
+  },
+  {
+   "district": "காஞ்சிபுரம்",
+   "cat": "விபத்து",
+   "head": "ஸ்ரீபெரும்புதூர் அருகே இரு அரசுப் பேருந்துகள் மோதல்: மூவர் உயிரிழப்பு",
+   "body": "ஸ்ரீபெரும்புதூர் அருகே இரண்டு தமிழக அரசுப் பேருந்துகள் மோதிய விபத்தில் மூன்று பயணிகள் உயிரிழந்தனர், 34 பேர் காயமடைந்தனர். காயமடைந்தவர்கள் அரசு மருத்துவமனைகளில் சிகிச்சை பெற்று வருகின்றனர்.",
+   "pts": [
+    "விபத்து குறித்து காவல்துறை வழக்குப் பதிவு செய்து விசாரித்து வருகிறது.",
+    "ஓட்டுநர் கவனக்குறைவு இருந்ததா என்பது முதற்கட்ட விசாரணையில் ஆராயப்படுகிறது."
+   ],
+   "src": "வாலரன் குழுமச் செய்திகள்",
+   "url": "https://www.valerongroup.in/news/two-tamil-nadu-government-buses-collide-near-sriperumbudur-december-2026-en"
+  },
+  {
+   "district": "திருவள்ளூர்",
+   "cat": "குற்றம்",
+   "head": "வேடங்கிநல்லூர் ஏரிக்கரையில் மனித எலும்புக்கூடு",
+   "body": "திருவள்ளூர் புதிய பேருந்து நிலையம் எதிரே உள்ள தனியார் பள்ளி அருகே வேடங்கிநல்லூர் ஏரிக்கரையில் மண்டை ஓடு உள்ளிட்ட மனித எலும்புகள் கண்டெடுக்கப்பட்டன. அவை மரபணு சோதனைக்காக சென்னை தடயவியல் ஆய்வகத்திற்கு அனுப்பப்பட்டுள்ளன.",
+   "pts": [
+    "சுமார் மூன்று மாதங்களுக்கு முன் இறந்திருக்கலாம் என்று காவல்துறை கருதுகிறது; அடையாளம் ஆய்வு அறிக்கைக்குப் பிறகே தெரியும்.",
+    "புள்ளரம்பாக்கம் காவல்துறை வழக்குப் பதிவு செய்து விசாரித்து வருகிறது."
+   ],
+   "src": "தின அஞ்சல்",
+   "url": "https://dhinaanjal.com/news/human-skeleton-found-near-thiruvallur-lake-sent-lab"
+  },
+  {
+   "district": "வேலூர்",
+   "cat": "வானிலை",
+   "head": "வேலூர், காட்பாடி உள்ளிட்ட பகுதிகளில் லேசான மழை",
+   "body": "டிசம்பர் 29 அன்று வேலூர் நகரம், சென்னை–பெங்களூரு நெடுஞ்சாலை, பேரணாம்பட்டு, குடியாத்தம், காட்பாடி, பாகாயம் மற்றும் சத்துவாச்சாரி பகுதிகளில் லேசான மழை பெய்தது. சம்பத் நகர் மற்றும் கன்சால்பேட்டை பகுதிகளில் நீர் தேங்கியது.",
+   "pts": [
+    "வேலூர், இராணிப்பேட்டை, திருவண்ணாமலை மாவட்டங்களின் சில பகுதிகளில் திட்டமிடப்படாத மின்தடையும் ஏற்பட்டது.",
+    "மாவட்டத்தில் 4,167 நீர்நிலைகள் இருந்தும் சேமிப்பு 50 சதவீதத்திற்கும் குறைவாகவே உள்ளது."
+   ],
+   "src": "திரிபுரா தொலைக்காட்சி (தி இந்து செய்தி)",
+   "url": "https://english.tripuratv.in/2026/12/29/mild-showers-in-vellore-nearby-districts-tripura-tv/"
+  },
+  {
+   "district": "வேலூர்",
+   "cat": "விமான நிலையம்",
+   "head": "வேலூர் விமான நிலையத்திற்கு கூடுதல் 441 ஏக்கர் கோரிக்கை",
+   "body": "வேலூர் விமான நிலைய மேம்பாட்டிற்காக கூடுதல் 441 ஏக்கர் நிலம் வழங்குமாறு இந்திய விமான நிலையங்கள் ஆணையம் தமிழக அரசிடம் கேட்டுள்ளது. விமான நிலைய மேம்பாட்டுப் பணிகள் நிறைவடைந்து, உரிமத்திற்கான விண்ணப்பம் குடிமை விமானப் போக்குவரத்து இயக்குநரகத்திடம் அளிக்கப்பட்டுள்ளது.",
+   "pts": [
+    "உரிம ஆய்வு நடந்துள்ளது; முடிவு மற்றும் காலக்கெடு குறிப்பிடப்படவில்லை.",
+    "அப்துல்லாபுரத்தில் உள்ள விமான நிலையம் வேலூரில் இருந்து சுமார் ஐந்து கிலோமீட்டர் தொலைவில் உள்ளது."
+   ],
+   "src": "தி இந்து பிசினஸ் லைன்",
+   "url": "https://www.thehindubusinessline.com/news/national/thanjavur-civil-enclave-deferred-over-tiruchi-airport-proximity-aai-seeks-441-acres-for-vellore/article71867346.ece"
+  },
+  {
+   "district": "இராணிப்பேட்டை",
+   "cat": "குற்றம்",
+   "head": "வாத்துகளுக்காக ரேஷன் அரிசி பதுக்கியவர் கைது",
+   "body": "சோளிங்கரைச் சேர்ந்த கேசவன் (61) நூற்றுக்கும் மேற்பட்ட வாத்துகளுக்கு உணவாக வீடு வீடாகச் சென்று குறைந்த விலையில் ரேஷன் அரிசி வாங்கிப் பதுக்கியதாகக் குடிமைப் பொருள் வழங்கல் குற்றப்புலனாய்வுத் துறை கைது செய்தது. 23 மூட்டைகளில் இருந்த 1,150 கிலோ அரிசி பறிமுதல் செய்யப்பட்டது.",
+   "pts": [
+    "அரிசி திருவெண்ணைநல்லூர் அருகே ஆனந்தூர் பேருந்து நிறுத்தம் அருகே கைப்பற்றப்பட்டது.",
+    "கைது செய்யப்பட்டவர் நீதிமன்றத்தில் ஆஜர்படுத்தப்பட்டு சிறையில் அடைக்கப்பட்டார்."
+   ],
+   "src": "தமிழ் பிரைம் 9",
+   "url": "https://tamilprime9.com/crime/villupuram-man-arrested-for-hoarding-ration-rice-to-feed-ducks"
+  },
+  {
+   "district": "திருப்பத்தூர்",
+   "cat": "ஊழல் ஒழிப்பு",
+   "head": "லஞ்சம் வாங்கியதாகப் பெண் உதவி ஆய்வாளர் கைது",
+   "body": "மாவட்டக் குற்றப்பிரிவு உதவி ஆய்வாளர் ராணி, காவல் கண்காணிப்பாளர் அலுவலக வளாகத்தில் லஞ்ச ஒழிப்புத் துறையினரால் கைது செய்யப்பட்டார். சீட்டு நிதி தகராறு வழக்கில் ஜெயக்குமாரைச் சேர்க்காமல் இருக்க ரூ.10,000 கேட்டதாகவும் ரூ.2,000 முதலில் வாங்கியதாகவும் புகார் கூறுகிறது.",
+   "pts": [
+    "மீதித் தொகையைத் தனியார் கடையில் கொடுக்கச் சொன்னதைத் தொடர்ந்து அங்கு வலை விரிக்கப்பட்டது.",
+    "கூடுதல் கண்காணிப்பாளர் கிருஷ்ணராஜன், ஆய்வாளர் கௌரி தலைமையிலான குழு நடவடிக்கை எடுத்தது; விசாரணை தொடர்கிறது."
+   ],
+   "src": "தி நியூஸ் அவுட்லுக்",
+   "url": "https://thenewsoutlook.in/cities/female-assistant-sub-inspector-arrested-for-bribe-AD4Dn8TdgOBmKH76A2Ru.html"
+  },
+  {
+   "district": "திருவண்ணாமலை",
+   "cat": "குடிமைப் பிரச்சினை",
+   "head": "தெருவிளக்குகள் எரியாததால் ஆரணியில் சாலை மறியல்",
+   "body": "ஆரணி–வாழப்பந்தல் சாலையில் உள்ள மருதூர் கோபாலன் இராமச்சந்திரன் நகர் பகுதியில் பல மாதங்களாகத் தெருவிளக்குகள் எரியாததைக் கண்டித்து மக்கள் டிசம்பர் 29 அன்று சாலை மறியலில் ஈடுபட்டனர். இருளில் இரண்டு இருசக்கர வாகனங்கள் மோதி இருவர் படுகாயமடைந்து ஆரணி அரசு மருத்துவமனையில் சேர்க்கப்பட்டனர்.",
+   "pts": [
+    "ஊராட்சிச் செயலர் மற்றும் வட்டார அலுவலகத்தில் பலமுறை புகார் அளித்தும் நடவடிக்கை இல்லை என்று மக்கள் கூறினர்.",
+    "ஆரணி வட்டக் காவல்துறை நடவடிக்கை உறுதி அளித்ததும் போராட்டம் விலக்கிக் கொள்ளப்பட்டது."
+   ],
+   "src": "ஒடிசா போஸ்ட்",
+   "url": "https://www.odishapost.news/news/tamil-nadu-arani-residents-stage-road-blockade-protest-over-non-functional-streetlights-following-repeated-accidents20261229084304/"
+  },
+  {
+   "district": "திருவண்ணாமலை",
+   "cat": "சாலைத் திட்டம்",
+   "head": "நான்கு வழிப் புறவழிச் சாலை ஒப்பந்தப்புள்ளி இறுதிக் கட்டத்தில்",
+   "body": "திருவண்ணாமலைக்கு ரூ.623.28 கோடியில் 22.71 கிலோமீட்டர் நீள நான்கு வழிப் புறவழிச் சாலை அமைக்கும் திட்டத்தின் ஒப்பந்தப்புள்ளி இறுதிக் கட்டத்தை எட்டியுள்ளது. ஒப்பந்தப்புள்ளிகள் சமர்ப்பிக்க டிசம்பர் 30 கடைசி நாள்; டிசம்பர் 31 அன்று திறக்கப்படும்.",
+   "pts": [
+    "பணி ஒப்படைக்கப்பட்டதில் இருந்து 730 நாள்களில் நிறைவு செய்ய வேண்டும்.",
+    "பௌர்ணமி கிரிவலம் மற்றும் கார்த்திகை தீப நாள்களில் நகர நெரிசல் குறையும் என்று எதிர்பார்க்கப்படுகிறது."
+   ],
+   "src": "நியூஸ் இட் லைவ்",
+   "url": "https://www.newsit.live/news/tender-for-tiruvannamalai-four-lane-bypass-in-final-stage-6b338926e92fc18b95675816"
+  },
+  {
+   "district": "விழுப்புரம்",
+   "cat": "குற்றம்",
+   "head": "விவசாயக் கூலித் தொழிலாளி உயிரிழப்பு: ஒருவர் கைது",
+   "body": "அரகண்டநல்லூர் அருகே வீரசோழபுரத்தைச் சேர்ந்த காத்தமுத்து (30) விவசாய நிலத்தில் இறந்து கிடந்த நிலையில் கண்டெடுக்கப்பட்டார். இது தொடர்பாக அண்டை வீட்டாரான அய்யப்பன் (22) கைது செய்யப்பட்டுள்ளார்.",
+   "pts": [
+    "உடல் பிரேதப் பரிசோதனைக்காக விழுப்புரம் அரசு மருத்துவக் கல்லூரி மருத்துவமனைக்கு அனுப்பப்பட்டது.",
+    "வாக்குவாதத்தைத் தொடர்ந்து சம்பவம் நடந்ததாகக் காவல்துறை கூறுகிறது; விசாரணை தொடர்கிறது."
+   ],
+   "src": "நியூஸ் இட் லைவ்",
+   "url": "https://www.newsit.live/news/farmhand-killed-near-villupuram-one-held-6b33864ee92fc18b95675810"
+  }
+ ],
+ "south": [
+  {
+   "district": "மதுரை",
+   "cat": "பண்பாடு",
+   "head": "வெற்றித் தமிழ்நாடு பொங்கல் விழாவுக்கு 64 அலுவலர்கள் நியமனம்",
+   "body": "மதுரையில் 2027 ஜனவரி 12 முதல் 14 வரை நடைபெறும் வெற்றித் தமிழ்நாடு பொங்கல் விழாவுக்கு 29 இந்திய ஆட்சிப் பணி அலுவலர்கள் உள்பட 64 அலுவலர்களை ஒருங்கிணைப்பாளர்களாக நியமித்து அரசாணை வெளியிடப்பட்டுள்ளது. வண்டியூர் வட்டச் சாலையில் உள்ள அம்மா திடலில் சுமார் 49 ஏக்கர் பரப்பில் விழா நடைபெறும்.",
+   "pts": [
+    "விழாச் செலவு ரூ.37 கோடி என்று குறிப்பிடப்பட்டுள்ளது.",
+    "44 துறைகள் விழாவில் பங்கேற்கின்றன."
+   ],
+   "src": "தினகரன்",
+   "url": "https://publish-dinakaran-com.demo.sortd.mobi/news/vetri-tamil-nadu-pongal-festival-64-officials-government-order/"
+  },
+  {
+   "district": "மதுரை",
+   "cat": "உள்ளாட்சி",
+   "head": "சாலமன் பாப்பையா பெயர்ப் பலகை விவகாரத்தில் மாமன்றத்தில் வாக்குவாதம்",
+   "body": "விஸ்வாசபுரி நான்காவது தெருவில் சாலமன் பாப்பையா பெயர்ப் பலகை அவசரமாக வைக்கப்பட்டதாக டிசம்பர் 29 மாநகராட்சி மாமன்றக் கூட்டத்தில் தமிழக வெற்றிக் கழகச் சட்டமன்ற உறுப்பினர் எஸ். கார்த்திகேயன் குற்றம்சாட்டினார். ஒருமனதான மாமன்றத் தீர்மானத்தின்படியே பலகை வைக்கப்பட்டதாகத் திராவிட முன்னேற்றக் கழக மாமன்ற உறுப்பினர் சுதன் கூறினார்.",
+   "pts": [
+    "அரசாணை தேவை என்று ஆணையர் கௌரவ் குமார் தெரிவித்தார்.",
+    "டிசம்பர் 18 அன்று திறக்கப்பட்ட பலகை அன்றிரவே அகற்றப்பட்டது; விரைவில் அதிகாரப்பூர்வமாகும் என்று மேயர் நாகராஜன் கூறினார்."
+   ],
+   "src": "ஆல் இந்தியா செய்திகள்",
+   "url": "https://allindia.news/news/row-in-madurai-council-over-solomon-pappiah-name-board/"
+  },
+  {
+   "district": "தேனி",
+   "cat": "வானிலை",
+   "head": "தேனி உள்பட 15 மாவட்டங்களில் மிதமான மழைக்கு வாய்ப்பு",
+   "body": "டிசம்பர் 29 அன்று தேனி உள்பட 15 மாவட்டங்களில் ஓரிரு இடங்களில் இடி, மின்னலுடன் மிதமான மழை பெய்யக்கூடும் என்று இந்திய வானிலை ஆய்வு மையம் தெரிவித்துள்ளது. வளிமண்டலச் சுழற்சியே இதற்குக் காரணம் என்று கூறப்பட்டுள்ளது.",
+   "pts": [
+    "டிசம்பர் 30 அன்று தென்காசி, திருநெல்வேலி, கன்னியாகுமரி மாவட்டங்களில் மட்டும் மிதமான மழைக்கு வாய்ப்பு உள்ளது.",
+    "பிற மாவட்டங்களில் லேசான மழை பெய்யக்கூடும்."
+   ],
+   "src": "தொலைக்காட்சி 9 தமிழ் செய்திகள்",
+   "url": "https://www.tv9tamilnews.com/tamil-nadu/tamil-nadu-weather-update-december-29-chennai-imd-issues-moderate-rainfalll-warning-to-15-districts-131044.html"
+  },
+  {
+   "district": "சிவகங்கை",
+   "cat": "குற்றம்",
+   "head": "ரேஷன் கடத்தலில் 303 வழக்குகள்",
+   "body": "2026ஆம் ஆண்டில் சிவகங்கை மாவட்டத்தில் ரேஷன் பொருள் கடத்தல் தொடர்பாக 303 வழக்குகள் பதிவு செய்யப்பட்டுள்ளன. ரேஷன் அரிசி கடத்தல் மற்றும் பதுக்கலில் 280 வழக்குகளில் 289 பேர் மீது நடவடிக்கை எடுக்கப்பட்டு 92,910 கிலோ அரிசி பறிமுதல் செய்யப்பட்டது.",
+   "pts": [
+    "சமையல் எரிவாயு தவறான பயன்பாட்டில் 21 வழக்குகளில் 84 உருளைகள் கைப்பற்றப்பட்டன; 44 வாகனங்களும் பறிமுதல் செய்யப்பட்டன.",
+    "புகார்களுக்கு 1800-599-5950 என்ற எண்ணையோ 9677736557 என்ற குறுஞ்செய்திச் செயலி எண்ணையோ பயன்படுத்தலாம்."
+   ],
+   "src": "டுடே காரைக்குடி",
+   "url": "https://todaykaraikudi.com/latest-news/sivaganga-ration-rice-smuggling-303-cases-92-kg-seized/"
+  },
+  {
+   "district": "சிவகங்கை",
+   "cat": "வேளாண்மை",
+   "head": "பொங்கல் கரும்பு கொள்முதலுக்கு இணையப் பதிவு",
+   "body": "பொங்கல் பரிசுத் தொகுப்புடன் கரும்பு வழங்குவதற்காக விவசாயிகளிடம் இருந்து கரும்பு கொள்முதல் செய்யும் பணிகளைச் சிவகங்கை மாவட்டக் கூட்டுறவுத் துறை தொடங்கியுள்ளது. மதகுபட்டி, சாலூர், பெருமாள்பட்டி உள்ளிட்ட பகுதிகளில் சுமார் 24 ஹெக்டேரில் பயிரிடப்பட்ட கரும்பு ஜனவரியில் அறுவடைக்குத் தயாராக உள்ளது.",
+   "pts": [
+    "விவசாயிகள் tncmsetender.in என்ற இணையதளத்தில் விவரங்களைப் பதிவு செய்யலாம் என்று இணைப் பதிவாளர் ராஜேந்திர பிரசாத் கூறினார்.",
+    "பெயர், அலைபேசி எண், ஆதார் எண், சர்வே எண், பரப்பளவு, எதிர்பார்க்கும் விலை மற்றும் கரும்பின் புகைப்படங்களைப் பதிவேற்ற வேண்டும்."
+   ],
+   "src": "டுடே காரைக்குடி",
+   "url": "https://todaykaraikudi.com/agriculture-news/sivaganga-pongal-sugarcane-procurement-2027-farmer-online-registration/"
+  },
+  {
+   "district": "விருதுநகர்",
+   "cat": "வேளாண்மை",
+   "head": "மழையின்மையால் 43,766 ஹெக்டேர் பயிர்கள் பாதிப்பு",
+   "body": "வடகிழக்குப் பருவமழை போதாததால் விருதுநகர் மாவட்டத்தில் 43,765.7 ஹெக்டேர் வேளாண் பயிர்களும் 260 ஹெக்டேர் தோட்டக்கலைப் பயிர்களும் பாதிக்கப்பட்டுள்ளதாக முதற்கட்ட ஆய்வில் தெரியவந்துள்ளது. திருச்சுழி மற்றும் நரிக்குடி பகுதிகளில் பாதிக்கப்பட்ட நிலங்களை மாவட்ட ஆட்சியர் ஷரண்யா அறி நேரில் பார்வையிட்டார்.",
+   "pts": [
+    "கொக்குளம், காரேந்தல், கண்டுகொண்டான் மாணிக்கம், வீரக்குடி கிராமங்களில் விவசாயிகளிடம் பாதிப்பு குறித்துக் கேட்டறிந்தார்.",
+    "விரிவான அறிக்கை தமிழக அரசுக்கு அனுப்பப்படும் என்று ஆட்சியர் உறுதியளித்தார்."
+   ],
+   "src": "எரிதழல்",
+   "url": "https://Erithazhal.com/district/virudhunagar/8810d91b6ccdef774fbb184eb1547889b49507b02560d1aa7f5dd9b10e503bab?lang=ta&q=%E0%AE%B5%E0%AE%BF%E0%AE%B0%E0%AF%81%E0%AE%A4%E0%AF%81%E0%AE%A8%E0%AE%95%E0%AE%B0%E0%AF%8D%3A+%E0%AE%AE%E0%AE%B4%E0%AF%88%E0%AE%AF%E0%AE%BF%E0%AE%A9%E0%AF%8D%E0%AE%AE%E0%AF%88%E0%AE%AF%E0%AE%BE%E0%AE%B2%E0%AF%8D+%E0%AE%95%E0%AE%B0%E0%AF%81%E0%AE%95%E0%AF%81%E0%AE%AE%E0%AF%8D+%E0%AE%AA%E0%AE%AF%E0%AE%BF%E0%AE%B0%E0%AF%8D%E0%AE%95%E0%AE%B3%E0%AF%8D+-+%E0%AE%86%E0%AE%9F%E0%AF%8D%E0%AE%9A%E0%AE%BF%E0%AE%AF%E0%AE%B0%E0%AF%8D+%E0%AE%86%E0%AE%AF%E0%AF%8D%E0%AE%B5%E0%AF%81"
+  },
+  {
+   "district": "விருதுநகர்",
+   "cat": "குற்றம்",
+   "head": "செவிலியரை ரகசியமாகப் படம்பிடித்ததாக ஊழியர் மீது வழக்கு",
+   "body": "நரிக்குடி அருகே உள்ள அரசு ஆரம்ப சுகாதார நிலையத்தில் பணியாற்றும் செவிலியரை ரகசியமாகக் காணொலி பதிவு செய்ததாக அலுவலக உதவியாளர் ரமேஷ் (46) மீது காவல்துறை வழக்குப் பதிவு செய்துள்ளது. சம்பந்தப்பட்ட அலைபேசி காவல்துறையிடம் ஒப்படைக்கப்பட்டுள்ளது.",
+   "pts": [
+    "கட்டனூர் காவல்துறை, பதிவு செய்த நோக்கம் மற்றும் வேறு காட்சிகள் உள்ளனவா என்று விசாரித்து வருகிறது.",
+    "சம்பவம் சுகாதார நிலையப் பணியாளர்களின் பாதுகாப்பு மற்றும் தனியுரிமை குறித்த கவலையை எழுப்பியுள்ளது."
+   ],
+   "src": "தமிழன் ஊடகம்",
+   "url": "https://tamizhanmedia.net/govt-hospital-nurse-secret-video-staff-member-incident/"
+  },
+  {
+   "district": "இராமநாதபுரம்",
+   "cat": "வணிகம்",
+   "head": "இராமநாதபுரம் முட்டை இறக்குமதியை ஹாங்காங் நிறுத்தியது",
+   "body": "பறவைக் காய்ச்சல் பரவல் குறித்த உலக விலங்கு நல அமைப்பின் அறிவிப்பைத் தொடர்ந்து இராமநாதபுரம் மற்றும் கடலூர் பகுதிகளில் இருந்து கோழி முட்டை இறக்குமதியை ஹாங்காங் நிறுத்தியுள்ளது. இந்தியாவுடன் கோழி முட்டைக்கு மட்டுமே இறக்குமதி நடைமுறை உள்ளது என்று ஹாங்காங் உணவுப் பாதுகாப்பு மையம் கூறியுள்ளது.",
+   "pts": [
+    "இந்த ஆண்டின் முதல் ஒன்பது மாதங்களில் இந்தியாவில் இருந்து முட்டைகள் வரவில்லை என்று புள்ளிவிவரங்கள் காட்டுகின்றன.",
+    "நிலைமையைக் கண்காணித்து தேவையான நடவடிக்கை எடுக்கப்படும் என்று மையம் தெரிவித்துள்ளது."
+   ],
+   "src": "என்.டபிள்யூ.எஸ். செய்திகள்",
+   "url": "https://www.nws.news/world/2026/12/29/hong-kong-halts-poultry-egg-imports-from-ramanathapuram-and-cuddalore/"
+  },
+  {
+   "district": "தூத்துக்குடி",
+   "cat": "வெளிநாட்டு நிகழ்வு",
+   "head": "கப்பல் தாக்குதலில் மணப்பாடு மாலுமி உயிரிழப்பு",
+   "body": "கியூபா அருகே கப்பல் மீது நடந்த தாக்குதலில் தூத்துக்குடி மாவட்டம் மணப்பாடு மீனவக் கிராமத்தைச் சேர்ந்த மாலுமி துதார் பெல்லார்மின் பெர்னாண்டோ உயிரிழந்ததாக மீன்வள அமைச்சர் ஏ. சீனாத் டிசம்பர் 29 அன்று தெரிவித்தார். உடலை விரைவாக நாட்டுக்குக் கொண்டுவர அலுவலர்களுக்கு உத்தரவிட்டுள்ளதாக அவர் கூறினார்.",
+   "pts": [
+    "டிசம்பர் 28 அன்று தாக்குதலுக்கு உள்ளான கப்பலில் 17 இந்திய மாலுமிகள் இருந்தனர்.",
+    "மற்ற மாலுமிகளின் பாதுகாப்பை உறுதி செய்ய ஒருங்கிணைப்பு நடந்து வருவதாக மத்திய அமைச்சர் சர்பானந்த சோனோவால் கூறினார்."
+   ],
+   "src": "தி இந்து பிசினஸ் லைன்",
+   "url": "https://www.thehindubusinessline.com/news/national/tamil-nadu-seafarer-killed-in-us-attack-near-cuba-minister-srinath/article71868242.ece"
+  },
+  {
+   "district": "தூத்துக்குடி",
+   "cat": "போராட்டம்",
+   "head": "மீன் கழிவு ஆலைகளை மூடக் கோரி 950 நாள்களுக்கு மேல் போராட்டம்",
+   "body": "பொட்டலூரணி கிராம மக்கள் அருகில் உள்ள மூன்று மீன் கழிவு பதப்படுத்தும் ஆலைகளை மூடக் கோரி 950 நாள்களுக்கும் மேலாகத் தொடர் போராட்டம் நடத்தி வருகின்றனர். துர்நாற்றத்தால் மூச்சுத் திணறலும் சுற்றுச்சூழல் மாசும் ஏற்படுவதாக அவர்கள் குற்றம்சாட்டுகின்றனர்.",
+   "pts": [
+    "1,500 முதல் 2,000 வீடுகள் பாதிக்கப்பட்டுள்ளதாகவும் விவசாயப் பணிகளும் பாதிக்கப்படுவதாகவும் மக்கள் கூறுகின்றனர்.",
+    "2021 முதல் 2026 வரை போராட்டங்கள் தொடர்பாகப் பதிவான வழக்குகளைத் திரும்பப் பெறவும் கோரிக்கை வைக்கப்பட்டுள்ளது."
+   ],
+   "src": "ஒடிசா போஸ்ட் (ஆசியச் சர்வதேசச் செய்தி நிறுவனம்)",
+   "url": "https://www.odishapost.news/news/tn-thoothukudi-villagers-stage-956-day-protest-seek-closure-of-three-fish-waste-processing-units20261229080522/"
+  },
+  {
+   "district": "தென்காசி",
+   "cat": "கல்வி",
+   "head": "தமிழ்நாடு நாள் கட்டுரை, பேச்சுப் போட்டிகள் ஜனவரி 12 அன்று",
+   "body": "தமிழ்நாடு நாளையொட்டிக் கல்லூரி மாணவர்களுக்கான கட்டுரை மற்றும் பேச்சுப் போட்டிகள் 2027 ஜனவரி 12 அன்று நடைபெறும் என்று தென்காசி மாவட்ட நிர்வாகம் டிசம்பர் 29 அன்று அறிவித்துள்ளது. இது குறித்த செய்திக்குறிப்பு மாவட்ட இணையதளத்தில் வெளியிடப்பட்டுள்ளது.",
+   "pts": [
+    "சிலம்பம் விளையாட்டு விதிகள் மற்றும் நடுவர் தரநிலைகளும் அன்றே வெளியிடப்பட்டன.",
+    "திருநங்கைகளுக்கான போட்டிகளில் பதிவு செய்யும் கடைசி நாள் 2027 ஜனவரி 15 வரை நீட்டிக்கப்பட்டுள்ளது."
+   ],
+   "src": "தென்காசி மாவட்ட நிர்வாகம்",
+   "url": "https://tenkasi.nic.in/category/press-release/"
+  },
+  {
+   "district": "திருநெல்வேலி",
+   "cat": "அரசுத் திட்டங்கள்",
+   "head": "ரூ.418.64 கோடி திட்டங்களை முதல்வர் திறந்து வைத்தார்",
+   "body": "அம்பாசமுத்திரத்தில் நடந்த அரசு விழாவில் முதல்வர் சி. ஜோசப் விஜய் டிசம்பர் 29 அன்று ரூ.418.64 கோடி மதிப்பிலான 14 நிறைவடைந்த திட்டங்களைத் திறந்து வைத்தார். ரூ.52.84 கோடி மதிப்பீட்டிலான 44 புதிய திட்டங்களுக்கு அடிக்கல்லும் நாட்டினார்.",
+   "pts": [
+    "ரூ.374.74 கோடி பாதாளச் சாக்கடைத் திட்ட விரிவாக்கமும் ரூ.23.43 கோடி குடிநீர் விநியோகக் கட்டமைப்பும் திறக்கப்பட்டவற்றில் அடங்கும்.",
+    "இலவச வீட்டு மனைப் பட்டா, முதியோர் உதவித்தொகை, மகளிர் சுய உதவிக் குழுக் கடன்கள் உள்ளிட்ட நல உதவிகளும் வழங்கப்பட்டன."
+   ],
+   "src": "சூச்னா சேது (தி இந்து செய்தி)",
+   "url": "https://suchnasetu.in/news/tamil-nadu-cm-vijay-inaugurates-projects-worth-41864-crore-in-tirunelveli-distri-7dbaa3"
+  },
+  {
+   "district": "திருநெல்வேலி",
+   "cat": "பழங்குடியினர் நலன்",
+   "head": "காணி குடியிருப்புக்கு ரூ.3.35 கோடி சாலை அறிவிப்பு",
+   "body": "சின்னமயிலார் காணி பழங்குடியினர் குடியிருப்புக்குச் சென்ற முதல்வர் விஜய், சொரிமுத்து அய்யனார் கோவில் வனக்காவலர் சோதனைச் சாவடியில் இருந்து குடியிருப்பு வரை ரூ.3.35 கோடியில் புதிய தார்ச் சாலை அமைக்கப்படும் என்று அறிவித்தார். 77 பயனாளிகளுக்கு ரூ.84.81 லட்சம் மதிப்பிலான நல உதவிகளும் வழங்கப்பட்டன.",
+   "pts": [
+    "வனப் பொருள்களைப் பதப்படுத்த உலர் தளமும் சிறிய சேமிப்புக் கிடங்கும் அமைக்கப்படும்.",
+    "மேலணை பாபநாசம் அரசு பழங்குடியினர் உண்டு உறைவிட உயர்நிலைப் பள்ளி மேல்நிலைப் பள்ளியாகத் தரம் உயர்த்தப்படும்."
+   ],
+   "src": "இந்தியா நியூஸ் லைவ் (தி இந்து செய்தி)",
+   "url": "https://www.allpress.in/article/c9fa4b2e381a.html"
+  },
+  {
+   "district": "கன்னியாகுமரி",
+   "cat": "வங்கிக் கடன்",
+   "head": "ரூ.47,969 கோடி கடன் வாய்ப்பு மதிப்பீடு",
+   "body": "கன்னியாகுமரி மாவட்டத்திற்கு 2027-28ஆம் ஆண்டில் முன்னுரிமைத் துறையில் ரூ.47,969.09 கோடி கடன் வாய்ப்பு உள்ளதாகத் தேசிய வேளாண்மை மற்றும் ஊரக வளர்ச்சி வங்கி மதிப்பிட்டுள்ளது. இந்தத் திட்டத்தை மாவட்ட ஆட்சியர் எம். பிரதாப் வெளியிட்டார்.",
+   "pts": [
+    "வேளாண்மைத் துறைக்கு ரூ.42,682.13 கோடியும் குறு, சிறு, நடுத்தர நிறுவனங்களுக்கு ரூ.3,861.30 கோடியும் மதிப்பிடப்பட்டுள்ளது.",
+    "இந்த ஆவணம் மாவட்ட ஆண்டுக் கடன் திட்டத்திற்கு அடிப்படையாக அமையும்."
+   ],
+   "src": "இந்தியா நியூஸ் லைவ் (தி இந்து செய்தி)",
+   "url": "https://www.allpress.in/article/e66d13cf98b0.html"
+  },
+  {
+   "district": "கன்னியாகுமரி",
+   "cat": "போக்குவரத்து",
+   "head": "மும்பை–கன்னியாகுமரி சிறப்பு ரயில்: முன்பதிவு தொடக்கம்",
+   "body": "புத்தாண்டு விடுமுறையை முன்னிட்டு மும்பை லோகமான்ய திலக் நிலையம்–கன்னியாகுமரி இடையே சிறப்பு விரைவு ரயில்களை மத்திய ரயில்வே அறிவித்துள்ளது. டிசம்பர் 30 அதிகாலை 12.55 மணிக்குப் புறப்படும் ரயில் டிசம்பர் 31 பிற்பகல் 1.45 மணிக்குக் கன்னியாகுமரி சென்றடையும்.",
+   "pts": [
+    "ரயில் எண்கள் 01019 மற்றும் 01020 ஆகும்.",
+    "முன்பதிவு டிசம்பர் 29 அன்று தொடங்கியது."
+   ],
+   "src": "சர்க்காரி இந்தி ஸ்டேட்டஸ்",
+   "url": "https://sarkarihindistatus.in/புத்தாண்டு-விடுமுறையை-முன்னிட்டு-மும்பை---கன்னியாகுமரி-இடையே-5791"
+  }
+ ],
+ "west": [
+  {
+   "district": "கிருஷ்ணகிரி",
+   "cat": "போக்குவரத்து",
+   "head": "ஓசூர் அருகே புதிய சுங்கச் சாவடி: கிராம மக்கள் சாலை மறியல்",
+   "body": "ஓசூர் அருகே உத்தனப்பள்ளியில் புதிய சுங்கச் சாவடி டிசம்பர் 29 அன்று திறக்கப்பட்டு கட்டணம் வசூல் தொடங்கியது. உள்ளூர் மக்களுக்குச் சிறப்பு அனுமதிச் சீட்டும் தனி வழியும் கோரி 15க்கும் மேற்பட்ட கிராமங்களைச் சேர்ந்த நூற்றுக்கும் மேற்பட்டோர் சாலை மறியலில் ஈடுபட்டனர்.",
+   "pts": [
+    "தருமபுரி–ஓசூர்–நெரலூரு இடையே 90 கிலோமீட்டர் தேசிய நெடுஞ்சாலை அமைக்கப்பட்டுள்ளது.",
+    "மாணவர்கள் உள்பட மக்கள் தினமும் உத்தனப்பள்ளிக்குச் சென்று வர வேண்டியுள்ளதாகப் போராட்டக்காரர்கள் கூறினர்; நெடுஞ்சாலை அலுவலர்கள் பேச்சுவார்த்தை நடத்தினர்."
+   ],
+   "src": "பிரஜா வாஹினி தமிழ்",
+   "url": "https://prajavahinitamil.com/2026/12/29/%e0%ae%93%e0%ae%9a%e0%af%82%e0%ae%b0%e0%af%8d-%e0%ae%85%e0%ae%b0%e0%af%81%e0%ae%95%e0%af%87-%e0%ae%aa%e0%af%81%e0%ae%a4%e0%ae%bf%e0%ae%a4%e0%ae%be%e0%ae%95-%e0%ae%a4%e0%ae%bf%e0%ae%b1%e0%ae%95/"
+  },
+  {
+   "district": "கிருஷ்ணகிரி",
+   "cat": "நுகர்வோர் நலன்",
+   "head": "எரிவாயுக் கிடங்குகளை ஆய்வு செய்யக் கோரிக்கை",
+   "body": "கிருஷ்ணகிரி ஆட்சியர் அலுவலகத்தில் நடந்த மாதாந்திர எரிவாயு முகவர்கள்–நுகர்வோர் குழுக் கூட்டத்தில், மாவட்டத்தில் உள்ள அனைத்து எரிவாயு உருளைக் கிடங்குகளையும் மாவட்ட வருவாய் அலுவலர் அவ்வப்போது நேரில் ஆய்வு செய்ய வேண்டும் என்று கோரிக்கை விடுக்கப்பட்டது. கூட்டத்திற்கு மாவட்ட வழங்கல் அலுவலர் கீதா ராணி தலைமை வகித்தார்.",
+   "pts": [
+    "உரிய ரசீதுடன் எடை சரிபார்த்து உருளைகள் வழங்கப்படுவதைச் சமூக நுகர்வோர் பாதுகாப்பு நலச் சங்க மாநிலப் பொதுச் செயலாளர் முனைவர் சந்திரமோகன் பாராட்டினார்.",
+    "பாதுகாப்பு மற்றும் விநியோக நடைமுறைகளைக் கண்காணிக்கவே ஆய்வு கோரப்பட்டது."
+   ],
+   "src": "எதிரொலி",
+   "url": "https://ethiroli.in/2026/12/29/%e0%ae%95%e0%ae%bf%e0%ae%b0%e0%af%81%e0%ae%b7%e0%8d%e0%ae%a3%e0%ae%95%e0%ae%bf%e0%ae%b0%e0%ae%bf-%e0%ae%ae%e0%ae%be%e0%ae%b5%e0%ae%9f%e0%8d%e0%ae%9f%e0%ae%a4%e0%af%8d%e0%ae%a4%e0%ae%bf-10/"
+  },
+  {
+   "district": "தருமபுரி",
+   "cat": "சுகாதாரம்",
+   "head": "தருமபுரி அரசு மருத்துவக் கல்லூரியில் காசநோய்ப் பிரிவு",
+   "body": "தருமபுரி அரசு மருத்துவக் கல்லூரி மருத்துவமனையில் காசநோயாளிகளுக்கான தனிப் பிரிவு அமைக்கப்படும் என்று அரசு அறிவித்துள்ளது. ஐந்து அரசு நிறுவனங்களில் இத்தகைய பிரிவுகள் மொத்தம் ரூ.5.30 கோடி செலவில் அமைக்கப்படுகின்றன.",
+   "pts": [
+    "கடுமையான காசநோய் உள்ளவர்களுக்கான உள்நோயாளி சிகிச்சை வசதிகளை வலுப்படுத்துவதே நோக்கம்.",
+    "ஈரோடு, கன்னியாகுமரி, திருவாரூர் மற்றும் கடலூர் கேப்பர் மலை அரசு மருத்துவமனையிலும் பிரிவுகள் அமையும்."
+   ],
+   "src": "அலைவ் வயர் (தி இந்து சுகாதாரப் பிரிவு செய்தி)",
+   "url": "https://alivewire.io/story/113374-tb-wards-to-be-set-up-in-five-government-hospitals-in-tamil"
+  },
+  {
+   "district": "தருமபுரி",
+   "cat": "போராட்டம்",
+   "head": "தருமபுரியில் வருவாய்த் துறை அலுவலர்கள் காத்திருப்புப் போராட்டம்",
+   "body": "பணிப் பாதுகாப்பு, பதவி உயர்வு உள்ளிட்ட 10 அம்சக் கோரிக்கைகளை வலியுறுத்தித் தமிழ்நாடு வருவாய்த் துறை அலுவலர் சங்கம் தருமபுரி ஆட்சியர் அலுவலகம் முன் காத்திருப்புப் போராட்டம் நடத்தியது. 2026-27ஆம் ஆண்டுக்கான மாவட்ட வருவாய் அலுவலர் பதவி உயர்வுப் பட்டியலை டிசம்பர் 30க்குள் வெளியிட வேண்டும் என்று கோரப்பட்டது.",
+   "pts": [
+    "3,000க்கும் மேற்பட்ட அலுவலக உதவியாளர் காலிப் பணியிடங்களை உடனடியாக நிரப்ப வேண்டும் என்பதும் கோரிக்கைகளில் ஒன்று.",
+    "போராட்டத்திற்கு மாவட்டத் தலைவர் சி. துரைவேல் தலைமை வகித்தார்."
+   ],
+   "src": "சோசியல் விஷன் தொலைக்காட்சி",
+   "url": "https://socialvisiontv.in/2026/12/29/the-revenue-officers-association-is-on-hold-to-demand-job-security-promotion/"
+  },
+  {
+   "district": "சேலம்",
+   "cat": "குற்றம்",
+   "head": "அனுமதியின்றி பதாகைகள்: அமைச்சர்கள் உள்பட 26 பேர் மீது வழக்கு",
+   "body": "சேலத்தில் அனுமதியின்றிப் பதாகைகள், விளம்பரப் பலகைகள் மற்றும் கொடிக் கம்பங்கள் வைத்ததாக இரண்டு அமைச்சர்கள் மற்றும் ஒரு சட்டமன்ற உறுப்பினர் உள்பட 26 பேர் மீது அஸ்தம்பட்டி காவல்துறை வழக்குப் பதிவு செய்துள்ளது. போக்குவரத்து அமைச்சர் விஜய் தமிழன் பார்த்திபன், உயர்கல்வி அமைச்சர் பி. விஸ்வநாதன், சேலம் வடக்கு சட்டமன்ற உறுப்பினர் கே. சிவக்குமார் ஆகியோர் பெயரிடப்பட்டுள்ளனர்.",
+   "pts": [
+    "தேசிய சீர்திருத்த இயக்கத் தலைவர் ஜி. ஜெயசீலன் டிசம்பர் 22 அன்று புகார் அளித்திருந்தார்.",
+    "தமிழ்நாடு திறந்தவெளி இடங்கள் (அலங்கோலப்படுத்துதலைத் தடுத்தல்) சட்டத்தின் கீழ் வழக்கு பதிவு செய்யப்பட்டு விசாரணை நடந்து வருகிறது."
+   ],
+   "src": "கன்டென்ட் வெர்ஸ் (தி டைம்ஸ் ஆஃப் இந்தியா செய்தி)",
+   "url": "https://contentverse.co.in/blog/two-ministers-and-mla-among-26-booked-for-erecting-banners-in-salem-with"
+  },
+  {
+   "district": "நாமக்கல்",
+   "cat": "போராட்டம்",
+   "head": "நாமக்கல்லில் வருவாய்த் துறை அலுவலர்கள் காத்திருப்புப் போராட்டம்",
+   "body": "10 அம்சக் கோரிக்கைகளை வலியுறுத்தி நாமக்கல் ஆட்சியர் அலுவலக வளாகத்தில் வருவாய்த் துறை அலுவலர்கள் காத்திருப்புப் போராட்டம் தொடங்கினர். மாநிலம் முழுவதும் இரண்டு நாள்கள் ஒட்டுமொத்தமாகத் தற்செயல் விடுப்பு எடுத்துப் போராட்டம் நடத்தப்படுகிறது.",
+   "pts": [
+    "2026-27ஆம் ஆண்டுக்கான மாவட்ட வருவாய் அலுவலர் பதவி உயர்வுப் பட்டியலை உடனடியாக வெளியிட வேண்டும் என்று கோரப்பட்டது.",
+    "போராட்டத்திற்குச் சங்க மாவட்டத் தலைவர் ஆனந்தன் தலைமை வகித்தார்."
+   ],
+   "src": "தமிழ்மணி செய்திகள்",
+   "url": "https://tamilmaninewstoday.com/tamilnadu/232279/"
+  },
+  {
+   "district": "ஈரோடு",
+   "cat": "வேளாண்மை",
+   "head": "நீர் பற்றாக்குறையிலும் மஞ்சள் சாகுபடி 12,500 ஏக்கராக உயர்வு",
+   "body": "ஈரோடு மாவட்டத்தில் மஞ்சள் சாகுபடிப் பரப்பு 2026-27இல் 300 ஏக்கர் அதிகரித்து 12,500 ஏக்கராக உயர்ந்துள்ளது. பவானிசாகர் அணையில் இருந்து நீர் திறப்பு தாமதமானதால் விவசாயிகள் ஆழ்துளைக் கிணறுகளை அதிகம் நம்ப வேண்டியுள்ளது.",
+   "pts": [
+    "செவ்வாய்க்கிழமை ஈரோடு ஒழுங்குமுறை விற்பனைக்கூடத்தில் விரல் மஞ்சள் குவிண்டாலுக்கு ரூ.13,199 முதல் ரூ.22,369 வரை விலை போனது.",
+    "ஜனவரி 2027இல் தொடங்கும் அறுவடையின் புது மஞ்சள் பிப்ரவரியில் சந்தைக்கு வரும் என்று எதிர்பார்க்கப்படுகிறது."
+   ],
+   "src": "திரிபுரா தொலைக்காட்சி (தி இந்து செய்தி)",
+   "url": "https://english.tripuratv.in/2026/12/29/remunerative-prices-push-up-turmeric-acreage-in-erode-despite-water-shortage-tripura-tv/"
+  },
+  {
+   "district": "ஈரோடு",
+   "cat": "கல்வி",
+   "head": "இடைநிற்றலைத் தடுக்கத் தலைமையாசிரியர்களுக்கு ஆட்சியர் அறிவுறுத்தல்",
+   "body": "அரசுப் பள்ளி மாணவர்களின் கல்வித் திறனை மேம்படுத்தவும் இடைநிற்றலைத் தடுக்கவும் வருகையை உறுதி செய்யவும் தலைமையாசிரியர்கள் கவனம் செலுத்த வேண்டும் என்று ஆட்சியர் எஸ். கந்தசாமி டிசம்பர் 29 அன்று அறிவுறுத்தினார். பின்தங்கிய மாணவர்களைக் கண்டறிந்து சிறப்புப் பயிற்சி அளிக்கவும் அவர் கூறினார்.",
+   "pts": [
+    "தேர்வு விடுமுறைக்குப் பிறகு மாணவர்கள் வருவதற்கு முன் பள்ளி வளாகத் தூய்மைப் பணிகளை உள்ளாட்சி அமைப்புகளுடன் இணைந்து செய்ய வேண்டும்.",
+    "சிறந்த தலைமையாசிரியர்களுக்குப் பாராட்டுச் சான்றிதழ்களும் வழங்கப்பட்டன."
+   ],
+   "src": "இந்தியா நியூஸ் லைவ் (தி இந்து செய்தி)",
+   "url": "https://www.allpress.in/article/07f9ef7d775c.html"
+  },
+  {
+   "district": "ஈரோடு",
+   "cat": "வனவிலங்கு",
+   "head": "பண்ணாரி அம்மன் கோவில் சுவரில் சிறுத்தை",
+   "body": "சத்தியமங்கலம் அருகே பண்ணாரி அம்மன் கோவில் சுவரில் சிறுத்தை ஒன்று படுத்திருந்ததைக் கண்டு பக்தர்களும் வாகன ஓட்டிகளும் அச்சமடைந்தனர். அந்த வழியாகச் சென்றவர்கள் சிறுத்தையைக் கண்டு அதிர்ச்சியடைந்ததாகச் செய்தி கூறுகிறது.",
+   "pts": [
+    "கோவிலுக்கு அண்டை மாவட்டங்கள் மற்றும் கேரளா, கர்நாடகாவில் இருந்தும் பக்தர்கள் வருகின்றனர்.",
+    "வனப் பகுதியை ஒட்டிய சாலையில் வாகன ஓட்டிகள் கவனமாகச் செல்ல வேண்டும்."
+   ],
+   "src": "மாலை மலர் (செய்திகள் தளம் வழியாக)",
+   "url": "https://seithigal.com/news/156257-story"
+  },
+  {
+   "district": "திருப்பூர்",
+   "cat": "வேளாண்மை",
+   "head": "பொங்கல் பன்னீர் கரும்பு கொள்முதலுக்குப் பதிவு",
+   "body": "பொங்கலை முன்னிட்டு ரேஷன் அட்டைதாரர்களுக்கு வழங்கத் திருப்பூர் மாவட்டத்தில் விவசாயிகளிடம் நேரடியாகப் பன்னீர் கரும்பு கொள்முதல் செய்யப்பட உள்ளது. கரும்பு பயிரிட்ட விவசாயிகள் tncmsetender.in என்ற இணையதளத்தில் பதிவு செய்யலாம் என்று கூட்டுறவுச் சங்கங்களின் இணைப் பதிவாளர் பிரபு தெரிவித்துள்ளார்.",
+   "pts": [
+    "பெயர், ஆதார் எண், சர்வே எண், பரப்பளவு, கரும்புகளின் எண்ணிக்கை, எதிர்பார்க்கும் விலை ஆகியவற்றைப் புகைப்படங்களுடன் பதிவு செய்ய வேண்டும்.",
+    "நேரடிக் கொள்முதலால் இடைத்தரகர்கள் தவிர்க்கப்படுவார்கள்."
+   ],
+   "src": "நியூஸ் இட் லைவ்",
+   "url": "https://www.newsit.live/tamil/news/tiruppur-farmers-invited-to-register-pannir-sugarcane-6b337f9ae92fc18b95675808"
+  },
+  {
+   "district": "திருப்பூர்",
+   "cat": "வணிகம்",
+   "head": "கொப்பரை ஏலத்தில் ரூ.6.55 லட்சம் விற்பனை",
+   "body": "69 விவசாயிகள் 120 மூட்டைகளில் கொண்டு வந்த 4,570 கிலோ தேங்காய்க் கொப்பரை ரூ.6.55 லட்சத்துக்கு விற்பனையானது. ஏலம் குறித்த செய்தி டிசம்பர் 29 அன்று வெளியானது.",
+   "pts": [
+    "விவசாயிகள் கொண்டு வந்த கொப்பரை முழுவதும் விற்பனையானது.",
+    "தலைப்பில் ரூ.6.75 லட்சம் என்று குறிப்பிடப்பட்டிருந்தாலும் செய்தி விவரத்தில் ரூ.6.55 லட்சம் என்றே உள்ளது."
+   ],
+   "src": "குமுதம் வணிகச் செய்திகள்",
+   "url": "https://kumudambiznews.com/news/world/ரூ-6-75-லட்சத்துக்கு-கொப்பரை-ஏலம்"
+  },
+  {
+   "district": "கோயம்புத்தூர்",
+   "cat": "நகர அழகு",
+   "head": "வடவள்ளியில் 20 அடி மயில் சிலை",
+   "body": "கோவை வடவள்ளி சந்திப்பில் 20 அடி உயர மயில் சிலையை நேரு கல்விக் குழுமம் மாநகராட்சியுடன் இணைந்து நிறுவியுள்ளது. டிசம்பர் 29 காலை நடந்த திறப்பு விழாவில் மாநகராட்சி ஆணையர் கட்டா ரவி தேஜா சிலையை மக்களுக்கு அர்ப்பணித்தார்.",
+   "pts": [
+    "சிலை அலுமினியம், எஃகு மற்றும் உயர்தர நார்ப் பொருள்களால் செய்யப்பட்டுள்ளது.",
+    "பெருநிறுவனச் சமூகப் பொறுப்பின் ஒரு பகுதியாகச் சிலை அமைக்கப்பட்டதாகக் குழுமம் தெரிவித்தது."
+   ],
+   "src": "டைம்ஸ் ஆஃப் தமிழ்நாடு",
+   "url": "https://www.timesoftamilnadu.com/?p=29793"
+  },
+  {
+   "district": "கோயம்புத்தூர்",
+   "cat": "நீதிமன்றம்",
+   "head": "மென்பொருள் பணியாளர் கொலை வழக்கில் மூன்று நாள் காவல்",
+   "body": "24 வயது மென்பொருள் பணியாளர் கொலை வழக்கில் குற்றம் சாட்டப்பட்டவரை மூன்று நாள்கள் காவல்துறை காவலில் வைக்கக் கோவை நான்காவது நீதித்துறை நடுவர் நீதிமன்றம் அனுமதித்துள்ளது. கோவாவில் கைது செய்யப்பட்ட அவர் கோவைக்குக் கொண்டு வரப்பட்டார்.",
+   "pts": [
+    "மின்னணுச் சான்றுகள் மற்றும் குறுஞ்செய்திப் பரிமாற்றங்களைக் காவல்துறை ஆராய்ந்து வருகிறது.",
+    "குற்றம் சாட்டப்பட்டவரின் காவல்துறையில் பணியாற்றும் பெற்றோர் சேலத்திற்கு மாற்றப்பட்டுள்ளனர்."
+   ],
+   "src": "ஜனதா கானூன் செய்திகள்",
+   "url": "https://janatakanoon.com/news/coimbatore-court-grants-police-three-days-custody-in-tech-professional-s-murder-gn-82ad92dbc7ffbb"
+  },
+  {
+   "district": "கோயம்புத்தூர்",
+   "cat": "வனவிலங்கு",
+   "head": "மருதமலை அருகே குடியிருப்பில் காட்டு யானை",
+   "body": "மருதமலை அருகே உள்ள குடியிருப்புப் பகுதியில் திங்கட்கிழமை இரவு காட்டு யானை ஒன்று நுழைந்தது. உணவும் நீரும் தேடி யானை சுற்றித் திரிந்ததாக வனத்துறை அலுவலர்கள் கூறினர்.",
+   "pts": [
+    "குழந்தைகள் அச்சமடைந்து வீடுகளுக்குள் ஓடினர்; யானையின் காணொலி சமூக வலைத்தளங்களில் பரவியது.",
+    "யானை அகலும் வரை வீட்டிற்குள் இருக்கவும் அதை நெருங்கவோ தொந்தரவு செய்யவோ வேண்டாம் என்றும் வனத்துறை அறிவுறுத்தியுள்ளது."
+   ],
+   "src": "நியூஸ் இந்தியா",
+   "url": "https://india.nuze.today/en/story/wild-elephant-strays-into-coimbatore-residential-area-forest-department-urges"
+  },
+  {
+   "district": "நீலகிரி",
+   "cat": "குடிமைப் பிரச்சினை",
+   "head": "கோத்தகிரி அருகே கிராமச் சாலை கோரி மனு",
+   "body": "கோத்தகிரி அருகே ஹொரசோலை பகுதியில் உள்ள பூபதியூர் கிராமத்திற்குச் சாலை அமைக்கும் பணியைத் தொடங்க வேண்டும் என்று மக்கள் அரசிடம் கோரியுள்ளனர். பூபதியூர் மற்றும் அண்ணா நகரில் 200க்கும் மேற்பட்ட குடும்பங்கள் வசிப்பதாகக் கிராமத் தலைவர் மகாலி ஆட்சியரிடம் மனு அளித்தார்.",
+   "pts": [
+    "சாலைக்கான நிலம் ஏற்கெனவே கையகப்படுத்தப்பட்டு இழப்பீடு வழங்கப்பட்டதாக மனுவில் கூறப்பட்டுள்ளது.",
+    "நிதி கோரி சென்னைக்கு அனுப்பப்பட்டுள்ளதாகவும் பணி தொடங்க மேலும் இரண்டு மாதங்கள் ஆகும் என்றும் அலுவலர்கள் கூறினர்."
+   ],
+   "src": "இந்தியா நியூஸ் லைவ் (தி இந்து செய்தி)",
+   "url": "https://www.allpress.in/article/caeecfdf209e.html"
+  }
+ ],
+ "east": [
+  {
+   "district": "கடலூர்",
+   "cat": "நிலப் பிரச்சினை",
+   "head": "நெய்வேலி விரிவாக்கத்திற்கு மேலும் நிலம் வேண்டாம்: வேல்முருகன்",
+   "body": "நெய்வேலி பழுப்பு நிலக்கரி நிறுவனத்தின் சுரங்க விரிவாக்கத்திற்காக மேலும் சுமார் 18,000 ஏக்கர் நிலம் கையகப்படுத்தும் முயற்சியைத் தமிழக வாழ்வுரிமைக் கட்சித் தலைவர் தி. வேல்முருகன் டிசம்பர் 29 அறிக்கையில் எதிர்த்துள்ளார். 30 நாள்களுக்குள் முத்தரப்புப் பேச்சுவார்த்தை நடத்த வேண்டும் என்றும் அவர் கோரினார்.",
+   "pts": [
+    "கரிவெட்டி கிராமத்தில் சாலைத் தொடர்பு துண்டிக்கப்பட்டதைத் தொடர்ந்து மக்களுக்கும் மத்திய தொழிலகப் பாதுகாப்புப் படையினருக்கும் இடையே மோதல் ஏற்பட்டதாக அவர் குறிப்பிட்டார்.",
+    "திட்ட விவரங்கள், சுற்றுச்சூழல் மதிப்பீடு, மறுவாழ்வுத் திட்டங்களை வெளியிடாமல் கையகப்படுத்தலை அனுமதிக்கக் கூடாது என்றார்."
+   ],
+   "src": "தமிழ் வயர்",
+   "url": "https://www.tamilwire.in/news/tamil-nadu/velmurugan-nlc-no-more-land-tripartite-talks-30-days/"
+  },
+  {
+   "district": "கடலூர்",
+   "cat": "குற்றம்",
+   "head": "தடை செய்யப்பட்ட புகையிலைப் பொட்டலங்கள் வைத்திருந்தவர் கைது",
+   "body": "காடாம்புலியூர் பேருந்து நிலையம் அருகே உள்ள சிற்றுண்டிக் கடையில் தடை செய்யப்பட்ட 12 புகையிலைப் பொட்டலங்களை விற்பனைக்காக வைத்திருந்த பாலாஜி (30) கைது செய்யப்பட்டார். ஆய்வாளர் சிவப்பிரகாசம் தலைமையிலான காவல்துறையினர் சோதனை நடத்தினர்.",
+   "pts": [
+    "பொட்டலங்கள் பறிமுதல் செய்யப்பட்டு வழக்குப் பதிவு செய்யப்பட்டது.",
+    "கைது செய்யப்பட்டவர் நீதிமன்றக் காவலில் வைக்கப்பட்டார்."
+   ],
+   "src": "நிலவன் தொலைக்காட்சி",
+   "url": "http://nilavantv.blogspot.com/2026/12/blog-post_8851.html"
+  },
+  {
+   "district": "கடலூர்",
+   "cat": "சுகாதாரம்",
+   "head": "கடலூர் கேப்பர் மலை அரசு மருத்துவமனையில் காசநோய்ப் பிரிவு",
+   "body": "கடலூர் கேப்பர் மலை அரசு மருத்துவமனையில் காசநோயாளிகளுக்கான தனிப் பிரிவு அமைக்கப்படும் என்று அரசு அறிவித்துள்ளது. ஐந்து அரசு நிறுவனங்களில் மொத்தம் ரூ.5.30 கோடி செலவில் இப்பிரிவுகள் அமைக்கப்படுகின்றன.",
+   "pts": [
+    "கடுமையான காசநோய் உள்ளவர்களுக்கான உள்நோயாளி சிகிச்சையை வலுப்படுத்துவதே நோக்கம்.",
+    "ஈரோடு, கன்னியாகுமரி, திருவாரூர், தருமபுரி மருத்துவக் கல்லூரி மருத்துவமனைகளிலும் பிரிவுகள் அமையும்."
+   ],
+   "src": "அலைவ் வயர் (தி இந்து சுகாதாரப் பிரிவு செய்தி)",
+   "url": "https://alivewire.io/story/113374-tb-wards-to-be-set-up-in-five-government-hospitals-in-tamil"
+  },
+  {
+   "district": "கடலூர்",
+   "cat": "போக்குவரத்து",
+   "head": "அரசுப் பேருந்து ஊழியர்கள் வேலைநிறுத்தம் தீவிரம்",
+   "body": "அரசுப் பேருந்து ஊழியர்களின் பணிக் காலம் குறைக்கப்படுவதை எதிர்த்துக் கடலூரில் போக்குவரத்துத் தொழிற்சங்கங்கள் வேலைநிறுத்தத்தில் ஈடுபட்டுள்ளன. பேருந்துகள் பேருந்து நிலையங்களுக்குச் செல்லாமல் பணிமனையிலேயே நிறுத்தப்பட்டுள்ளன.",
+   "pts": [
+    "சங்கப் பிரதிநிதிகளுக்கும் அலுவலர்களுக்கும் இடையே மூன்று சுற்றுப் பேச்சுவார்த்தைகள் தோல்வியடைந்தன.",
+    "பேருந்து சேவை நிறுத்தப்பட்டதால் பொதுப் போக்குவரத்து பாதிக்கப்பட்டுள்ளது."
+   ],
+   "src": "எரிதழல்",
+   "url": "https://Erithazhal.com/news/59169?lang=en"
+  },
+  {
+   "district": "மயிலாடுதுறை",
+   "cat": "கல்வி",
+   "head": "தொலைதூரக் கல்வி மையத்தில் ரூ.89 லட்சம் கட்டண முறைகேடு புகார்",
+   "body": "செம்பனார்கோவில் கலைமகள் கல்லூரியில் செயல்படும் பாரதிதாசன் பல்கலைக்கழகத் தொலைதூரக் கல்வி மையத்தில் படித்த 200க்கும் மேற்பட்ட முதுகலை மாணவர்கள், கட்டணம் செலுத்தியும் சான்றிதழ் பெற முடியாமல் ஆட்சியரகக் குறைதீர் கூட்டத்தில் மனு அளித்தனர். மையப் பொறுப்பாளர் ரூ.89 லட்சத்தைக் கையாடல் செய்ததாகக் கல்லூரி நிர்வாகம் கூறியுள்ளது.",
+   "pts": [
+    "மாணவர் கட்டணம் ரூ.70 லட்சமும் கல்லூரிக்குச் சேர வேண்டிய ரூ.19 லட்சமும் கையாடல் செய்யப்பட்டதாக நிர்வாக இயக்குநர் குடியரசு கூறினார்.",
+    "மாவட்டப் பொருளாதாரக் குற்றப்பிரிவில் 15 நாள்களுக்கு முன் புகார் அளிக்கப்பட்டதாக நிர்வாகம் தெரிவித்தது."
+   ],
+   "src": "ரெட்ரோ தமிழ்",
+   "url": "https://retrotamil.com/rs-89-lakh-fee-related-irregularity-at-a-distance-education-centre-in-mayiladuthurai-district/"
+  },
+  {
+   "district": "மயிலாடுதுறை",
+   "cat": "வேளாண்மை",
+   "head": "செங்கரும்பு கொள்முதல் அறிவிப்பு வராததால் விவசாயிகள் கவலை",
+   "body": "பொங்கலுக்காகச் செங்கரும்பு பயிரிட்ட சீர்காழி பகுதி விவசாயிகள், அரசு கொள்முதல் அறிவிப்பு இன்னும் வராததால் கவலையடைந்துள்ளனர். அல்லிவிளாகம், செம்பதனிருப்பு, ராதாநல்லூர், பள்ளக்கொல்லை, திருவெண்காடு உள்ளிட்ட பகுதிகளில் சுமார் 800 ஏக்கரில் சாகுபடி செய்யப்பட்டுள்ளது.",
+   "pts": [
+    "பத்து மாத உழைப்பு, நீர் பற்றாக்குறை, காட்டுப் பன்றித் தாக்குதலைத் தாண்டி கரும்பு விளைந்துள்ளதாக விவசாயிகள் கூறுகின்றனர்.",
+    "அரசு அறிவிப்பை நம்பியே சாகுபடி செய்ததாக அவர்கள் தெரிவித்தனர்."
+   ],
+   "src": "இந்தியன் எக்ஸ்பிரஸ் தமிழ் (செய்திகள் தளம் வழியாக)",
+   "url": "https://seithigal.com/news/157164-story"
+  },
+  {
+   "district": "மயிலாடுதுறை",
+   "cat": "விருது",
+   "head": "தேசிய நீர் விருதில் தென் மண்டலச் சிறந்த மாவட்டம்",
+   "body": "ஏழாவது தேசிய நீர் விருதுகளில் குடிநீர் இயக்கப் பிரிவில் மயிலாடுதுறை தென் மண்டலத்தின் சிறந்த மாவட்டமாகத் தேர்வானது. விருதுகளைக் குடியரசுத் தலைவர் திரௌபதி முர்மு டிசம்பர் 28 அன்று புது தில்லி விஞ்ஞான் பவனில் வழங்கினார்.",
+   "pts": [
+    "அதே பிரிவில் தமிழ்நாடு மாநிலங்களில் முதலிடம் பெற்றது.",
+    "மொத்தம் 69 வெற்றியாளர்களுக்கு விருதுகள் வழங்கப்பட்டன."
+   ],
+   "src": "கேம்பஸ் புரோ",
+   "url": "https://campuspro.co.in/tnpsc-current-affairs/2026-12-29"
+  },
+  {
+   "district": "நாகப்பட்டினம்",
+   "cat": "வேலைவாய்ப்பு",
+   "head": "மாவட்ட வளப் பயிற்றுநர் பணிக்கு ஜனவரி 4 வரை விண்ணப்பம்",
+   "body": "தமிழ்நாடு மாநில ஊரக வாழ்வாதார இயக்கத்தில் மாவட்ட வளப் பயிற்றுநராகப் பணியாற்ற விரும்புவோர் 2027 ஜனவரி 4 மாலை 5 மணிக்குள் மகளிர் திட்ட அலுவலகத்தில் நேரில் விண்ணப்பிக்கலாம். முதுகலைப் பட்டம், ஊரகத் திட்டச் செயலாக்கத்தில் நான்கு ஆண்டு அனுபவம் மற்றும் பயிற்றுநர் அனுபவம் தேவை.",
+   "pts": [
+    "2026 ஜூன் 1 நிலவரப்படி வயது 30 முதல் 50 வரை இருக்க வேண்டும்.",
+    "தரத்தின் அடிப்படையில் மதிப்பூதியம் ரூ.2,000 அல்லது ரூ.1,500 வழங்கப்படும்; எழுத்துத் தேர்வும் நேர்முகத் தேர்வும் தலா 50 மதிப்பெண்களுக்கு நடைபெறும்."
+   ],
+   "src": "தமிழ் மிக்சர் கல்வி",
+   "url": "https://www.tamilmixereducation.com/nagai-drt-2027/"
+  },
+  {
+   "district": "நாகப்பட்டினம்",
+   "cat": "வேளாண்மை",
+   "head": "வறட்சி உயிரிழப்புகள் எட்டாக உயர்வு: இழப்பீடு கோரிக்கை",
+   "body": "வறட்சியால் பயிர் இழப்புடன் தொடர்புடைய விவசாயிகள் உயிரிழப்பு எட்டாக உயர்ந்துள்ளதாகச் செய்திகள் தெரிவிக்கின்றன; நாகப்பட்டினம் மாவட்ட விவசாயி ரமேஷ் கருகிய நெல் வயலில் சரிந்து விழுந்ததாகக் கூறப்படுகிறது. ஒவ்வொரு குடும்பத்திற்கும் ரூ.25 லட்சம் இழப்பீடும் ஒருவருக்கு அரசு வேலையும் வழங்க வேண்டும் என்று பாட்டாளி மக்கள் கட்சித் தலைவர் அன்புமணி ராமதாஸ் வலியுறுத்தினார்.",
+   "pts": [
+    "பாதிக்கப்பட்ட பயிர்ப் பரப்பு எட்டு முதல் பத்து லட்சம் ஏக்கர் வரை இருக்கும் என்று அவர் மதிப்பிட்டார்.",
+    "அரசு ஒதுக்கிய நிவாரணத் தொகை போதாது என்றும் அவர் கூறினார்."
+   ],
+   "src": "ஸ்மார்ட் செய்தி",
+   "url": "https://smartseithi.com/ta/news/2026-12-29/tamil-nadu-drought-farmer-deaths-eight/"
+  },
+  {
+   "district": "நாகப்பட்டினம்",
+   "cat": "வானிலை",
+   "head": "மிதமான மழைக்கு வாய்ப்பு, மீனவர்களுக்கு எச்சரிக்கை",
+   "body": "டிசம்பர் 29 அன்று நாகப்பட்டினம் உள்பட 15 மாவட்டங்களில் ஓரிரு இடங்களில் இடி, மின்னலுடன் மிதமான மழை பெய்யக்கூடும் என்று சென்னை வானிலை ஆய்வு மையம் தெரிவித்துள்ளது. டிசம்பர் 30 முதல் ஜனவரி 1 வரை குமரிக் கடல் மற்றும் வங்கக் கடல் பகுதிகளில் மணிக்கு 65 கிலோமீட்டர் வேகத்தில் காற்று வீசக்கூடும்.",
+   "pts": [
+    "குறிப்பிட்ட கடல் பகுதிகளுக்கு மீனவர்கள் செல்ல வேண்டாம் என்று எச்சரிக்கப்பட்டுள்ளது.",
+    "டிசம்பர் 30 அன்று தென்காசி, திருநெல்வேலி, கன்னியாகுமரியில் மழை பெய்யக்கூடும்."
+   ],
+   "src": "நமது அம்மா",
+   "url": "https://namadhuamma.com/possibility-of-moderate-rain-in-15-districts-of-tamil-nadu-today/"
+  },
+  {
+   "district": "திருவாரூர்",
+   "cat": "சுகாதாரம்",
+   "head": "திருவாரூர் அரசு மருத்துவக் கல்லூரியில் காசநோய்ப் பிரிவு",
+   "body": "திருவாரூர் அரசு மருத்துவக் கல்லூரி மருத்துவமனையில் காசநோயாளிகளுக்கான தனிப் பிரிவு அமைக்கப்படும் என்று அரசு அறிவித்துள்ளது. ஐந்து அரசு நிறுவனங்களில் மொத்தம் ரூ.5.30 கோடி செலவில் இப்பிரிவுகள் அமைக்கப்படுகின்றன.",
+   "pts": [
+    "கடுமையான காசநோய் உள்ளவர்களுக்கான உள்நோயாளி சிகிச்சை வசதிகள் வலுப்படுத்தப்படும்.",
+    "ஈரோடு, கன்னியாகுமரி, தருமபுரி மற்றும் கடலூர் கேப்பர் மலை அரசு மருத்துவமனையிலும் பிரிவுகள் அமையும்."
+   ],
+   "src": "அலைவ் வயர் (தி இந்து சுகாதாரப் பிரிவு செய்தி)",
+   "url": "https://alivewire.io/story/113374-tb-wards-to-be-set-up-in-five-government-hospitals-in-tamil"
+  },
+  {
+   "district": "திருவாரூர்",
+   "cat": "போக்குவரத்து",
+   "head": "மன்னார்குடி–திருப்பதி ரயில் 40 நிமிடம் முன்னதாகச் சேரும்",
+   "body": "2027 ஜனவரி 1 முதல் தெற்கு ரயில்வே 74 ரயில்களின் பயண நேரத்தைக் குறைக்கிறது; மன்னார்குடி–திருப்பதி விரைவு ரயில் 40 நிமிடங்கள் முன்னதாகச் சேரும். திருத்துறைப்பூண்டி–பட்டுக்கோட்டை–காரைக்குடி பிரிவில் மின்மயமாக்கல் முடிந்ததே நேர மிச்சத்திற்கு முக்கியக் காரணம் என்று ரயில்வே அலுவலர்கள் கூறுகின்றனர்.",
+   "pts": [
+    "65 விரைவு ரயில்கள் மற்றும் ஒன்பது பயணிகள் ரயில்களின் நேரம் குறைக்கப்படுகிறது.",
+    "ஜனவரி 1 முதல் பயணம் செய்வோர் புதிய நேரத்தை முன்கூட்டியே சரிபார்க்க வேண்டும்."
+   ],
+   "src": "மல்லி செய்திகள்",
+   "url": "https://www.mallinews.in/2026/12/1-74-40.html"
+  },
+  {
+   "district": "தஞ்சாவூர்",
+   "cat": "போராட்டம்",
+   "head": "கியூபாவைப் பாதுகாக்க மனிதச் சங்கிலிப் போராட்டத்தில் பங்கேற்க முடிவு",
+   "body": "பேராவூரணியில் நடந்த இந்திய கம்யூனிஸ்ட் கட்சி (மார்க்சிஸ்ட்) ஆலோசனைக் கூட்டத்தில், கியூபாவைப் பாதுகாக்க வலியுறுத்தி டிசம்பர் 30 மாலை 5 மணிக்குத் தஞ்சாவூர், கும்பகோணம், பட்டுக்கோட்டையில் நடைபெறும் மனிதச் சங்கிலிப் போராட்டத்தில் திரளாகப் பங்கேற்கத் தீர்மானிக்கப்பட்டது. கூட்டத்திற்கு மாவட்டக் குழு உறுப்பினர் ஆர்.எஸ். வேலுச்சாமி தலைமை வகித்தார்.",
+   "pts": [
+    "வறட்சியால் பாதிக்கப்பட்ட விவசாயிகளுக்கு ஏக்கருக்கு ரூ.35,000 இழப்பீடு வழங்க வேண்டும் என்றும் தீர்மானிக்கப்பட்டது.",
+    "வேலை இழந்த விவசாயத் தொழிலாளர் குடும்பங்களுக்குத் தலா ரூ.10,000 வழங்கக் கோரப்பட்டது."
+   ],
+   "src": "டைம்ஸ் ஆஃப் தமிழ்நாடு",
+   "url": "https://www.timesoftamilnadu.com/?p=29790"
+  },
+  {
+   "district": "தஞ்சாவூர்",
+   "cat": "வெளிநாட்டு நிகழ்வு",
+   "head": "சிங்கப்பூரில் உயிரிழந்த ஓட்டுநர் உடல் ஊர் வந்தடைந்தது",
+   "body": "சிங்கப்பூரில் டிசம்பர் 23 அன்று உயிரிழந்த ஒரத்தநாடு அருகே பொன்னாப்பூரைச் சேர்ந்த தனியார் பேருந்து ஓட்டுநர் நலங்கிள்ளி நாகராஜனின் (40) உடல் டிசம்பர் 29 அதிகாலை 3.45 மணிக்குத் திருச்சி விமான நிலையம் கொண்டுவரப்பட்டு உறவினர்களிடம் ஒப்படைக்கப்பட்டது. பின்னர் உடல் சொந்த ஊரான பொன்னாப்பூருக்குக் கொண்டு செல்லப்பட்டது.",
+   "pts": [
+    "அவர் ஓட்டிச் சென்ற பேருந்து சுமார் 45 வாகனங்கள் மீது மோதி 21 பேர் காயமடைந்ததாகச் செய்தி கூறுகிறது.",
+    "சம்பவத்திற்குப் பயங்கரவாதத் தொடர்பு இல்லை என்று சிங்கப்பூர் காவல்துறை தெரிவித்ததாகக் கூறப்படுகிறது."
+   ],
+   "src": "திருச்சி இன்சைட்",
+   "url": "https://trichyinsight.online/news/singapore-shooting-thanjavur-driver-body-arrives-trichy-airport-2026"
+  },
+  {
+   "district": "தஞ்சாவூர்",
+   "cat": "விமான நிலையம்",
+   "head": "பொதுமக்கள் பிரிவுத் திட்டம் தள்ளிவைப்பு",
+   "body": "தஞ்சாவூர் விமான நிலையத்தில் பொதுமக்கள் பிரிவு அமைக்கும் திட்டம், திருச்சி விமான நிலையத்திற்கு அருகில் இருப்பதால் செயல்பாட்டு அடிப்படையில் சாத்தியமில்லை என்று தள்ளிவைக்கப்பட்டுள்ளது. பிராந்திய இணைப்புத் திட்டத்தின் கீழ் வணிகச் சேவைக்காகத் தஞ்சாவூர் தேர்வு செய்யப்பட்டிருந்தது.",
+   "pts": [
+    "முனையக் கட்டடம், விமான நிறுத்துமிடம், இணைப்புப் பாதை, வாகன நிறுத்துமிடம் அமைக்க முன்மொழியப்பட்டிருந்தது.",
+    "திட்டத்திற்கான காலக்கெடு குறிப்பிடப்படவில்லை."
+   ],
+   "src": "தி இந்து பிசினஸ் லைன்",
+   "url": "https://www.thehindubusinessline.com/news/national/thanjavur-civil-enclave-deferred-over-tiruchi-airport-proximity-aai-seeks-441-acres-for-vellore/article71867346.ece"
+  }
+ ],
+ "central": [
+  {
+   "district": "கள்ளக்குறிச்சி",
+   "cat": "குற்றம்",
+   "head": "பிடியாணை நபர் தப்பியோடி 100 மீட்டரில் மீண்டும் பிடிபட்டார்",
+   "body": "சங்கராபுரத்தில் நீதிமன்றப் பிடியாணை பிறப்பிக்கப்பட்ட நாகராஜ் (47) காவல் நிலையத்தில் இருந்து தப்பியோடினார்; சுமார் 100 மீட்டர் தொலைவில் பதுங்கியிருந்த அவரைக் காவல்துறையினர் மீண்டும் பிடித்தனர். பல வழக்குகளில் தொடர்புடைய அவர் நீதிமன்ற விசாரணைகளில் ஆஜராகாததால் பிடியாணை பிறப்பிக்கப்பட்டிருந்தது.",
+   "pts": [
+    "தலைமைக் காவலர் கோவிந்தராஜ் மற்றும் காவலர் மணிகண்டன் அவரைப் பிடித்து வந்திருந்தனர்.",
+    "நிலுவை வழக்குகள் தொடர்பாக அடுத்தகட்டச் சட்ட நடவடிக்கைகள் எடுக்கப்பட உள்ளன."
+   ],
+   "src": "தமிழ் வயர்",
+   "url": "https://www.tamilwire.in/news/crime/warrant-accused-escapes-police-station-caught-100-metres-sankarapuram/"
+  },
+  {
+   "district": "அரியலூர்",
+   "cat": "உள்ளாட்சி நிர்வாகம்",
+   "head": "குறைதீர் கூட்டத்தில் 562 மனுக்கள்",
+   "body": "அரியலூர் ஆட்சியர் அலுவலகத்தில் நடந்த மக்கள் குறைதீர் கூட்டத்தில் 562 மனுக்களை ஆட்சியர் மிருணாளினி பெற்றுக்கொண்டார். முதியோர் உதவித்தொகை, இலவச வீட்டு மனைப் பட்டா, மாற்றுத்திறனாளி உதவித்தொகை, தொழில் கடன், பசுமை வீடு உள்ளிட்ட கோரிக்கைகள் மனுக்களில் இடம்பெற்றிருந்தன.",
+   "pts": [
+    "மாற்றுத்திறனாளிகளுக்கு மூன்று சக்கர மிதிவண்டி, பிரெய்லி கைக்கடிகாரம், காதொலி கருவிகள் வழங்கப்பட்டன.",
+    "1998 தீ விபத்தில் மகளை இழந்த தாயாருக்கு ஆட்சியரின் தன்விருப்ப நிதியில் இருந்து ரூ.1 லட்சம் காசோலை வழங்கப்பட்டது."
+   ],
+   "src": "தினகரன்",
+   "url": "https://publish-dinakaran-com.demo.sortd.mobi/district/ariyalur-291226-2/"
+  },
+  {
+   "district": "பெரம்பலூர்",
+   "cat": "உள்ளாட்சி நிர்வாகம்",
+   "head": "குறைதீர் கூட்டத்தில் 553 மனுக்கள்",
+   "body": "பெரம்பலூரில் ஆட்சியர் அப்துல் ராசிக் தலைமையில் நடந்த மக்கள் குறைதீர் கூட்டத்தில் 553 மனுக்கள் பெறப்பட்டன. மூன்று மாதங்களுக்கும் மேலாக நடவடிக்கை எடுக்காத மனுக்கள் மீது உடனடியாகத் தீர்வு காண அலுவலர்களுக்கு அறிவுறுத்தப்பட்டது.",
+   "pts": [
+    "மகளிர் சுய உதவிக் குழு உறுப்பினர்கள் 10 பேருக்குத் தலா ரூ.50,000 வீதம் மொத்தம் ரூ.5 லட்சம் காசோலைகள் வழங்கப்பட்டன.",
+    "முதியோர் உதவித்தொகை, வீட்டு மனைப் பட்டா, பட்டா மாறுதல், கல்விக் கடன் உள்ளிட்ட கோரிக்கைகள் மனுக்களில் இருந்தன."
+   ],
+   "src": "தினகரன்",
+   "url": "https://publish-dinakaran-com.demo.sortd.mobi/district/ariyalur/ariyalur-291226-1/"
+  },
+  {
+   "district": "பெரம்பலூர்",
+   "cat": "கல்வி",
+   "head": "அரசு கல்லூரியில் தமிழ் மன்ற விழா",
+   "body": "குரும்பலூரில் உள்ள பெரம்பலூர் அரசு கலை அறிவியல் கல்லூரியில் முத்தமிழறிஞர் கலைஞர் மாணவர் தமிழ் மன்றத் தொடக்க விழா நடைபெற்றது. முதல்வர் அருணாச்சலம் தலைமை வகித்தார்; திரை இசைப் பாடல்களில் வாழ்வியல் என்ற தலைப்பில் கலைமணி சிறப்புரை ஆற்றினார்.",
+   "pts": [
+    "கலை இலக்கியப் போட்டிகளில் வெற்றி பெற்ற மாணவர்களுக்குப் பரிசுத் தொகை வழங்கப்பட்டது.",
+    "பேராசிரியர்கள், விரிவுரையாளர்கள் மற்றும் மாணவர்கள் பலர் பங்கேற்றனர்."
+   ],
+   "src": "தினகரன்",
+   "url": "https://publish-dinakaran-com.demo.sortd.mobi/news/perambalur-291226-1/"
+  },
+  {
+   "district": "கரூர்",
+   "cat": "நிலப் பிரச்சினை",
+   "head": "இனாம் நிலப் பட்டாத் தடையை எதிர்த்து உண்ணாவிரதம்",
+   "body": "வெங்கமேடு பகுதியில் கல்யாண பசுபதீஸ்வரர் மற்றும் வெண்ணமலை முருகன் கோவில் இனாம் நில விவகாரத்தில் 800 ஏக்கர் நிலத்திற்குப் பட்டாப் பதிவு தடை செய்யப்பட்டு பூஜ்ய மதிப்பு நிர்ணயிக்கப்பட்டதை எதிர்த்து 500க்கும் மேற்பட்டோர் உண்ணாவிரதப் போராட்டத்தில் ஈடுபட்டனர். நிலங்களை விற்கவோ வாங்கவோ பத்திரப் பதிவு செய்யவோ முடியவில்லை என்று மக்கள் கூறினர்.",
+   "pts": [
+    "காவல்துறை அனுமதி மறுத்த நிலையிலும் போராட்டம் நடைபெற்றது; காவலர்கள் குவிக்கப்பட்டனர்.",
+    "வாழ்வாதாரத்தையும் சொத்து உரிமையையும் பாதுகாக்க நடவடிக்கை எடுக்க வேண்டும் என்று அரசிடம் கோரப்பட்டது."
+   ],
+   "src": "தினகரன்",
+   "url": "https://publish-dinakaran-com.demo.sortd.mobi/news/strong-public-opposition-rur-over-assignment-zero-value-800-acres-land/"
+  },
+  {
+   "district": "திருச்சிராப்பள்ளி",
+   "cat": "தொழில்",
+   "head": "உலர் துறைமுகத் திட்டம்: மத்திய நிதி அமைச்சருக்கு நன்றி",
+   "body": "திருச்சியில் உலர் துறைமுகம் மற்றும் பல்வகைச் சரக்குப் போக்குவரத்து மையம் அமைக்க ஒத்துழைப்பு வழங்கிய மத்திய நிதி அமைச்சர் நிர்மலா சீதாராமனை நாடாளுமன்ற உறுப்பினர் துரை வைகோ புது தில்லியில் சந்தித்து நன்றி தெரிவித்தார். கடந்த ஓராண்டில் நான்கு முறை அமைச்சரைச் சந்தித்து அவர் வலியுறுத்தி வந்தார்.",
+   "pts": [
+    "திட்டத்தை முன்னெடுப்பது தொடர்பாக மத்திய நிதி அமைச்சகம் தமிழக அரசுக்குக் கடிதம் அனுப்பியுள்ளது.",
+    "ஆரம்பகட்டப் பணிகளுக்காகத் தமிழக அரசு ஆலோசகரையும் நியமித்துள்ளது."
+   ],
+   "src": "திருச்சி இன்சைட்",
+   "url": "https://trichyinsight.online/news/trichy-dry-port-multi-modal-logistics-park-mp-durai-vaiko-meets-fm-2026"
+  },
+  {
+   "district": "திருச்சிராப்பள்ளி",
+   "cat": "குற்றம்",
+   "head": "திருச்சி மண்டலத்தில் ரேஷன் கடத்தலில் 2,320 வழக்குகள்",
+   "body": "2026ஆம் ஆண்டில் திருச்சி மண்டலத்தில் ரேஷன் அரிசி கடத்தல் தொடர்பாக 2,320 வழக்குகள் பதிவு செய்யப்பட்டு 4,538.82 குவிண்டால் அரிசி கைப்பற்றப்பட்டதாகக் குடிமைப் பொருள் வழங்கல் குற்றப்புலனாய்வுத் துறை தெரிவித்துள்ளது. 923 சமையல் எரிவாயு உருளைகளும் 219 வாகனங்களும் பறிமுதல் செய்யப்பட்டன.",
+   "pts": [
+    "இந்த வழக்குகளில் 2,344 பேர் கைது செய்யப்பட்டுள்ளனர்.",
+    "ஒன்பது மாவட்டங்களை உள்ளடக்கியது திருச்சி மண்டலம் என்று செய்திக்குறிப்பு கூறுகிறது."
+   ],
+   "src": "திருச்சி எக்ஸ்பிரஸ்",
+   "url": "https://trichyxpress.com/2026/12/29/in-2026-within-the-trichy-zone-2320-cases-were-registered-regarding-the-smuggling-of-ration-rice-and-4538-quintals-of-rice-were-seized-this-information-was-provided-by-the-civil-supplies-crimina/"
+  },
+  {
+   "district": "திருச்சிராப்பள்ளி",
+   "cat": "போக்குவரத்து",
+   "head": "லால்குடியில் குருவாயூர் விரைவு ரயில் நின்று செல்கிறது",
+   "body": "சென்னை–குருவாயூர் விரைவு ரயில் லால்குடி நிலையத்தில் நின்று செல்லத் தொடங்கியதால் பயணிகள் மகிழ்ச்சி அடைந்துள்ளனர். சென்னையில் இருந்து செல்லும் ரயில் பிற்பகல் 3.09 மணிக்கும் குருவாயூரில் இருந்து வரும் ரயில் பிற்பகல் 2.45 மணிக்கும் லால்குடி வந்தடையும்.",
+   "pts": [
+    "இரு மார்க்கங்களிலும் ரயில் ஒரு நிமிடம் நின்று செல்லும்.",
+    "லால்குடி மற்றும் சுற்றுவட்டாரப் பயணிகளின் நீண்டகாலக் கோரிக்கை நிறைவேறியுள்ளது."
+   ],
+   "src": "தினத் துளிர்",
+   "url": "https://thinathulir.com/article/%E0%AE%9A%E0%AF%86%E0%AE%A9%E0%AF%8D%E0%AE%A9%E0%AF%88-%E0%AE%95%E0%AF%81%E0%AE%B0%E0%AF%81%E0%AE%B5%E0%AE%BE%E0%AE%AF%E0%AF%82%E0%AE%B0%E0%AF%8D-%E0%AE%8E%E0%AE%95%E0%AF%8D%E0%AE%B8%E0%AF%8D%E0%AE%AA%E0%AE%BF%E0%AE%B0%E0%AE%B8%E0%AF%8D-%E0%AE%B0%E0%AF%86%E0%AE%AF%E0%AE%BF%E0%AE%B2%E0%AF%81%E0%AE%95%E0%AF%81-%E0%AE%B2%E0%AE%BE%E0%AE%B2%E0%AF%8D%E0%AE%95%E0%AF%81%E0%AE%9F%E0%AE%BF%E0%AE%AF%E0%AE%BF%E0%AE%B2%E0%AF%8D-%E0%AE%AA%E0%AF%81%E0%AE%A4%E0%AE%BF%E0%AE%AF-%E0%AE%A8%E0%AE%BF%E0%AE%B1%E0%AF%81%E0%AE%A4%E0%AF%8D%E0%AE%A4%E0%AE%AE%E0%AF%8D-28-%E0%AE%A8%E0%AF%8D%E0%AE%A4%E0%AF%87%E0%AE%A4%E0%AE%BF-%E0%AE%AE%E0%AF%81%E0%AE%A4%E0%AE%B2%E0%AF%8D-%E0%AE%85%E0%AE%AE%E0%AE%B2%E0%AF%8D"
+  },
+  {
+   "district": "திண்டுக்கல்",
+   "cat": "சுற்றுச்சூழல்",
+   "head": "தேவாங்கு பாதுகாப்புக்குச் சிவப்பு சாலைக் குறியீடுகள்",
+   "body": "கடவூர் தேவாங்கு சரணாலயம் அருகே திருச்சி–திண்டுக்கல் நெடுஞ்சாலையின் இரண்டு பகுதிகளில் சிவப்பு நிறக் குறியீடுகள் அமைக்கப்பட்டு வருகின்றன; இது தமிழகத்தின் முதல் வனவிலங்கு மையச் சிவப்புச் சாலையாகும். இந்திய தேசிய நெடுஞ்சாலைகள் ஆணையம் வனத்துறையின் கோரிக்கையின் பேரில் பணியைத் தொடங்கியுள்ளது.",
+   "pts": [
+    "இரண்டு கிலோமீட்டர் மற்றும் ஒன்றரை கிலோமீட்டர் பகுதிகளில் எச்சரிக்கைப் பலகைகளுடன் ரூ.2.09 கோடி திட்டம் செயல்படுத்தப்படுகிறது.",
+    "சரணாலயம் கரூர் மற்றும் திண்டுக்கல் மாவட்டங்களில் 11,806 ஹெக்டேர் பரப்பில் உள்ளது."
+   ],
+   "src": "கன்டென்ட் வெர்ஸ் (தி டைம்ஸ் ஆஃப் இந்தியா செய்தி)",
+   "url": "https://contentverse.co.in/blog/tamil-nadu-to-get-first-wildlife-corridor-to-protect-slender-loris"
+  },
+  {
+   "district": "திண்டுக்கல்",
+   "cat": "பாதுகாப்பு",
+   "head": "பழநி பாதயாத்திரை பக்தர்களுக்கு ஒளிரும் குச்சிகள், அடையாளச் சின்னங்கள்",
+   "body": "தைப்பூசத்தை முன்னிட்டுப் பழநி தண்டாயுதபாணி கோவிலுக்குப் பாதயாத்திரை தொடங்கிய பக்தர்களுக்கு மாவட்டக் காவல்துறை ஒளிரும் குச்சிகளும் அடையாளச் சின்னங்களும் வழங்கியது. ஒட்டன்சத்திரம் காவல் நிலையத்தில் நடந்த நிகழ்ச்சியில் காவல் கண்காணிப்பாளர் ஜெயக்குமார் ஏற்பாடுகளை விளக்கினார்.",
+   "pts": [
+    "இரவு 10 மணி முதல் அதிகாலை 5 மணி வரை பாதயாத்திரையைத் தவிர்க்கக் காவல்துறை அறிவுறுத்தியுள்ளது.",
+    "முக்கிய இடங்களில் பெண் காவலர்களும் பணியமர்த்தப்பட்டுள்ளனர்."
+   ],
+   "src": "எக் ஜலக் (தி இந்து செய்தி)",
+   "url": "https://ekjhalak.news/story/b609e43338dc"
+  },
+  {
+   "district": "திண்டுக்கல்",
+   "cat": "குற்றம்",
+   "head": "கஞ்சா சாக்லேட் வைத்திருந்த இரு இளைஞர்கள் கைது",
+   "body": "வேடசந்தூர் அருகே விற்பனைக்காகக் கஞ்சா சாக்லேட் வைத்திருந்த ஜார்க்கண்டைச் சேர்ந்த சஞ்சய் குமார் தாஸ் (24) மற்றும் மனோகர் தாஸ் (22) கைது செய்யப்பட்டனர். காவல் கண்காணிப்பாளர் ஜெயக்குமாருக்குக் கிடைத்த ரகசியத் தகவலின் பேரில் தனிப்படை கண்காணிப்பில் ஈடுபட்டிருந்தது.",
+   "pts": [
+    "இருவரும் அப்பகுதியில் உள்ள தனியார் ஆலையில் பணியாற்றி வந்தனர்.",
+    "அவர்கள் வேடசந்தூர் காவல் நிலையத்தில் ஒப்படைக்கப்பட்டனர்; விசாரணை நடந்து வருகிறது."
+   ],
+   "src": "நியூஸ் இட் லைவ்",
+   "url": "https://www.newsit.live/tamil/news/2-north-indian-youths-held-with-cannabis-chocolates-near-vedasandur-6b3282416802d3f7d3b6b881"
+  },
+  {
+   "district": "புதுக்கோட்டை",
+   "cat": "குடிநீர்",
+   "head": "அரையப்பட்டியில் குடிநீர் கோரிச் சாலை மறியல்",
+   "body": "ஆலங்குடி அருகே அரையப்பட்டி கிராமத்தில் 20 நாள்களுக்கும் மேலாகக் குடிநீர் வழங்கப்படாததைக் கண்டித்து மக்கள் சாலை மறியலில் ஈடுபட்டனர். பழுதடைந்த குழாய்களைச் சீரமைத்து நிரந்தரத் தீர்வு காண வேண்டும் என்று அவர்கள் கோரினர்.",
+   "pts": [
+    "வட்டார வளர்ச்சி அலுவலர் பால் பிரான்சிஸ் மற்றும் ஆலங்குடி ஆய்வாளர் பேச்சுவார்த்தை நடத்தினர்; புதிய ஆழ்துளைக் கிணறு அமைக்க உறுதியளிக்கப்பட்டது.",
+    "புதிய குழாய் அமைக்கும் பணி தொடங்கப்பட்டதும் போராட்டம் ஒத்திவைக்கப்பட்டது; ஆலங்குடி–அறந்தாங்கி சாலையில் மூன்று மணி நேரம் போக்குவரத்து பாதிக்கப்பட்டது."
+   ],
+   "src": "தினகரன்",
+   "url": "https://publish-dinakaran-com.demo.sortd.mobi/news/alangudi-araiyapatti-protest-demanding-drinking-water/"
+  },
+  {
+   "district": "புதுக்கோட்டை",
+   "cat": "விளையாட்டு",
+   "head": "அரசுப் பள்ளி மாணவனுக்குத் தேசிய வெள்ளி, மாநிலத் தங்கம்",
+   "body": "பெருங்களூர் அருகே நெம்மேலிப்பட்டியைச் சேர்ந்த எட்டாம் வகுப்பு அரசுப் பள்ளி மாணவன் இந்திரஜித் பளுதூக்கும் போட்டியில் தேசிய அளவில் வெள்ளிப் பதக்கமும் மாநில அளவில் தங்கப் பதக்கமும் வென்றுள்ளார். அவர் விவசாயக் கூலித் தொழிலாளி இன்ப சுரேஷின் மகன் ஆவார்.",
+   "pts": [
+    "மாநிலப் போட்டியில் முதலிடமும் தேசியப் போட்டியில் இரண்டாம் இடமும் பிடித்தார்.",
+    "இந்தச் சாதனை மாவட்டத்திற்குப் பெருமை சேர்த்துள்ளது."
+   ],
+   "src": "நியூஸ் இட் லைவ்",
+   "url": "https://www.newsit.live/tamil/news/pudukkottai-student-wins-national-silver-in-weightlifting-6b33504fe92fc18b95675779"
+  },
+  {
+   "district": "புதுக்கோட்டை",
+   "cat": "விழிப்புணர்வு",
+   "head": "அறந்தாங்கி கல்லூரியில் சிங்கப்பெண் விழிப்புணர்வு நிகழ்ச்சி",
+   "body": "பெருநாவலூரில் இயங்கும் அறந்தாங்கி அரசு கலை மற்றும் அறிவியல் கல்லூரியில் சிங்கப்பெண் சிறப்பு அதிரடிப்படையின் மாணவர் விழிப்புணர்வு நிகழ்ச்சி டிசம்பர் 29 அன்று நடைபெற்றது. முதல்வர் முனைவர் ரா. சரளா நிகழ்ச்சியைத் தொடங்கி வைத்தார்.",
+   "pts": [
+    "உதவி ஆய்வாளர் கு. நிகல்யா படையின் நோக்கத்தை விளக்கி இணையவழிக் கற்றல் தளத்தை அறிமுகப்படுத்தினார்.",
+    "காவல் உதவிச் செயலியைப் பதிவிறக்கம் செய்யவும் அதன் பயன்பாடுகளும் மாணவர்களுக்கு எடுத்துரைக்கப்பட்டன."
+   ],
+   "src": "இளம் தமிழ் செய்திகள்",
+   "url": "http://ilamtamilnewsofficial.blogspot.com/2026/12/291226.html"
+  },
+  {
+   "district": "திருச்சிராப்பள்ளி",
+   "cat": "மின்சாரம்",
+   "head": "டிசம்பர் 30 அன்று பல பகுதிகளில் மின்தடை அறிவிப்பு",
+   "body": "பராமரிப்புப் பணிகள் காரணமாக டிசம்பர் 30 அன்று காலை 10 மணி முதல் மதியம் 3 மணி வரை திருச்சியின் பல பகுதிகளில் மின் விநியோகம் நிறுத்தப்படும் என்று அறிவிக்கப்பட்டுள்ளது. நீதிமன்ற வளாகம், வளவந்தான்கோட்டை, நடுப்பட்டி மற்றும் வையம்பட்டி துணை மின் நிலையப் பகுதிகள் இதில் அடங்கும்.",
+   "pts": [
+    "தமிழ்நாடு மின் பகிர்மானக் கழகம் பராமரிப்புப் பணிகளை மேற்கொள்கிறது.",
+    "பொதுமக்கள் மின்தடை நேரத்தைக் கவனத்தில் கொண்டு திட்டமிட வேண்டும்."
+   ],
+   "src": "திருச்சி இன்சைட்",
+   "url": "https://trichyinsight.online/news/trichy-dry-port-multi-modal-logistics-park-mp-durai-vaiko-meets-fm-2026"
+  }
+ ]
+};
+var current = "north";
+
+var $ = function(id){ return document.getElementById(id); };
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;"); }
+var PIN = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>';
+
+function districtTag(name, inPicker){
+  var url = DISTRICT_SITES[name];
+  var css = inPicker ? "dchip" : "dist-tag";
+  var text = (inPicker ? "" : PIN) + esc(name);
+  if (typeof url !== "string") return '<span class="' + css + '">' + text + '</span>';
+  var label = esc(name) + " செய்திகள்";
+  return '<a class="' + css + '" data-local="' + esc(name) + '" href="' + url + '"'
+    + ' aria-haspopup="dialog" aria-controls="localNews" aria-label="' + label + '" title="' + label + '">' + text
+    + '<span aria-hidden="true">›</span></a>';
+}
+
+function renderDirectionList(){
+  $("directionList").innerHTML = DIRECTIONS.map(function(d){
+    var active = d.id === current;
+    return '<div class="dir-group'+(active?" on":"")+'">'
+      + '<button type="button" class="dir" data-id="'+d.id+'" aria-current="'+active+'">'
+      + '<span class="dname">'+esc(d.name)+'</span>'
+      + '<span class="dcount">'+DATA[d.id].length+' செய்திகள்</span>'
+      + '<span class="chev" aria-hidden="true">›</span></button>'
+      + '<div class="dlist">'+d.districts.map(function(name){
+          return districtTag(name, true);
+        }).join("")+"</div></div>";
+  }).join("");
+  $("directionList").querySelectorAll("button.dir").forEach(function(b){
+    b.onclick=function(){ closeSheet(); selectDirection(b.getAttribute("data-id"),true); };
+  });
+}
+
+/* District Live Wire: independent of the main edition.
+   Latest 10 Tamil-only, district-specific items from the
+   separate district-livewire.json collector feed (never the
+   main livewire.json, and never a fallback to it, so main
+   stories cannot repeat here), newest first, shown five at
+   a time with pagination (two sets of five), with each
+   story's real published timestamp; no source is shown and
+   tapping a headline opens a bottom-sheet bubble with a
+   short title and a short story, close and prev/next.
+   The wire is also independent of direction: choosing a
+   direction changes only the cards below, never this wire,
+   its page, or its order. The collector tags each item
+   with its district and deduplicates against main; as a
+   second guard this page drops any item that names no
+   district/town and carries no district tag, so statewide
+   stories cannot slip in either. The page polls the feed
+   every 60 seconds (cache-busted, no-store) and refetches
+   on visibility/focus/online, so new items appear without
+   a browser refresh; the collector updates the feed itself
+   every 15 minutes. Never the edition's already-published
+   stories and never sample times.
+
+   Relevance filter (tightened 30 Dec 2026 after unrelated
+   items such as general-knowledge trivia reached the wire):
+   a headline is shown only if it carries a positive Tamil
+   Nadu signal — the state, a district or TN town, a TN
+   institution or party (strong signals, accepted from any
+   source), or, from a TN-oriented feed only, a TN leader or
+   district-administration term (weak signals). Trivia,
+   astrology/vasthu, entertainment promos, recipes and
+   commodity-price items are blocked outright, as are
+   other-state stories with no strong TN signal, future-dated
+   items, and near-duplicates of a story already on the wire.
+   Fewer than 10 relevant items shows fewer than 10 (and no
+   pager at five or fewer) — the wire is never padded with
+   unrelated articles. */
+var wireItems = null; /* null = loading, [] = no district items */
+var wireAll = null;   /* every parsed district-feed item */
+var wireFilteredOut = false; /* feed loaded, nothing relevant */
+var wireSig = "";
+var wireSheetIdx = -1, wireSheetId = null, wireSheetSig = "";
+var wireSheetEl = null, wireBackdropEl = null, wireLastBtn = null;
+var wireLastFetch = 0, wireFetching = false;
+var WIRE_MAX = 10;       /* latest district items kept */
+var WIRE_PAGE_SIZE = 5;  /* items shown per page: 1–5, 6–10 */
+var wirePage = 0;        /* current pagination page, 0-based */
+
+/* --- Live Wire topic filter --- */
+function wireEscRe(s){ return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+function wireTaRe(words){ return new RegExp(words.map(wireEscRe).join("|")); }
+var WIRE_DISTRICTS_TA = [];
+DIRECTIONS.forEach(function(d){
+  d.districts.forEach(function(name){ WIRE_DISTRICTS_TA.push(name); });
+});
+/* Blocked outright, even with a TN word in the headline:
+   trivia/evergreen features, astrology, entertainment
+   promos, recipes, finance advice, commodity prices. */
+var WIRE_BLOCK = [
+  /தெரியுமா/, /ஆச்சரியத்?\s*தகவல்/, /பேருக்குத்\s*தெரியாத/,
+  /உலகின்\s*மிக/, /உலகிலேயே\s*மிக/, /சுவாரசிய[^.]{0,30}வரலாறு/,
+  /வரலாற்றுக்\s*கதை/, /did\s*you\s*know/i,
+  /world'?s\s+(longest|largest|oldest|tallest|biggest)/i, /\bthrowback\b/i,
+  /வாஸ்து/, /பல்லி[^.]{0,40}பலன்/, /palli\s+vilum/i, /ஜோதிட/,
+  /ராசி\s*பலன்/, /ராசிபலன்/, /\bhoroscope\b/i, /\bastrology\b/i,
+  /\bnumerology\b/i, /எண்\s*கணிதம்/, /கனவில்[^.]{0,30}வந்தால்/,
+  /டீசர்/, /\bteaser\b/i, /box\s*office/i, /வசூலில்/, /வசூல்\s*சாதனை/,
+  /கலெக்சன்/, /first\s*look/i, /பர்ஸ்ட்\s*லுக்/, /\bOTT\b/, /ஓடிடி/,
+  /திரை\s*விமர்சனம்/, /பட\s*விமர்சனம்/, /movie\s*review/i,
+  /ரெசிபி/, /\brecipe\b/i, /சமையல்\s*குறிப்பு/, /சிபில்/, /\bCIBIL\b/i,
+  /(தங்கம்|வெள்ளி)\s*விலை/, /gold\s*(price|rate)/i, /silver\s*(price|rate)/i,
+  /(பெட்ரோல்|டீசல்)\s*விலை/, /(petrol|diesel)\s*price/i,
+  /உடல்\s*எடை\s*குறைக்க/, /weight\s*loss/i
+];
+function wireBlocked(title){
+  for (var i = 0; i < WIRE_BLOCK.length; i++) {
+    if (WIRE_BLOCK[i].test(title)) return true;
+  }
+  /* film trailer, but not a lorry-trailer accident */
+  if (/(டிரைலர்|trailer)/i.test(title) &&
+      !/(லாரி|மோதி|விபத்து|truck|lorry|accident|crash)/i.test(title)) {
+    return true;
+  }
+  return false;
+}
+/* Near-duplicate suppression: the same story from two
+   publishers must not take two of the ten slots. */
+function wireTokens(title){
+  var raw = title.toLowerCase().match(/[a-z0-9]+|[\u0B80-\u0BFF]+/g) || [];
+  var stop = {the:1,a:1,an:1,of:1,in:1,on:1,for:1,to:1,and:1,at:1,by:1,
+    with:1,from:1,over:1,after:1,before:1,tamil:1,nadu:1,
+    "தமிழ்நாடு":1,"தமிழக":1,"தமிழகத்தில்":1};
+  var expand = {hc:["high","court"], sc:["supreme","court"],
+    cm:["chief","minister"], tn:[]};
+  var set = {};
+  raw.forEach(function(w){
+    var words = expand[w] || [w];
+    words.forEach(function(x){
+      if (x.length > 2 && !stop[x]) set[x] = 1;
+    });
+  });
+  return set;
+}
+function wireNearDuplicate(tokens, keptTokens){
+  var keys = Object.keys(tokens);
+  if (keys.length < 4) return false;
+  for (var i = 0; i < keptTokens.length; i++) {
+    var other = keptTokens[i], overlap = 0;
+    keys.forEach(function(k){ if (other[k]) overlap++; });
+    var smaller = Math.min(keys.length, Object.keys(other).length);
+    if (overlap >= 4 && smaller && overlap / smaller >= 0.6) return true;
+  }
+  return false;
+}
+
+/* Places per direction, only to tell whether an item is
+   district-specific at all (never to filter by the chosen
+   direction): each direction's districts plus its
+   well-known towns and short forms, with stems for
+   inflected forms (விழுப்புரத்தில், செங்கல்பட்டில்,
+   புதுக்கோட்டையில்). */
+var WIRE_PLACES = {
+  north: ["ஸ்ரீபெரும்புதூர்","தாம்பரம்","ஆவடி","அம்பத்தூர்","அரக்கோணம்",
+    "காட்பாடி","ஆம்பூர்","வாணியம்பாடி","திண்டிவனம்","சென்னை மெட்ரோ",
+    "விழுப்புர","காஞ்சிபுர","செங்கல்பட்ட"],
+  south: ["நெல்லை","இராமேஸ்வரம்","சிவகாசி","காரைக்குடி","பரமக்குடி",
+    "சாத்தூர்","கோவில்பட்டி","திருச்செந்தூர்","நாகர்கோவில்",
+    "அம்பாசமுத்திரம்","சங்கரன்கோவில்","பத்தமடை","பெரியகுளம்","கம்பம்",
+    "ஆண்டிப்பட்டி","உசிலம்பட்டி","திருமங்கலம்","ஆர்.எஸ்.மங்கலம்",
+    "இராமநாதபுர"],
+  west: ["கோவை","ஊட்டி","ஏற்காடு","ஒசூர்","பொள்ளாச்சி","மேட்டுப்பாளையம்",
+    "காங்கேயம்","தாராபுரம்","பல்லடம்","அவினாசி","சத்தியமங்கலம்",
+    "கோபிசெட்டிபாளையம்","பெருந்துறை","ராசிபுரம்","திருச்செங்கோடு",
+    "குமாரபாளையம்","ஆத்தூர்","மேட்டூர்","ஓமலூர்","சங்ககிரி","அரூர்",
+    "பாலக்கோடு","பென்னாகரம்","ஒகேனக்கல்"],
+  east: ["தஞ்சை","கும்பகோணம்","சிதம்பரம்","வேளாங்கண்ணி","நெய்வேலி",
+    "சீர்காழி","மன்னார்குடி","பட்டுக்கோட்டை","நாகப்பட்டின"],
+  central: ["திருச்சி","பழனி","கொடைக்கானல்","நிலக்கோட்டை",
+    "ஒட்டன்சத்திரம்","புதுக்கோட்ட"]
+};
+var WIRE_DIR_RE = {};
+DIRECTIONS.forEach(function(d){
+  WIRE_DIR_RE[d.id] = wireTaRe(d.districts.concat(WIRE_PLACES[d.id] || []));
+});
+function wireDirectionsOf(text){
+  var out = [];
+  DIRECTIONS.forEach(function(d){
+    if (WIRE_DIR_RE[d.id].test(text)) out.push(d.id);
+  });
+  return out;
+}
+/* Tamil only, as on main: an English headline is discarded
+   even when it is the same story as a Tamil one. A short
+   English prefix before "|" (e.g. "Pongal Cash Announcement |")
+   is dropped when the rest is Tamil. */
+function wireTamilTitle(title){
+  var t = title;
+  var pipe = t.indexOf("|");
+  if (pipe > 0) {
+    var before = t.slice(0, pipe), after = t.slice(pipe + 1).trim();
+    if (!/[\u0B80-\u0BFF]/.test(before) &&
+        (after.match(/[\u0B80-\u0BFF]/g) || []).length >= 10) t = after;
+  }
+  var ta = (t.match(/[\u0B80-\u0BFF]/g) || []).length;
+  var en = (t.match(/[A-Za-z]/g) || []).length;
+  return ta >= 10 && ta > en ? t : null;
+}
+
+function agoLabel(mins){
+  if (mins < 1) return "இப்போதுதான்";
+  if (mins < 60) return mins + " நிமிடங்களுக்கு முன்";
+  var h = Math.floor(mins / 60), m = mins % 60;
+  if (h < 24) return h + " மணி" + (m ? " " + m + " நிமிடங்களுக்கு" : " நேரத்திற்கு") + " முன்";
+  return Math.floor(h / 24) + " நாள்களுக்கு முன்";
+}
+function wireMinsAgo(item){
+  return Math.max(0, Math.floor((Date.now() - item.ts) / 60000));
+}
+/* Real clock time of publication, IST (the edition's timezone) */
+function istClock(ts, alwaysShowDate){
+  try {
+    var d = new Date(ts);
+    var time = new Intl.DateTimeFormat("en-IN", {
+      timeZone: "Asia/Kolkata", hour: "numeric", minute: "2-digit", hour12: true
+    }).format(d).toUpperCase();
+    var dayFmt = new Intl.DateTimeFormat("en-IN", {
+      timeZone: "Asia/Kolkata", day: "numeric", month: "short"
+    });
+    var sameDay = dayFmt.format(d) === dayFmt.format(new Date());
+    return (sameDay && !alwaysShowDate ? "" : dayFmt.format(d) + ", ") + time + " IST";
+  } catch (e) { return ""; }
+}
+/* Crisp 3–5 line summary for the news bubble: plain text,
+   no repeated headline, no source name, at most five
+   sentences, Tamil only. */
+function cleanSummary(raw, title){
+  if (typeof raw !== "string") return "";
+  var s = raw.replace(/<[^>]*>/g, " ")
+    .replace(/&#(\d+);/g, function(_, n){ return String.fromCharCode(+n); })
+    .replace(/&nbsp;/gi, " ").replace(/&quot;/gi, '"')
+    .replace(/&#39;|&apos;/gi, "'").replace(/&lt;/gi, "<")
+    .replace(/&gt;/gi, ">").replace(/&amp;/gi, "&")
+    .replace(/\s+/g, " ").trim();
+  if (!s) return "";
+  if (title) {
+    var at = s.toLowerCase().indexOf(title.toLowerCase());
+    if (at >= 0 && at < 80)
+      s = s.slice(at + title.length).replace(/^[\s\-–—:·|]+/, "").trim();
+  }
+  /* a leftover publisher name is not a summary, and no
+     source is ever shown */
+  s = s.replace(/\s*[-–—·|]?\s*(News18 Tamil|Hindu Tamil Thisai|The Hindu|Google News|Dinamalar|தினமலர்|இந்து தமிழ்)\s*$/i, "").trim();
+  if (!s || s.toLowerCase() === String(title || "").toLowerCase()) return "";
+  var ta = (s.match(/[\u0B80-\u0BFF]/g) || []).length;
+  var en = (s.match(/[A-Za-z]/g) || []).length;
+  if (ta < 20 || ta <= en) return ""; /* Tamil only, real summary */
+  var sentences = s.replace(/([.!?…])\s+(?=[^\d\s])/g, "$1\n").split("\n");
+  var out = "";
+  for (var i = 0; i < sentences.length && i < 5; i++) {
+    var next = (out + " " + sentences[i].trim()).trim();
+    if (out && next.length > 520) break;
+    out = next;
+  }
+  if (out.length > 560) out = out.slice(0, 557).replace(/\s+\S*$/, "") + "…";
+  return out;
+}
+/* District label for an item: the collector's district tag
+   (district / districts[0]) when present, else a district
+   named in the title/summary. Shown in the meta line so a
+   mixed-district wire stays readable; "" when unknown. */
+function wireDistrictLabel(raw, text){
+  var tag = "";
+  if (raw) {
+    if (typeof raw.district === "string") tag = raw.district;
+    else if (Array.isArray(raw.districts) && raw.districts.length)
+      tag = String(raw.districts[0] || "");
+    else if (typeof raw.districtName === "string") tag = raw.districtName;
+  }
+  tag = tag.trim();
+  /* accept a Tamil tag as-is; an English/unknown tag is not
+     shown on this Tamil page */
+  if (tag && (tag.match(/[\u0B80-\u0BFF]/g) || []).length >= 3) return tag;
+  for (var i = 0; i < WIRE_DISTRICTS_TA.length; i++) {
+    if (text.indexOf(WIRE_DISTRICTS_TA[i]) >= 0) return WIRE_DISTRICTS_TA[i];
+  }
+  return "";
+}
+/* Google News titles end " - Publisher": strip it — no source
+   is shown. The summary comes from the collector feed. */
+function wireItem(raw){
+  if (!raw || !raw.title || !raw.published) return null;
+  var ts = Date.parse(raw.published);
+  if (isNaN(ts)) return null;
+  if (ts > Date.now() + 30 * 60000) return null; /* future-dated */
+  var title = String(raw.title).trim();
+  var m = title.match(/^(.*\S)\s+-\s+([^-.!?]{2,60})$/);
+  if (m) title = m[1];
+  var pipe = title.match(/^(.*\S)\s*\|\s*[^|.!?]{2,40}$/);
+  if (pipe && pipe[1].length >= 12 &&
+      (pipe[1].match(/[\u0B80-\u0BFF]/g) || []).length >= 10) {
+    title = pipe[1].trim();
+  }
+  title = wireTamilTitle(title); /* English discarded */
+  if (!title) return null;
+  // The feed is already selected for Tamil Nadu. Only block unwanted topics here.
+  if (title.length < 12 || wireBlocked(title)) return null;
+  var summary = cleanSummary(raw.summary || raw.brief || raw.description || raw.excerpt || raw.body || "", title);
+  var link = !summary && /^https?:\/\/[^/\s]/i.test(raw.link || "") ? raw.link : "";
+  var district = wireDistrictLabel(raw, title + " " + summary);
+  return { title: title, link: link, summary: summary, ts: ts,
+           id: raw.id || title, district: district,
+           dirs: wireDirectionsOf(title + " " + summary) };
+}
+
+function wireSignature(items){
+  return items.map(function(x){
+    return x.id + "@" + x.ts + ":" + JSON.stringify([x.title, x.summary, x.link]);
+  }).join("|");
+}
+/* Pick the district wire from the parsed feed: newest
+   first, district-specific items only (a district/town
+   named, or a collector district tag — statewide items are
+   dropped, so nothing from main repeats here), latest 10,
+   near-duplicates suppressed. Independent of the chosen
+   direction. Fewer than 10 shows fewer — the wire is never
+   padded with statewide or main-edition news. */
+function pickWireItems(){
+  if (!wireAll) return null;
+  var kept = [], keptTokens = [];
+  wireAll.forEach(function(item){
+    if (kept.length >= WIRE_MAX) return;
+    if (!item.dirs.length && !item.district) return;
+    var tokens = wireTokens(item.title);
+    if (wireNearDuplicate(tokens, keptTokens)) return;
+    kept.push(item); keptTokens.push(tokens);
+  });
+  return kept;
+}
+function renderLiveWire(){
+  if (wireItems === null) {
+    $("lwList").innerHTML = '<li class="lw-empty">நேரடிச் செய்திகள் ஏற்றப்படுகிறது…</li>';
+    renderWirePager(0);
+    return;
+  }
+  if (!wireItems.length) {
+    closeWireBubble();
+    $("lwList").innerHTML = '<li class="lw-empty">'
+      + (wireFilteredOut
+        ? "மாவட்ட உடனடிச் செய்திகள் இப்போது இல்லை."
+        : "மாவட்ட நேரடிச் செய்திகள் இப்போது கிடைக்கவில்லை.")
+      + '<button type="button" class="lw-retry" id="lwRetry">மீண்டும் முயற்சி</button></li>';
+    $("lwRetry").onclick = function(){ refreshLiveWire(true); };
+    renderWirePager(0);
+    return;
+  }
+  /* one set of five at a time; a feed refresh keeps the
+     reader on their page, clamped if the wire shrank */
+  var pages = Math.ceil(wireItems.length / WIRE_PAGE_SIZE);
+  if (wirePage > pages - 1) wirePage = pages - 1;
+  if (wirePage < 0) wirePage = 0;
+  var start = wirePage * WIRE_PAGE_SIZE;
+  var end = Math.min(wireItems.length, start + WIRE_PAGE_SIZE);
+  $("lwList").setAttribute("start", start + 1);
+  $("lwList").innerHTML = wireItems.slice(start, end).map(function(c, j){
+    var i = start + j; /* index across all 10, for the bubble */
+    return '<li class="lw-item' + (i === 0 ? " lw-first" : "") + '">'
+      + '<span class="lw-node" aria-hidden="true"></span>'
+      + '<button type="button" class="lw-btn" data-wire="' + i + '" aria-haspopup="dialog">'
+      + '<span class="lw-meta"><span class="lw-ago" data-ago="' + i + '">'
+      + agoLabel(wireMinsAgo(c)) + "</span>"
+      + '<span class="lw-clock">' + esc(istClock(c.ts)) + "</span>"
+      + (c.district
+          ? '<span class="lw-dist">' + esc(c.district) + "</span>" : "")
+      + "</span>"
+      + '<span class="lw-head-line">' + esc(c.title) + "</span>"
+      + '<span class="lw-chev" aria-hidden="true">›</span></button>'
+      + "</li>";
+  }).join("");
+  Array.prototype.forEach.call($("lwList").querySelectorAll(".lw-btn"), function(b){
+    b.onclick = function(){
+      openWireBubble(parseInt(b.getAttribute("data-wire"), 10), b);
+    };
+  });
+  renderWirePager(wireItems.length);
+}
+/* Label each page with the actual range available in the district feed. */
+function renderWirePager(total){
+  var pager = $("lwPager");
+  if (!pager) return;
+  var pages = Math.ceil(total / WIRE_PAGE_SIZE);
+  if (pages < 2) { pager.hidden = true; pager.innerHTML = ""; return; }
+  pager.hidden = false;
+  var html = '<button type="button" class="lw-page-btn arrow" data-lw-step="-1"'
+    + (wirePage <= 0 ? " disabled" : "")
+    + ' aria-label="முந்தைய ஐந்து செய்திகள்">‹</button>';
+  for (var p = 0; p < pages; p++) {
+    var from = p * WIRE_PAGE_SIZE + 1;
+    var to = Math.min(total, (p + 1) * WIRE_PAGE_SIZE);
+    html += '<button type="button" class="lw-page-btn'
+      + (p === wirePage ? " on" : "") + '" data-lw-page="' + p + '"'
+      + (p === wirePage ? ' aria-current="page"' : "")
+      + ' aria-label="செய்திகள் ' + from + " முதல் " + to + ' வரை">'
+      + from + "–" + to + "</button>";
+  }
+  html += '<button type="button" class="lw-page-btn arrow" data-lw-step="1"'
+    + (wirePage >= pages - 1 ? " disabled" : "")
+    + ' aria-label="அடுத்த ஐந்து செய்திகள்">›</button>';
+  pager.innerHTML = html;
+  Array.prototype.forEach.call(pager.querySelectorAll("[data-lw-page]"), function(b){
+    b.onclick = function(){ setWirePage(parseInt(b.getAttribute("data-lw-page"), 10)); };
+  });
+  Array.prototype.forEach.call(pager.querySelectorAll("[data-lw-step]"), function(b){
+    b.onclick = function(){
+      setWirePage(wirePage + parseInt(b.getAttribute("data-lw-step"), 10));
+    };
+  });
+}
+function setWirePage(p){
+  if (!wireItems || !wireItems.length) return;
+  var pages = Math.ceil(wireItems.length / WIRE_PAGE_SIZE);
+  p = Math.max(0, Math.min(pages - 1, p));
+  if (p === wirePage) return;
+  wirePage = p;
+  renderLiveWire();
+  /* land at the top of the new set, focus on its first
+     headline so keyboard/screen-reader reading continues
+     from there */
+  var first = $("lwList").querySelector(".lw-btn");
+  if (first) first.focus({preventScroll: true});
+  var wire = $("livewire");
+  if (wire) {
+    var y = wire.getBoundingClientRect().top + window.scrollY - 58;
+    if (window.scrollY > y) {
+      window.scrollTo({top: y,
+        behavior: (typeof reducedMotion !== "undefined" && reducedMotion)
+          ? "auto" : "smooth"});
+    }
+  }
+}
+/* The bubble walks all 10 stories; when it crosses into the
+   other set of five, turn the list page underneath it too,
+   so closing the bubble lands back on that story. */
+function ensureWirePageFor(i){
+  var p = Math.floor(i / WIRE_PAGE_SIZE);
+  if (p === wirePage) return;
+  wirePage = p;
+  renderLiveWire();
+  wireLastBtn = $("lwList").querySelector('[data-wire="' + i + '"]');
+}
+
+/* ---- News bubble (bottom sheet), same as main ---- */
+function openWireBubble(i, btn){
+  if (!wireItems || !wireItems[i]) return;
+  wireSheetIdx = i; wireSheetId = wireItems[i].id; wireLastBtn = btn || null;
+  if (!wireSheetEl) buildWireBubble();
+  renderWireBubble();
+  document.body.style.overflow = "hidden";
+  requestAnimationFrame(function(){
+    if (wireBackdropEl) wireBackdropEl.classList.add("show");
+    if (wireSheetEl) wireSheetEl.classList.add("show");
+  });
+  var c = wireSheetEl.querySelector(".lw-close");
+  if (c) c.focus({preventScroll: true});
+}
+function buildWireBubble(){
+  wireBackdropEl = document.createElement("div");
+  wireBackdropEl.className = "lw-backdrop";
+  wireBackdropEl.addEventListener("click", closeWireBubble);
+  wireSheetEl = document.createElement("div");
+  wireSheetEl.className = "lw-sheet";
+  wireSheetEl.setAttribute("role", "dialog");
+  wireSheetEl.setAttribute("aria-modal", "true");
+  wireSheetEl.setAttribute("aria-labelledby", "lwSheetTitle");
+  document.body.appendChild(wireBackdropEl);
+  document.body.appendChild(wireSheetEl);
+  document.addEventListener("keydown", wireBubbleKeys);
+  var tx = 0, ty = 0;
+  wireSheetEl.addEventListener("touchstart", function(e){
+    var t = e.changedTouches[0]; tx = t.clientX; ty = t.clientY;
+  }, {passive: true});
+  wireSheetEl.addEventListener("touchend", function(e){
+    var t = e.changedTouches[0], dx = t.clientX - tx, dy = t.clientY - ty;
+    if (Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.4)
+      stepWireBubble(dx < 0 ? 1 : -1);        /* swipe: next / prev */
+    else if (dy > 72 && Math.abs(dy) > Math.abs(dx) * 1.4 &&
+             wireSheetEl.scrollTop <= 0)
+      closeWireBubble();                      /* swipe down: close */
+  }, {passive: true});
+}
+function renderWireBubble(){
+  var c = wireItems && wireItems[wireSheetIdx];
+  if (!c || !wireSheetEl) return;
+  wireSheetSig = c.id + ":" + wireSheetIdx + "/" + wireItems.length + ":" +
+                 JSON.stringify([c.title, c.summary, c.link]);
+  var dots = wireItems.map(function(_, j){
+    return '<i class="' + (j === wireSheetIdx ? "on" : "") + '"></i>';
+  }).join("");
+  wireSheetEl.innerHTML =
+    '<div class="lw-grab" aria-hidden="true"></div>'
+    + '<div class="lw-sheet-top">'
+    + '<span class="lw-live"><i aria-hidden="true"></i>நேரடி</span>'
+    + '<span class="lw-sheet-time"><b data-sheet-ago>'
+    + esc(agoLabel(wireMinsAgo(c))) + "</b> · "
+    + esc(istClock(c.ts).replace(/ IST$/, ""))
+    + "</span>"
+    + '<button type="button" class="lw-close" aria-label="மூடு · Close">×</button>'
+    + "</div>"
+    + '<h3 id="lwSheetTitle">' + esc(c.title) + "</h3>"
+    + (c.summary
+        ? '<p class="lw-summary">' + esc(c.summary) + "</p>"
+        : '<p class="lw-summary lw-summary-empty">'
+          + "இந்தச் செய்திக்குக் கூடுதல் விவரங்கள் கிடைக்கவில்லை.</p>")
+    + (c.link ? '<a class="lw-original" href="' + esc(c.link)
+       + '" target="_blank" rel="noopener noreferrer">முழுச் செய்தியைப் படிக்க ↗</a>' : "")
+    + '<div class="lw-sheet-foot">'
+    + '<button type="button" class="lw-nav prev"'
+    + (wireSheetIdx <= 0 ? " disabled" : "")
+    + ' aria-label="முந்தைய உடனடிச் செய்தி">‹ முந்தைய</button>'
+    + '<span class="lw-dots" aria-hidden="true">' + dots + "</span>"
+    + '<span class="lw-count">' + (wireSheetIdx + 1) + " / "
+    + wireItems.length + "</span>"
+    + '<button type="button" class="lw-nav next"'
+    + (wireSheetIdx >= wireItems.length - 1 ? " disabled" : "")
+    + ' aria-label="அடுத்த உடனடிச் செய்தி">அடுத்த செய்தி ›</button>'
+    + "</div>";
+  wireSheetEl.querySelector(".lw-close").onclick = closeWireBubble;
+  var prev = wireSheetEl.querySelector(".lw-nav.prev");
+  var next = wireSheetEl.querySelector(".lw-nav.next");
+  if (prev) prev.onclick = function(){ stepWireBubble(-1); };
+  if (next) next.onclick = function(){ stepWireBubble(1); };
+  wireSheetEl.scrollTop = 0;
+}
+function stepWireBubble(d){
+  var i = wireSheetIdx + d;
+  if (!wireItems || i < 0 || i >= wireItems.length) return;
+  wireSheetIdx = i; wireSheetId = wireItems[i].id;
+  ensureWirePageFor(i);
+  renderWireBubble();
+  var btn = wireSheetEl.querySelector(d > 0 ? ".lw-nav.next" : ".lw-nav.prev");
+  if (btn && !btn.disabled) btn.focus({preventScroll: true});
+  else wireSheetEl.querySelector(".lw-close").focus({preventScroll: true});
+}
+function closeWireBubble(){
+  if (!wireSheetEl) return;
+  var el = wireSheetEl, bd = wireBackdropEl;
+  wireSheetEl = wireBackdropEl = null;
+  wireSheetIdx = -1; wireSheetId = null; wireSheetSig = "";
+  el.classList.remove("show");
+  if (bd) bd.classList.remove("show");
+  document.body.style.overflow = "";
+  document.removeEventListener("keydown", wireBubbleKeys);
+  setTimeout(function(){ el.remove(); if (bd) bd.remove(); }, 340);
+  if (wireLastBtn) wireLastBtn.focus();
+}
+function wireBubbleKeys(e){
+  if (!wireSheetEl) return;
+  if (e.key === "Escape") closeWireBubble();
+  else if (e.key === "ArrowRight") stepWireBubble(1);
+  else if (e.key === "ArrowLeft") stepWireBubble(-1);
+}
+/* Feed refreshed under an open bubble: stay on the same
+   story, or close if it has left the wire. */
+function syncWireBubble(){
+  if (!wireSheetEl || !wireItems) return;
+  var idx = -1;
+  wireItems.forEach(function(x, j){ if (x.id === wireSheetId) idx = j; });
+  if (idx < 0) { closeWireBubble(); return; }
+  wireSheetIdx = idx;
+  ensureWirePageFor(idx);
+  var c = wireItems[idx];
+  var sig = c.id + ":" + idx + "/" + wireItems.length + ":" +
+            JSON.stringify([c.title, c.summary, c.link]);
+  if (sig !== wireSheetSig) renderWireBubble();
+}
+function tickWireAgo(){
+  if (!wireItems) return;
+  Array.prototype.forEach.call($("lwList").querySelectorAll("[data-ago]"), function(el){
+    var i = parseInt(el.getAttribute("data-ago"), 10);
+    if (wireItems[i]) el.textContent = agoLabel(wireMinsAgo(wireItems[i]));
+  });
+  var sheetAgo = document.querySelector("[data-sheet-ago]");
+  if (sheetAgo && wireItems[wireSheetIdx])
+    sheetAgo.textContent = agoLabel(wireMinsAgo(wireItems[wireSheetIdx]));
+}
+
+/* Separate district feed only, freshest first;
+   ../district-livewire.json is the copy published beside
+   the main edition (this page lives in tn-ta/district/).
+   Deliberately no fallback to the main livewire.json: if
+   the district feed is unavailable the wire shows its
+   empty/retry state rather than repeating main. Expected
+   item shape: {title, summary, published, district, id?}
+   — short Tamil title, short-story summary, real
+   published timestamp, collector district tag. */
+var WIRE_SOURCES_URLS = [
+  "https://raw.githubusercontent.com/sak-world/iNEWS/main/tn-ta/district-livewire.json",
+  "https://sak-world.github.io/iNEWS/tn-ta/district-livewire.json",
+  "../district-livewire.json",
+  "./district-livewire.json"
+];
+if (location.hostname !== 'sak-world.github.io') {
+  WIRE_SOURCES_URLS = ["../district-livewire.json", "./district-livewire.json"];
+}
+function loadWireFrom(i, anyLoaded){
+  if (i >= WIRE_SOURCES_URLS.length) {
+    wireFetching = false;
+    if (!wireAll) {
+      wireItems = []; wireFilteredOut = anyLoaded; renderLiveWire();
+    }
+    return;
+  }
+  fetch(WIRE_SOURCES_URLS[i] + "?t=" + Date.now(), { cache: "no-store" })
+    .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function(data){
+      var raw = Array.isArray(data) ? data : (data.items || data.stories || []);
+      var seen = {}, items = [];
+      raw.forEach(function(x){
+        var item = wireItem(x); /* Tamil-only + topic filter inside */
+        if (!item) return;
+        var key = item.title.toLowerCase().replace(/\s+/g, " ");
+        if (seen[item.id] || seen[key]) return;
+        seen[item.id] = 1; seen[key] = 1; items.push(item);
+      });
+      if (!items.length) { loadWireFrom(i + 1, true); return; }
+      wireFetching = false;
+      items.sort(function(a, b){ return b.ts - a.ts; });
+      wireAll = items;
+      wireFilteredOut = false;
+      var kept = pickWireItems();
+      var sig = wireSignature(kept);
+      wireItems = kept;
+      wireFilteredOut = kept.length === 0;
+      if (sig !== wireSig) {
+        wireSig = sig;
+        renderLiveWire();
+        syncWireBubble();
+      } else {
+        tickWireAgo();
+      }
+    })
+    .catch(function(){ loadWireFrom(i + 1, anyLoaded); });
+}
+function refreshLiveWire(force){
+  var now = Date.now();
+  if (wireFetching) return;
+  if (!force && now - wireLastFetch < 20000) return;
+  wireLastFetch = now;
+  wireFetching = true;
+  loadWireFrom(0, false);
+}
+refreshLiveWire(true);
+setInterval(function(){ refreshLiveWire(false); }, 60000);
+setInterval(tickWireAgo, 30000);
+document.addEventListener("visibilitychange", function(){
+  if (!document.hidden) { tickWireAgo(); refreshLiveWire(false); }
+});
+window.addEventListener("focus", function(){ refreshLiveWire(false); });
+window.addEventListener("online", function(){ refreshLiveWire(true); });
+
+function selectDirection(id, scroll){
+  current = id;
+  var dir = DIR[id], cards = DATA[id];
+  $("locName").textContent = dir.name;
+  $("directionTitle").textContent = dir.name;
+  $("msSection").textContent = dir.name;
+  $("countLabel").textContent = cards.length + " செய்திகள்";
+  $("cards").innerHTML = cards.map(function(c,i){
+    return '<article class="card'+(i===0?" lead":"")+'" data-district="'+esc(c.district)+'" data-idx="'+i+'">'
+      + '<div class="meta"><span class="num">'+(i+1)+'</span>'
+      + districtTag(c.district)
+      + '<span class="cat">'+esc(c.cat)+'</span>'
+      + "</div>"
+      + "<h3>"+esc(c.head)+"</h3><p>"+esc(c.body)+"</p>"
+      + "<ul>"+c.pts.map(function(p){return "<li>"+esc(p)+"</li>";}).join("")+"</ul>"
+      + "</article>";
+  }).join("");
+  /* direction changes only the cards: the district Live
+     Wire above is independent and is left untouched */
+  setupReveal();
+  scheduleUpdate();
+  if(scroll){
+    var y = $("selrow").getBoundingClientRect().top + window.scrollY - 58;
+    window.scrollTo({top:y, behavior:reducedMotion ? "auto" : "smooth"});
+  }
+}
+
+
+// Independent district news. The official link remains usable without JavaScript.
+(function(){
+  var dialog = $("localNews"), list = $("localList"), session;
+  // Some Tamil feeds encode ர் as a vowel sign followed by a pulli.
+  function districtText(text){
+    return text.replace(/\u0bbe\u0bcd/g, "ர்");
+  }
+  function draw(view, preserve){
+    var top = preserve ? list.scrollTop : 0;
+    var expanded = new Set(Array.from(list.querySelectorAll("details[open]"), function(d){
+      return d.closest("article").querySelector("h3").textContent;
+    }));
+    var rows = view.rows;
+    view.page = Math.max(0, Math.min(view.page, Math.ceil(rows.length / 10) - 1));
+    var start = view.page * 10, end = Math.min(rows.length, start + 10);
+    list.innerHTML = rows.slice(start, end).map(function(row){
+      var date = new Date(row.published*1000);
+      return '<article><time datetime="' + date.toISOString() + '">' + esc(istClock(date.getTime(),true)) +
+        '</time><h3>' + esc(row.title) + '</h3>' + (row.summary ? '<details' +
+        (expanded.has(row.title) ? ' open' : '') + '><summary>சுருக்கம்</summary><p>' +
+        esc(row.summary) + '</p></details>' : '') + '</article>';
+    }).join("") || "<p>தற்போது செய்திகள் கிடைக்கவில்லை. கீழே உள்ள மாவட்ட இணையதளத்தைப் பார்க்கவும்.</p>";
+    $("localPages").hidden = rows.length <= 10;
+    $("localRange").textContent = (start+1) + "–" + end + " / " + rows.length;
+    $("localPrev").disabled = start === 0;
+    $("localNext").disabled = end >= rows.length;
+    list.scrollTop = top;
+  }
+  async function refresh(){
+    var view = session;
+    if (!view || !dialog.open || document.hidden || view.request) return;
+    var request = view.request = new AbortController();
+    var timeout = setTimeout(function(){ request.abort(); }, 8000);
+    try {
+      var response = await fetch(view.file, {cache:"no-store",signal:request.signal});
+      if (!response.ok) throw new Error();
+      var rows = await response.json();
+      if (view !== session || !dialog.open) return;
+      rows.forEach(function(row){
+        if (row.title) row.title = districtText(row.title);
+        if (row.summary) row.summary = districtText(row.summary).trim();
+      });
+      var now = Date.now()/1000;
+      rows = rows.filter(function(row){
+        return !row.suppressed && row.title && row.published <= now && now-row.published < 7*86400;
+      }).sort(function(a,b){
+        return Number(Boolean(b.summary)) - Number(Boolean(a.summary)) || b.published - a.published;
+      }).slice(0,50);
+      if (view.loaded && JSON.stringify(view.rows) === JSON.stringify(rows)) return;
+      view.rows = rows;
+      view.loaded = true;
+      draw(view, true);
+    } catch(error) {
+      if (view === session && dialog.open && !view.loaded) draw(view,false);
+    } finally { clearTimeout(timeout); view.request = null; }
+  }
+  $("localPrev").onclick = function(){ session.page--; draw(session,false); };
+  $("localNext").onclick = function(){ session.page++; draw(session,false); };
+  $("localClose").onclick = function(){ dialog.close(); };
+  dialog.onclose = function(){
+    clearInterval(session.timer);
+    if (session.request) session.request.abort();
+    session = null;
+  };
+  document.addEventListener("visibilitychange",refresh);
+  $("directionList").addEventListener("click", openDistrict);
+  $("cards").addEventListener("click", openDistrict);
+  function openDistrict(event){
+    var chip = event.target.closest("[data-local]");
+    if (!chip || !dialog.showModal || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    var name = chip.dataset.local;
+    $("localHeading").textContent = name + " செய்திகள்";
+    $("localSite").href = chip.href;
+    $("localSite").textContent = name + " மாவட்ட இணையதளம் ↗";
+    $("localPages").hidden = true;
+    list.innerHTML = "<p>செய்திகள் ஏற்றப்படுகின்றன…</p>";
+    session = {file:new URL(chip.href).hostname.split(".")[0] + ".json",rows:[],page:0};
+    dialog.showModal();
+    session.timer = setInterval(refresh, 300000);
+    refresh();
+  }
+})();
+
+/* Picker sheet */
+function openSheet(){ renderDirectionList(); $("sheetWrap").classList.add("open"); document.body.style.overflow="hidden"; $("directionList").scrollTop = 0; $("closeSel").focus({preventScroll:true}); }
+function closeSheet(){ if(!$("sheetWrap").classList.contains("open")) return; $("sheetWrap").classList.remove("open"); document.body.style.overflow=""; $("openSel").focus({preventScroll:true}); }
+$("openSel").onclick = openSheet;
+$("closeSel").onclick = closeSheet;
+$("backdrop").onclick = closeSheet;
+$("sheetWrap").addEventListener("keydown",function(e){
+  if(e.key !== "Tab") return;
+  var controls = this.querySelectorAll("button, a[href]");
+  var first = controls[0], last = controls[controls.length - 1];
+  if(e.target === (e.shiftKey ? first : last)){
+    e.preventDefault();
+    (e.shiftKey ? last : first).focus();
+  }
+});
+document.addEventListener("keydown",function(e){ if(e.key==="Escape" && !$("localNews").open) closeSheet(); });
+
+/* Medium-style scrolling, same as main edition: progress bar,
+   floating mini-header with the current direction · district,
+   card reveal fade-in, floating back-to-top / next-story. */
+var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var msBehaviour = reducedMotion ? "auto" : "smooth";
+
+/* mini-header date is set by renderHeaderDate() above,
+   from today in IST, same as the masthead. */
+
+/* Reading line just below the 46px mini-header, as on main:
+   the card whose box contains this line is the one being read,
+   so the label flips the moment a card top reaches the header. */
+var MS_PROBE = 64;
+function currentLabel(){
+  var label = DIR[current].name, best = null, bestTop = -Infinity;
+  Array.prototype.forEach.call(document.querySelectorAll(".card"),function(c){
+    var t = c.getBoundingClientRect().top;
+    if(t <= MS_PROBE && t > bestTop){ bestTop = t; best = c; }
+  });
+  if(best) label = DIR[current].name + " · " + best.getAttribute("data-district");
+  return label;
+}
+
+var msTicking = false;
+function msUpdate(){
+  msTicking = false;
+  var y = window.pageYOffset;
+  var max = document.documentElement.scrollHeight - window.innerHeight;
+  var p = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
+  $("msBar").style.transform = "scaleX(" + p + ")";
+  var mast = $("mast");
+  var mastBottom = mast ? mast.getBoundingClientRect().bottom + y : 320;
+  $("msMini").classList.toggle("ms-show", y >= mastBottom);
+  $("msTop").disabled = y <= 320;
+  var label = currentLabel();
+  if ($("msSection").textContent !== label) $("msSection").textContent = label;
+  /* next-story greys out once the last card is reached */
+  var cards = document.querySelectorAll(".card");
+  var last = cards.length ? cards[cards.length - 1] : null;
+  $("msNext").disabled = !last ||
+    last.getBoundingClientRect().top < window.innerHeight * 0.5;
+}
+function scheduleUpdate(){
+  if (!msTicking) { msTicking = true; window.requestAnimationFrame(msUpdate); }
+}
+window.addEventListener("scroll", scheduleUpdate, { passive: true });
+window.addEventListener("resize", scheduleUpdate);
+window.addEventListener("orientationchange", scheduleUpdate);
+window.addEventListener("load", scheduleUpdate);
+if ("ResizeObserver" in window) {
+  /* layout shifts without a scroll (fonts loading)
+     still refresh the label from live positions */
+  new ResizeObserver(scheduleUpdate).observe(document.body);
+}
+
+function msToTop(){ window.scrollTo({ top: 0, behavior: msBehaviour }); }
+$("msTop").addEventListener("click", msToTop);
+$("msHome").addEventListener("click", msToTop);
+$("msNext").addEventListener("click", function(){
+  var cards = document.querySelectorAll(".card");
+  for (var j = 0; j < cards.length; j++) {
+    if (cards[j].getBoundingClientRect().top > 90) {
+      cards[j].scrollIntoView({ behavior: msBehaviour, block: "start" });
+      return;
+    }
+  }
+});
+
+/* reveal fade-in, as on main: only cards below the first screen
+   animate, triggered just before they enter; cards stay visible
+   by default, so nothing can be left hidden. Re-run whenever a
+   new direction's cards are rendered. */
+var msObserver = null;
+function setupReveal(){
+  if (msObserver) { msObserver.disconnect(); msObserver = null; }
+  if (reducedMotion || !("IntersectionObserver" in window)) return;
+  var wide = window.matchMedia("(min-width: 900px)").matches;
+  msObserver = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting) {
+        e.target.classList.add("ms-in");
+        msObserver.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0, rootMargin: "0px 0px 12% 0px" });
+  Array.prototype.forEach.call(document.querySelectorAll(".card"), function(el, idx){
+    if (el.getBoundingClientRect().top > window.innerHeight * 0.92) {
+      el.classList.add("ms-reveal");
+      if (wide) el.style.animationDelay = ((idx % 3) * 70) + "ms";
+      msObserver.observe(el);
+    }
+  });
+}
+
+var initialDirection = "north";
+try {
+  var requestedDirection = new URLSearchParams(window.location.search).get("direction");
+  if(requestedDirection){
+    requestedDirection = requestedDirection.toLowerCase();
+    if(DIR[requestedDirection]) initialDirection = requestedDirection;
+  }
+} catch(e) {}
+selectDirection(initialDirection,false);
+window.scrollTo(0, 0);
+msUpdate();
+</script>
+</body>
+</html>
