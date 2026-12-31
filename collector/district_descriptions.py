@@ -8,7 +8,7 @@ from urllib.parse import urlsplit
 from xml.etree import ElementTree as ET
 
 from district_publishers import (cards, district_cards, page_data, listing_url,
-                                 dinamalar_intro, dinamalar_listing, dinamalar_cards)
+                                 dinamalar_intro, dinamalar_listing, dinamalar_cards, DINAMALAR_TN)
 from feeds import Busy, download, parse_rss, published
 from website_reader import clean
 
@@ -143,6 +143,9 @@ class Descriptions:
                     district_url = dinamalar_listing(slug)
                     self.load(source, district_url)
                     matches = self.matches(district_url, key)
+                if not matches and source == "Dinamalar":
+                    self.load(source, DINAMALAR_TN)
+                    matches = self.matches(DINAMALAR_TN, key)
                 if len(matches) == 1:
                     item = next(iter(matches.values()))
                     self.links[source, key] = item["link"]
