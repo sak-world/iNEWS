@@ -5,6 +5,9 @@ import re
 from feeds import POOL, ROOT, published, write_json
 
 
+# These feeds carry only Tamil Nadu news, so a headline need not name a place.
+TN_ONLY = {"DailyThanthiTN", "HinduTamilTN"}
+
 # Keep in step with the place names in WIRE_STRONG_TA on the edition pages.
 PLACES = """
 சென்னை செங்கல்பட்டு காஞ்சிபுரம் திருவள்ளூர் வேலூர் இராணிப்பேட்டை திருப்பத்தூர்
@@ -42,16 +45,30 @@ TN = re.compile(r'தமிழ்|தமிழக|Tamil|Chennai|Madurai|Coimbato
                 r'|(?<![\u0b80-\u0bff])(?:' + '|'.join(map(place_pattern, PLACES)) + ')', re.I)
 
 
+GOOGLE = "https://news.google.com/"
+
+
 def headline(item):
     """Drop Google's publisher credit: "News18 Tamil" is not a Tamil Nadu signal."""
     title = item["title"]
-    if item["link"].startswith("https://news.google.com/"):
+    if item["link"].startswith(GOOGLE):
         title = title.rsplit(" - ", 1)[0]
     return title
 
 
-def relevant(title):
-    return bool(re.search(r"[\u0b80-\u0bff]", title) and TN.search(title) and not BLOCKED.search(title))
+def relevant(title, source=None):
+    return bool(re.search(r"[\u0b80-\u0bff]", title) and not BLOCKED.search(title)
+                and (source in TN_ONLY or TN.search(title)))
+
+
+def unique(items):
+    """Keep one copy per headline, preferring the publisher's link over Google's."""
+    chosen = {}
+    for item in items:
+        key = re.sub(r"\W", "", headline(item).casefold())
+        if key not in chosen or (GOOGLE in chosen[key]["link"] and GOOGLE not in item["link"]):
+            chosen[key] = item
+    return list(chosen.values())
 
 
 def select(pool):
@@ -62,10 +79,10 @@ def select(pool):
     candidates = [
         item for item in pool["items"]
         if item["source"] in wire
-        and relevant(headline(item))
+        and relevant(headline(item), item["source"])
         and 0 < published(item) <= cutoff
     ]
-    return sorted(candidates, key=published, reverse=True)[:20]
+    return sorted(unique(candidates), key=published, reverse=True)[:20]
 
 
 def publish(pool, root=ROOT):
