@@ -442,6 +442,30 @@ footer .end .ic{width:14px;height:14px;vertical-align:-2px}
   .card p{font-size:1.06rem}
 }
 
+#localNews{width:min(94vw,680px);max-height:88dvh;padding:0;border:0;border-top:4px solid var(--red);background:white;color:var(--ink);overscroll-behavior:contain}
+#localNews[open]{display:flex;flex-direction:column}
+#localNews::backdrop{background:rgba(23,19,12,.54)}
+#localNews header{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line)}
+#localNews h2{margin:0;font-size:1.15rem;line-height:1.45}
+#localClose{margin-left:auto;background:white;border:1px solid var(--line);min-width:44px;font:22px system-ui;color:var(--ink)}
+#localList{overflow:auto;overscroll-behavior:contain;padding:0 18px}
+#localList article{padding:14px 0;border-bottom:1px solid var(--line)}
+#localList article:last-child{border:none}
+#localList time{color:var(--red);font:700 13px system-ui}
+#localList h3{font-size:1rem;line-height:1.6;margin:4px 0 0;overflow-wrap:anywhere}
+#localList p{line-height:1.65;margin:8px 0}
+#localList summary{cursor:pointer;color:var(--red);font:700 14px/44px "Noto Sans Tamil",sans-serif}
+#localList details p{margin:0 0 6px;color:#453e30;font-size:15px;overflow-wrap:anywhere}
+#localNews .local-foot{text-align:center;padding:10px;border-top:1px solid var(--line)}
+#localSite{display:inline-flex;align-items:center;min-height:44px;border-radius:24px;padding:6px 16px;color:white;background:var(--red);text-decoration:none;font:700 14px "Noto Sans Tamil",system-ui}
+a.dchip[data-local]{min-height:44px}
+#localPages{display:flex;justify-content:center;align-items:center;gap:14px;padding:5px;border-top:1px solid var(--line)}
+#localPages[hidden]{display:none}
+#localPages button{border-radius:50%;width:44px;color:var(--red);border:1px solid #e3b7ba;background:white;font-size:22px}
+#localPages button:disabled{opacity:.35}
+#localRange{background:#cf142b;color:white;border-radius:22px;padding:7px 16px;font:700 14px system-ui}
+#localHeading{overflow-wrap:anywhere}
+#localNews header,#localNews .local-foot,#localPages{flex:none}
 </style>
 </head>
 <body>
@@ -512,6 +536,16 @@ footer .end .ic{width:14px;height:14px;vertical-align:-2px}
   </footer>
 </main>
 
+<dialog id="localNews" aria-labelledby="localHeading" lang="ta">
+  <header><h2 id="localHeading">மாவட்ட செய்திகள்</h2><button id="localClose" autofocus aria-label="மூடு">×</button></header>
+  <div id="localList" aria-live="polite" tabindex="0"></div>
+  <nav id="localPages" hidden aria-label="மாவட்டச் செய்திப் பக்கங்கள்">
+    <button id="localPrev" aria-label="முந்தைய பக்கம்">‹</button>
+    <span id="localRange" aria-live="polite"></span>
+    <button id="localNext" aria-label="அடுத்த பக்கம்">›</button>
+  </nav>
+  <div class="local-foot"><a id="localSite" target="_blank" rel="noopener noreferrer">மாவட்ட இணையதளம் ↗</a></div>
+</dialog>
 <!-- Direction picker -->
 <div id="sheetWrap" role="dialog" aria-modal="true" aria-label="திசை தேர்வு" aria-describedby="directionHint">
   <div id="backdrop"></div>
@@ -520,7 +554,7 @@ footer .end .ic{width:14px;height:14px;vertical-align:-2px}
       <h2>மாவட்ட செய்திகள்</h2><span>5 திசைகள்</span>
       <button id="closeSel" aria-label="மூடு">✕</button>
     </div>
-    <div class="hint" id="directionHint">செய்திகளைப் படிக்கத் திசையைத் தேர்வு செய்யவும். மாவட்டப் பெயரைத் தேர்வு செய்தால் அதன் அரசு இணையதளம் புதிய தாவலில் திறக்கும்.</div>
+    <div class="hint" id="directionHint">செய்திகளைப் படிக்கத் திசையைத் தேர்வு செய்யவும். உள்ளூர் செய்திகளைப் படிக்க மாவட்டத்தின் பெயரைத் தேர்வு செய்யவும்.</div>
     <div id="directionList"></div>
   </div>
 </div>
@@ -634,7 +668,7 @@ var DIRECTIONS = [
  {id:"north", name:"வடக்கு", districts:["சென்னை","செங்கல்பட்டு","காஞ்சிபுரம்","திருவள்ளூர்","வேலூர்","இராணிப்பேட்டை","திருப்பத்தூர்","திருவண்ணாமலை","விழுப்புரம்"]},
  {id:"south", name:"தெற்கு", districts:["மதுரை","தேனி","சிவகங்கை","விருதுநகர்","இராமநாதபுரம்","தூத்துக்குடி","தென்காசி","திருநெல்வேலி","கன்னியாகுமரி"]},
  {id:"west",  name:"மேற்கு", districts:["கிருஷ்ணகிரி","தருமபுரி","சேலம்","நாமக்கல்","ஈரோடு","திருப்பூர்","கோயம்புத்தூர்","நீலகிரி"]},
- {id:"east",  name:"கிழக்கு", districts:["கடலூர்","மயிலாடுத்துறை","நாகப்பட்டினம்","திருவாரூர்","தஞ்சாவூர்"]},
+ {id:"east",  name:"கிழக்கு", districts:["கடலூர்","மயிலாடுதுறை","நாகப்பட்டினம்","திருவாரூர்","தஞ்சாவூர்"]},
  {id:"central", name:"மத்திய", districts:["கள்ளக்குறிச்சி","அரியலூர்","பெரம்பலூர்","கரூர்","திருச்சிராப்பள்ளி","திண்டுக்கல்","புதுக்கோட்டை"]}
 ];
 var DIR = {}; DIRECTIONS.forEach(function(d){ DIR[d.id] = d; });
@@ -680,8 +714,6 @@ var DISTRICT_SITES = {
   "விழுப்புரம்": "https://viluppuram.nic.in/",
   "விருதுநகர்": "https://virudhunagar.nic.in/"
 };
-/* The direction picker and story cards use different spellings. */
-DISTRICT_SITES["மயிலாடுத்துறை"] = DISTRICT_SITES["மயிலாடுதுறை"];
 
 /* 29 Dec 2026 district edition: 75 verified cards, 15 per direction. */
 var DATA = {
@@ -1607,6 +1639,9 @@ function districtTag(name, inPicker){
   var css = inPicker ? "dchip" : "dist-tag";
   var text = (inPicker ? "" : PIN) + esc(name);
   if (typeof url !== "string") return '<span class="' + css + '">' + text + '</span>';
+  if (inPicker) {
+    return '<a class="dchip" data-local="' + esc(name) + '" href="' + url + '" aria-haspopup="dialog">' + text + '<span aria-hidden="true">›</span></a>';
+  }
   var label = esc(name) + ' மாவட்டத்தின் அதிகாரப்பூர்வ இணையதளம் (புதிய தாவலில் திறக்கும்)';
   return '<a class="' + css + '" href="' + url + '" target="_blank" rel="noopener noreferrer"'
     + ' aria-label="' + label + '" title="' + label + '">' + text
@@ -1808,7 +1843,7 @@ function wireMinsAgo(item){
   return Math.max(0, Math.floor((Date.now() - item.ts) / 60000));
 }
 /* Real clock time of publication, IST (the edition's timezone) */
-function istClock(ts){
+function istClock(ts, alwaysShowDate){
   try {
     var d = new Date(ts);
     var time = new Intl.DateTimeFormat("en-IN", {
@@ -1818,7 +1853,7 @@ function istClock(ts){
       timeZone: "Asia/Kolkata", day: "numeric", month: "short"
     });
     var sameDay = dayFmt.format(d) === dayFmt.format(new Date());
-    return (sameDay ? "" : dayFmt.format(d) + ", ") + time + " IST";
+    return (sameDay && !alwaysShowDate ? "" : dayFmt.format(d) + ", ") + time + " IST";
   } catch (e) { return ""; }
 }
 /* Crisp 3–5 line summary for the news bubble: plain text,
@@ -2276,6 +2311,86 @@ function selectDirection(id, scroll){
 }
 
 
+// Independent district news. The official link remains usable without JavaScript.
+(function(){
+  var dialog = $("localNews"), list = $("localList"), session;
+  // Some Tamil feeds encode ர் as a vowel sign followed by a pulli.
+  function districtText(text){
+    return text.replace(/\u0bbe\u0bcd/g, "ர்");
+  }
+  function draw(view, preserve){
+    var top = preserve ? list.scrollTop : 0;
+    var expanded = new Set(Array.from(list.querySelectorAll("details[open]"), function(d){
+      return d.closest("article").querySelector("h3").textContent;
+    }));
+    var rows = view.rows;
+    view.page = Math.max(0, Math.min(view.page, Math.ceil(rows.length / 10) - 1));
+    var start = view.page * 10, end = Math.min(rows.length, start + 10);
+    list.innerHTML = rows.slice(start, end).map(function(row){
+      var date = new Date(row.published*1000);
+      return '<article><time datetime="' + date.toISOString() + '">' + esc(istClock(date.getTime(),true)) +
+        '</time><h3>' + esc(row.title) + '</h3>' + (row.summary ? '<details' +
+        (expanded.has(row.title) ? ' open' : '') + '><summary>சுருக்கம்</summary><p>' +
+        esc(row.summary) + '</p></details>' : '') + '</article>';
+    }).join("") || "<p>தற்போது செய்திகள் கிடைக்கவில்லை. கீழே உள்ள மாவட்ட இணையதளத்தைப் பார்க்கவும்.</p>";
+    $("localPages").hidden = rows.length <= 10;
+    $("localRange").textContent = (start+1) + "–" + end + " / " + rows.length;
+    $("localPrev").disabled = start === 0;
+    $("localNext").disabled = end >= rows.length;
+    list.scrollTop = top;
+  }
+  async function refresh(){
+    var view = session;
+    if (!view || !dialog.open || document.hidden || view.request) return;
+    var request = view.request = new AbortController();
+    var timeout = setTimeout(function(){ request.abort(); }, 8000);
+    try {
+      var response = await fetch(view.file, {cache:"no-store",signal:request.signal});
+      if (!response.ok) throw new Error();
+      var rows = await response.json();
+      if (view !== session || !dialog.open) return;
+      rows.forEach(function(row){
+        if (row.title) row.title = districtText(row.title);
+        if (row.summary) row.summary = districtText(row.summary);
+      });
+      var now = Date.now()/1000;
+      rows = rows.filter(function(row){
+        return !row.suppressed && row.title && row.published <= now && now-row.published < 7*86400;
+      }).sort(function(a,b){ return b.published-a.published; }).slice(0,50);
+      if (view.loaded && JSON.stringify(view.rows) === JSON.stringify(rows)) return;
+      view.rows = rows;
+      view.loaded = true;
+      draw(view, true);
+    } catch(error) {
+      if (view === session && dialog.open && !view.loaded) draw(view,false);
+    } finally { clearTimeout(timeout); view.request = null; }
+  }
+  $("localPrev").onclick = function(){ session.page--; draw(session,false); };
+  $("localNext").onclick = function(){ session.page++; draw(session,false); };
+  $("localClose").onclick = function(){ dialog.close(); };
+  dialog.onclose = function(){
+    clearInterval(session.timer);
+    if (session.request) session.request.abort();
+    session = null;
+  };
+  document.addEventListener("visibilitychange",refresh);
+  $("directionList").addEventListener("click", function(event){
+    var chip = event.target.closest("[data-local]");
+    if (!chip || !dialog.showModal || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    var name = chip.dataset.local;
+    $("localHeading").textContent = name + " செய்திகள்";
+    $("localSite").href = chip.href;
+    $("localSite").textContent = name + " மாவட்ட இணையதளம் ↗";
+    $("localPages").hidden = true;
+    list.innerHTML = "<p>செய்திகள் ஏற்றப்படுகின்றன…</p>";
+    session = {file:new URL(chip.href).hostname.split(".")[0] + ".json",rows:[],page:0};
+    dialog.showModal();
+    session.timer = setInterval(refresh, 300000);
+    refresh();
+  });
+})();
+
 /* Picker sheet */
 function openSheet(){ renderDirectionList(); $("sheetWrap").classList.add("open"); document.body.style.overflow="hidden"; $("directionList").scrollTop = 0; $("closeSel").focus({preventScroll:true}); }
 function closeSheet(){ if(!$("sheetWrap").classList.contains("open")) return; $("sheetWrap").classList.remove("open"); document.body.style.overflow=""; $("openSel").focus({preventScroll:true}); }
@@ -2291,7 +2406,7 @@ $("sheetWrap").addEventListener("keydown",function(e){
     (e.shiftKey ? last : first).focus();
   }
 });
-document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeSheet(); });
+document.addEventListener("keydown",function(e){ if(e.key==="Escape" && !$("localNews").open) closeSheet(); });
 
 /* Medium-style scrolling, same as main edition: progress bar,
    floating mini-header with the current direction · district,

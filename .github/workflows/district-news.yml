@@ -1,0 +1,64 @@
+name: Tamil district news
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Direction, district ID (GN-TA-01 to GN-TA-38), failed or all
+        required: true
+        default: failed
+        type: string
+  schedule:
+    - cron: '0,15,30,45 * * * *'
+    - cron: '3,18,33,48 * * * *'
+    - cron: '6,21,36,51 * * * *'
+    - cron: '9,24,39,54 * * * *'
+    - cron: '12,27,42,57 * * * *'
+permissions:
+  contents: write
+concurrency:
+  group: district-news-${{ github.ref }}
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m unittest discover -s collector
+      - name: Restore district references and retry state
+        uses: actions/cache@v4
+        with:
+          path: collector/.district-state
+          key: district-state-v1-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            district-state-v1-${{ github.ref_name }}-
+      - name: Collect the scheduled direction or manual selection
+        env:
+          SCHEDULE: ${{ github.event.schedule }}
+          TARGET: ${{ inputs.target }}
+        run: |
+          # Choose by trigger, even if the runner starts late.
+          case "$SCHEDULE" in
+            '0,15,30,45 * * * *') TARGET=north ;;
+            '3,18,33,48 * * * *') TARGET=south ;;
+            '6,21,36,51 * * * *') TARGET=west ;;
+            '9,24,39,54 * * * *') TARGET=east ;;
+            '12,27,42,57 * * * *') TARGET=central ;;
+            '') ;;
+            *) exit 1 ;;
+          esac
+          python3 collector/district_news.py --target "$TARGET"
+      - name: Publish district files only
+        if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+        run: bash collector/publish_districts.sh
+      - name: Enrich missing summaries after publishing headlines
+        timeout-minutes: 3
+        continue-on-error: true
+        run: python3 collector/district_worker.py
+      - name: Publish updated summaries
+        if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+        run: bash collector/publish_districts.sh

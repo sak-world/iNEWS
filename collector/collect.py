@@ -5,7 +5,7 @@ import json
 import time
 from urllib.parse import urlsplit
 
-from feeds import POOL, ROOT, Busy, fetch_feed, load_feeds, write_json
+from feeds import DISTRICTS, POOL, ROOT, Busy, fetch_feed, load_feeds, write_json
 
 SNAPSHOT = ROOT / "admin/snapshot.json"
 PAUSE = 3            # Seconds between requests to the same site.
@@ -64,7 +64,7 @@ def collect(feeds):
     wire = {f["id"] for f in feeds if f["livewire"]}
     fetcher, now = Fetcher(), time.time()
     for feed in feeds:
-        if not feed["enabled"]:
+        if not feed["enabled"] or feed["id"] in DISTRICTS:
             continue
         source = feed["id"]
         status = {key: feed[key] for key in ("id", "name", "livewire")}

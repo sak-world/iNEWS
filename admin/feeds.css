@@ -54,3 +54,9 @@ body:has(dialog[open]){overflow:hidden}
  .bar{grid-template-columns:minmax(0,1.65fr) 1fr 40px}
  dialog{padding:16px}
 }
+#feedType{display:block;width:100%;margin-top:5px;min-height:44px;padding:8px 12px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:16px}
+#testResult{overflow-wrap:anywhere}
+#districtPanel{padding-top:14px;margin-top:14px;border-top:1px solid var(--line)}
+#districtPanel label{font-weight:600;font-size:14px}
+#districtTarget{flex:1 1 260px;min-width:0;max-width:100%;background:var(--bg);color:var(--ink);font:inherit;border:1px solid var(--line);border-radius:9px;padding:9px 12px;min-height:44px}
+#districtPanel .toolbar{margin:8px 0}

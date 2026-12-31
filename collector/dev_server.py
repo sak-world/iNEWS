@@ -1,11 +1,15 @@
 """Local preview and feed editor. Only the loopback server supports writes."""
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
-from threading import Lock
+from threading import Event, Lock, Thread
+import traceback
 from urllib.parse import urlsplit
 
 from collect import collect_pool
-from feeds import CONFIG, ROOT, fetch_feed, load_feeds, validate, write_json
+from district_news import collect_districts
+from district_worker import run as enrich_districts
+from feeds import DISTRICTS
+from feeds import CONFIG, ROOT, fetch_feed, load_feeds, source_type, validate, write_json
 from livewire import publish
 
 FILES = {
@@ -19,14 +23,38 @@ FILES = {
     "/tn-ta/": "tn-ta/index.html",
     "/tn-ta/index.html": "tn-ta/index.html",
     "/tn-ta/livewire.json": "tn-ta/livewire.json",
+    "/admin/district-status.json": "admin/district-status.json",
+    "/collector/districts.json": "collector/districts.json",
     "/tn-ta/district/": "tn-ta/district/index.html",
     "/tn-ta/district/index.html": "tn-ta/district/index.html",
     "/tn-ta/district-livewire.json": "tn-ta/district-livewire.json",
     "/tn-ta/panchangam/": "tn-ta/panchangam/index.html",
 }
+for district in DISTRICTS.values():
+    route = "tn-ta/district/" + district["slug"] + ".json"
+    FILES["/" + route] = route
 TYPES = {"html": "text/html", "js": "text/javascript", "css": "text/css", "json": "application/json"}
 SAVE_LOCK = Lock()
 COLLECTION_LOCK = Lock()
+ENRICH_WAKE = Event()
+ENRICH_LOCK = Lock()
+
+
+def background_enrichment():
+    while True:
+        ENRICH_WAKE.wait(900)
+        ENRICH_WAKE.clear()
+        try:
+            print("District summaries", enrich_districts(lock=COLLECTION_LOCK), flush=True)
+        except Exception:
+            traceback.print_exc()  # Keep the local editor and future retries available.
+
+
+def schedule_enrichment(*, immediate=True):
+    if ENRICH_LOCK.acquire(blocking=False):
+        Thread(target=background_enrichment, daemon=True, name="district-enrichment").start()
+    if immediate:
+        ENRICH_WAKE.set()
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -69,7 +97,7 @@ class Handler(BaseHTTPRequestHandler):
                 or self.headers.get("Origin") != "http://" + self.host
                 or self.headers.get_content_type() != "application/json"):
             return self.send_error(403)
-        if self.path not in ("/admin/api/test", "/admin/api/save", "/admin/api/collect"):
+        if self.path not in ("/admin/api/test", "/admin/api/save", "/admin/api/collect", "/admin/api/district-batch"):
             return self.send_error(404)
         try:
             size = int(self.headers.get("Content-Length", "0"))
@@ -79,12 +107,26 @@ class Handler(BaseHTTPRequestHandler):
             if not isinstance(request, dict):
                 raise ValueError("Expected a JSON object.")
             if self.path.endswith("/test"):
-                _, stats = fetch_feed({"id": "Test", "url": request.get("url")})
+                items, stats = fetch_feed({"id": "Test", "url": request.get("url"),
+                                           "type": source_type(request)})
+                stats["sample"] = items[0]["title"][:180]
                 return self.reply(200, stats)
-            if self.path.endswith("/collect"):
+            if self.path.endswith(("/collect", "/district-batch")):
                 if not COLLECTION_LOCK.acquire(blocking=False):
                     return self.reply(409, {"error": "A collection is already running."})
                 try:
+                    if self.path.endswith("/district-batch"):
+                        results = collect_districts(load_feeds(), target=request.get("target"))
+                        if any("checked" in r and "error" not in r for r in results.values()):
+                            schedule_enrichment()
+                        return self.reply(200, {
+                            "total": len(results),
+                            "updated": sum("checked" in r and "error" not in r for r in results.values()),
+                            "failed": sum("error" in r for r in results.values()),
+                            "suppressed": sum(r.get("suppressed", 0) for r in results.values()),
+                            "recent": sum(r.get("skipped") == "recent" for r in results.values()),
+                            "retry_until": max((r.get("retry_until", 0) for r in results.values()), default=0),
+                        })
                     pool = collect_pool()
                     candidates = publish(pool)
                     return self.reply(200, {"stories": pool["count"], "candidates": candidates})
@@ -95,9 +137,9 @@ class Handler(BaseHTTPRequestHandler):
             current = load_feeds()
             if current != request.get("original"):
                 return self.reply(409, {"error": "Feeds changed elsewhere. Reload before editing."})
-            active = {(f["id"], f["url"]) for f in current if f["enabled"]}
+            active = {(f["id"], f["url"], source_type(f)) for f in current if f["enabled"]}
             for feed in feeds:
-                if feed["enabled"] and (feed["id"], feed["url"]) not in active:
+                if feed["enabled"] and (feed["id"], feed["url"], source_type(feed)) not in active:
                     fetch_feed(feed)
             with SAVE_LOCK:
                 if current != load_feeds():
@@ -113,4 +155,5 @@ class Handler(BaseHTTPRequestHandler):
 if __name__ == "__main__":
     with ThreadingHTTPServer(("127.0.0.1", 8001), Handler) as server:
         print("Local feed editor at http://127.0.0.1:8001/admin/", flush=True)
+        schedule_enrichment(immediate=False)
         server.serve_forever()
