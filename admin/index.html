@@ -89,21 +89,30 @@ td{border:0;padding:2px 0}td.when small{display:inline;margin-left:6px}
 </head><body><div class="wrap">
 <header class="top">
   <div><h1>iNEWS <span>Admin DB</span></h1>
-    <p>RSS collection &amp; Live Wire · <a href="../tn-ta/">Main edition ↗</a></p></div>
+    <p>News collection &amp; Live Wire · <a href="../tn-ta/">Main edition ↗</a></p></div>
   <div class="clocks">
     <div class="snap">Last collection<b id="collected">Loading…</b><span id="runAge"></span></div>
     <div class="snap">Newest story on Live Wire<b id="newest">Loading…</b><span id="storyAge"></span></div>
   </div>
 </header>
 <p id="snapshotWarning" class="warning" role="status" hidden></p>
-<section class="card feed-panel" aria-label="RSS feeds">
+<section class="card feed-panel" aria-label="News sources">
   <div class="toolbar">
-    <div><h2>RSS feeds</h2><p id="feedCount" class="sub">Checking configuration…</p></div>
+    <div><h2>News sources</h2><p id="feedCount" class="sub">Checking configuration…</p></div>
     <div class="toolbar">
-      <button class="btn" id="collectNow" hidden>Collect now</button>
+      <button class="btn" id="collectNow" hidden>Collect main feeds</button>
+      <button class="btn" id="collectDistricts" aria-controls="districtPanel" aria-expanded="false" hidden>Collect districts ▾</button>
       <button class="btn primary" id="manage" aria-expanded="false" aria-controls="manager" disabled>Manage feeds</button>
     </div>
   </div>
+  <form id="districtPanel" hidden>
+    <label for="districtTarget">Choose district feeds</label>
+    <div class="toolbar">
+      <select id="districtTarget" required></select>
+      <button class="btn primary" id="runDistricts" type="submit" disabled>Start collection</button>
+    </div>
+    <p class="sub" id="districtHelp">Successful checks from the past five minutes are skipped. Requests are spaced at least three seconds apart.</p>
+  </form>
   <div id="manager" hidden>
     <div class="toolbar">
       <p id="access" class="sub"></p>
@@ -117,12 +126,14 @@ td{border:0;padding:2px 0}td.when small{display:inline;margin-left:6px}
 </section>
 <dialog id="editor" aria-labelledby="editorTitle">
   <form id="feedForm">
-    <h2 id="editorTitle">Add RSS feed</h2>
-    <p>Use public RSS URLs only. The configuration is shared with the site.</p>
+    <h2 id="editorTitle">Add source</h2>
+    <p>Use public HTTPS sources you have permission to collect. URLs are public.</p>
     <label>Display name<input id="feedName" maxlength="60" required autofocus></label>
     <label>Feed ID<input id="feedId" required maxlength="48" pattern="[A-Za-z][A-Za-z0-9_\-]{0,47}" aria-describedby="idHint"></label>
     <small id="idHint">Start with a letter. Use letters, numbers, hyphens or underscores. The ID stays fixed after saving.</small>
-    <label>RSS URL<input id="feedUrl" type="url" required maxlength="4096" placeholder="https://example.org/feed.xml"></label>
+    <label>Source type<select id="feedType"><option value="rss">RSS feed</option><option value="website">Website (HTML)</option></select></label>
+    <small id="websiteHint" hidden>Use a news listing with dated articles in the page HTML or JSON-LD. JavaScript-only listings are unsupported.</small>
+    <label><span id="urlLabel">RSS URL</span><input id="feedUrl" type="url" required maxlength="4096" placeholder="https://example.org/feed.xml"></label>
     <button type="button" class="btn" id="testFeed">Test feed</button>
     <p role="status" id="testResult"></p>
     <label class="toggle"><input type="checkbox" id="feedEnabled"> Enable collection</label>

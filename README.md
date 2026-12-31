@@ -5,7 +5,7 @@ Interactive newspaper. i = interactive.
 - `shared/` shared astro/icons/styles
 - `archive/` dated editions
 
-## Local RSS editor
+## Local source editor
 
 From the repository root, run `python3 collector/dev_server.py` and open
 [Admin DB](http://127.0.0.1:8001/admin/). Python 3.12 or newer works with
@@ -13,11 +13,11 @@ the standard library.
 
 1. Open **Manage feeds**. Add a feed or choose **Edit** to change, disable
    or remove one. Keep the feed ID stable so the dashboard can connect it to
-   past collections. Only use public HTTPS RSS URLs without secrets.
+   past collections. Only use public HTTPS URLs without secrets.
 2. **Test feed** checks for headlines with article links and publication dates.
    Saving checks new or changed sources before enabling them. Edits write to
    `collector/feeds.json` in this checkout. Review the diff before committing.
-3. Select **Collect now** to refresh Admin DB. This does not change Live Wire.
+3. Select **Collect main feeds** to refresh Admin DB. This does not change Live Wire.
    The dashboard checks for updated files every minute. Its two clocks
    distinguish collection time from the publication time of the newest
    story in the published Live Wire file.
@@ -53,3 +53,102 @@ Run offline tests with `python3 -m unittest discover -s collector`.
   backup, and it can also be started by hand. Runs on a branch never overlap.
 - Only a run on the default branch commits the snapshot. Launching it on a
   feature branch tests the pipeline without publishing changes.
+
+### Website listings
+
+Choose **Manage feeds → Add feed → Website (HTML)** for a public listing
+you have permission to collect. Enter its HTTPS URL and use **Test website**
+to check the count, newest publication time and a sample title before saving.
+Website sources use `"type": "website"` in `collector/feeds.json`. An omitted
+type or `"type": "rss"` uses the existing RSS reader.
+
+The reader makes one listing request and follows normal redirects. It reads
+UTF-8 JSON-LD articles with `datePublished`, or HTML `article` cards with
+a heading, link and `time datetime` including a timezone. It skips undated
+entries and duplicates. It does not run JavaScript or crawl linked pages.
+Available descriptions stay in the local pool. Muse still writes Live Wire.
+
+## Tamil district news
+
+In Admin DB, open **Collect districts**, select a direction, individual district,
+failed feeds or all enabled districts and press **Start collection**. Opening
+the dropdown makes no requests. The CLI requires an explicit selection, e.g.
+`python3 collector/district_news.py --target central`. The same choices work
+in GitHub Actions manual runs with `north`, `south`, `west`, `east`, `central`,
+a district ID, `failed` or `all`.
+
+Five separate 15-minute schedules target North, South, West, East and Central
+at offsets of 0, 3, 6, 9 and 12 minutes. Actual start times depend on GitHub.
+The Live Wire collector skips district IDs. District news runs independently
+of Muse. Successful checks within five minutes are skipped. Each checkout
+keeps its own times, failures and retry deadlines in `admin/district-status.json`.
+The collector spaces requests to Google by at least three seconds.
+
+The district catalog maps the 38 Tamil search feeds in `collector/feeds.json`
+to files under `tn-ta/district/`. District IDs run from `GN-TA-01` through `GN-TA-38`. These are Google News
+searches for the previous 24 hours. Alternate names and OR terms can produce
+ambiguous matches. The collector checks titles and available descriptions
+for conflicting locations. Stories with no named district can still appear.
+Search coverage and indexing times vary.
+
+Each successful run merges unique headlines, keeps available descriptions
+and retains up to 50 stories per district for seven days. Failed requests leave
+the prior file intact. A rate limit pauses further requests for that run.
+The UI hides expired stories even if collection has failed. For all 38 districts,
+Dinamani headlines from Google News can receive a complete description
+from the corresponding publisher listing when the title matches exactly.
+
+For Daily Thanthi and Hindu Tamil Thisai, the district collector uses the
+enabled DailyThanthiTN and HinduTamilTN feeds as optional description sources.
+It requires a matching publisher, headline and publication timestamp, then
+tries the RSS description, a complete introductory sentence from RSS content,
+and article metadata. Each batch fetches a publisher feed at most once and
+checks at most three article pages per publisher. Successful descriptions are
+reused from district history. Admin coverage counts only visible stories.
+These lookups never introduce new headlines or require the Live Wire collector.
+
+Thanthi TV and Maalai Malar use dated Tamil Nadu listing cards. Dinakaran
+uses its advertised district pages where available. Dinamalar uses its RSS, dated district listings
+and, when the excerpt is incomplete, a title-checked public article lead.
+These four lookups run only for Google results credited to that publisher.
+They require an exact cleaned headline and publication second. Dinamalar
+also accepts a unique match one, two or three minutes earlier in its RSS.
+Dinamalar district listing times are compared at minute precision in IST.
+Ambiguous matches are skipped. The batch reuses each listing and caps
+article requests at three per publisher. A failed lookup leaves the headline
+subject to the usual quality filters.
+
+### District background enrichment
+
+Headline collection writes Google News article references to the ignored
+`collector/.district-state/` directory. Reader JSON never needs the publisher
+or URL. Keep that directory out of static deployments. The local Admin server
+wakes a single worker after a successful district batch and every 15 minutes
+while running. On the command line, run `python3 collector/district_worker.py`
+after district collection. GitHub Actions publishes headlines first and then
+runs the worker, using the Actions cache for best-effort persistence. Cache
+eviction can lose pending retries. New collection rebuilds references.
+
+The worker uses the publisher, original Google URL, cleaned headline and
+publication second for reuse. It rechecks district visibility after enrichment.
+Only supported publishers are queued. An exact listing match can supply a
+publisher URL for later metadata checks if the listing changes. Failed
+lookups retry after 15 minutes, 1 hour, 4 hours and then every 12 hours,
+respecting longer publisher pauses. Entries expire seven days after publication.
+Each run starts at most 80 lookups within a 60-second window. In-flight
+requests can finish later. Admin reports queued entries per district including
+hidden headlines. Repeated stories can share one lookup across districts.
+
+The collector marks unanswered questions and incomplete price, weather,
+outage and restriction notices as suppressed when no description is available.
+These rows still count toward the 50 stored stories. Admin reports the hidden
+count. The popup filters them before pagination. A later summary restores visibility.
+
+Kanniyakumari requires a district or known local place name in the headline
+or description. New unmatched results are excluded before the history limit.
+Older unmatched rows are hidden until they expire.
+
+Open a district from the direction selector to see ten articles per page.
+An open, visible popup checks for changes every five minutes and on returning
+to the tab. The district website badge remains available on empty or failed
+feeds. There is no external archive in this phase.

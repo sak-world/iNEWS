@@ -11,10 +11,13 @@ import ssl
 import tempfile
 from datetime import timezone
 from email.utils import parsedate_to_datetime
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import parse_qs, urljoin, urlsplit
 import xml.etree.ElementTree as ET
 
+from website_reader import parse_website
+
 ROOT = Path(__file__).resolve().parents[1]
+DISTRICTS = json.loads((ROOT / "collector/districts.json").read_text(encoding="utf-8"))
 CONFIG = ROOT / "collector/feeds.json"
 POOL = ROOT / "collector/pool.json"
 MAX_BYTES = 5 * 1024 * 1024
@@ -61,7 +64,7 @@ def validate(feeds):
         raise ValueError("Configure between 1 and 100 feeds.")
     ids, urls = set(), set()
     for f in feeds:
-        if not isinstance(f, dict) or set(f) != {"id", "name", "url", "enabled", "livewire"}:
+        if not isinstance(f, dict) or set(f) - {"type"} != {"id", "name", "url", "enabled", "livewire"}:
             raise ValueError("Expected an ID, name, URL, enabled and livewire for every feed.")
         if not isinstance(f["id"], str) or not re.fullmatch(r"[A-Za-z][A-Za-z0-9_-]{0,47}", f["id"]):
             raise ValueError("Start the ID with a letter. Use letters, digits, - or _ (48 max).")
@@ -69,7 +72,15 @@ def validate(feeds):
             raise ValueError("Provide a feed name of up to 60 characters.")
         if not all(isinstance(f[key], bool) for key in ("enabled", "livewire")):
             raise ValueError("Enabled and Live Wire must be true or false.")
+        source_type(f)
         url = feed_url(f["url"])
+        if f["id"] in DISTRICTS:
+            params = parse_qs(url.query)
+            if (source_type(f) != "rss" or f["livewire"] or url.hostname != "news.google.com"
+                    or url.path != "/rss/search" or params.get("hl") != ["ta"]
+                    or params.get("ceid") != ["IN:ta"] or params.get("gl") != ["IN"]
+                    or not params.get("q", [""])[0].endswith(" when:1d")):
+                raise ValueError("District feeds require a Tamil Google News 24-hour search and Live Wire off.")
         key = (url.hostname, url.path or "/", url.query)
         if f["id"].lower() in ids or key in urls:
             raise ValueError("This feed ID or URL is already in use.")
@@ -84,7 +95,14 @@ def load_feeds():
     return validate(json.loads(CONFIG.read_text(encoding="utf-8")))
 
 
-def download(url):
+def source_type(feed):
+    kind = feed.get("type", "rss")
+    if kind not in ("rss", "website"):
+        raise ValueError("Choose RSS or Website.")
+    return kind
+
+
+def download(url, *, with_url=False):
     # Connect to the checked address, keeping the DNS name for TLS and HTTP.
     # A redirect must pass the same checks as the initial URL.
     for _ in range(4):
@@ -113,8 +131,8 @@ def download(url):
                         raise ValueError(f"HTTP {response.status}")
                     data = response.read(MAX_BYTES + 1)
                     if len(data) > MAX_BYTES:
-                        raise ValueError("RSS response exceeds 5 MB.")
-                    return data
+                        raise ValueError("Source response exceeds 5 MB.")
+                    return (data, url) if with_url else data
         finally:
             conn.close()
     raise ValueError("Too many redirects.")
@@ -155,7 +173,11 @@ def parse_rss(data, source):
 
 def fetch_feed(feed):
     try:
-        items = parse_rss(download(feed["url"]), feed["id"])
+        if source_type(feed) == "website":
+            data, base = download(feed["url"], with_url=True)
+            items = parse_website(data, feed["id"], base)
+        else:
+            items = parse_rss(download(feed["url"]), feed["id"])
     except ET.ParseError:
         raise ValueError("Invalid XML.") from None
     except (OSError, http.client.HTTPException) as exc:
