@@ -1,0 +1,34 @@
+# PARKED: copy to .github/workflows/edition-ai.yml ON THE FEATURE BRANCH
+# to test. Do not add to main until Elite approves promotion.
+# Design only: collector/edition_ai.py drafts + validates; the in-place
+# HTML edit/archive/Pages-verify steps must be wired and reviewed at
+# promotion time. Never run a real edition from the parked branch.
+name: Edition AI (parked)
+on:
+  workflow_dispatch:
+  # schedule:            # 04:10 IST = 22:40 UTC, enable only after promotion
+  #   - cron: '40 22 * * *'
+permissions:
+  contents: write
+jobs:
+  edition:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Refuse to run on main while parked
+        if: github.ref == 'refs/heads/main'
+        run: |
+          echo "Parked design: promotion needs Elite approval." >&2
+          exit 1
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m unittest discover -s collector/tests -t collector
+      - name: Edition draft (separate quota: Gemini Flash -> Groq -> OpenRouter)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: echo "Parked: wire draft+validate+in-place edit at promotion."

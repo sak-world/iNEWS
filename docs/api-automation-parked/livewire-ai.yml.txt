@@ -1,0 +1,42 @@
+# PARKED: copy to .github/workflows/livewire-ai.yml ON THE FEATURE BRANCH
+# to test. Do not add to main until Elite approves promotion.
+name: LiveWire AI (parked)
+on:
+  workflow_dispatch:
+  # schedule:            # enable only after promotion to main
+  #   - cron: '*/15 * * * *'
+permissions:
+  contents: write
+concurrency:
+  group: livewire-ai-${{ github.ref }}
+jobs:
+  livewire:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Refuse to run on main while parked
+        if: github.ref == 'refs/heads/main'
+        run: |
+          echo "Parked design: promotion needs Elite approval." >&2
+          exit 1
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m unittest discover -s collector/tests -t collector
+      - name: Build Live Wire (snapshot-first, batched AI summaries)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        working-directory: collector
+        run: python3 livewire_ai.py
+      - name: Commit feeds to this branch only
+        run: |
+          git config user.name iNEWS
+          git config user.email inews@users.noreply.github.com
+          git add tn-ta/livewire.json tn-ta/district-livewire.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Live Wire AI update (parked branch)"
+          git push
