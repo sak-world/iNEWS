@@ -6,7 +6,7 @@
 <style>
 :root{--maroon:#6b1220;--maroon2:#8a1c2e;--green:#14532d;--green2:#1b6b3a;--gold:#c9962e;--gold2:#e8c46a;--cream:#fff8e7;--paper:#fdf3d8;--ink:#2b1a12;--red:#c81e1e}
 *{box-sizing:border-box}body{margin:0;font-family:Georgia,'Noto Serif Tamil',serif;background:linear-gradient(180deg,#3d0a14,#6b1220 180px,#14532d 181px,#0f3d22 220px,var(--cream) 221px);color:var(--ink)}
-header{color:#fff;text-align:center;padding:14px 10px 10px}
+header{color:#fff;text-align:center;padding:14px 10px 10px;background:radial-gradient(ellipse at center,#8a1c2e 0,#6b1220 55%,#3d0a14 100%);border-bottom:6px double var(--gold)}.plaque{display:inline-block;border:3px double var(--gold2);border-radius:60px 60px 18px 18px;padding:10px 34px;background:linear-gradient(180deg,#7d1626,#5c0f1d);box-shadow:0 0 0 4px #6b1220,0 0 0 6px var(--gold)}.motifs{font-size:30px;letter-spacing:8px}.countboxes{display:flex;gap:8px;justify-content:center;margin:10px 0}.countboxes div{background:#fff8e7;color:var(--maroon);border:2px solid var(--gold);border-radius:10px;min-width:62px;padding:8px 4px}.countboxes b{font-size:26px;display:block}.countboxes span{font-size:11px;letter-spacing:.1em}
 .badge{display:inline-block;background:var(--gold);color:#3d0a14;font-weight:bold;padding:3px 12px;border-radius:20px;font-size:12px;letter-spacing:.06em}
 h1{margin:6px 0 2px;font-size:clamp(24px,5vw,40px);color:var(--gold2)}header p{margin:2px 0;font-size:14px}
 .controls{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
@@ -57,7 +57,7 @@ input,select{font:inherit;padding:10px;border:2px solid var(--gold);border-radiu
 </style></head><body>
 <header>
 <span class="badge">FEATURE BRANCH PREVIEW · NOT LIVE</span>
-<h1>🪔 <span data-i="title">தமிழ் பஞ்சாங்கம் 2027</span></h1>
+<div class="motifs">🛕 🦚 🪔</div><div class="plaque"><h1>ॐ <span data-i="title">தமிழ் பஞ்சாங்கம் 2027</span></span></h1></div>
 <p data-i="subtitle">iNEWS · கோயில் நாட்காட்டி</p>
 <div class="controls">
 <button id="langTa">தமிழ்</button><button id="langEn">English</button>
@@ -215,13 +215,14 @@ sankatahara:["மாலை விநாயகர் வழிபாடு, ச�
 karthigai:["வீட்டில் தீபங்கள், முருகன் வழிபாடு.","Light lamps at home, worship Murugan.","ஓம் சரவணபவ","Om Saravanabhava"],
 thiruvathirai:["சிவன் அபிஷேகம், களி நைவேத்தியம்.","Shiva abhishekam, kali offering.","ஓம் நமச்சிவாய","Om Namah Shivaya"]};
 function openDetail(iso,code){detail={iso,code};view='detail';render();}
+function countdownBoxes(iso){const ms=new Date(iso+'T06:00:00')-new Date();if(ms<0)return'';const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,sec=Math.floor(ms/1e3)%60;const lab=lang==='ta'?['நாள்','மணி','நிமிடம்','வினாடி']:['DAYS','HRS','MIN','SEC'];return '<div class="countboxes">'+[d,h,m,sec].map((v,i)=>`<div><b>${v}</b><span>${lab[i]}</span></div>`).join('')+'</div>';}
 function renderDetail(){
  const{iso,code}=detail,d=byDate[iso],tm=timings(iso);
  const isFest=MAJOR.includes(code), obs=OBSERVE[code];
  const days=Math.ceil((new Date(iso)-new Date(todayISO()))/864e5);
  $('#centre').innerHTML=`<button onclick="view='${isFest?'festivals':'viratham'}';render()">${t('back')}</button>
  <div class="hero" style="margin-top:12px"><div class="deity">${FEST[code][2]}</div><h2 style="color:#fff;border:0">${festName(code)}</h2>
- <p>${fmtD(iso)} · ${MONTHS[d[1]][L()]} ${d[2]}</p>${days>=0?`<div class="count">${days} ${t('days')}</div>`:''}</div>
+ <p>${fmtD(iso)} · ${MONTHS[d[1]][L()]} ${d[2]}</p>${days>=0?countdownBoxes(iso):''}</div>
  <div class="rows" style="max-width:none">
  <div><b>${t('pooja')}</b><span>${tm?rng(tm.nalla[0].s):'—'}</span></div>
  <div><b>${t('tithi')}</b><span>${TITHI[d[3]-1][L()]} ${t('until')} ${fmtT(d[4])}</span></div>
@@ -239,7 +240,7 @@ function renderFestivals(){
  const next=list[0]; const nc=next?next[15].find(c=>MAJOR.includes(c)):null;
  const days=next?Math.ceil((new Date(next[0])-new Date(todayISO()))/864e5):0;
  $('#centre').innerHTML=`<h2>🎉 ${t('festivals')}</h2>
- ${next?`<div class="hero"><div class="deity">${FEST[nc][2]}</div><h2 style="color:#fff;border:0">${festName(nc)}</h2><p>${fmtD(next[0])}</p><div class="count">${days} ${t('days')}</div></div>`:''}
+ ${next?`<div class="hero"><div class="deity">${FEST[nc][2]}</div><h2 style="color:#fff;border:0">${festName(nc)}</h2><p>${fmtD(next[0])}</p>${countdownBoxes(next[0])}</div>`:''}
  <div class="list">${list.map(d=>{const c=d[15].find(x=>MAJOR.includes(x));return `<div class="item" onclick="openDetail('${d[0]}','${c}')"><div class="deity">${FEST[c][2]}</div><div><h3>${festName(c)}</h3><p>${fmtD(d[0])} · ${MONTHS[d[1]][L()]} ${d[2]}</p></div>${reminderBtn(d[0]+c)}</div>`;}).join('')}</div>`;
 }
 function renderGreeting(){
