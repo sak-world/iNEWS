@@ -1,77 +1,93 @@
 {
-  "generated": 1798782904,
+  "generated": 1798783112,
   "districts": {
-    "cuddalore": {
-      "before": 17,
-      "after": 17,
+    "ariyalur": {
+      "before": 10,
+      "after": 10,
+      "visible": 16,
+      "beforeVisible": 16,
+      "added": 0,
+      "replaced": 0
+    },
+    "dindigul": {
+      "before": 18,
+      "after": 18,
       "visible": 50,
       "beforeVisible": 50,
       "added": 0,
       "replaced": 0
     },
-    "mayiladuthurai": {
-      "before": 5,
-      "after": 5,
-      "visible": 25,
-      "beforeVisible": 25,
+    "kallakurichi": {
+      "before": 11,
+      "after": 11,
+      "visible": 50,
+      "beforeVisible": 50,
       "added": 0,
       "replaced": 0
     },
-    "nagapattinam": {
+    "karur": {
+      "before": 18,
+      "after": 18,
+      "visible": 50,
+      "beforeVisible": 50,
+      "added": 0,
+      "replaced": 0
+    },
+    "perambalur": {
+      "before": 13,
+      "after": 13,
+      "visible": 50,
+      "beforeVisible": 50,
+      "added": 0,
+      "replaced": 0
+    },
+    "pudukkottai": {
+      "before": 10,
+      "after": 10,
+      "visible": 39,
+      "beforeVisible": 39,
+      "added": 0,
+      "replaced": 0
+    },
+    "tiruchirappalli": {
       "before": 16,
       "after": 16,
       "visible": 50,
       "beforeVisible": 50,
       "added": 0,
       "replaced": 0
-    },
-    "thanjavur": {
-      "before": 20,
-      "after": 20,
-      "visible": 50,
-      "beforeVisible": 50,
-      "added": 0,
-      "replaced": 0
-    },
-    "tiruvarur": {
-      "before": 8,
-      "after": 8,
-      "visible": 25,
-      "beforeVisible": 25,
-      "added": 0,
-      "replaced": 0
     }
   },
   "publishers": {
     "Dinamani": {
-      "matched": 9,
+      "matched": 8,
       "unique": 0,
       "districts": 0,
-      "pages": 4,
-      "read": 4,
-      "items": 34,
-      "fresh": 16,
-      "accepted": 15
+      "pages": 7,
+      "read": 7,
+      "items": 106,
+      "fresh": 28,
+      "accepted": 25
     },
     "Dinamalar": {
       "matched": 1,
       "unique": 0,
       "districts": 0,
-      "pages": 5,
-      "read": 5,
-      "items": 75,
-      "fresh": 23,
-      "accepted": 7
+      "pages": 7,
+      "read": 7,
+      "items": 105,
+      "fresh": 43,
+      "accepted": 6
     },
     "Dinakaran": {
-      "matched": 5,
+      "matched": 2,
       "unique": 0,
       "districts": 0,
-      "pages": 4,
-      "read": 4,
-      "items": 36,
-      "fresh": 7,
-      "accepted": 7
+      "pages": 6,
+      "read": 6,
+      "items": 53,
+      "fresh": 9,
+      "accepted": 8
     },
     "MaalaiMalar": {
       "matched": 0,
@@ -89,8 +105,8 @@
       "districts": 0,
       "pages": 2,
       "read": 2,
-      "items": 107,
-      "fresh": 42,
+      "items": 106,
+      "fresh": 43,
       "accepted": 26
     }
   },
@@ -227,8 +243,8 @@
     },
     "MaalaiMalar-state": {
       "status": "Fresh",
-      "ms": 253,
-      "checked": 1798782887,
+      "ms": 295,
+      "checked": 1798783090,
       "items": 50,
       "fresh": 38,
       "accepted": 26,
@@ -237,28 +253,28 @@
     },
     "MaalaiMurasu-state": {
       "status": "Fresh",
-      "ms": 373,
-      "checked": 1798782887,
-      "items": 57,
+      "ms": 223,
+      "checked": 1798783090,
+      "items": 56,
       "fresh": 37,
       "accepted": 24,
       "matched": 0,
-      "latest": 1798782322
+      "latest": 1798782967
     },
     "MaalaiMurasu-TN": {
       "status": "Fresh",
-      "ms": 155,
-      "checked": 1798782890,
+      "ms": 293,
+      "checked": 1798783094,
       "items": 50,
-      "fresh": 5,
+      "fresh": 6,
       "accepted": 2,
       "matched": 0,
-      "latest": 1798731011
+      "latest": 1798782967
     },
     "Dinamani-ariyalur": {
       "status": "Fresh",
-      "ms": 877,
-      "checked": 1798782195,
+      "ms": 147,
+      "checked": 1798783090,
       "items": 9,
       "fresh": 1,
       "accepted": 1,
@@ -267,8 +283,8 @@
     },
     "Dinamalar-ariyalur": {
       "status": "Stale",
-      "ms": 601,
-      "checked": 1798782195,
+      "ms": 797,
+      "checked": 1798783091,
       "items": 15,
       "fresh": 0,
       "accepted": 0,
@@ -277,8 +293,8 @@
     },
     "Dinakaran-ariyalur": {
       "status": "Fresh",
-      "ms": 1704,
-      "checked": 1798782196,
+      "ms": 981,
+      "checked": 1798783091,
       "items": 8,
       "fresh": 2,
       "accepted": 2,
@@ -287,8 +303,8 @@
     },
     "Dinamani-dindigul": {
       "status": "Fresh",
-      "ms": 513,
-      "checked": 1798782198,
+      "ms": 143,
+      "checked": 1798783093,
       "items": 9,
       "fresh": 3,
       "accepted": 2,
@@ -297,8 +313,8 @@
     },
     "Dinamalar-dindigul": {
       "status": "Fresh",
-      "ms": 908,
-      "checked": 1798782198,
+      "ms": 68,
+      "checked": 1798783094,
       "items": 15,
       "fresh": 15,
       "accepted": 2,
@@ -307,8 +323,8 @@
     },
     "Dinakaran-dindigul": {
       "status": "Fresh",
-      "ms": 722,
-      "checked": 1798782199,
+      "ms": 1682,
+      "checked": 1798783096,
       "items": 9,
       "fresh": 2,
       "accepted": 2,
@@ -317,8 +333,8 @@
     },
     "Dinamani-kallakurichi": {
       "status": "Fresh",
-      "ms": 120,
-      "checked": 1798782201,
+      "ms": 1015,
+      "checked": 1798783097,
       "items": 9,
       "fresh": 1,
       "accepted": 1,
@@ -327,8 +343,8 @@
     },
     "Dinamalar-kallakurichi": {
       "status": "Fresh",
-      "ms": 216,
-      "checked": 1798782202,
+      "ms": 518,
+      "checked": 1798783097,
       "items": 15,
       "fresh": 8,
       "accepted": 3,
@@ -337,8 +353,8 @@
     },
     "Dinamani-karur": {
       "status": "Fresh",
-      "ms": 112,
-      "checked": 1798782205,
+      "ms": 456,
+      "checked": 1798783101,
       "items": 9,
       "fresh": 1,
       "accepted": 1,
@@ -347,8 +363,8 @@
     },
     "Dinamalar-karur": {
       "status": "Fresh",
-      "ms": 900,
-      "checked": 1798782206,
+      "ms": 83,
+      "checked": 1798783100,
       "items": 15,
       "fresh": 15,
       "accepted": 0,
@@ -357,8 +373,8 @@
     },
     "Dinakaran-karur": {
       "status": "Fresh",
-      "ms": 1610,
-      "checked": 1798782204,
+      "ms": 793,
+      "checked": 1798783099,
       "items": 9,
       "fresh": 2,
       "accepted": 2,
@@ -367,8 +383,8 @@
     },
     "Dinamani-perambalur": {
       "status": "Fresh",
-      "ms": 100,
-      "checked": 1798782208,
+      "ms": 143,
+      "checked": 1798783104,
       "items": 9,
       "fresh": 2,
       "accepted": 1,
@@ -377,8 +393,8 @@
     },
     "Dinamalar-perambalur": {
       "status": "Fresh",
-      "ms": 853,
-      "checked": 1798782209,
+      "ms": 586,
+      "checked": 1798783104,
       "items": 15,
       "fresh": 1,
       "accepted": 1,
@@ -387,8 +403,8 @@
     },
     "Dinakaran-perambalur": {
       "status": "Fresh",
-      "ms": 1593,
-      "checked": 1798782209,
+      "ms": 790,
+      "checked": 1798783103,
       "items": 9,
       "fresh": 2,
       "accepted": 1,
@@ -397,8 +413,8 @@
     },
     "Dinamani-pudukkottai": {
       "status": "Fresh",
-      "ms": 118,
-      "checked": 1798782211,
+      "ms": 117,
+      "checked": 1798783107,
       "items": 9,
       "fresh": 2,
       "accepted": 2,
@@ -407,8 +423,8 @@
     },
     "Dinamalar-pudukkottai": {
       "status": "Stale",
-      "ms": 859,
-      "checked": 1798782213,
+      "ms": 867,
+      "checked": 1798783108,
       "items": 15,
       "fresh": 0,
       "accepted": 0,
@@ -417,8 +433,8 @@
     },
     "Dinakaran-pudukkottai": {
       "status": "Fresh",
-      "ms": 780,
-      "checked": 1798782212,
+      "ms": 613,
+      "checked": 1798783107,
       "items": 9,
       "fresh": 1,
       "accepted": 1,
@@ -427,8 +443,8 @@
     },
     "Dinamani-tiruchirappalli": {
       "status": "Fresh",
-      "ms": 106,
-      "checked": 1798782214,
+      "ms": 210,
+      "checked": 1798783110,
       "items": 52,
       "fresh": 18,
       "accepted": 17,
@@ -437,8 +453,8 @@
     },
     "Dinamalar-tiruchirappalli": {
       "status": "Fresh",
-      "ms": 126,
-      "checked": 1798782216,
+      "ms": 759,
+      "checked": 1798783112,
       "items": 15,
       "fresh": 4,
       "accepted": 0,
@@ -447,8 +463,8 @@
     },
     "Dinakaran-tiruchirappalli": {
       "status": "Stale",
-      "ms": 1628,
-      "checked": 1798782217,
+      "ms": 1744,
+      "checked": 1798783112,
       "items": 9,
       "fresh": 0,
       "accepted": 0,
